@@ -145,24 +145,22 @@ function ReviewsCarousel() {
 const SCHOOL_LOGOS = [
   { file: 'cranleigh.png',      alt: 'Cranleigh Abu Dhabi logo. Ustaad supports Cranleigh students at IGCSE and A-Level with British curriculum tutoring.' },
   { file: 'dubai.png',          alt: 'Dubai College logo. Ustaad tutors Dubai College students preparing for IGCSE and A-Level maths, physics, and chemistry.' },
-  { file: 'nord-anglia.png',    alt: 'Nord Anglia International School Dubai logo. Ustaad supports Nord Anglia IB MYP and Diploma students across core subjects.' },
+  { file: 'nord-anglia.png',    alt: 'Nord Anglia International School Abu Dhabi logo. Ustaad supports Nord Anglia IB MYP and Diploma students across core subjects.' },
   { file: 'dwight.png',         alt: 'Dwight School Dubai logo. Ustaad tutors Dwight IB Diploma students in Higher Level maths, sciences, and Extended Essay.' },
   { file: 'gems-ma.png',        alt: 'GEMS Modern Academy logo. Ustaad supports GEMS Modern students across CBSE, IGCSE, and IB curriculum subjects.' },
-  { file: 'rgs.png',            alt: 'Royal Grammar School Guildford Dubai logo. Ustaad tutors RGS Dubai students at GCSE and A-Level across STEM subjects.' },
-  { file: 'victory_heights.png',alt: 'Victory Heights Primary School logo. Ustaad supports VHPS primary years students in maths, English, and Year 6 SATs.' },
+  { file: 'rgs.png',            alt: 'Safa Community School logo. Ustaad tutors Safa Community School students at GCSE and A-Level across STEM subjects.' },
   { file: 'gems-oois.png',      alt: 'Our Own Indian School Dubai logo. Ustaad tutors Our Own students across CBSE and ICSE with subject specialists.' },
   { file: 'raha.png',           alt: 'Raha International School logo. Ustaad supports Raha IB MYP and Diploma students in Maths AA, Physics, and Chemistry.' },
   { file: 'repton.png',         alt: 'Repton School Abu Dhabi logo. Ustaad tutors Repton Abu Dhabi students through IGCSE, A-Level, and IB Diploma.' },
-  { file: 'gems-wis.png',       alt: 'Wellington International School Dubai logo. Ustaad supports Wellington students from Year 7 through IGCSE and A-Level.' },
+  { file: 'gems-wis.png',       alt: 'Victory Heights Primary School logo. Ustaad supports VHPS primary years students in maths, English, and Year 6 SATs.' },
   { file: 'jess.png',           alt: 'JESS Dubai logo. Ustaad tutors Jumeirah English Speaking School students preparing for IGCSE and A-Level exams.' },
   { file: 'the_english.png',    alt: 'The English College Dubai logo. Ustaad supports English College students through GCSE, IGCSE, and A-Level subjects.' },
-  { file: 'safa.png',           alt: 'Safa British School logo. Ustaad tutors Safa British School students from Year 7 through GCSE and A-Level.' },
+  { file: 'safa.png',           alt: 'GEMS World Academy Dubai logo. Ustaad tutors GEMS World Academy students through the IB MYP and Diploma across STEM subjects.' },
   { file: 'pristine.png',       alt: 'Pristine Private School logo. Ustaad supports Pristine students with CBSE core subject tutoring across Years 6 to 12.' },
   { file: 'sunmarke.png',       alt: 'Sunmarke School logo. Ustaad tutors Sunmarke students through IGCSE and A-Level in maths, sciences, and English.' },
   { file: 'deira.png',          alt: 'Deira International School logo. Ustaad supports DIS IB MYP and Diploma students with curriculum-matched tutors.' },
   { file: 'brighton.png',       alt: 'Brighton College Abu Dhabi logo. Ustaad supports Brighton College students from Year 7 through IGCSE and A-Level.' },
   { file: 'amity.png',          alt: 'Amity International School logo. Ustaad tutors Amity students across CBSE, IGCSE, and A-Level curriculum subjects.' },
-  { file: 'gems-wa.png',        alt: 'GEMS Wellington Academy logo. Ustaad tutors GEMS Wellington Academy students through IGCSE and A-Level across STEM subjects.' },
 ];
 
 // FAQ data with JSX answers (for UI) and plain text (for JSON-LD schema)
@@ -228,7 +226,7 @@ export default function App() {
     setOpenFaq(openFaq === index ? null : index);
   };
 
-  // Clone the school logos set at runtime so HTML only contains 20 logos (SEO/a11y)
+  // Clone the school logos set at runtime so HTML only contains 18 logos (SEO/a11y)
   useEffect(() => {
     const container = logosMarqueeRef.current;
     if (!container) return;
