@@ -325,6 +325,143 @@ function BestFitCompare() {
   );
 }
 
+/* Coded graphic: curved data with a ruler line vs a smooth curve */
+const COOL_F = (t: number) => 28 + 52 * Math.exp(-0.3 * t);
+const COOL_NOISE = [0.8, -0.9, 1.1, -0.8, 0.7, -1, 0.9, -0.7, 0.5];
+const COOL_PTS: [number, number][] = COOL_NOISE.map((n, t) => [t, +(COOL_F(t) + n).toFixed(1)]);
+const cx = (t: number) => 34 + t * 21;
+const cy = (T: number) => 132 - (T - 20) * 1.8;
+const COOL_FIT = (() => {
+  const n = COOL_PTS.length;
+  const mx = COOL_PTS.reduce((s, [x]) => s + x, 0) / n;
+  const my = COOL_PTS.reduce((s, [, y]) => s + y, 0) / n;
+  const m = COOL_PTS.reduce((s, [x, y]) => s + (x - mx) * (y - my), 0) / COOL_PTS.reduce((s, [x]) => s + (x - mx) ** 2, 0);
+  return (x: number) => my + m * (x - mx);
+})();
+
+function CoolAxes() {
+  return (
+    <g>
+      <g stroke="#e2e8f0" strokeWidth="0.6">
+        {[30, 40, 50, 60, 70, 80].map((T) => <line key={T} x1="34" x2="206" y1={cy(T)} y2={cy(T)} />)}
+      </g>
+      <g stroke="#94a3b8" strokeWidth="1.2">
+        <line x1="34" y1="132" x2="206" y2="132" />
+        <line x1="34" y1="8" x2="34" y2="132" />
+      </g>
+      <g fill="#64748b" fontSize="7" textAnchor="end">
+        {[30, 50, 70].map((T) => <text key={T} x="30" y={cy(T) + 2.5}>{T}</text>)}
+      </g>
+      <g fill="#64748b" fontSize="7" textAnchor="middle">
+        {[0, 2, 4, 6, 8].map((t) => <text key={t} x={cx(t)} y="141">{t}</text>)}
+      </g>
+      <text x="120" y="149" fill="#475569" fontSize="7" textAnchor="middle">time / min</text>
+      <text x="9" y="70" fill="#475569" fontSize="7" textAnchor="middle" transform="rotate(-90 9 70)">temperature / °C</text>
+    </g>
+  );
+}
+
+function CurveVsLine() {
+  const curve = Array.from({ length: 41 }, (_, i) => i * 0.2).map((t) => `${cx(t).toFixed(1)},${cy(COOL_F(t)).toFixed(1)}`).join(' ');
+  const panels = [
+    { title: 'Ruler forced through a curve', verdict: 'Line mark lost', ok: false, draw: <line x1={cx(0)} y1={cy(COOL_FIT(0))} x2={cx(8)} y2={cy(COOL_FIT(8))} stroke="#b4432f" strokeWidth="1.6" />, note: 'Points sit above the line at both ends and below it in the middle.' },
+    { title: 'Smooth curve of best fit', verdict: 'Full credit', ok: true, draw: <polyline points={curve} fill="none" stroke="#0f4a9b" strokeWidth="1.8" strokeLinejoin="round" />, note: 'One thin freehand curve, points balanced along its length.' },
+  ];
+  return (
+    <figure className="my-7 rounded-2xl border border-[#0f4a9b]/15 bg-[#f8fafd] p-4 sm:p-5 shadow-sm">
+      <span className="block text-xs font-extrabold text-[#0a1f3d] uppercase tracking-wider mb-1">Curved data: line or curve?</span>
+      <p className="text-[12px] text-gray-500 mb-4">Hot water cooling in a beaker, temperature read every minute.</p>
+      <div className="grid sm:grid-cols-2 gap-3">
+        {panels.map((p) => (
+          <div key={p.title} className="rounded-xl bg-white border border-slate-200 p-3 flex flex-col">
+            <svg viewBox="0 0 215 152" className="w-full h-auto" role="img" aria-label={`Cooling curve graph, ${p.title}: ${p.verdict}`}>
+              <CoolAxes />
+              {p.draw}
+              {COOL_PTS.map(([t, T], i) => (
+                <g key={i} stroke="#0a1f3d" strokeWidth="1.4" strokeLinecap="round">
+                  <line x1={cx(t) - 3} y1={cy(T) - 3} x2={cx(t) + 3} y2={cy(T) + 3} />
+                  <line x1={cx(t) - 3} y1={cy(T) + 3} x2={cx(t) + 3} y2={cy(T) - 3} />
+                </g>
+              ))}
+            </svg>
+            <span className="text-[13px] font-bold text-[#0a1f3d] mt-1">{p.title}</span>
+            <span className={`text-[11px] font-extrabold uppercase tracking-wider ${p.ok ? 'text-emerald-700' : 'text-[#b4432f]'}`}>{p.verdict}</span>
+            <span className="mt-1 text-[11.5px] text-gray-500 italic leading-snug">{p.note}</span>
+          </div>
+        ))}
+      </div>
+    </figure>
+  );
+}
+
+/* Coded graphic: gradient triangle and intercept on a spring graph */
+const SPRING_NOISE = [0.15, -0.2, 0.1, -0.15, 0.2, -0.1, 0.15, -0.2, 0.05];
+const SPRING_PTS: [number, number][] = SPRING_NOISE.map((n, i) => [i + 1, 4 + 0.8 * (i + 1) + n]);
+const sx = (x: number) => 52 + x * 27;
+const sy = (y: number) => 192 - y * 12;
+
+function GradientTriangle() {
+  const A = { x: 1.5, y: 4 + 0.8 * 1.5 };
+  const B = { x: 9.5, y: 4 + 0.8 * 9.5 };
+  return (
+    <figure className="my-7 rounded-2xl border border-[#0f4a9b]/15 bg-[#f8fafd] p-4 sm:p-5 shadow-sm">
+      <span className="block text-xs font-extrabold text-[#0a1f3d] uppercase tracking-wider mb-1">Reading the gradient and intercept</span>
+      <p className="text-[12px] text-gray-500 mb-4">Length of a spring as the load on it increases.</p>
+      <div className="rounded-xl bg-white border border-slate-200 p-3">
+        <svg viewBox="0 0 340 222" className="w-full h-auto" role="img" aria-label="Spring length against load: a large gradient triangle gives 6.4 cm divided by 8.0 N, a gradient of 0.80 cm per N, and the line meets the y-axis at 4.0 cm">
+          <g stroke="#e2e8f0" strokeWidth="0.6">
+            {[2, 4, 6, 8, 10, 12, 14].map((y) => <line key={`h${y}`} x1={sx(0)} x2={sx(10.5)} y1={sy(y)} y2={sy(y)} />)}
+            {[2, 4, 6, 8, 10].map((x) => <line key={`v${x}`} y1={sy(0)} y2={sy(14.5)} x1={sx(x)} x2={sx(x)} />)}
+          </g>
+          <g stroke="#94a3b8" strokeWidth="1.2">
+            <line x1={sx(0)} y1={sy(0)} x2={sx(10.6)} y2={sy(0)} />
+            <line x1={sx(0)} y1={sy(0)} x2={sx(0)} y2={sy(14.6)} />
+          </g>
+          <g fill="#64748b" fontSize="8" textAnchor="end">
+            {[0, 2, 4, 6, 8, 10, 12, 14].map((y) => <text key={y} x={sx(0) - 4} y={sy(y) + 3}>{y}</text>)}
+          </g>
+          <g fill="#64748b" fontSize="8" textAnchor="middle">
+            {[0, 2, 4, 6, 8, 10].map((x) => <text key={x} x={sx(x)} y={sy(0) + 11}>{x}</text>)}
+          </g>
+          <text x={sx(5.25)} y="220" fill="#475569" fontSize="8.5" textAnchor="middle">load / N</text>
+          <text x="14" y={sy(7)} fill="#475569" fontSize="8.5" textAnchor="middle" transform={`rotate(-90 14 ${sy(7)})`}>length / cm</text>
+
+          {/* extension back to the axis, then the line of best fit */}
+          <line x1={sx(0)} y1={sy(4)} x2={sx(1)} y2={sy(4.8)} stroke="#0f4a9b" strokeWidth="1.6" strokeDasharray="4 3" />
+          <line x1={sx(1)} y1={sy(4.8)} x2={sx(10)} y2={sy(12)} stroke="#0f4a9b" strokeWidth="1.8" />
+
+          {/* gradient triangle */}
+          <path d={`M${sx(A.x)},${sy(A.y)} L${sx(B.x)},${sy(A.y)} L${sx(B.x)},${sy(B.y)}`} fill="#C7A24A" fillOpacity="0.1" stroke="#a8832f" strokeWidth="1.2" />
+          <text x={sx((A.x + B.x) / 2)} y={sy(A.y) + 12} fill="#8a6a1f" fontSize="8.5" fontWeight="700" textAnchor="middle">Δx = 9.5 − 1.5 = 8.0 N</text>
+          <text x={sx(B.x) - 5} y={sy((A.y + B.y) / 2) + 8} fill="#8a6a1f" fontSize="8.5" fontWeight="700" textAnchor="end">Δy = 11.6 − 5.2</text>
+          <text x={sx(B.x) - 5} y={sy((A.y + B.y) / 2) + 19} fill="#8a6a1f" fontSize="8.5" fontWeight="700" textAnchor="end">= 6.4 cm</text>
+          {[A, B].map((p, i) => <circle key={i} cx={sx(p.x)} cy={sy(p.y)} r="2.6" fill="#a8832f" />)}
+
+          {SPRING_PTS.map(([x, y], i) => (
+            <g key={i} stroke="#0a1f3d" strokeWidth="1.4" strokeLinecap="round">
+              <line x1={sx(x) - 3} y1={sy(y) - 3} x2={sx(x) + 3} y2={sy(y) + 3} />
+              <line x1={sx(x) - 3} y1={sy(y) + 3} x2={sx(x) + 3} y2={sy(y) - 3} />
+            </g>
+          ))}
+
+          {/* intercept */}
+          <circle cx={sx(0)} cy={sy(4)} r="4" fill="none" stroke="#b4432f" strokeWidth="1.5" />
+          <text x={sx(0) + 8} y={sy(4) + 14} fill="#b4432f" fontSize="8.5" fontWeight="700">intercept = 4.0 cm</text>
+          <text x={sx(0) + 8} y={sy(4) + 24} fill="#b4432f" fontSize="7.5">(the spring with no load)</text>
+
+          {/* result box */}
+          <rect x={sx(0) + 10} y={sy(14.2)} width="132" height="30" rx="5" fill="#0f4a9b" />
+          <text x={sx(0) + 18} y={sy(14.2) + 12.5} fill="#fff" fontSize="8.5" fontWeight="700">gradient = 6.4 ÷ 8.0</text>
+          <text x={sx(0) + 18} y={sy(14.2) + 24} fill="#F5D77F" fontSize="8.5" fontWeight="700">= 0.80 cm/N</text>
+        </svg>
+      </div>
+      <figcaption className="mt-3 text-[11.5px] text-gray-500 italic leading-snug">
+        The triangle covers most of the line, and both corners are read from the line itself, not from the crosses.
+      </figcaption>
+    </figure>
+  );
+}
+
 export default function LineOfBestFitBlog() {
   const canonical = `/blogs/${BLOG.slug}`;
   const [tocOpen, setTocOpen] = useState(true);
@@ -494,9 +631,9 @@ export default function LineOfBestFitBlog() {
             />
           </div>
           <BlogFigure
-            src="/images/blogs/line-of-best-fit-school-lab-practical-uae.webp"
-            alt="Two students in safety goggles timing a pendulum experiment in a Dubai school science lab and recording results in a table for a graph"
-            caption="Good graphs start in the lab: enough readings, spread across the full range."
+            src="/images/blogs/student-plotting-line-of-best-fit-graph-paper.webp"
+            alt="Student drawing a line of best fit with a clear ruler on graph paper, with neat crosses plotted, one anomaly circled and a results table beside the graph"
+            caption="Small crosses, a clear ruler and the anomaly circled before the line is drawn."
           />
 
           {/* 03 */}
@@ -527,6 +664,7 @@ export default function LineOfBestFitBlog() {
               The mistake to avoid is forcing a ruler through curved data because "lines are easier". If the points sit above the line at both ends and below it in the middle, the data are curved and a straight line will lose the mark.
             </p>
           </div>
+          <CurveVsLine />
 
           {/* 05 */}
           <SectionHeading num="05" id="anomalous-results">What to do with anomalous results</SectionHeading>
@@ -545,6 +683,9 @@ export default function LineOfBestFitBlog() {
             <p>
               Many questions then ask for the gradient or the intercept. To find the gradient, draw a large triangle on the line, ideally covering more than half of it, and read both coordinates from points on the line, not from your data. Show the triangle and the values you used. Our guide to <a href="/blogs/what-does-gradient-mean-maths-physics" className={linkCls}>what the gradient means</a> explains how to give it the right unit and interpret it.
             </p>
+          </div>
+          <GradientTriangle />
+          <div className={proseCls}>
             <p>
               If the question asks where the line crosses an axis, extend it carefully with the ruler and read the value. Our article on <a href="/blogs/what-does-y-intercept-mean-maths" className={linkCls}>the y-intercept</a> covers when that value means something physical, and <a href="/blogs/area-under-graph-meaning-physics-maths" className={linkCls}>the area under a graph</a> covers the third thing examiners ask about.
             </p>
