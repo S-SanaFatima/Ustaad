@@ -837,7 +837,11 @@ export default function WhatDoesYInterceptMeanBlog() {
               <a href="/blogs/what-does-gradient-mean-maths-physics" className="text-[#0f4a9b] font-semibold underline hover:text-[#0a3a79]">
                 what the gradient means
               </a>{' '}
-              in a separate guide, so I will not repeat it here.
+              in a separate guide, so I will not repeat it here. If the line comes from your own plotted results, our guide on{' '}
+              <a href="/blogs/how-to-draw-line-of-best-fit" className="text-[#0f4a9b] font-semibold underline hover:text-[#0a3a79]">
+                how to draw a line of best fit
+              </a>{' '}
+              shows how to get it right before you read the intercept.
             </p>
 
             {/* DIAGRAM 1 */}

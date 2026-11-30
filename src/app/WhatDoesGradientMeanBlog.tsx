@@ -722,7 +722,10 @@ export default function WhatDoesGradientMeanBlog() {
               </a>. And once the gradient makes sense, the next step is{' '}
               <a href="/blogs/area-under-graph-meaning-physics-maths" className="text-[#0f4a9b] font-semibold hover:underline">
                 what the area under a graph means
-              </a>, which turns a velocity-time graph into a distance.
+              </a>, which turns a velocity-time graph into a distance. Every one of these starts with a well-drawn graph, so see our guide on{' '}
+              <a href="/blogs/how-to-draw-line-of-best-fit" className="text-[#0f4a9b] font-semibold hover:underline">
+                how to draw a line of best fit
+              </a>{' '}before you take a gradient from your own results.
             </p>
             
             <p>Ustaad supports Maths and Physics students across the UAE through diagnostic, concept-led learning aligned to IGCSE, A-Level, and IB curricula.{' '}

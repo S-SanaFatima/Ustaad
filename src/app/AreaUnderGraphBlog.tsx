@@ -755,7 +755,8 @@ export default function AreaUnderGraphBlog() {
             <p>That single check works on every graph a student meets, from IGCSE motion graphs to A-Level force-time and power-time graphs. Together with the{' '}
               <a href="/blogs/what-does-gradient-mean-maths-physics" className={linkCls}>gradient</a>{' '}
               and the{' '}
-              <a href="/blogs/what-does-y-intercept-mean-maths" className={linkCls}>y-intercept</a>, it completes the three ideas that unlock nearly every graph question on the paper.
+              <a href="/blogs/what-does-y-intercept-mean-maths" className={linkCls}>y-intercept</a>, it completes the three ideas that unlock nearly every graph question on the paper. When the graph is one your child plots from their own results, start with{' '}
+              <a href="/blogs/how-to-draw-line-of-best-fit" className={linkCls}>how to draw a line of best fit</a>.
             </p>
             <p>Ustaad supports students across the UAE with one-to-one, concept-led tutoring aligned to IGCSE, GCSE, A-Level and IB. Families can work with a{' '}
               <a href="/physics-tutor-dubai" className={linkCls}>physics tutor in Dubai</a>, a{' '}

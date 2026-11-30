@@ -1185,6 +1185,19 @@ export const ROUTES: RouteConfig[] = [
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs' }, { name: 'Academic & Exam Skills', url: '/blogs/academic-exam-skills' }, { name: 'IB Exams and Grade Boundaries', url: '/blogs/ib-exams-grade-boundaries-uae' }]
   },
   {
+    path: '/blogs/how-to-draw-line-of-best-fit',
+    component: 'LineOfBestFitBlog',
+    seo: {
+      title: 'How to Draw a Line of Best Fit (and Keep the Marks) | Ustaad',
+      description: 'How to draw a line of best fit in IGCSE and A-Level science: straight or curved, anomalies, scales, plotting accuracy and the gradient triangle.',
+      keywords: 'how to draw a line of best fit, line of best fit physics, curve of best fit, anomalous results graph, plotting graphs IGCSE science, Paper 6 Alternative to Practical graph, gradient from line of best fit',
+      priority: 0.9,
+      changefreq: 'monthly',
+      lastmod: '2026-11-30'
+    },
+    breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs' }, { name: 'Academic & Exam Skills', url: '/blogs/academic-exam-skills' }, { name: 'How to Draw a Line of Best Fit', url: '/blogs/how-to-draw-line-of-best-fit' }]
+  },
+  {
     path: '/blogs/american-to-british-curriculum-uae',
     component: 'AmericanToBritishCurriculumBlog',
     seo: {

@@ -50,6 +50,18 @@ export const CATEGORY_META = {
 
 export const BLOGS: BlogPost[] = [
   {
+    slug: 'how-to-draw-line-of-best-fit',
+    image: '/images/blogs/how-to-draw-line-of-best-fit-hero.webp',
+    alt: 'Student drawing a straight line of best fit with a ruler and pencil through plotted points on graph paper, with a results table and calculator beside it',
+    category: 'Academic',
+    title: 'How to Draw a Line of Best Fit: The Graph Marks Science Students Lose, and How to Keep Them',
+    description: 'Straight or curved, what to do with anomalies, scales, plotting accuracy and the gradient triangle, for IGCSE and A-Level science.',
+    date: '30 Nov 2026',
+    readTime: '8 min read',
+    author: 'Tabraiz Khan',
+    featured: true,
+  },
+  {
     slug: 'american-to-british-curriculum-uae',
     image: '/images/blogs/american-to-british-curriculum-uae-parent-hero.webp',
     alt: 'Mother and teenage son seen from behind at a dining table in Dubai, reading an American high school schedule beside a British school Year 10 timetable and IGCSE subject list',
