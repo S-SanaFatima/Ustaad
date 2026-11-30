@@ -1012,8 +1012,8 @@ export default function GCSETutorAlAinPage() {
                       </button>
                     </div>
                     <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }} className="ml-[52px] overflow-hidden">
+                      <div hidden={!isOpen}>
+                        <motion.div initial={false} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }} className="ml-[52px] overflow-hidden">
                           <div className="flex items-start gap-3 rounded-2xl border p-4 sm:p-4.5 lg:px-4 lg:py-3 bg-[#f8fafc]" style={{ borderColor: 'rgba(15,74,155,0.15)', boxShadow: '0 4px 16px rgba(15,74,155,0.06)' }}>
                             <p className="flex-1 text-gray-600 text-[13px] sm:text-[13.5px] leading-relaxed">{faq.a}</p>
                             <span className="flex-shrink-0 flex items-center justify-center rounded-full" style={{ width: 32, height: 32, minWidth: 32, minHeight: 32, background: '#0f4a9b', color: '#fff' }}>
@@ -1021,7 +1021,7 @@ export default function GCSETutorAlAinPage() {
                             </span>
                           </div>
                         </motion.div>
-                      )}
+                      </div>
                     </AnimatePresence>
                   </motion.div>
                 );

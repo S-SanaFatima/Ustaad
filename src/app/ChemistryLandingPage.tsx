@@ -445,11 +445,11 @@ export default function ChemistryLandingPage() {
                     </span>
                   </button>
                   <AnimatePresence>
-                    {isOpen && (
-                      <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }} className="overflow-hidden">
+                    <div hidden={!isOpen}>
+                      <motion.div initial={false} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }} className="overflow-hidden">
                         <div className="px-16 pb-5 text-[14px] text-gray-600 leading-relaxed pt-1">{faq.a}</div>
                       </motion.div>
-                    )}
+                    </div>
                   </AnimatePresence>
                 </div>
               );

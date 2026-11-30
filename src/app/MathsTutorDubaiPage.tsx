@@ -1471,9 +1471,9 @@ export default function MathsTutorDubaiPage() {
                     </div>
 
                     <AnimatePresence initial={false}>
-                      {isOpen && (
+                      <div hidden={!isOpen}>
                         <motion.div
-                          initial={{ opacity: 0, height: 0 }}
+                          initial={false}
                           animate={{ opacity: 1, height: 'auto' }}
                           exit={{ opacity: 0, height: 0 }}
                           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
@@ -1486,7 +1486,7 @@ export default function MathsTutorDubaiPage() {
                             </span>
                           </div>
                         </motion.div>
-                      )}
+                      </div>
                     </AnimatePresence>
                   </motion.div>
                 );

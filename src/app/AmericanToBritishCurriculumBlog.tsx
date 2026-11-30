@@ -449,7 +449,7 @@ export default function AmericanToBritishCurriculumBlog() {
           />
           <div className={proseCls}>
             <p>
-              The table is the usual pattern, not a guarantee. The receiving school decides where your child goes, using age, the transfer certificate and transcripts from the previous school, and sometimes its own assessment. In Dubai, placement follows KHDA rules; in Abu Dhabi, ADEK rules; and in the other emirates, the Ministry of Education. Age cut-off dates can differ between regulators, so a child born in the summer may be placed differently from the table above. Ask for the placement in writing before you accept a seat.
+              The table is the usual pattern, not a guarantee. The receiving school decides where your child goes, using age, the transfer certificate and transcripts from the previous school, and sometimes its own assessment. In Dubai, placement follows KHDA rules; in Abu Dhabi and Al Ain, ADEK; in Sharjah, SPEA; and in the Northern Emirates, the Ministry of Education. Age cut-off dates can differ between regulators, so a child born in the summer may be placed differently from the table above. Ask for the placement in writing before you accept a seat.
             </p>
           </div>
 

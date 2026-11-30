@@ -7,18 +7,7 @@ import {
 } from 'lucide-react';
 import { Layout, GradientHeadingText, StatsBar, HeroCTABlock, FinalCTA } from './shared';
 import SEOHead from './shared/SEOHead';
-import { localBusinessSchema, breadcrumbSchema, serviceSchema, faqSchema } from './shared/schemas';
-
-const mypSchemaFaqs = [
-  { q: "How is MYP assessed?", a: "Through criterion-based evaluation. Each subject is marked against four criteria, each carrying 8 marks." },
-  { q: "Why do students lose marks despite understanding the content?", a: "Because MYP rewards application and criterion descriptors, not just knowledge recall." },
-  { q: "Do you support MYP assessments and the Personal Project?", a: "Yes. IA-style tasks, research projects, and the Year 10 Personal Project are all supported." },
-  { q: "Which MYP subjects does Ustaad support?", a: "Mathematics, Sciences, English Language and Literature, Individuals and Societies, Language Acquisition, and Design." },
-  { q: "How does MYP prepare students for the Diploma Programme?", a: "By building inquiry, research, academic writing, and reflection habits that the DP assumes from day one." },
-  { q: "What are ATL skills in the MYP?", a: "Approaches to Learning skills: Communication, Social, Self-Management, Research, and Thinking skills." },
-  { q: "Can students switch from MYP to GCSE or another curriculum?", a: "Yes, though the criteria and subject mix differ. Ustaad supports students through the transition." },
-  { q: "Is the MYP recognised by UAE universities?", a: "MYP itself is not a university entry qualification. It builds toward the IB Diploma, which UAE universities accept." },
-];
+import { localBusinessSchema, breadcrumbSchema, serviceSchema, faqSchema, nodeText } from './shared/schemas';
 
 export default function MYPPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
@@ -42,7 +31,7 @@ export default function MYPPage() {
           localBusinessSchema,
           serviceSchema("MYP Tutoring UAE", "Expert 1-to-1 MYP tutoring across the UAE.", "/myp"),
           breadcrumbSchema([{ name: "Home", url: "/" }, { name: "Curriculum", url: "/curriculum" }, { name: "MYP", url: "/myp" }]),
-          faqSchema(mypSchemaFaqs),
+          faqSchema(faqs.map(f => ({ q: f.q, a: nodeText(f.a) }))),
         ]}
       />
 
@@ -438,7 +427,7 @@ export default function MYPPage() {
                         </span>
                       </button>
                     </div>
-                    {isOpen && (
+                    <div hidden={!isOpen}>
                       <div className="ml-[56px] flex items-start gap-3 rounded-2xl border p-4"
                         style={{ background:'#f8fafc', borderColor:'rgba(15,74,155,0.15)', boxShadow:'0 4px 16px rgba(15,74,155,0.06)' }}>
                         <p className="flex-1 text-gray-600 text-[13px] leading-relaxed">{faq.a}</p>
@@ -446,7 +435,7 @@ export default function MYPPage() {
                           <MessageCircle className="h-4 w-4" />
                         </span>
                       </div>
-                    )}
+                    </div>
                   </div>
                 );
               })}

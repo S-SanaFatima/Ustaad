@@ -6,18 +6,7 @@ import {
 } from 'lucide-react';
 import { Layout, GradientHeadingText, StatsBar, HeroCTABlock, FinalCTA } from './shared';
 import SEOHead from './shared/SEOHead';
-import { localBusinessSchema, breadcrumbSchema, serviceSchema, faqSchema } from './shared/schemas';
-
-const dpslSchemaFaqs = [
-  { q: "How many subjects do SL students take?", a: "Typically six subjects, often three SL and three HL, plus TOK, EE, and CAS." },
-  { q: "How are SL subjects assessed?", a: "Through Internal Assessments worth 20 to 30% and external May or November examinations." },
-  { q: "How many hours does each SL subject get?", a: "150 teaching hours across the two-year Diploma Programme." },
-  { q: "Why do SL students struggle despite understanding the content?", a: "Because SL marks are won at the assessment objective level, not just at the content level." },
-  { q: "Do you support SL Internal Assessments?", a: "Yes. IA structure, methodology, sample reading, and academic writing support are all part of the standard offer." },
-  { q: "Which SL subjects does Ustaad support?", a: "Mathematics (AA and AI), Physics, Chemistry, Biology, English, and Economics at Standard Level." },
-  { q: "What is a good IB Diploma score for university?", a: "Around 38 to 42 points for competitive universities; 32 to 36 points for many UK and UAE programmes." },
-  { q: "Where are IB exams sat in the UAE?", a: "School testing centres in Dubai, Abu Dhabi, and other emirates during the May and November windows." },
-];
+import { localBusinessSchema, breadcrumbSchema, serviceSchema, faqSchema, nodeText } from './shared/schemas';
 
 export default function DPSLPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
@@ -42,7 +31,7 @@ export default function DPSLPage() {
           localBusinessSchema,
           serviceSchema("DP Standard Level Tutoring UAE", "Expert 1-to-1 DP SL tutoring across the UAE.", "/dp-sl"),
           breadcrumbSchema([{ name: "Home", url: "/" }, { name: "Curriculum", url: "/curriculum" }, { name: "DP Standard Level", url: "/dp-sl" }]),
-          faqSchema(dpslSchemaFaqs),
+          faqSchema(faqs.map(f => ({ q: f.q, a: nodeText(f.a) }))),
         ]}
       />
 
@@ -332,7 +321,7 @@ export default function DPSLPage() {
                         </span>
                       </button>
                     </div>
-                    {isOpen && (
+                    <div hidden={!isOpen}>
                       <div className="ml-[56px] flex items-start gap-3 rounded-2xl border p-4"
                         style={{ background:'#f8fafc', borderColor:'rgba(15,74,155,0.15)', boxShadow:'0 4px 16px rgba(15,74,155,0.06)' }}>
                         <p className="flex-1 text-gray-600 text-[13px] leading-relaxed">{faq.a}</p>
@@ -340,7 +329,7 @@ export default function DPSLPage() {
                           <MessageCircle className="h-4 w-4" />
                         </span>
                       </div>
-                    )}
+                    </div>
                   </div>
                 );
               })}

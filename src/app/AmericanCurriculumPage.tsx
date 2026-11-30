@@ -8,7 +8,7 @@ import {
 } from 'lucide-react';
 import { Layout, GradientHeadingText, StatsBar, HeroCTABlock, FinalCTA } from './shared';
 import SEOHead from './shared/SEOHead';
-import { localBusinessSchema, breadcrumbSchema, serviceSchema, faqSchema } from './shared/schemas';
+import { localBusinessSchema, breadcrumbSchema, serviceSchema, faqSchema, nodeText } from './shared/schemas';
 
 export default function AmericanCurriculumPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
@@ -116,14 +116,7 @@ export default function AmericanCurriculumPage() {
           localBusinessSchema,
           serviceSchema('American Curriculum Tutoring UAE', 'One-to-one American Curriculum tutoring across the UAE.', '/american-curriculum'),
           breadcrumbSchema([{ name: 'Home', url: '/' }, { name: 'Curriculum', url: '/curriculum' }, { name: 'American Curriculum', url: '/american-curriculum' }]),
-          faqSchema([
-            { q: 'Which stages of the American Curriculum does Ustaad support?', a: 'Middle School (Grades 6 to 8), High School (Grades 9 to 12), and AP courses within High School.' },
-            { q: 'How is academic performance measured in the American Curriculum?', a: 'A rolling mix of weekly quizzes, unit tests, projects, classwork, and class participation.' },
-            { q: 'When does GPA start counting toward university applications?', a: 'GPA usually starts counting from Grade 9. Middle School grades do not enter the cumulative GPA universities review at admissions.' },
-            { q: 'How are Honors and AP courses different?', a: 'Honors are advanced versions of standard High School courses. AP courses run at first-year college level and end with a standardised May exam scored 1 to 5.' },
-            { q: 'Does Ustaad help with course selection and AP planning?', a: 'Yes. Tutors and academic mentors walk families through which Honors and AP combinations fit the target university course.' },
-            { q: 'Are AP scores accepted by UAE universities?', a: 'Many UAE universities accept AP scores of 4 or 5 for course credit or competitive admissions.' },
-          ]),
+          faqSchema(faqs.map(f => ({ q: f.q, a: nodeText(f.a) }))),
         ]}
       />
 
@@ -386,7 +379,7 @@ export default function AmericanCurriculumPage() {
                         </span>
                       </button>
                     </div>
-                    {isOpen && (
+                    <div hidden={!isOpen}>
                       <div
                         className="ml-[56px] flex items-start gap-3 rounded-2xl border p-4"
                         style={{ background: '#f8fafc', borderColor: 'rgba(15,74,155,0.15)', boxShadow: '0 4px 16px rgba(15,74,155,0.06)' }}
@@ -396,7 +389,7 @@ export default function AmericanCurriculumPage() {
                           <MessageCircle className="h-4 w-4" />
                         </span>
                       </div>
-                    )}
+                    </div>
                   </div>
                 );
               })}

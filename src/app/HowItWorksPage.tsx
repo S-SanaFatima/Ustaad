@@ -2018,7 +2018,7 @@ export default function HowItWorksPage() {
                         </span>
                       </button>
                     </div>
-                    {isOpen && (
+                    <div hidden={!isOpen}>
                       <div className="ml-[56px] flex items-start gap-3 rounded-2xl border p-4"
                         style={{ background:'#f8fafc', borderColor:'rgba(15,74,155,0.15)', boxShadow:'0 4px 16px rgba(15,74,155,0.06)' }}>
                         <p className="flex-1 text-gray-600 text-[13px] leading-relaxed">{faq.a}</p>
@@ -2026,7 +2026,7 @@ export default function HowItWorksPage() {
                           <MessageCircle className="h-4 w-4" />
                         </span>
                       </div>
-                    )}
+                    </div>
                   </div>
                 );
               })}

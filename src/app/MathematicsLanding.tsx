@@ -735,7 +735,7 @@ export default function MathematicsLanding() {
     { q: 'Which maths topics do Abu Dhabi students struggle with most?', plain: 'Algebra rearrangement, fractions and percentages, word problems, simultaneous equations, trigonometry choice (sine, cosine, tangent), and graph sketching. Our tutors diagnose which gap is your child\'s first.', a: <>Algebra rearrangement, fractions and percentages, word problems, simultaneous equations, trigonometry choice (sine, cosine, tangent), and graph sketching. Our tutors diagnose which gap is your child's first.</> },
     { q: 'Do you support IGCSE Paper 4 and Cambridge 0580 Extended?', plain: 'Yes. Tutors specialise in Cambridge 0580 Extended, 0606 Additional Maths, and Edexcel 4MA1. Past Paper 4 questions are practised weekly under timed conditions before mock exams.', a: <>Yes. Tutors specialise in <a href="/igcse" className="text-[#0f4a9b] font-semibold underline">Cambridge 0580</a> Extended, 0606 Additional Maths, and Edexcel 4MA1. Past Paper 4 questions are practised weekly under timed conditions before mock exams.</> },
     { q: 'Can your tutors handle IB Maths AA HL or AI SL?', plain: 'Yes. We support both pathways: Analysis & Approaches and Applications & Interpretation, across MYP, DP SL, and DP HL. Internal Assessment guidance is included throughout.', a: <>Yes. We support both pathways: Analysis &amp; Approaches and Applications &amp; Interpretation, across <a href="/myp" className="text-[#0f4a9b] font-semibold underline">MYP</a>, <a href="/dp-sl" className="text-[#0f4a9b] font-semibold underline">DP SL</a>, and <a href="/dp-hl" className="text-[#0f4a9b] font-semibold underline">DP HL</a>. Internal Assessment guidance is included throughout.</> },
-    { q: 'Do you offer home maths tutoring across Abu Dhabi?', plain: 'Yes. Tutors travel across Abu Dhabi Island, Khalifa City, Al Reem Island, Saadiyat, Yas Island, Al Raha, and Mussafah. Online sessions are also available for families who prefer them.', a: <>Yes. Tutors travel across Abu Dhabi Island, Khalifa City, Al Reem Island, Saadiyat, Yas Island, Al Raha, and Mussafah. Online sessions are also available for families who prefer them.</> },
+    { q: 'Do you offer home maths tutoring in Abu Dhabi?', plain: 'No. Ustaad teaches maths online only, so tutors do not visit homes. Students from Khalifa City and Al Reem Island to Yas and Mussafah join a live lesson from home on a laptop, with a shared whiteboard and their own school’s past papers. Teaching online means your child is matched to a specialist in their exact course, rather than to whichever tutor happens to live closest.', a: 'No. Ustaad teaches maths online only, so tutors do not visit homes. Students from Khalifa City and Al Reem Island to Yas and Mussafah join a live lesson from home on a laptop, with a shared whiteboard and their own school’s past papers. Teaching online means your child is matched to a specialist in their exact course, rather than to whichever tutor happens to live closest.' },
     { q: 'How quickly do students see real maths progress?', plain: 'Topic confidence usually shifts within four weeks. Visible mark improvement on mocks normally follows in the second or third assessment cycle.', a: <>Topic confidence usually shifts within four weeks. Visible mark improvement on mocks normally follows in the second or third assessment cycle.</> },
     { q: 'My child’s Abu Dhabi school uses Edexcel IGCSE 4MA1. Do you cover it?', plain: 'Yes. Edexcel International GCSE Maths (4MA1) has two papers, both with a calculator, at Foundation or Higher tier. Tutors work from 4MA1 past papers and mark schemes, so practice matches the exam your child will actually sit.', a: 'Yes. Edexcel International GCSE Maths (4MA1) has two papers, both with a calculator, at Foundation or Higher tier. Tutors work from 4MA1 past papers and mark schemes, so practice matches the exam your child will actually sit.' },
     { q: 'When should maths revision start for the summer 2027 exams?', plain: 'Ideally straight after the winter break. Cambridge papers start on 26 April 2027 and spring break is only one week, from 5 to 11 April, so most of the gains come between January and March. Students with gaps in algebra or trigonometry do better starting in December.', a: 'Ideally straight after the winter break. Cambridge papers start on 26 April 2027 and spring break is only one week, from 5 to 11 April, so most of the gains come between January and March. Students with gaps in algebra or trigonometry do better starting in December.' },
@@ -1730,9 +1730,9 @@ export default function MathematicsLanding() {
 
                     {/* Answer panel - completely independent/separate view */}
                     <AnimatePresence initial={false}>
-                      {isOpen && (
+                      <div hidden={!isOpen}>
                         <motion.div
-                          initial={{ opacity: 0, y: -8 }}
+                          initial={false}
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: -8 }}
                           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
@@ -1760,7 +1760,7 @@ export default function MathematicsLanding() {
                             </span>
                           </div>
                         </motion.div>
-                      )}
+                      </div>
                     </AnimatePresence>
                   </div>
                 );

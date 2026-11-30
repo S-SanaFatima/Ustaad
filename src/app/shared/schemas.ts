@@ -1,4 +1,18 @@
+import { isValidElement, type ReactNode } from "react";
+
 const BASE_URL = "https://ustaad.ae";
+
+/* Plain text of a rendered answer (strings, fragments, links), so FAQ schema matches the page word for word. */
+export const nodeText = (node: ReactNode): string => {
+  const walk = (n: ReactNode): string => {
+    if (n == null || typeof n === "boolean") return "";
+    if (typeof n === "string" || typeof n === "number") return String(n);
+    if (Array.isArray(n)) return n.map(walk).join("");
+    if (isValidElement(n)) return walk((n.props as { children?: ReactNode }).children);
+    return "";
+  };
+  return walk(node).replace(/\s+/g, " ").trim();
+};
 
 export const organizationSchema = {
   "@context": "https://schema.org",

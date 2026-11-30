@@ -7,18 +7,7 @@ import {
 } from 'lucide-react';
 import { Layout, GradientHeadingText, StatsBar, HeroCTABlock, FinalCTA } from './shared';
 import SEOHead from './shared/SEOHead';
-import { localBusinessSchema, breadcrumbSchema, serviceSchema, faqSchema } from './shared/schemas';
-
-const ibSchemaFaqs = [
-  { q: "Which IB programmes does Ustaad support?", a: "MYP, DP Standard Level (SL), and DP Higher Level (HL) subjects across the six core subject areas." },
-  { q: "Can Ustaad improve IB assessment marks?", a: "Yes. Tutors work to the criteria so students earn marks the rubric explicitly rewards, not just demonstrate knowledge." },
-  { q: "Do you support Internal Assessments and Extended Essays?", a: "Yes. IA structure, sample reading, supervisor-style feedback, and EE drafting are all part of the standard offer." },
-  { q: "How does Ustaad help students manage IB workload?", a: "Tutors build term-by-term plans around mock dates, IA deadlines, EE drafts, and TOK milestones." },
-  { q: "Which IB subjects does Ustaad support?", a: "Mathematics (AA and AI), Physics, Chemistry, Biology, English, and Economics across SL and HL." },
-  { q: "Does Ustaad support TOK essays and CAS reflection?", a: "Yes. TOK essay planning and CAS reflection writing are covered separately from subject tutoring." },
-  { q: "Is the IB Diploma recognised by UAE universities?", a: "Yes. Most UAE universities accept the IB Diploma; minimum points and subject requirements vary by university. Our guide to IB exams and grade boundaries explains how the 45 points are calculated." },
-  { q: "Does Ustaad support IB students across the UAE?", a: "Yes. Lessons are online and 1-to-1, so students in all seven emirates are supported." },
-];
+import { localBusinessSchema, breadcrumbSchema, serviceSchema, faqSchema, nodeText } from './shared/schemas';
 
 export default function IBCurriculumPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
@@ -43,7 +32,7 @@ export default function IBCurriculumPage() {
           localBusinessSchema,
           serviceSchema("IB Curriculum Tutoring UAE", "Expert 1-to-1 IB tutoring across the UAE.", "/ib-curriculum"),
           breadcrumbSchema([{ name: "Home", url: "/" }, { name: "Curriculum", url: "/curriculum" }, { name: "IB Curriculum", url: "/ib-curriculum" }]),
-          faqSchema(ibSchemaFaqs),
+          faqSchema(faqs.map(f => ({ q: f.q, a: nodeText(f.a) }))),
         ]}
       />
 

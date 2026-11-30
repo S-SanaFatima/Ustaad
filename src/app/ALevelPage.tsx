@@ -1368,7 +1368,7 @@ export default function ALevelPage() {
                         </span>
                       </button>
                     </div>
-                    {isOpen && (
+                    <div hidden={!isOpen}>
                       <div
                         className="ml-[56px] flex items-start gap-3 rounded-2xl border p-4"
                         style={{
@@ -1392,7 +1392,7 @@ export default function ALevelPage() {
                           <MessageCircle className="h-4 w-4" />
                         </span>
                       </div>
-                    )}
+                    </div>
                   </div>
                 );
               })}

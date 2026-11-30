@@ -737,7 +737,7 @@ export default function IGCSEPage() {
                         </span>
                       </button>
                     </div>
-                    {isOpen && (
+                    <div hidden={!isOpen}>
                       <div
                         className="ml-[56px] flex items-start gap-3 rounded-2xl border p-4"
                         style={{
@@ -754,7 +754,7 @@ export default function IGCSEPage() {
                           <MessageCircle className="h-4 w-4" />
                         </span>
                       </div>
-                    )}
+                    </div>
                   </div>
                 );
               })}

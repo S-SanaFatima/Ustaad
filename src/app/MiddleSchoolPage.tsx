@@ -7,7 +7,7 @@ import {
 } from 'lucide-react';
 import { Layout, GradientHeadingText, StatsBar, HeroCTABlock, FinalCTA, ReadMoreParagraph } from './shared';
 import SEOHead from './shared/SEOHead';
-import { localBusinessSchema, breadcrumbSchema, serviceSchema, faqSchema } from './shared/schemas';
+import { localBusinessSchema, breadcrumbSchema, serviceSchema, faqSchema, nodeText } from './shared/schemas';
 
 export default function MiddleSchoolPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
@@ -81,7 +81,7 @@ export default function MiddleSchoolPage() {
           localBusinessSchema,
           serviceSchema('Middle School Tutoring UAE', 'Expert 1-to-1 tutoring for middle school students across the UAE.', '/middle-school'),
           breadcrumbSchema([{ name: 'Home', url: '/' }, { name: 'Middle School', url: '/middle-school' }]),
-          faqSchema(faqs.map(f => ({ q: f.q, a: typeof f.a === 'string' ? f.a : '' }))),
+          faqSchema(faqs.map(f => ({ q: f.q, a: nodeText(f.a) }))),
         ]}
       />
 
@@ -366,7 +366,7 @@ export default function MiddleSchoolPage() {
                         </span>
                       </button>
                     </div>
-                    {isOpen && (
+                    <div hidden={!isOpen}>
                       <div
                         className="ml-[56px] flex items-start gap-3 rounded-2xl border p-4"
                         style={{ background: '#f8fafc', borderColor: 'rgba(15,74,155,0.15)', boxShadow: '0 4px 16px rgba(15,74,155,0.06)' }}
@@ -376,7 +376,7 @@ export default function MiddleSchoolPage() {
                           <MessageCircle className="h-4 w-4" />
                         </span>
                       </div>
-                    )}
+                    </div>
                   </div>
                 );
               })}

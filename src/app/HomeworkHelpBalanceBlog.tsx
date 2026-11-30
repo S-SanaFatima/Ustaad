@@ -276,9 +276,9 @@ function FAQAccordion() {
               </button>
             </div>
             <AnimatePresence>
-              {isOpen && (
+              <div hidden={!isOpen}>
                 <motion.div
-                  initial={{ height: 0, opacity: 0 }}
+                  initial={false}
                   animate={{ height: 'auto', opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
                   transition={{ duration: 0.2 }}
@@ -291,7 +291,7 @@ function FAQAccordion() {
                     {faq.a}
                   </div>
                 </motion.div>
-              )}
+              </div>
             </AnimatePresence>
           </div>
         );

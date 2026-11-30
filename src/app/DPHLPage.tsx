@@ -7,18 +7,7 @@ import {
 } from 'lucide-react';
 import { Layout, GradientHeadingText, StatsBar, HeroCTABlock, FinalCTA } from './shared';
 import SEOHead from './shared/SEOHead';
-import { localBusinessSchema, breadcrumbSchema, serviceSchema, faqSchema } from './shared/schemas';
-
-const dphlSchemaFaqs = [
-  { q: "How many hours of teaching does an HL subject receive?", a: "240 hours, compared with 150 for SL — a 90-hour delta per subject across the two-year Diploma." },
-  { q: "How are HL subjects assessed?", a: "Through Internal Assessment plus three external papers, including Paper 3 which tests AHL topics directly." },
-  { q: "Why do students struggle at HL despite strong SL performance?", a: "Because HL asks for synthesis and evaluation across AHL plus SL topics, not just deeper analysis." },
-  { q: "Do you support HL Internal Assessments?", a: "Yes. HL IAs in Sciences run 2,400 words, History runs 4,000 words; both are supported through structure and drafting." },
-  { q: "Which HL subjects does Ustaad cover?", a: "Mathematics (AA and AI), Physics, Chemistry, Biology, English, and Economics at HL." },
-  { q: "What HL combinations do medicine and engineering universities expect?", a: "Medicine: HL Chemistry + HL Biology. Engineering: HL Mathematics + HL Physics. Confirm with target universities." },
-  { q: "What IB Diploma score is competitive for top universities?", a: "Russell Group and Ivy-tier universities typically expect 38 to 42 points with 6 to 7 in named HL subjects." },
-  { q: "Can HL preparation start in Year 13?", a: "It can, but the strongest results come from steady support starting in Year 12." },
-];
+import { localBusinessSchema, breadcrumbSchema, serviceSchema, faqSchema, nodeText } from './shared/schemas';
 
 export default function DPHLPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
@@ -42,7 +31,7 @@ export default function DPHLPage() {
           localBusinessSchema,
           serviceSchema("DP Higher Level Tutoring UAE", "Expert 1-to-1 DP HL tutoring across the UAE.", "/dp-hl"),
           breadcrumbSchema([{ name: "Home", url: "/" }, { name: "Curriculum", url: "/curriculum" }, { name: "DP Higher Level", url: "/dp-hl" }]),
-          faqSchema(dphlSchemaFaqs),
+          faqSchema(faqs.map(f => ({ q: f.q, a: nodeText(f.a) }))),
         ]}
       />
 
@@ -363,7 +352,7 @@ export default function DPHLPage() {
                         </span>
                       </button>
                     </div>
-                    {isOpen && (
+                    <div hidden={!isOpen}>
                       <div className="ml-[56px] flex items-start gap-3 rounded-2xl border p-4"
                         style={{ background:'#f8fafc', borderColor:'rgba(15,74,155,0.15)', boxShadow:'0 4px 16px rgba(15,74,155,0.06)' }}>
                         <p className="flex-1 text-gray-600 text-[13px] leading-relaxed">{faq.a}</p>
@@ -371,7 +360,7 @@ export default function DPHLPage() {
                           <MessageCircle className="h-4 w-4" />
                         </span>
                       </div>
-                    )}
+                    </div>
                   </div>
                 );
               })}

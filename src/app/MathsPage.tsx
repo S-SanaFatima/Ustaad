@@ -676,7 +676,7 @@ const FAQSection = () => {
                   </div>
 
                   {/* Answer panel - completely independent/separate view */}
-                  {isOpen && (
+                  <div hidden={!isOpen}>
                     <div
                       className="ml-[56px] flex items-start gap-3 rounded-2xl border p-4"
                       style={{
@@ -698,7 +698,7 @@ const FAQSection = () => {
                         <MessageCircle className="h-4 w-4" />
                       </span>
                     </div>
-                  )}
+                  </div>
                 </div>
               );
             })}

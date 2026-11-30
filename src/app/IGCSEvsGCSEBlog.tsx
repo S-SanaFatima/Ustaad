@@ -199,8 +199,8 @@ function FAQAccordion() {
               </button>
             </div>
             <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }} className="ml-0 sm:ml-[48px] mt-1" itemScope itemProp="acceptedAnswer" itemType="https://schema.org/Answer">
+              <div hidden={!isOpen}>
+                <motion.div initial={false} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }} className="ml-0 sm:ml-[48px] mt-1" itemScope itemProp="acceptedAnswer" itemType="https://schema.org/Answer">
                   <div className="flex items-start gap-2.5 rounded-2xl border p-3.5"
                     style={{ background: '#f8fafc', borderColor: 'rgba(15,74,155,0.12)', boxShadow: '0 3px 12px rgba(15,74,155,0.05)' }}>
                     <p className="flex-1 text-gray-600 text-[13px] leading-relaxed text-left" itemProp="text">{faq.a}</p>
@@ -210,7 +210,7 @@ function FAQAccordion() {
                     </span>
                   </div>
                 </motion.div>
-              )}
+              </div>
             </AnimatePresence>
           </div>
         );

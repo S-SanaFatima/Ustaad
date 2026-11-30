@@ -7,17 +7,26 @@ import {
 } from 'lucide-react';
 import { Layout, GradientHeadingText, FinalCTA, StatsBar, HeroCTABlock } from './shared';
 import SEOHead from './shared/SEOHead';
-import { localBusinessSchema, breadcrumbSchema, serviceSchema, faqSchema } from './shared/schemas';
+import { localBusinessSchema, breadcrumbSchema, serviceSchema, faqSchema, nodeText } from './shared/schemas';
 
-const gcseSchemaFaqs = [
-  { q: "Which GCSE boards do you support?", a: "AQA, OCR, and Pearson Edexcel across all six core GCSE subjects. Tutors are paired with the specific board your child's school sits." },
-  { q: "What is the difference between Foundation and Higher at GCSE?", a: "Higher covers more demanding content and reaches grades 7 to 9. Foundation focuses on core content and caps at grade 5." },
-  { q: "Do you support GCSE coursework and non-exam assessment?", a: "Yes. Coursework and controlled assessments are planned, drafted, and tightened with the mark scheme in view from the start." },
-  { q: "How early should GCSE preparation start?", a: "Most students begin in Year 10, but earlier support in Year 9 helps when foundations need strengthening before the GCSE syllabus begins." },
-  { q: "What is the difference between GCSE and IGCSE?", a: "GCSE is the aligned qualification sat by Year 10 and 11 students. IGCSE is the international equivalent. Both lead to the same A-Level pathways." },
-  { q: "Can students switch between Foundation and Higher mid-course?", a: "Yes, with enough time and the right support. Most changes happen by the end of Year 10, before the final mock examinations." },
-  { q: "Do you support students returning to the United Kingdom for Sixth Form?", a: "Yes. Many Ustaad students sit GCSE in the UAE and continue Sixth Form in the United Kingdom, and the qualifications transfer directly." },
-  { q: "What grade results can families realistically expect?", a: "Outcomes depend on the student's starting point and the time available, but a clear gap analysis at the start gives an honest grade target for each subject." },
+const GCSE_FAQS: { q: string; a: React.ReactNode }[] = [
+
+                { q: "Which GCSE boards do you support?",
+                  a: <>AQA, OCR, and Pearson Edexcel across all <a href="/subjects" className="text-[#0f4a9b] font-semibold underline">six core GCSE subjects</a>. Tutors are paired with the specific board your child's school sits.</> },
+                { q: "What is the difference between Foundation and Higher at GCSE?",
+                  a: "Higher covers more demanding content and reaches grades 7 to 9. Foundation focuses on core content and caps at grade 5." },
+                { q: "Do you support GCSE coursework and non-exam assessment?",
+                  a: "Yes. Coursework and controlled assessments are planned, drafted, and tightened with the mark scheme in view from the start." },
+                { q: "How early should GCSE preparation start?",
+                  a: "Most students begin in Year 10, but earlier support in Year 9 helps when foundations need strengthening before the GCSE syllabus begins." },
+                { q: "What is the difference between GCSE and IGCSE?",
+                  a: <>GCSE is the aligned qualification sat by Year 10 and 11 students. <a href="/igcse" className="text-[#0f4a9b] font-semibold underline">IGCSE</a> is the international equivalent. Both lead to the same <a href="/a-level" className="text-[#0f4a9b] font-semibold underline">A-Level pathways</a>.</> },
+                { q: "Can students switch between Foundation and Higher mid-course?",
+                  a: "Yes, with enough time and the right support. Most changes happen by the end of Year 10, before the final mock examinations." },
+                { q: "Do you support students returning to the United Kingdom for Sixth Form?",
+                  a: "Yes. Many Ustaad students sit GCSE in the UAE and continue Sixth Form in the United Kingdom, and the qualifications transfer directly." },
+                { q: "What grade results can families realistically expect?",
+                  a: "Outcomes depend on the student's starting point and the time available, but a clear gap analysis at the start gives an honest grade target for each subject." },
 ];
 
 export default function GCSEPage() {
@@ -40,7 +49,7 @@ export default function GCSEPage() {
           localBusinessSchema,
           serviceSchema("GCSE Tutoring UAE", "One-to-one GCSE tutoring for AQA, OCR, and Pearson Edexcel students across the UAE.", "/gcse"),
           breadcrumbSchema([{ name: "Home", url: "/" }, { name: "Curriculum", url: "/curriculum" }, { name: "GCSE", url: "/gcse" }]),
-          faqSchema(gcseSchemaFaqs),
+          faqSchema(GCSE_FAQS.map(f => ({ q: f.q, a: nodeText(f.a) }))),
         ]}
       />
       {/* ── HERO ── */}
@@ -1225,24 +1234,7 @@ export default function GCSEPage() {
             </div>
 
             <div className="flex flex-col gap-[10px]">
-              {([
-                { q: "Which GCSE boards do you support?",
-                  a: <>AQA, OCR, and Pearson Edexcel across all <a href="/subjects" className="text-[#0f4a9b] font-semibold underline">six core GCSE subjects</a>. Tutors are paired with the specific board your child's school sits.</> },
-                { q: "What is the difference between Foundation and Higher at GCSE?",
-                  a: "Higher covers more demanding content and reaches grades 7 to 9. Foundation focuses on core content and caps at grade 5." },
-                { q: "Do you support GCSE coursework and non-exam assessment?",
-                  a: "Yes. Coursework and controlled assessments are planned, drafted, and tightened with the mark scheme in view from the start." },
-                { q: "How early should GCSE preparation start?",
-                  a: "Most students begin in Year 10, but earlier support in Year 9 helps when foundations need strengthening before the GCSE syllabus begins." },
-                { q: "What is the difference between GCSE and IGCSE?",
-                  a: <>GCSE is the aligned qualification sat by Year 10 and 11 students. <a href="/igcse" className="text-[#0f4a9b] font-semibold underline">IGCSE</a> is the international equivalent. Both lead to the same <a href="/a-level" className="text-[#0f4a9b] font-semibold underline">A-Level pathways</a>.</> },
-                { q: "Can students switch between Foundation and Higher mid-course?",
-                  a: "Yes, with enough time and the right support. Most changes happen by the end of Year 10, before the final mock examinations." },
-                { q: "Do you support students returning to the United Kingdom for Sixth Form?",
-                  a: "Yes. Many Ustaad students sit GCSE in the UAE and continue Sixth Form in the United Kingdom, and the qualifications transfer directly." },
-                { q: "What grade results can families realistically expect?",
-                  a: "Outcomes depend on the student's starting point and the time available, but a clear gap analysis at the start gives an honest grade target for each subject." },
-              ] as { q: string; a: React.ReactNode }[]).map((faq, i) => {
+              {GCSE_FAQS.map((faq, i) => {
                 const isOpen = openFaq === i;
                 return (
                   <div key={i} className="flex flex-col gap-2">
@@ -1286,7 +1278,7 @@ export default function GCSEPage() {
                         </span>
                       </button>
                     </div>
-                    {isOpen && (
+                    <div hidden={!isOpen}>
                       <div
                         className="ml-[56px] flex items-start gap-3 rounded-2xl border p-4"
                         style={{
@@ -1303,7 +1295,7 @@ export default function GCSEPage() {
                           <MessageCircle className="h-4 w-4" />
                         </span>
                       </div>
-                    )}
+                    </div>
                   </div>
                 );
               })}

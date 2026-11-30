@@ -16,16 +16,7 @@ import {
   BusinessArtifact,
 } from './shared/SubjectArtifacts';
 import SEOHead from './shared/SEOHead';
-import { localBusinessSchema, breadcrumbSchema, serviceSchema, faqSchema } from './shared/schemas';
-
-const britishSchemaFaqs = [
-  { q: "What is the difference between the British Curriculum and the American Curriculum?", a: "The British system is subject-based and assessed through external exams like GCSE, IGCSE, and A-Level. The American model is GPA- and credit-based, measured continuously through the year. Study specialises by Year 12 in the British Curriculum, while American programmes stay broader until graduation." },
-  { q: "At what age does the British Curriculum start in UAE schools?", a: "Most schools admit children from age three, into Foundation Stage, and continue through Year 13. Formal subject teaching begins at Year 7, with the first external exams at the end of Year 11." },
-  { q: "Which examination boards administer IGCSE, GCSE, and A-Level in the UAE?", a: "UAE schools typically use Cambridge International (CAIE) and Pearson Edexcel for IGCSE and A-Level, alongside AQA, OCR, and Edexcel for GCSE. The exact board is set at school level." },
-  { q: "How many A-Level subjects do students usually take?", a: "Most students take three A-Levels across Years 12 and 13. Four are sometimes taken when a stronger profile is needed for competitive courses like medicine or engineering." },
-  { q: "Can a student switch from another curriculum into the British Curriculum?", a: "Yes. Students from American, IB, Indian, or French systems commonly transfer in. The smoothest moves happen before Year 7 or Year 10, ahead of external GCSE exams." },
-  { q: "Does Ustaad support students studying the British Curriculum?", a: "Yes. We support GCSE, IGCSE, and A-Level students across the UAE through one-to-one tutoring, matched to their school and exam board." },
-];
+import { localBusinessSchema, breadcrumbSchema, serviceSchema, faqSchema, nodeText } from './shared/schemas';
 
 const L = ({ href, children }: { href: string; children: React.ReactNode }) => (
   <a href={href} className="font-semibold underline underline-offset-2" style={{ color: '#5b3a8a' }}>{children}</a>
@@ -350,6 +341,34 @@ function BritishPathwaySection() {
   );
 }
 
+const BRITISH_FAQS: { q: string; a: React.ReactNode }[] = [
+
+                {
+                  q: "What is the difference between the British Curriculum and the American Curriculum?",
+                  a: <>The British system is subject-based and assessed through external exams like GCSE, IGCSE, and A-Level. The American model is GPA- and credit-based, measured continuously through the year. In the British Curriculum, study specialises by Year 12, while American programmes stay broader until graduation.</>,
+                },
+                {
+                  q: "At what age does the British Curriculum start in UAE schools?",
+                  a: <>Most schools admit children from age three, into Foundation Stage, and continue through Year 13. Formal subject teaching begins at Year 7, with the first external exams at the end of Year 11.</>,
+                },
+                {
+                  q: "Which examination boards administer IGCSE, GCSE, and A-Level in the UAE?",
+                  a: <>UAE schools typically use Cambridge International (CAIE) and Pearson Edexcel for <L href="/igcse">IGCSE</L> and <L href="/a-level">A-Level</L>, alongside AQA, OCR, and Edexcel for GCSE. The exact board is set at school level, so your child's specification follows the school they attend.</>,
+                },
+                {
+                  q: "How many A-Level subjects do students usually take?",
+                  a: <>Most students take three <L href="/a-level">A-Levels</L> across Years 12 and 13. Four are sometimes taken when a stronger profile is needed for competitive courses like medicine or engineering. Subjects are usually finalised at the end of Year 11.</>,
+                },
+                {
+                  q: "Can a student switch from another curriculum into the British Curriculum?",
+                  a: <>Yes. Students from American, IB, Indian, or French systems commonly transfer in. The smoothest moves happen before Year 7 or Year 10, ahead of external <L href="/gcse">GCSE</L> exams.</>,
+                },
+                {
+                  q: "Does Ustaad support students studying the British Curriculum?",
+                  a: <>Yes. We support <L href="/gcse">GCSE</L>, <L href="/igcse">IGCSE</L>, and <L href="/a-level">A-Level</L> students across the UAE through one-to-one tutoring, matched to their school and exam board.</>,
+                },
+];
+
 export default function BritishCurriculumPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [howWeHelpExpanded, setHowWeHelpExpanded] = useState(false);
@@ -365,7 +384,7 @@ export default function BritishCurriculumPage() {
           localBusinessSchema,
           serviceSchema("British Curriculum Focused Support UAE", "One-to-one British Curriculum tutoring for IGCSE, GCSE, and A-Level across the UAE.", "/british-curriculum"),
           breadcrumbSchema([{ name: "Home", url: "/" }, { name: "Curriculum", url: "/curriculum" }, { name: "British Curriculum", url: "/british-curriculum" }]),
-          faqSchema(britishSchemaFaqs),
+          faqSchema(BRITISH_FAQS.map(f => ({ q: f.q, a: nodeText(f.a) }))),
         ]}
       />
 
@@ -672,32 +691,7 @@ export default function BritishCurriculumPage() {
 
             {/* Right: Accordion */}
             <div className="flex flex-col gap-[10px]">
-              {([
-                {
-                  q: "What is the difference between the British Curriculum and the American Curriculum?",
-                  a: <>The British system is subject-based and assessed through external exams like GCSE, IGCSE, and A-Level. The American model is GPA- and credit-based, measured continuously through the year. In the British Curriculum, study specialises by Year 12, while American programmes stay broader until graduation.</>,
-                },
-                {
-                  q: "At what age does the British Curriculum start in UAE schools?",
-                  a: <>Most schools admit children from age three, into Foundation Stage, and continue through Year 13. Formal subject teaching begins at Year 7, with the first external exams at the end of Year 11.</>,
-                },
-                {
-                  q: "Which examination boards administer IGCSE, GCSE, and A-Level in the UAE?",
-                  a: <>UAE schools typically use Cambridge International (CAIE) and Pearson Edexcel for <L href="/igcse">IGCSE</L> and <L href="/a-level">A-Level</L>, alongside AQA, OCR, and Edexcel for GCSE. The exact board is set at school level, so your child's specification follows the school they attend.</>,
-                },
-                {
-                  q: "How many A-Level subjects do students usually take?",
-                  a: <>Most students take three <L href="/a-level">A-Levels</L> across Years 12 and 13. Four are sometimes taken when a stronger profile is needed for competitive courses like medicine or engineering. Subjects are usually finalised at the end of Year 11.</>,
-                },
-                {
-                  q: "Can a student switch from another curriculum into the British Curriculum?",
-                  a: <>Yes. Students from American, IB, Indian, or French systems commonly transfer in. The smoothest moves happen before Year 7 or Year 10, ahead of external <L href="/gcse">GCSE</L> exams.</>,
-                },
-                {
-                  q: "Does Ustaad support students studying the British Curriculum?",
-                  a: <>Yes. We support <L href="/gcse">GCSE</L>, <L href="/igcse">IGCSE</L>, and <L href="/a-level">A-Level</L> students across the UAE through one-to-one tutoring, matched to their school and exam board.</>,
-                },
-              ] as { q: string; a: React.ReactNode }[]).map((faq, i) => {
+              {BRITISH_FAQS.map((faq, i) => {
                 const isOpen = openFaq === i;
                 return (
                   <div key={i} className="flex flex-col gap-2">
@@ -744,7 +738,7 @@ export default function BritishCurriculumPage() {
                     </div>
 
                     {/* Answer panel */}
-                    {isOpen && (
+                    <div hidden={!isOpen}>
                       <div
                         className="ml-[56px] flex items-start gap-3 rounded-2xl border p-4"
                         style={{
@@ -761,7 +755,7 @@ export default function BritishCurriculumPage() {
                           <MessageCircle className="h-4 w-4" />
                         </span>
                       </div>
-                    )}
+                    </div>
                   </div>
                 );
               })}
