@@ -23,8 +23,8 @@ const BOOKING = '/contact#form';
 const WA_URL = 'https://wa.me/971561249005?text=Hi%20Ustaad%2C%20I%27m%20in%20Al%20Ain%20and%20looking%20for%20a%20GCSE%20tutor.%20My%20child%27s%20exam%20board%20is%3A%20';
 const GOLD = 'linear-gradient(90deg, #C7A24A 0%, #A8892A 50%, #7A5E10 100%)';
 
-const TITLE = 'GCSE Tutor Al Ain | Online AQA, Edexcel & OCR | Ustaad';
-const DESCRIPTION = 'Online 1-to-1 GCSE tutors for Al Ain students in Years 10 and 11. AQA, Edexcel and OCR Maths, English and Science. Free 15-min orientation.';
+const TITLE = 'GCSE Tutor Al Ain | Online GCSE Tuition, AQA, Edexcel & OCR';
+const DESCRIPTION = 'GCSE tutor in Al Ain for Years 10 and 11: online 1-to-1 GCSE tuition in Maths, English and Science on AQA, Edexcel and OCR. Free 15-min orientation.';
 
 /* ── Content ─────────────────────────────────────────────────────────── */
 
@@ -90,6 +90,8 @@ const FAQS = [
   { q: 'My child is homeschooled or a private candidate. Can you help with GCSE?', a: 'Yes. We tutor homeschooled students and private candidates through the course, following the exact specification they will sit. Private candidates book their exams through a registered centre, such as the British Council, so share the entry and exam dates and we plan the lessons around them.' },
   { q: 'My child takes some subjects at GCSE and others at IGCSE. Can you cover both?', a: 'Yes. We match each subject to its own specification code, so AQA 8300 Maths and Cambridge 0620 Chemistry, for example, are taught by tutors who know those exact papers and mark schemes.' },
   { q: 'Can you help with a GCSE resit?', a: 'Yes. GCSE Maths and English Language can be resat in November as well as in the summer, for students who meet the board’s age rule. Other subjects are resat in the summer series. A resit plan starts from the marks lost on the last attempt.' },
+  { q: "Can my child get a GCSE maths tutor in Al Ain?", a: "Yes. GCSE Maths is taught online at Foundation or Higher on AQA, Edexcel or OCR, with timed past papers marked in the lesson." },
+  { q: "Do you have GCSE science tutors in Al Ain?", a: "Yes. Biology, Chemistry and Physics are covered for Combined Science and Separate Sciences, including the required practicals, by tutors who teach your child's board." },
 ];
 
 /* ── Small building blocks ───────────────────────────────────────────── */

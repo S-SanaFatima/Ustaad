@@ -658,8 +658,8 @@ export const ROUTES: RouteConfig[] = [
     path: '/maths-tutor-abu-dhabi',
     component: 'MathematicsLanding',
     seo: {
-      title: 'Maths Tutor Abu Dhabi | IGCSE, A-Level, IB Maths — Ustaad',
-      description: 'Abu Dhabi maths tutoring that follows your child\'s exam board, whether IGCSE, A-Level, IB AA/AI or AP, for families from Khalifa City to Reem Island.',
+      title: "Maths Tutor Abu Dhabi | Online IGCSE, A-Level & IB Maths",
+      description: "Maths tutor in Abu Dhabi for IGCSE, A-Level, IB AA/AI and AP: online 1-to-1 math tuition that follows your child's exam board. Free 15-min orientation.",
       priority: 0.90,
       changefreq: 'monthly'
     },
@@ -669,8 +669,8 @@ export const ROUTES: RouteConfig[] = [
     path: '/physics-tutor-abu-dhabi',
     component: 'PhysicsLanding',
     seo: {
-      title: 'Physics Tutor Abu Dhabi | IGCSE & A-Level Physics | Ustaad',
-      description: 'Online physics tutor for Abu Dhabi students: Cambridge 0625, Edexcel 4PH1, A-Level 9702 and AP Physics, matched to your school. Free 15-min orientation.',
+      title: "Physics Tutor Abu Dhabi | Online IGCSE, A-Level & IB Physics",
+      description: "Physics tutor in Abu Dhabi for Cambridge 0625, Edexcel 4PH1, A-Level 9702, IB and AP: online 1-to-1 lessons matched to your school. Free 15-min orientation.",
       priority: 0.90,
       changefreq: 'monthly'
     },
@@ -680,8 +680,8 @@ export const ROUTES: RouteConfig[] = [
     path: '/chemistry-tutor-abu-dhabi',
     component: 'ChemistryLandingPage',
     seo: {
-      title: 'Chemistry Tutor Abu Dhabi | IGCSE, A-Level & IB | Ustaad',
-      description: 'Expert 1-to-1 chemistry tutors in Abu Dhabi for IGCSE, A-Level, and IB. Fix mole calculations, organic mechanisms, and past paper technique. Book your first session.',
+      title: "Chemistry Tutor Abu Dhabi | Online IGCSE, A-Level & IB",
+      description: "Chemistry tutor in Abu Dhabi for IGCSE, A-Level, IB and AP: online 1-to-1 lessons for moles, organic mechanisms and past papers. Free 15-min orientation.",
       priority: 0.90,
       changefreq: 'monthly'
     },
@@ -691,8 +691,8 @@ export const ROUTES: RouteConfig[] = [
     path: '/biology-tutor-abu-dhabi',
     component: 'BiologyTutorAbuDhabiPage',
     seo: {
-      title: 'Biology Tutor Abu Dhabi | Expert IGCSE, A-Level & IB Tutors | Ustaad',
-      description: 'Heading towards medicine from an Abu Dhabi school? Biology lessons give extra time to genetics, physiology and the IA, from IGCSE to A-Level and the IB.',
+      title: "Biology Tutor Abu Dhabi | Online IGCSE, A-Level & IB Biology",
+      description: "Biology tutor in Abu Dhabi for IGCSE, A-Level and IB: online 1-to-1 biology lessons for genetics, six-mark answers and the IA. Free 15-min orientation.",
       priority: 0.90,
       changefreq: 'monthly'
     },
@@ -702,8 +702,8 @@ export const ROUTES: RouteConfig[] = [
     path: '/ib-tutor-abu-dhabi',
     component: 'IBTutorAbuDhabiPage',
     seo: {
-      title: 'IB Tutor Abu Dhabi | MYP, DP SL & HL | Math AA/AI + Physics',
-      description: 'Looking for an IB tutor in Abu Dhabi? Maths AA/AI, Physics and IA support for MYP and Diploma students, from tutors who know how IB mark bands work.',
+      title: "IB Tutor Abu Dhabi | Online IBDP & MYP Tuition, SL & HL",
+      description: "IB tutor in Abu Dhabi for MYP and DP SL and HL: online 1-to-1 IB tuition in Maths AA/AI, Physics and more, with IA support. Free 15-min orientation.",
       priority: 0.90,
       changefreq: 'monthly'
     },
@@ -713,8 +713,8 @@ export const ROUTES: RouteConfig[] = [
     path: '/igcse-tutor-abu-dhabi',
     component: 'IGCSETutorLanding',
     seo: {
-      title: 'IGCSE Tutor Abu Dhabi | Private IGCSE Tutoring – Ustaad',
-      description: 'Every IGCSE tutor teaching Abu Dhabi students is checked by our academic team first. Cambridge, Edexcel and OxfordAQA papers, taught live, one to one.',
+      title: "IGCSE Tutor Abu Dhabi | Online Cambridge & Edexcel IGCSE",
+      description: "IGCSE tutor in Abu Dhabi for Maths, Sciences and English: online 1-to-1 IGCSE tuition on Cambridge, Edexcel and OxfordAQA. Free 15-min orientation.",
       priority: 0.90,
       changefreq: 'monthly'
     },
@@ -724,8 +724,8 @@ export const ROUTES: RouteConfig[] = [
     path: '/gcse-tutor-abu-dhabi',
     component: 'GCSETutorLanding',
     seo: {
-      title: 'GCSE Tutor Abu Dhabi | Private GCSE Tutoring — Ustaad',
-      description: 'Foundation or Higher? Abu Dhabi GCSE students get that answered first, then steady AQA, OCR or Edexcel practice on the papers that decide the grade.',
+      title: "GCSE Tutor Abu Dhabi | Online GCSE Tuition AQA, OCR, Edexcel",
+      description: "GCSE tutor in Abu Dhabi for Maths, English and Science: online 1-to-1 GCSE tuition on AQA, OCR and Edexcel, Foundation or Higher. Free 15-min orientation.",
       priority: 0.90,
       changefreq: 'monthly'
     },
@@ -735,8 +735,8 @@ export const ROUTES: RouteConfig[] = [
     path: '/gcse-tutor-dubai',
     component: 'GCSETutorDubaiLanding',
     seo: {
-      title: 'GCSE Tutor Dubai | GCSE Tuition, AQA, Edexcel & OCR | Ustaad',
-      description: 'Online GCSE tutors in Dubai for AQA, Edexcel and OCR: private 1-to-1 GCSE tuition with recorded lessons. Free 15-min orientation with the first lesson.',
+      title: "GCSE Tutors in Dubai | Online 1-to-1 AQA, Edexcel & OCR",
+      description: "GCSE tutors in Dubai for Maths, English and Science: online 1-to-1 GCSE tuition on AQA, Edexcel and OCR, with recorded lessons. Free 15-min orientation.",
       priority: 0.90,
       changefreq: 'monthly'
     },
@@ -746,8 +746,8 @@ export const ROUTES: RouteConfig[] = [
     path: '/igcse-tutor-dubai',
     component: 'IgcseTutorDubaiLanding',
     seo: {
-      title: 'IGCSE Tutor Dubai | Cambridge & Edexcel Specialists | Ustaad',
-      description: 'Dubai IGCSE students from Year 9 are matched to a Cambridge or Edexcel tutor who knows their school\'s subject options. Every lesson runs live online.',
+      title: "IGCSE Tutors in Dubai | Online IGCSE Tuition 1-to-1 | Ustaad",
+      description: "IGCSE tutors in Dubai for Maths, Sciences and English: online 1-to-1 IGCSE tuition on Cambridge and Edexcel, matched to your school. Free 15-min orientation.",
       priority: 0.90,
       changefreq: 'monthly'
     },
@@ -757,11 +757,11 @@ export const ROUTES: RouteConfig[] = [
     path: '/maths-tutor-dubai',
     component: 'MathsTutorDubaiLanding',
     seo: {
-      title: 'Maths Tutor Dubai | GCSE, IGCSE & A-Level Maths Tuition | Ustaad',
-      description: 'GCSE, IGCSE and A-Level maths for Dubai students on AQA, Edexcel, OCR or Cambridge papers, practised until the method holds under exam timing.',
+      title: "Maths Tutor Dubai | Online GCSE, IGCSE & A-Level Maths",
+      description: "Maths tutor in Dubai for GCSE, IGCSE, A-Level and IB: online 1-to-1 maths tuition on AQA, Edexcel, OCR or Cambridge papers. Free 15-min orientation.",
       priority: 0.90,
       changefreq: 'monthly',
-      lastmod: '2026-09-16'
+      lastmod: '2026-11-30'
     },
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Maths', url: '/maths' }, { name: 'Maths Tutor Dubai', url: '/maths-tutor-dubai' }]
   },
@@ -769,8 +769,8 @@ export const ROUTES: RouteConfig[] = [
     path: '/physics-tutor-dubai',
     component: 'PhysicsTutorDubaiPage',
     seo: {
-      title: 'Physics Tutor Dubai | IGCSE, A-Level & IB Physics | Ustaad',
-      description: '1-to-1 physics tutors for Dubai students in IGCSE, GCSE, A-Level and IB DP, from required practicals to the IA. Taught online. 15-min orientation included.',
+      title: "Physics Tutor Dubai | Online IGCSE, A-Level & IB Physics",
+      description: "Physics tutor in Dubai for IGCSE, GCSE, A-Level and IB: online 1-to-1 lessons, from calculations and practicals to the IA. Free 15-min orientation.",
       priority: 0.90,
       changefreq: 'monthly'
     },
@@ -780,12 +780,12 @@ export const ROUTES: RouteConfig[] = [
     path: '/chemistry-tutor-dubai',
     component: 'ChemistryTutorDubaiPage',
     seo: {
-      title: 'Chemistry Tutor Dubai | IGCSE, GCSE, A-Level & IB | Ustaad',
-      description: 'Dubai students who know their chemistry but drop marks in calculations and practicals get exactly that fixed, whether they sit GCSE, IGCSE, A-Level or IB.',
+      title: "Chemistry Tutor Dubai | Online IB, A-Level & IGCSE Chemistry",
+      description: "Chemistry tutor in Dubai for IB, A-Level, IGCSE and GCSE: online 1-to-1 lessons that fix moles, calculations and practical questions. Free 15-min orientation.",
       keywords: 'chemistry tutor Dubai, IGCSE chemistry tutor Dubai, GCSE chemistry tutor Dubai, A-Level chemistry tutor Dubai, IB chemistry tutor Dubai, online chemistry tuition Dubai, private chemistry tutor UAE',
       priority: 0.90,
       changefreq: 'monthly',
-      lastmod: '2026-09-30'
+      lastmod: '2026-11-30'
     },
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Chemistry', url: '/chemistry' }, { name: 'Chemistry Tutor Dubai', url: '/chemistry-tutor-dubai' }]
   },
@@ -793,12 +793,12 @@ export const ROUTES: RouteConfig[] = [
     path: '/biology-tutor-dubai',
     component: 'BiologyTutorDubaiPage',
     seo: {
-      title: 'Biology Tutor Dubai | IGCSE, A-Level & IB Biology | Ustaad',
-      description: 'Six-mark answers, required practicals and the IA: where Dubai biology students lose marks, covered in live lessons for IB DP, A-Level and IGCSE.',
+      title: "Biology Tutor Dubai | Online IGCSE, A-Level & IB Biology",
+      description: "Biology tutor in Dubai for IGCSE, A-Level and IB: online 1-to-1 biology tuition for six-mark answers, practicals and the IA. Free 15-min orientation.",
       keywords: 'biology tutor Dubai, IB Biology tutor Dubai, IGCSE Biology tutor Dubai, A-Level Biology tutor Dubai, private Biology tutor Dubai, online Biology tutor UAE, IB Biology HL tutor, Biology IA help Dubai, Biology tuition Dubai, best Biology tutor in Dubai',
       priority: 0.90,
       changefreq: 'monthly',
-      lastmod: '2026-10-14'
+      lastmod: '2026-11-30'
     },
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Biology', url: '/biology' }, { name: 'Biology Tutor Dubai', url: '/biology-tutor-dubai' }]
   },
@@ -806,12 +806,12 @@ export const ROUTES: RouteConfig[] = [
     path: '/a-level-tutor-dubai',
     component: 'ALevelTutorDubaiPage',
     seo: {
-      title: 'A-Level Tutors in Dubai | Cambridge, Edexcel & AQA | Ustaad',
-      description: 'A-Level tutoring in Dubai planned around mocks and UCAS deadlines, for Maths, Further Maths, the sciences and Economics on Cambridge, Edexcel or AQA.',
+      title: "A-Level Tutors in Dubai | Online A-Level Tuition | Ustaad",
+      description: "A-Level tutors in Dubai for Maths, sciences and Economics: online 1-to-1 A-Level tuition on Cambridge, Edexcel or AQA. Free 15-min orientation.",
       keywords: 'A-Level tutor Dubai, A level tutoring Dubai, Cambridge A level tutor Dubai, Edexcel A level tutor Dubai, online A Level tuition Dubai, A Level maths physics chemistry tutor UAE',
       priority: 0.90,
       changefreq: 'monthly',
-      lastmod: '2026-10-07'
+      lastmod: '2026-11-30'
     },
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'A-Level', url: '/a-level' }, { name: 'A-Level Tutor Dubai', url: '/a-level-tutor-dubai' }]
   },
@@ -819,12 +819,12 @@ export const ROUTES: RouteConfig[] = [
     path: '/ib-tutor-dubai',
     component: 'IBTutorDubaiPage',
     seo: {
-      title: 'IB Tutor Dubai | 1-to-1 IB DP & MYP Tutors | Ustaad',
-      description: 'Private IB tutoring in Dubai for DP SL/HL and the MYP. Help with the IA, the Extended Essay and Paper 1 timing, in sessions matched to your subjects.',
+      title: "IB Tutors in Dubai | Online IBDP & MYP Tutoring, SL & HL",
+      description: "IB tutors in Dubai for DP SL and HL and the MYP: online 1-to-1 IB tutoring with help on the IA, Extended Essay and Paper 1 timing. Free 15-min orientation.",
       keywords: 'IB tutor Dubai, IB DP tutor Dubai, private IB tutor Dubai, online IB tutor UAE, IB Maths tutor Dubai, IB Physics tutor Dubai, IB Chemistry tutor Dubai, IB Biology tutor Dubai, IB Economics tutor Dubai, IB IA help Dubai, IB Extended Essay help, MYP tutor Dubai, IB HL / SL tutor',
       priority: 0.95,
       changefreq: 'weekly',
-      lastmod: '2026-10-21'
+      lastmod: '2026-11-30'
     },
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'IB Curriculum', url: '/ib-curriculum' }, { name: 'IB Tutor Dubai', url: '/ib-tutor-dubai' }]
   },
@@ -832,8 +832,8 @@ export const ROUTES: RouteConfig[] = [
     path: '/a-level-tutor-abu-dhabi',
     component: 'ALevelTutorLanding',
     seo: {
-      title: 'Online A-Level Tutor Abu Dhabi | Cambridge & Edexcel',
-      description: 'Live online A-Level tutors for Abu Dhabi families. Cambridge, Edexcel, Oxford AQA and OCR support for Years 12 and 13.',
+      title: "A-Level Tutor Abu Dhabi | Online Cambridge & Edexcel | Ustaad",
+      description: "A-Level tutor in Abu Dhabi for Years 12 and 13: live online 1-to-1 A-Level tuition on Cambridge, Edexcel, OxfordAQA and OCR. Free 15-min orientation.",
       priority: 0.90,
       changefreq: 'monthly'
     },
@@ -843,12 +843,12 @@ export const ROUTES: RouteConfig[] = [
     path: '/a-level-tutor-al-ain',
     component: 'ALevelTutorAlAinPage',
     seo: {
-      title: 'Online A-Level Tutor Al Ain | Cambridge, Edexcel & AQA | Ustaad',
-      description: 'Private 1-to-1 online A-Level tutors in Al Ain for Cambridge, Pearson Edexcel & OxfordAQA. Supporting students from AABA, AAESS, AAIS & GES in Year 12 & 13. Book a free consultation.',
+      title: "A-Level Tutor Al Ain | Online Year 12 & 13 Tuition | Ustaad",
+      description: "A-Level tutor in Al Ain: online 1-to-1 tuition for Years 12 and 13 on Cambridge, Edexcel or OxfordAQA, with no drive to Abu Dhabi. Free 15-min orientation.",
       keywords: 'A-Level tutor Al Ain, A Level tutoring Al Ain, online A Level tuition Al Ain, Cambridge A Level tutor Al Ain, Edexcel A Level tutor Al Ain, A Level maths tutor Al Ain, A Level physics tutor Al Ain, A Level chemistry tutor Al Ain, private tutor Al Ain British curriculum, Al Ain sixth form tuition',
       priority: 0.90,
       changefreq: 'monthly',
-      lastmod: '2026-10-28'
+      lastmod: '2026-11-30'
     },
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'A-Level', url: '/a-level' }, { name: 'A-Level Tutor Al Ain', url: '/a-level-tutor-al-ain' }]
   },
@@ -856,12 +856,12 @@ export const ROUTES: RouteConfig[] = [
     path: '/igcse-tutor-al-ain',
     component: 'IGCSETutorAlAinPage',
     seo: {
-      title: 'IGCSE Tutor Al Ain | Online 1-to-1 IGCSE Tutors | Ustaad',
-      description: 'Online 1-to-1 IGCSE tutors for Al Ain students in Years 9-11. Cambridge and Edexcel Maths, Sciences and English. Free 15-min orientation with your first lesson.',
+      title: "IGCSE Tutor Al Ain | Online 1-to-1 IGCSE Tuition | Ustaad",
+      description: "IGCSE tutor in Al Ain for Years 9 to 11: online 1-to-1 IGCSE tuition in Maths, Sciences and English on Cambridge and Edexcel. Free 15-min orientation.",
       keywords: 'IGCSE tutor Al Ain, IGCSE tutors Al Ain, private IGCSE tutor Al Ain, online IGCSE tutor UAE, Cambridge IGCSE tutor Al Ain, Edexcel IGCSE tutor Al Ain, IGCSE Maths tutor Al Ain, IGCSE Physics tutor Al Ain, IGCSE Chemistry tutor Al Ain, IGCSE Biology tutor Al Ain, IGCSE English tutor Al Ain, IGCSE exam preparation Al Ain, Core vs Extended IGCSE, IGCSE Paper 6 help',
       priority: 0.90,
       changefreq: 'monthly',
-      lastmod: '2026-11-11'
+      lastmod: '2026-11-30'
     },
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'IGCSE', url: '/igcse' }, { name: 'IGCSE Tutor Al Ain', url: '/igcse-tutor-al-ain' }]
   },
@@ -869,12 +869,12 @@ export const ROUTES: RouteConfig[] = [
     path: '/gcse-tutor-al-ain',
     component: 'GCSETutorAlAinPage',
     seo: {
-      title: 'GCSE Tutor Al Ain | Online AQA, Edexcel & OCR | Ustaad',
-      description: 'Online 1-to-1 GCSE tutors for Al Ain students in Years 10 and 11. AQA, Edexcel and OCR Maths, English and Science. Free 15-min orientation.',
+      title: "GCSE Tutor Al Ain | Online GCSE Tuition, AQA, Edexcel & OCR",
+      description: "GCSE tutor in Al Ain for Years 10 and 11: online 1-to-1 GCSE tuition in Maths, English and Science on AQA, Edexcel and OCR. Free 15-min orientation.",
       keywords: 'GCSE tutor Al Ain, GCSE tuition Al Ain, online GCSE tutor Al Ain, GCSE maths tutor Al Ain, GCSE English tutor Al Ain, GCSE science tutor Al Ain, AQA GCSE tutor, Edexcel GCSE tutor, OCR GCSE tutor, GCSE Foundation and Higher tier, GCSE resit Al Ain',
       priority: 0.90,
       changefreq: 'monthly',
-      lastmod: '2026-11-11'
+      lastmod: '2026-11-30'
     },
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'GCSE', url: '/gcse' }, { name: 'GCSE Tutor Al Ain', url: '/gcse-tutor-al-ain' }]
   },
@@ -882,12 +882,12 @@ export const ROUTES: RouteConfig[] = [
     path: '/maths-tutor-al-ain',
     component: 'MathsTutorAlAinPage',
     seo: {
-      title: 'Maths Tutor Al Ain | Online IGCSE, A-Level & IB | Ustaad',
-      description: 'Online 1-to-1 maths tutor for Al Ain students: IGCSE, GCSE, A-Level, IB AA/AI and American maths, matched to the exact exam board. Free 15-min orientation.',
+      title: "Maths Tutor Al Ain | Online IGCSE, A-Level & IB Maths | Ustaad",
+      description: "Maths tutor in Al Ain: online 1-to-1 maths tuition for IGCSE, GCSE, A-Level, IB and American maths, matched to your exam board. Free 15-min orientation.",
       keywords: 'maths tutor Al Ain, math tutor Al Ain, maths tuition Al Ain, online maths tutor Al Ain, private maths tutor Al Ain, IGCSE maths tutor, GCSE maths tutor, A-Level maths tutor, Further Maths tutor, IB Maths AA tutor, IB Maths AI tutor, AP Calculus tutor, SAT Math tutor, non-calculator paper',
       priority: 0.90,
       changefreq: 'monthly',
-      lastmod: '2026-11-25'
+      lastmod: '2026-11-30'
     },
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Maths', url: '/maths' }, { name: 'Maths Tutor Al Ain', url: '/maths-tutor-al-ain' }]
   },
@@ -895,12 +895,12 @@ export const ROUTES: RouteConfig[] = [
     path: '/ib-tutor-al-ain',
     component: 'IBTutorAlAinPage',
     seo: {
-      title: 'IB Tutor Al Ain | Online MYP & DP Tutors, SL and HL | Ustaad',
-      description: 'Online IB tutor for Al Ain students: MYP criteria, DP Maths AA/AI, sciences, Economics and English at SL or HL, plus IA, EE and TOK guidance.',
+      title: "IB Tutor Al Ain | Online MYP & DP Tutors, SL & HL | Ustaad",
+      description: "IB tutor in Al Ain: online 1-to-1 MYP and DP tuition in Maths AA/AI, sciences, Economics and English at SL or HL, plus IA, EE and TOK guidance.",
       keywords: 'IB tutor Al Ain, IB tutors Al Ain, IB tutoring Al Ain, online IB tutor UAE, MYP tutor Al Ain, IB Diploma tutor Al Ain, IB Maths AA tutor, IB Maths AI tutor, IB Physics tutor, IB Chemistry tutor, IB Biology tutor, IB Economics tutor, IA help, Extended Essay support, TOK essay help, IGCSE to IB',
       priority: 0.90,
       changefreq: 'monthly',
-      lastmod: '2026-11-23'
+      lastmod: '2026-11-30'
     },
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'IB Curriculum', url: '/ib-curriculum' }, { name: 'IB Tutor Al Ain', url: '/ib-tutor-al-ain' }]
   },

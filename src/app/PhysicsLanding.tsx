@@ -1696,13 +1696,23 @@ export default function PhysicsLanding() {
       plain: 'Every first lesson includes 15 free minutes with a matched tutor to meet and discuss learning goals, followed by an honest look at where marks are lost. You leave with a clear starting point and plan.',
       a: <>Every first lesson includes 15 free minutes with a matched tutor to meet and discuss learning goals, followed by an honest look at where marks are lost. You leave with a clear starting point and plan.</>,
     },
+    {
+      q: "How do I find a good physics tutor in Abu Dhabi?",
+      plain: "Choose a tutor who teaches your child's exact paper, can explain the method behind each calculation, and marks past papers against the mark scheme. Ustaad matches every student to a physics specialist for their board, online and one to one.",
+      a: <>Choose a tutor who teaches your child's exact paper, can explain the method behind each calculation, and marks past papers against the mark scheme. Ustaad matches every student to a physics specialist for their board, online and one to one.</>,
+    },
+    {
+      q: "Do you offer A-Level physics tuition in Abu Dhabi?",
+      plain: "Yes. Cambridge 9702 and Edexcel IAL Physics students get a specialist who covers the theory papers and the practical skills papers, including planning and data analysis.",
+      a: <>Yes. Cambridge 9702 and Edexcel IAL Physics students get a specialist who covers the theory papers and the practical skills papers, including planning and data analysis.</>,
+    },
   ];
 
   return (
     <Layout>
       <SEOHead
-        title="Physics Tutor Abu Dhabi | IGCSE & A-Level Physics | Ustaad"
-        description="Online physics tutor for Abu Dhabi students: Cambridge 0625, Edexcel 4PH1, A-Level 9702 and AP Physics, matched to your school. Free 15-min orientation."
+        title="Physics Tutor Abu Dhabi | Online IGCSE, A-Level & IB Physics"
+        description="Physics tutor in Abu Dhabi for Cambridge 0625, Edexcel 4PH1, A-Level 9702, IB and AP: online 1-to-1 lessons matched to your school. Free 15-min orientation."
         canonical="/physics-tutor-abu-dhabi"
         placename="Abu Dhabi, UAE"
         schema={[

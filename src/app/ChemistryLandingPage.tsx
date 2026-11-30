@@ -45,6 +45,8 @@ const FAQS = [
   { q: 'Do you support GCSE Chemistry, Edexcel A-Level, and AP Chemistry?', a: "Yes. Tutors specialise in GCSE Chemistry, Edexcel A-Level Chemistry, AP Chemistry, and Cambridge A-Level. The right tutor is matched to your child's exact board." },
   { q: 'Do you offer online chemistry tutor sessions across Abu Dhabi?', a: "Yes. Online chemistry tutor sessions are available across Abu Dhabi, including Khalifa City, Al Reem Island, Saadiyat Island, Mohammed Bin Zayed City, Al Mushrif, Al Bateen, and Yas Island." },
   { q: 'How quickly do students see real chemistry progress?', a: "Topic confidence usually shifts within four to six weeks. Visible mark improvement on mocks normally follows in the second assessment cycle, depending on starting level." },
+  { q: "How do I find a good chemistry tutor in Abu Dhabi?", a: "Choose a tutor who teaches your child's exact board and paper, marks past papers against the mark scheme, and can explain where the marks are being lost. Ustaad matches each student to a chemistry specialist for their board and teaches online, one to one." },
+  { q: "Do you offer IGCSE chemistry tuition in Abu Dhabi?", a: "Yes. Cambridge 0620 and Edexcel 4CH1 students get a tutor who teaches their exact papers, including the practical and Alternative to Practical questions." },
 ];
 
 function ChallengesAccordion({ challenges }: { challenges: typeof CHALLENGES }) {
@@ -92,8 +94,8 @@ export default function ChemistryLandingPage() {
   return (
     <Layout>
       <SEOHead
-        title="Chemistry Tutor Abu Dhabi | IGCSE, A-Level & IB | Ustaad"
-        description="Expert 1-to-1 chemistry tutors in Abu Dhabi for IGCSE, A-Level, and IB. Fix mole calculations, organic mechanisms, and past paper technique."
+        title="Chemistry Tutor Abu Dhabi | Online IGCSE, A-Level & IB"
+        description="Chemistry tutor in Abu Dhabi for IGCSE, A-Level, IB and AP: online 1-to-1 lessons for moles, organic mechanisms and past papers. Free 15-min orientation."
         canonical="/chemistry-tutor-abu-dhabi"
         placename="Abu Dhabi, UAE"
         schema={[

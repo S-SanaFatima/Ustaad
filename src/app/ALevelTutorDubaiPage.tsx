@@ -245,7 +245,15 @@ const DUBAI_FAQS = [
   {
     q: "Do you tutor students who are resitting an A-Level?",
     a: "Yes. Resit students follow a short plan built on the papers that cost them marks, timed to the next exam series for their board."
-  }
+  },
+  {
+    q: "Can I get an A-Level maths tutor in Dubai?",
+    a: "Yes. A-Level Maths and Further Maths are our most requested A-Level subjects in Dubai. Your child is matched to a tutor who teaches their exact board, Cambridge, Edexcel IAL or AQA, and lessons run live online, one to one.",
+  },
+  {
+    q: "Do you offer A-Level physics, chemistry and biology tuition in Dubai?",
+    a: "Yes. Each science is taught by a subject specialist who knows the practical skills questions and required practicals for your child's board. Lessons are online, so they fit around school, sport and mocks.",
+  },
 ];
 
 const A_LEVEL_DUBAI_SCHOOL_LOGOS = [
@@ -1365,8 +1373,8 @@ export default function ALevelTutorDubaiPage() {
   return (
     <Layout>
       <SEOHead
-        title="A-Level Tutors in Dubai | Cambridge, Edexcel & AQA | Ustaad"
-        description="A-Level tutoring in Dubai planned around mocks and UCAS deadlines, for Maths, Further Maths, the sciences and Economics on Cambridge, Edexcel or AQA."
+        title="A-Level Tutors in Dubai | Online A-Level Tuition | Ustaad"
+        description="A-Level tutors in Dubai for Maths, sciences and Economics: online 1-to-1 A-Level tuition on Cambridge, Edexcel or AQA. Free 15-min orientation."
         canonical="/a-level-tutor-dubai"
         ogImage="/UpdatedImages/a-level-tutoring-cambridge-aqa-edexcel-students-uae.webp"
         preloadHeroImage="/UpdatedImages/a-level-tutoring-cambridge-aqa-edexcel-students-uae.webp"

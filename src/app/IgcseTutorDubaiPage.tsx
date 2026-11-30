@@ -94,6 +94,14 @@ const FAQS = [
     a: 'Start with the topics that cost the most marks in recent tests, then sit one timed paper a week on your child’s own board, Cambridge or Edexcel. Short daily sessions work better than a last-week cram. Our winter break revision plan sets out a week-by-week approach.',
     link: { text: 'winter break revision plan', href: '/blogs/winter-break-revision-plan-uae-students' },
   },
+  {
+    q: "Is there an IGCSE tuition centre near me in Dubai?",
+    a: "Ustaad is not a tuition centre. Every IGCSE lesson runs live online, one to one, so your child gets a Cambridge or Edexcel specialist without the drive or a group class. Lessons fit around school, from Year 9 to Year 11.",
+  },
+  {
+    q: "Which IGCSE subjects can you tutor online?",
+    a: "Maths, Physics, Chemistry, Biology, English, Economics, Business and Accounting, on Cambridge or Edexcel papers. Each subject is taught by a tutor who teaches that syllabus every week.",
+  },
 ];
 
 function ReviewsScroller() {
@@ -1648,8 +1656,8 @@ export default function IgcseTutorDubaiPage() {
   return (
     <Layout>
       <SEOHead
-        title="IGCSE Tutor Dubai | Cambridge & Edexcel Specialists | Ustaad"
-        description="Dubai IGCSE students from Year 9 are matched to a Cambridge or Edexcel tutor who knows their school's subject options. Every lesson runs live online."
+        title="IGCSE Tutors in Dubai | Online IGCSE Tuition 1-to-1 | Ustaad"
+        description="IGCSE tutors in Dubai for Maths, Sciences and English: online 1-to-1 IGCSE tuition on Cambridge and Edexcel, matched to your school. Free 15-min orientation."
         canonical="/igcse-tutor-dubai"
         ogImage="/UpdatedImages/private-subject-tutoring-igcse-ib-a-level-uae.webp"
         placename="Dubai, UAE"

@@ -131,7 +131,15 @@ const IGCSE_AL_AIN_FAQS = [
   {
     q: "How much does an IGCSE tutor cost in Al Ain?",
     a: "The fee depends on the subject, the exam board and how many lessons a week your child takes. We share the price for your child’s plan before the first paid lesson, and there is no registration fee."
-  }
+  },
+  {
+    q: "Do you offer IGCSE home tuition in Al Ain?",
+    a: "No. Ustaad teaches online only, so tutors do not visit homes. Al Ain students get a Cambridge or Edexcel specialist live and one to one, with no travel for either side.",
+  },
+  {
+    q: "How does online IGCSE tutoring work for Al Ain students?",
+    a: "Lessons run live on a shared whiteboard, one to one, with past paper questions from your child's board marked during the lesson. Families book times after school or at the weekend.",
+  },
 ];
 
 /* ── DATA: RELATED UAE TUTORING PATHWAYS ── */
@@ -985,7 +993,7 @@ export default function IGCSETutorAlAinPage() {
     city: 'Al Ain',
     url: '/igcse-tutor-al-ain',
     name: 'Ustaad: IGCSE Tutor Al Ain',
-    description: 'Online 1-to-1 IGCSE tutors for Al Ain students in Years 9-11. Cambridge and Edexcel Maths, Sciences and English. Free 15-min orientation with your first lesson.',
+    description: 'IGCSE tutor in Al Ain for Years 9 to 11: online 1-to-1 IGCSE tuition in Maths, Sciences and English on Cambridge and Edexcel. Free 15-min orientation.',
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Abu Dhabi',
@@ -1026,8 +1034,8 @@ export default function IGCSETutorAlAinPage() {
   return (
     <Layout>
       <SEOHead
-        title="IGCSE Tutor Al Ain | Online 1-to-1 IGCSE Tutors | Ustaad"
-        description="Online 1-to-1 IGCSE tutors for Al Ain students in Years 9-11. Cambridge and Edexcel Maths, Sciences and English. Free 15-min orientation with your first lesson."
+        title="IGCSE Tutor Al Ain | Online 1-to-1 IGCSE Tuition | Ustaad"
+        description="IGCSE tutor in Al Ain for Years 9 to 11: online 1-to-1 IGCSE tuition in Maths, Sciences and English on Cambridge and Edexcel. Free 15-min orientation."
         canonical="/igcse-tutor-al-ain"
         ogImage="/UpdatedImages/year-10-igcse-cambridge-0580-edexcel-4ma1-mathematics-tutor-uae.webp"
         placename="Al Ain, Abu Dhabi, UAE"

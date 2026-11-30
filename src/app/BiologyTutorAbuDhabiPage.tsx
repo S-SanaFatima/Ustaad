@@ -1068,7 +1068,17 @@ export default function BiologyLanding() {
       q: 'What if my child does not connect with the tutor?',
       plain: 'Rematching is always free. A better fit usually happens within 48 hours, and lessons pick up from the point the previous tutor reached.',
       a: <>Rematching is always free. A better fit usually happens within 48 hours, and lessons pick up from the point the previous tutor reached.</>
-    }
+    },
+    {
+      q: "Is there a biology tutor near me in Abu Dhabi?",
+      plain: "Lessons run live online, one to one, so a biology specialist is available anywhere in Abu Dhabi, from Khalifa City to Reem Island, without travel. Diagrams, data questions and past papers are worked through on a shared screen.",
+      a: <>Lessons run live online, one to one, so a biology specialist is available anywhere in Abu Dhabi, from Khalifa City to Reem Island, without travel. Diagrams, data questions and past papers are worked through on a shared screen.</>,
+    },
+    {
+      q: "Do you tutor AP Biology in Abu Dhabi?",
+      plain: "Yes. Students at American-curriculum schools in Abu Dhabi are taught to the AP Biology course and exam format, including the free-response questions.",
+      a: <>Yes. Students at American-curriculum schools in Abu Dhabi are taught to the AP Biology course and exam format, including the free-response questions.</>,
+    },
   ];
 
   const Mark = ({ v }: { v: string }) => {
@@ -1080,8 +1090,8 @@ export default function BiologyLanding() {
   return (
     <Layout>
       <SEOHead
-        title="Biology Tutor Abu Dhabi | IGCSE, A-Level & IB | Ustaad"
-        description="Heading towards medicine from an Abu Dhabi school? Biology lessons give extra time to genetics, physiology and the IA, from IGCSE to A-Level and the IB."
+        title="Biology Tutor Abu Dhabi | Online IGCSE, A-Level & IB Biology"
+        description="Biology tutor in Abu Dhabi for IGCSE, A-Level and IB: online 1-to-1 biology lessons for genetics, six-mark answers and the IA. Free 15-min orientation."
         canonical="/biology-tutor-abu-dhabi"
         ogImage="/UpdatedImages/private-subject-tutoring-igcse-ib-a-level-uae.webp"
         placename="Abu Dhabi, UAE"

@@ -122,6 +122,14 @@ const FAQS = [
     q: 'Can you help a Dubai student catch up on GCSE content missed during a move to the UAE mid-Year 10?',
     a: "Yes. Mid-year moves are one of the most common Dubai GCSE tutoring reasons. The first session maps what's already been taught in the previous school against the new school's scheme, so nothing is assumed and no chapter is silently missed. For subject-specific catch-up see our Maths Tutor Dubai or Physics Tutor Dubai.",
   },
+  {
+    q: "Do you have GCSE maths and English tutors in Dubai?",
+    a: "Yes. GCSE Maths at Foundation or Higher, and GCSE English Language and Literature, are taught by subject specialists on your child's board, AQA, Edexcel or OCR. Lessons run online, one to one.",
+  },
+  {
+    q: "Can you help with GCSE science in Dubai?",
+    a: "Yes. Biology, Chemistry and Physics are covered for both Combined Science and Separate Sciences, including the required practicals and the six-mark questions.",
+  },
 ];
 
 function ReviewsScroller() {
@@ -1183,8 +1191,8 @@ export default function GCSETutorDubaiPage() {
   return (
     <Layout>
       <SEOHead
-        title="GCSE Tutor Dubai | GCSE Tuition, AQA, Edexcel & OCR | Ustaad"
-        description="Online GCSE tutors in Dubai for AQA, Edexcel and OCR: private 1-to-1 GCSE tuition with recorded lessons. Free 15-min orientation with the first lesson."
+        title="GCSE Tutors in Dubai | Online 1-to-1 AQA, Edexcel & OCR"
+        description="GCSE tutors in Dubai for Maths, English and Science: online 1-to-1 GCSE tuition on AQA, Edexcel and OCR, with recorded lessons. Free 15-min orientation."
         canonical="/gcse-tutor-dubai"
         ogImage="/UpdatedImages/gcse-tutor-abu-dhabi-online-year-11-session.webp"
         placename="Dubai, UAE"

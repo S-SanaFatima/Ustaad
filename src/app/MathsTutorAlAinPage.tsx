@@ -20,8 +20,8 @@ const WA_URL = 'https://wa.me/971561249005?text=Hi%20Ustaad%2C%20I%27m%20in%20Al
 const GOLD = 'linear-gradient(90deg, #C7A24A 0%, #A8892A 50%, #7A5E10 100%)';
 const GOLD_TEXT = { background: 'linear-gradient(92deg,#f0c96a 0%,#fde68a 50%,#C7A24A 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' } as const;
 
-const TITLE = 'Maths Tutor Al Ain | Online IGCSE, A-Level & IB | Ustaad';
-const DESCRIPTION = 'Online 1-to-1 maths tutor for Al Ain students: IGCSE, GCSE, A-Level, IB AA/AI and American maths, matched to the exact exam board. Free 15-min orientation.';
+const TITLE = 'Maths Tutor Al Ain | Online IGCSE, A-Level & IB Maths | Ustaad';
+const DESCRIPTION = 'Maths tutor in Al Ain: online 1-to-1 maths tuition for IGCSE, GCSE, A-Level, IB and American maths, matched to your exam board. Free 15-min orientation.';
 
 const NAVY = '#0f4a9b';
 const INK = '#0a1f3d';
@@ -132,6 +132,8 @@ const FAQS = [
   { q: 'Can my child send a maths question between lessons?', a: 'Yes. Reply Solution on our WhatsApp and send a clear photo of the question. A worked solution comes back in writing, with each line of method shown, so your child can follow the steps and try the next question alone. It is for practice and homework questions; marked coursework such as the IB maths exploration stays your child’s own work.' },
   { q: 'Is it too late to start a few weeks before a maths exam?', a: 'Not if the goal is realistic. In a few weeks a tutor can drill one or two high-mark topics and run timed papers on your child’s exact board, which often lifts marks quickly. Rebuilding years of weak foundations takes longer. Send the exam date and board, and we will be straight with you about what fits.' },
   { q: 'Do you offer a free maths trial lesson?', a: 'If you would like a free trial, ask and we can arrange one. Most families go straight to a paid 1-hour lesson, since its first 15 minutes are a free orientation: the tutor works through a recent test with your child to find where marks are being lost, so you can judge the fit before agreeing a weekly time.' },
+  { q: "Can my child get an IGCSE maths tutor in Al Ain?", a: "Yes. Cambridge 0580 and Edexcel 4MA1 students are taught online at Core or Extended, or Foundation or Higher, with past papers marked during the lesson." },
+  { q: "Do you teach maths for American-curriculum schools in Al Ain?", a: "Yes. Students at American-curriculum schools get help with their grade-level maths, from Algebra and Geometry to Precalculus, and with AP Calculus where the school offers it." },
 ];
 
 /* ── Animation styles ────────────────────────────────────────────────── */

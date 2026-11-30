@@ -2171,7 +2171,17 @@ const FAQS = [
     q: "Who will actually teach my child?",
     plain: "Your child will be matched with a verified, degree-qualified biology specialist with extensive experience teaching British and IB curricula in UAE schools. Every tutor is checked by our academic team for syllabus knowledge, teaching clarity and exam-board experience before their first lesson.",
     a: <>Your child will be matched with a verified, degree-qualified biology specialist with extensive experience teaching British and IB curricula in UAE schools. Every tutor is checked by our academic team for syllabus knowledge, teaching clarity and exam-board experience before their first lesson. You can <a href="/tutors" className="text-[#0f4a9b] font-semibold underline">meet our faculty</a> or book your first session to begin.</>
-  }
+  },
+  {
+    q: "Is there a biology tutor near me in Dubai?",
+    plain: "Ustaad teaches online, so a specialist biology tutor is available wherever you live in Dubai, from Dubai Marina to Mirdif, without travel. Lessons are live and one to one, with diagrams and past paper questions worked through on screen.",
+    a: <>Ustaad teaches online, so a specialist biology tutor is available wherever you live in Dubai, from Dubai Marina to Mirdif, without travel. Lessons are live and one to one, with diagrams and past paper questions worked through on screen.</>,
+  },
+  {
+    q: "Do you offer GCSE biology tuition in Dubai?",
+    plain: "Yes. GCSE students on AQA, Edexcel or OCR get a tutor who teaches their specification, including the required practicals and the extended-response questions. Combined Science and Separate Biology are both covered.",
+    a: <>Yes. GCSE students on AQA, Edexcel or OCR get a tutor who teaches their specification, including the required practicals and the extended-response questions. Combined Science and Separate Biology are both covered.</>,
+  },
 ];
 
 export default function BiologyTutorDubaiPage() {
@@ -2180,8 +2190,8 @@ export default function BiologyTutorDubaiPage() {
   return (
     <Layout>
       <SEOHead
-        title="Biology Tutor Dubai | IGCSE, A-Level & IB Biology | Ustaad"
-        description="Six-mark answers, required practicals and the IA: where Dubai biology students lose marks, covered in live lessons for IB DP, A-Level and IGCSE."
+        title="Biology Tutor Dubai | Online IGCSE, A-Level & IB Biology"
+        description="Biology tutor in Dubai for IGCSE, A-Level and IB: online 1-to-1 biology tuition for six-mark answers, practicals and the IA. Free 15-min orientation."
         canonical="/biology-tutor-dubai"
         placename="Dubai, UAE"
         schema={[
@@ -2189,7 +2199,7 @@ export default function BiologyTutorDubaiPage() {
             city: 'Dubai',
             url: '/biology-tutor-dubai',
             name: 'Ustaad | Biology Tutor Dubai',
-            description: 'Six-mark answers, required practicals and the IA: where Dubai biology students lose marks, covered in live lessons for IB DP, A-Level and IGCSE.',
+            description: 'Biology tutor in Dubai for IGCSE, A-Level and IB: online 1-to-1 biology tuition for six-mark answers, practicals and the IA. Free 15-min orientation.',
             address: {
               "@type": "PostalAddress",
               addressLocality: "Abu Dhabi",

@@ -740,13 +740,15 @@ export default function MathematicsLanding() {
     { q: 'My child’s Abu Dhabi school uses Edexcel IGCSE 4MA1. Do you cover it?', plain: 'Yes. Edexcel International GCSE Maths (4MA1) has two papers, both with a calculator, at Foundation or Higher tier. Tutors work from 4MA1 past papers and mark schemes, so practice matches the exam your child will actually sit.', a: 'Yes. Edexcel International GCSE Maths (4MA1) has two papers, both with a calculator, at Foundation or Higher tier. Tutors work from 4MA1 past papers and mark schemes, so practice matches the exam your child will actually sit.' },
     { q: 'When should maths revision start for the summer 2027 exams?', plain: 'Ideally straight after the winter break. Cambridge papers start on 26 April 2027 and spring break is only one week, from 5 to 11 April, so most of the gains come between January and March. Students with gaps in algebra or trigonometry do better starting in December.', a: 'Ideally straight after the winter break. Cambridge papers start on 26 April 2027 and spring break is only one week, from 5 to 11 April, so most of the gains come between January and March. Students with gaps in algebra or trigonometry do better starting in December.' },
     { q: 'Does my child need a graphic display calculator for IB or AP maths?', plain: 'For IB Maths AA Paper 2 and HL Paper 3, and every IB Maths AI paper, yes. AP Calculus and AP Statistics also allow approved graphing calculators on set parts of the exam. Tell us the model your child uses and lessons will practise on it, so the key sequences are familiar on the day.', a: 'For IB Maths AA Paper 2 and HL Paper 3, and every IB Maths AI paper, yes. AP Calculus and AP Statistics also allow approved graphing calculators on set parts of the exam. Tell us the model your child uses and lessons will practise on it, so the key sequences are familiar on the day.' },
+    { q: "How do I find a good math tutor in Abu Dhabi?", plain: "Look for a tutor who teaches your child's exact board, marks past papers against the mark scheme and explains which topics are costing marks. Ustaad matches every student to a maths specialist for their board, online and one to one.", a: <>Look for a tutor who teaches your child's exact board, marks past papers against the mark scheme and explains which topics are costing marks. Ustaad matches every student to a maths specialist for their board, online and one to one.</> },
+    { q: "Do you tutor maths from middle school to A-Level in Abu Dhabi?", plain: "Yes. We tutor secondary maths from middle school through IGCSE, GCSE, A-Level, IB and AP, so a student can keep the same tutor as they move up.", a: <>Yes. We tutor secondary maths from middle school through IGCSE, GCSE, A-Level, IB and AP, so a student can keep the same tutor as they move up.</> },
   ];
 
   return (
     <Layout>
       <SEOHead
-        title="Maths Tutor Abu Dhabi | IGCSE, A-Level, IB Maths — Ustaad"
-        description="Abu Dhabi maths tutoring that follows your child's exam board, whether IGCSE, A-Level, IB AA/AI or AP, for families from Khalifa City to Reem Island."
+        title="Maths Tutor Abu Dhabi | Online IGCSE, A-Level & IB Maths"
+        description="Maths tutor in Abu Dhabi for IGCSE, A-Level, IB AA/AI and AP: online 1-to-1 math tuition that follows your child's exam board. Free 15-min orientation."
         canonical="/maths-tutor-abu-dhabi"
         placename="Abu Dhabi, UAE"
         schema={[
@@ -754,7 +756,7 @@ export default function MathematicsLanding() {
             city: 'Abu Dhabi',
             url: '/maths-tutor-abu-dhabi',
             name: 'Ustaad — Maths Tutor Abu Dhabi',
-            description: 'Abu Dhabi maths tutoring that follows your child\'s exam board, whether IGCSE, A-Level, IB AA/AI or AP, for families from Khalifa City to Reem Island.',
+            description: 'Maths tutor in Abu Dhabi for IGCSE, A-Level, IB AA/AI and AP: online 1-to-1 math tuition that follows your child\'s exam board. Free 15-min orientation.',
           }),
           breadcrumbSchema([
             { name: 'Home', url: '/' },

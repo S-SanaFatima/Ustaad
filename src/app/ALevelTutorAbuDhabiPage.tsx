@@ -77,7 +77,15 @@ const FAQS = [
   {
     q: "We only need help for the final six weeks before A-Level papers. Is that possible?",
     a: "Yes. Three online sessions per week for the final six weeks, focused only on the papers still to be sat. Content teaching is dropped. Sessions become past-paper drills, mark-scheme discipline and grade-boundary work only."
-  }
+  },
+  {
+    q: "Is there an A-Level tutor near me in Abu Dhabi?",
+    a: "Every Ustaad A-Level lesson runs live online, one to one, so students anywhere in Abu Dhabi, from Khalifa City to Saadiyat, get a subject specialist without travel. The tutor teaches your child's exact board and papers.",
+  },
+  {
+    q: "Which A-Level subjects do you tutor in Abu Dhabi?",
+    a: "Maths, Further Maths, Physics, Chemistry, Biology, Economics, Business, Accounting and English, on Cambridge, Edexcel, OxfordAQA or OCR.",
+  },
 ];
 
 function RebuildAccordion({ items }: { items: RebuildTechnique[] }) {
@@ -263,8 +271,8 @@ export default function ALevelTutorAbuDhabiPage() {
   return (
     <Layout>
       <SEOHead
-        title="Online A-Level Tutor Abu Dhabi | Cambridge & Edexcel"
-        description="Live online A-Level tutors for Abu Dhabi families. Cambridge, Edexcel, Oxford AQA and OCR support for Years 12 and 13."
+        title="A-Level Tutor Abu Dhabi | Online Cambridge & Edexcel | Ustaad"
+        description="A-Level tutor in Abu Dhabi for Years 12 and 13: live online 1-to-1 A-Level tuition on Cambridge, Edexcel, OxfordAQA and OCR. Free 15-min orientation."
         canonical="/a-level-tutor-abu-dhabi"
         ogImage="/UpdatedImages/a-level-tutor-abu-dhabi-online-year-13-session.webp"
         preloadHeroImage="/UpdatedImages/a-level-tutor-abu-dhabi-online-year-13-session.webp"
@@ -274,7 +282,7 @@ export default function ALevelTutorAbuDhabiPage() {
             city: 'Abu Dhabi',
             url: '/a-level-tutor-abu-dhabi',
             name: 'Ustaad — A-Level Tutor Abu Dhabi',
-            description: 'Live online A-Level tutors for Abu Dhabi families. Cambridge, Edexcel, Oxford AQA and OCR support for Years 12 and 13.'
+            description: 'A-Level tutor in Abu Dhabi for Years 12 and 13: live online 1-to-1 A-Level tuition on Cambridge, Edexcel, OxfordAQA and OCR. Free 15-min orientation.'
           }),
           breadcrumbSchema([
             { name: 'Home', url: '/' },

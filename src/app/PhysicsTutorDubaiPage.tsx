@@ -615,14 +615,24 @@ export default function PhysicsTutorDubaiPage() {
       q: 'Who will actually teach my child?',
       plain: 'Your child will be taught 1-to-1 by a verified IB Physics specialist, such as Tabraiz Khan (Cambridge certified, MSc in Statistics with 9+ years of IB teaching experience). Every tutor is screened and approved by Ustaad academic leadership before their first session.',
       a: <>Your child will be taught 1-to-1 by a verified IB Physics specialist, such as <a href="/tutors/tabraiz-khan" className="text-[#0f4a9b] font-semibold underline">Tabraiz Khan</a> (Cambridge certified, MSc in Statistics with 9+ years of IB teaching experience). Every tutor is screened and approved by Ustaad academic leadership before their first session.</>
-    }
+    },
+    {
+      q: "Is there a private physics tutor near me in Dubai?",
+      plain: "Ustaad's physics tutors teach online, one to one, so a specialist is available anywhere in Dubai without travel. Lessons use a shared whiteboard for diagrams, graphs and worked calculations.",
+      a: <>Ustaad's physics tutors teach online, one to one, so a specialist is available anywhere in Dubai without travel. Lessons use a shared whiteboard for diagrams, graphs and worked calculations.</>,
+    },
+    {
+      q: "Can one tutor teach both maths and physics?",
+      plain: "Yes, where the levels match. Many of our physics tutors also teach maths, which helps students who lose physics marks on rearranging equations, graphs or units.",
+      a: <>Yes, where the levels match. Many of our physics tutors also teach maths, which helps students who lose physics marks on rearranging equations, graphs or units.</>,
+    },
   ];
 
   return (
     <Layout>
       <SEOHead
-        title="Physics Tutor Dubai | IGCSE, A-Level & IB Physics | Ustaad"
-        description="1-to-1 physics tutors for Dubai students in IGCSE, GCSE, A-Level and IB DP, from required practicals to the IA. Taught online. 15-min orientation included."
+        title="Physics Tutor Dubai | Online IGCSE, A-Level & IB Physics"
+        description="Physics tutor in Dubai for IGCSE, GCSE, A-Level and IB: online 1-to-1 lessons, from calculations and practicals to the IA. Free 15-min orientation."
         canonical="/physics-tutor-dubai"
         placename="Dubai, UAE"
         schema={[
@@ -630,7 +640,7 @@ export default function PhysicsTutorDubaiPage() {
             city: 'Dubai',
             url: '/physics-tutor-dubai',
             name: 'Ustaad | Physics Tutor Dubai',
-            description: '1-to-1 physics tutors for Dubai students in IGCSE, GCSE, A-Level and IB DP, from required practicals to the IA. Taught online. 15-min orientation included.',
+            description: 'Physics tutor in Dubai for IGCSE, GCSE, A-Level and IB: online 1-to-1 lessons, from calculations and practicals to the IA. Free 15-min orientation.',
           }),
           breadcrumbSchema([
             { name: 'Home', url: '/' },

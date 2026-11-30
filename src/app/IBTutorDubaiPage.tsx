@@ -16,8 +16,8 @@ const BOOKING_URL = "/contact#form";
 const WA_URL = 'https://wa.me/971561249005?text=Hi%20Ustaad%2C%20I%27m%20looking%20for%20an%20IB%20tutor%20in%20Dubai%20for%20my%20child.%20Could%20we%20discuss%20the%20first%20session%3F';
 
 // SEO Metas
-const PAGE_TITLE = "IB Tutor Dubai | 1-to-1 IB DP & MYP Tutors | Ustaad";
-const PAGE_DESC = "Private IB tutoring in Dubai for DP SL/HL and the MYP. Help with the IA, the Extended Essay and Paper 1 timing, in sessions matched to your subjects.";
+const PAGE_TITLE = "IB Tutors in Dubai | Online IBDP & MYP Tutoring, SL & HL";
+const PAGE_DESC = "IB tutors in Dubai for DP SL and HL and the MYP: online 1-to-1 IB tutoring with help on the IA, Extended Essay and Paper 1 timing. Free 15-min orientation.";
 const CANONICAL_PATH = "/ib-tutor-dubai";
 const KEYWORDS_LIST = "IB tutor Dubai, IB DP tutor Dubai, private IB tutor Dubai, online IB tutor UAE, IB Maths tutor Dubai, IB Physics tutor Dubai, IB Chemistry tutor Dubai, IB Biology tutor Dubai, IB Economics tutor Dubai, IB IA help Dubai, IB Extended Essay help, MYP tutor Dubai, IB HL / SL tutor";
 
@@ -46,7 +46,15 @@ const FAQS_DATA = [
   {
     q: "Do your tutors know the current IB syllabus?",
     a: "Absolutely. Our specialist tutors are fully versed in the latest curriculum specifications, including the new Biology, Chemistry and Physics courses first examined in 2025, and the Maths AA and AI routes. All teaching materials and question banks directly mirror current IBO examination rubrics."
-  }
+  },
+  {
+    q: "Do you have IB Maths and IB Physics tutors in Dubai?",
+    a: "Yes. IB Maths AA and AI and IB Physics are among the most requested Diploma subjects. Each student is matched to a specialist in that subject and level, SL or HL, and lessons run online, one to one.",
+  },
+  {
+    q: "Do you offer MYP tutoring in Dubai?",
+    a: "Yes. MYP lessons in Maths, Sciences and English follow the criteria A to D your child is assessed on, so homework and unit tasks line up with what the school marks.",
+  },
 ];
 
 // 8 Verified IB Schools in Dubai

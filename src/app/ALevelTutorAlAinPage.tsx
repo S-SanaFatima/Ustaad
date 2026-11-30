@@ -627,7 +627,15 @@ const AL_AIN_A_LEVEL_FAQS: AlAinFaqItem[] = [
   {
     q: "How do lessons fit around the school week in Al Ain?",
     a: "Weekday lessons start once school finishes, and the shorter school day on Friday leaves room for an earlier slot. Weekend lessons are available too, and lessons can be moved around prayer times."
-  }
+  },
+  {
+    q: "Do you offer A-Level home tuition in Al Ain?",
+    a: "No. Ustaad teaches online only, so tutors do not visit homes. Al Ain students get the same A-Level specialists as families in Dubai and Abu Dhabi, live and one to one, without anyone driving between cities.",
+  },
+  {
+    q: "Can my child get an A-Level maths tutor in Al Ain?",
+    a: "Yes. A-Level Maths and Further Maths are taught online for Cambridge, Edexcel IAL and OxfordAQA, with pure maths, statistics and mechanics covered to your child's papers.",
+  },
 ];
 
 /* ── DATA: VERIFIED PARENT REVIEWS (AL AIN A-LEVEL) ── */
@@ -939,7 +947,7 @@ export default function ALevelTutorAlAinPage() {
     city: 'Al Ain',
     url: '/a-level-tutor-al-ain',
     name: 'Ustaad: A-Level Tutor Al Ain',
-    description: 'Online 1-to-1 A-Level lessons for Year 12 and 13 students in Al Ain, matched to Cambridge, Edexcel or OxfordAQA, with no drive to Abu Dhabi.',
+    description: 'A-Level tutor in Al Ain: online 1-to-1 tuition for Years 12 and 13 on Cambridge, Edexcel or OxfordAQA, with no drive to Abu Dhabi. Free 15-min orientation.',
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Abu Dhabi',
@@ -980,8 +988,8 @@ export default function ALevelTutorAlAinPage() {
   return (
     <Layout>
       <SEOHead
-        title="A-Level Tutor Al Ain | Online Year 12 & 13 Support | Ustaad"
-        description="Online 1-to-1 A-Level lessons for Year 12 and 13 students in Al Ain, matched to Cambridge, Edexcel or OxfordAQA, with no drive to Abu Dhabi."
+        title="A-Level Tutor Al Ain | Online Year 12 & 13 Tuition | Ustaad"
+        description="A-Level tutor in Al Ain: online 1-to-1 tuition for Years 12 and 13 on Cambridge, Edexcel or OxfordAQA, with no drive to Abu Dhabi. Free 15-min orientation."
         canonical="/a-level-tutor-al-ain"
         robots="index, follow"
         ogImage="/UpdatedImages/a-level-tutoring-cambridge-aqa-edexcel-students-uae.webp"
@@ -995,7 +1003,7 @@ export default function ALevelTutorAlAinPage() {
           ]),
           serviceSchema(
             'A-Level Tutor Al Ain',
-            'Online 1-to-1 A-Level lessons for Year 12 and 13 students in Al Ain, matched to Cambridge, Edexcel or OxfordAQA, with no drive to Abu Dhabi.',
+            'A-Level tutor in Al Ain: online 1-to-1 tuition for Years 12 and 13 on Cambridge, Edexcel or OxfordAQA, with no drive to Abu Dhabi. Free 15-min orientation.',
             '/a-level-tutor-al-ain'
           ),
           alAinCourseSchema,

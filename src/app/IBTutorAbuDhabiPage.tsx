@@ -39,6 +39,8 @@ const FAQS = [
   { q: "How close is spring break to the May 2027 IB exams?", a: "Very close. Spring break runs from 5 to 11 April 2027 and the first written papers follow in late April, so the break is part of exam preparation, not a rest before it. Most DP2 students plan to finish IA and EE work before it starts." },
   { q: "What should a DP2 student do over the winter break?", a: "Finish whatever coursework is still open, then sit at least one timed past paper in each HL subject. Abu Dhabi schools return on 4 January 2027 and DP2 mocks often follow soon after, so the three-week break is the last quiet stretch before the exam term." },
   { q: "My child is in DP1. Is January too early to start tutoring?", a: "No. DP1 end-of-year exams and IA topic choices both come in the second half of the year, and teachers lean on DP1 results when they write predictions and references. Starting in January gives a full term to close gaps in the HL subjects before those exams." },
+  { q: "Do you have an IB Physics tutor in Abu Dhabi?", a: "Yes. IB Physics SL and HL students are taught the current Diploma syllabus by a physics specialist, with help on data-based questions and the Internal Assessment." },
+  { q: "Do you have IB Maths AA and AI tutors in Abu Dhabi?", a: "Yes. Maths Analysis and Approaches and Maths Applications and Interpretation are both taught at SL and HL, including calculator papers and the exploration." },
 ];
 
 const SIGNALS = [
@@ -418,8 +420,8 @@ export default function IBTutorAbuDhabiPage() {
   return (
     <Layout>
       <SEOHead
-        title="IB Tutor Abu Dhabi | MYP, DP SL & HL | Math AA/AI + Physics"
-        description="Looking for an IB tutor in Abu Dhabi? Maths AA/AI, Physics and IA support for MYP and Diploma students, from tutors who know how IB mark bands work."
+        title="IB Tutor Abu Dhabi | Online IBDP & MYP Tuition, SL & HL"
+        description="IB tutor in Abu Dhabi for MYP and DP SL and HL: online 1-to-1 IB tuition in Maths AA/AI, Physics and more, with IA support. Free 15-min orientation."
         canonical="/ib-tutor-abu-dhabi"
         schema={[
           cityLocalBusinessSchema({

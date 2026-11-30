@@ -1051,6 +1051,14 @@ const CHEMISTRY_FAQS = [
     q: 'Can I try a lesson before committing?',
     a: 'Yes. Every first lesson includes 15 free minutes with a matched chemistry tutor to discuss gaps and agree on a plan before the session begins.',
   },
+  {
+    q: "Do you have an IB chemistry tutor in Dubai for HL and SL?",
+    a: "Yes. IB Chemistry students are matched to a tutor who teaches the current DP syllabus at SL and HL, including the Internal Assessment and Paper 1 timing. Lessons run online, one to one.",
+  },
+  {
+    q: "Are chemistry lessons in Dubai online or in person?",
+    a: "Online only. Every lesson is live and one to one, with the tutor working through mechanisms, calculations and past paper questions on a shared whiteboard. Families across Dubai keep the same tutor without any travel time.",
+  },
 ];
 
 // --- SECTION 12: REVIEWS DATA ---
@@ -1725,8 +1733,8 @@ export default function ChemistryTutorDubaiPage() {
   return (
     <Layout>
       <SEOHead
-        title="Chemistry Tutor Dubai | IGCSE, GCSE, A-Level & IB | Ustaad"
-        description="Dubai students who know their chemistry but drop marks in calculations and practicals get exactly that fixed, whether they sit GCSE, IGCSE, A-Level or IB."
+        title="Chemistry Tutor Dubai | Online IB, A-Level & IGCSE Chemistry"
+        description="Chemistry tutor in Dubai for IB, A-Level, IGCSE and GCSE: online 1-to-1 lessons that fix moles, calculations and practical questions. Free 15-min orientation."
         keywords="chemistry tutor Dubai, IGCSE chemistry tutor Dubai, GCSE chemistry tutor Dubai, A-Level chemistry tutor Dubai, IB chemistry tutor Dubai, online chemistry tuition Dubai, private chemistry tutor UAE"
         canonical="/chemistry-tutor-dubai"
         placename="Dubai, UAE"

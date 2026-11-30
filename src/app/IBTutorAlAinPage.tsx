@@ -25,8 +25,8 @@ const WA_URL = 'https://wa.me/971561249005?text=Hi%20Ustaad%2C%20I%27m%20in%20Al
 const GOLD = 'linear-gradient(90deg, #C7A24A 0%, #A8892A 50%, #7A5E10 100%)';
 const GOLD_TEXT = { background: 'linear-gradient(92deg,#f0c96a 0%,#fde68a 50%,#C7A24A 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' } as const;
 
-const TITLE = 'IB Tutor Al Ain | Online MYP & DP Tutors, SL and HL | Ustaad';
-const DESCRIPTION = 'Online IB tutor for Al Ain students: MYP criteria, DP Maths AA/AI, sciences, Economics and English at SL or HL, plus IA, EE and TOK guidance.';
+const TITLE = 'IB Tutor Al Ain | Online MYP & DP Tutors, SL & HL | Ustaad';
+const DESCRIPTION = 'IB tutor in Al Ain: online 1-to-1 MYP and DP tuition in Maths AA/AI, sciences, Economics and English at SL or HL, plus IA, EE and TOK guidance.';
 
 /* ── Content ─────────────────────────────────────────────────────────── */
 
@@ -113,6 +113,8 @@ const FAQS = [
   { q: 'How many IB lessons a week does my child need?', a: 'Most Diploma students take one hour a week for each subject they need help with. Many families add a second weekly lesson in DP2, from the mocks through to May, or in an HL subject with bigger gaps. MYP students usually do well with one lesson a week. After the first lesson the tutor suggests a pattern, and you decide.' },
   { q: 'My child gets stuck on IB homework between lessons. Can you help?', a: 'Yes. Reply Solution on our WhatsApp and send a photo of the question your child is stuck on. We send back a written, worked solution, so they can see the method and not just the answer. This covers practice and homework questions only: IA, Extended Essay and TOK work is never solved or written for a student.' },
   { q: 'Is there a free demo before we pay for IB lessons?', a: 'A free trial can be arranged if you ask for one. Most families book the first 1-hour lesson instead, because its opening 15 minutes are free: the tutor looks at a recent test, IA draft or MYP task with your child and spots what is missing, so you see how they teach before settling on a weekly slot.' },
+  { q: "Do you have an IB English tutor in Al Ain?", a: "Yes. IB English A students practise Paper 1 analysis, Paper 2 comparison and the individual oral with a specialist, online and one to one." },
+  { q: "Do you have IB Physics and Chemistry tutors in Al Ain?", a: "Yes. IB Physics and Chemistry are taught at SL and HL to the current Diploma syllabus, including data-based questions and the Internal Assessment." },
 ];
 
 /* ── Small building blocks ───────────────────────────────────────────── */

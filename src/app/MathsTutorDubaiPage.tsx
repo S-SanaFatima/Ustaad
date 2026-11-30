@@ -71,6 +71,14 @@ const FAQS = [
     q: 'My child wants engineering at a UK university. Which subjects should Maths tutoring connect with?',
     a: 'UK engineering degrees require A-Level Maths, usually A-Level Physics, and often Further Maths. Sessions can be coordinated across Maths and Physics with the same weekly plan. See Physics Tutor Dubai for the paired subject page.',
   },
+  {
+    q: "How do I find a good maths tutor in Dubai?",
+    a: "Look for a tutor who teaches your child's exact board and level, marks past papers the way examiners do, and tells you what changed after each lesson. Ustaad matches every student to a maths specialist for their board and teaches online, one to one, so where you live in Dubai does not matter.",
+  },
+  {
+    q: "Do you offer A-Level maths tuition in Dubai?",
+    a: "Yes. A-Level Maths and Further Maths are taught for Cambridge, Edexcel IAL and AQA, covering pure maths, statistics and mechanics. Lessons run online, one to one.",
+  },
 ];
 
 function ReviewsScroller() {
@@ -366,7 +374,7 @@ export default function MathsTutorDubaiPage() {
   const serviceNode = {
     ...serviceSchema(
       'Maths Tutor Dubai',
-      'GCSE, IGCSE and A-Level maths for Dubai students on AQA, Edexcel, OCR or Cambridge papers, practised until the method holds under exam timing.',
+      'Maths tutor in Dubai for GCSE, IGCSE, A-Level and IB: online 1-to-1 maths tuition on AQA, Edexcel, OCR or Cambridge papers. Free 15-min orientation.',
       '/maths-tutor-dubai'
     ),
     areaServed: { '@type': 'City', name: 'Dubai' },
@@ -375,8 +383,8 @@ export default function MathsTutorDubaiPage() {
   return (
     <Layout>
       <SEOHead
-        title="Maths Tutor Dubai | GCSE, IGCSE & A-Level Maths Tuition | Ustaad"
-        description="GCSE, IGCSE and A-Level maths for Dubai students on AQA, Edexcel, OCR or Cambridge papers, practised until the method holds under exam timing."
+        title="Maths Tutor Dubai | Online GCSE, IGCSE & A-Level Maths"
+        description="Maths tutor in Dubai for GCSE, IGCSE, A-Level and IB: online 1-to-1 maths tuition on AQA, Edexcel, OCR or Cambridge papers. Free 15-min orientation."
         canonical="/maths-tutor-dubai"
         ogImage="/UpdatedImages/gcse-tutor-abu-dhabi-online-year-11-session.webp"
         placename="Dubai, UAE"
@@ -385,7 +393,7 @@ export default function MathsTutorDubaiPage() {
             city: 'Dubai',
             url: '/maths-tutor-dubai',
             name: 'Ustaad, Maths Tutor Dubai',
-            description: 'GCSE, IGCSE and A-Level maths for Dubai students on AQA, Edexcel, OCR or Cambridge papers, practised until the method holds under exam timing.',
+            description: 'Maths tutor in Dubai for GCSE, IGCSE, A-Level and IB: online 1-to-1 maths tuition on AQA, Edexcel, OCR or Cambridge papers. Free 15-min orientation.',
           }),
           breadcrumbSchema([
             { name: 'Home', url: '/' },

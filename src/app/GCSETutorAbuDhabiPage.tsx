@@ -54,6 +54,8 @@ const FAQS = [
   { q: 'Can you help with GCSE English Literature set texts online?', a: "Yes. Macbeth, An Inspector Calls, A Christmas Carol and the AQA Power and Conflict or Love and Relationships anthology are all supported. Sessions build a working quotation bank and rehearse the paragraph structure examiners reward on the 30-mark and 34-mark essay questions." },
   { q: 'My child takes AQA in one subject and Edexcel in another. Is that fine?', a: "Yes and it is more common than parents expect. Many Abu Dhabi British-curriculum schools mix boards across subjects. We match tutor by subject and board, not by school, so an AQA Biology tutor and an Edexcel Maths tutor sit side by side in your child's weekly schedule." },
   { q: 'What if we only need help for the final six weeks before GCSE papers?', a: "A short pre-exam programme is available. Three online sessions per week in the last six weeks, focused only on the papers still to be sat, past-paper drills and grade-boundary work. Content teaching is dropped; exam technique and mark-scheme discipline replace it." },
+  { q: "Is there GCSE tuition near me in Abu Dhabi?", a: "Ustaad teaches GCSE online, one to one, so students anywhere in Abu Dhabi get a specialist for their board without travelling to a tuition centre. Lessons fit around school and mocks." },
+  { q: "Do you have GCSE maths tutors in Abu Dhabi?", a: "Yes. GCSE Maths is taught at Foundation or Higher on AQA, Edexcel or OCR, with timed past papers marked during the lesson so your child sees where marks are lost." },
 ];
 
 function ChallengesAccordion({ challenges }: { challenges: Challenge[] }) {
@@ -101,15 +103,16 @@ export default function GCSETutorAbuDhabiPage() {
   return (
     <Layout>
       <SEOHead
-        title="Online GCSE Tutor Abu Dhabi | AQA, OCR, Edexcel"
-        description="Foundation or Higher? Abu Dhabi GCSE students get that answered first, then steady AQA, OCR or Edexcel practice on the papers that decide the grade."
+        title="GCSE Tutor Abu Dhabi | Online GCSE Tuition AQA, OCR, Edexcel"
+        description="GCSE tutor in Abu Dhabi for Maths, English and Science: online 1-to-1 GCSE tuition on AQA, OCR and Edexcel, Foundation or Higher. Free 15-min orientation."
         canonical="/gcse-tutor-abu-dhabi"
         ogImage="/UpdatedImages/gcse-tutor-abu-dhabi-online-year-11-session.webp"
         placename="Abu Dhabi, UAE"
         schema={[
-          cityLocalBusinessSchema({ city: 'Abu Dhabi', url: '/gcse-tutor-abu-dhabi', name: 'Ustaad — GCSE Tutor Abu Dhabi', description: 'Foundation or Higher? Abu Dhabi GCSE students get that answered first, then steady AQA, OCR or Edexcel practice on the papers that decide the grade.' }),
+          cityLocalBusinessSchema({ city: 'Abu Dhabi', url: '/gcse-tutor-abu-dhabi', name: 'Ustaad — GCSE Tutor Abu Dhabi', description: 'GCSE tutor in Abu Dhabi for Maths, English and Science: online 1-to-1 GCSE tuition on AQA, OCR and Edexcel, Foundation or Higher. Free 15-min orientation.' }),
           breadcrumbSchema([{ name: 'Home', url: '/' }, { name: 'GCSE', url: '/gcse' }, { name: 'GCSE Tutor Abu Dhabi', url: '/gcse-tutor-abu-dhabi' }]),
           serviceSchema('GCSE Tutor Abu Dhabi', 'Live online GCSE tutors matched to your child\'s board and syllabus.', '/gcse-tutor-abu-dhabi'),
+          faqSchema(FAQS),
         ]}
       />
 
@@ -431,13 +434,11 @@ export default function GCSETutorAbuDhabiPage() {
                       <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
                     </span>
                   </button>
-                  <AnimatePresence>
-                    {isOpen && (
-                      <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }} className="overflow-hidden">
-                        <div className="px-5 pb-5 text-[14px] text-gray-600 leading-relaxed border-t border-gray-50 mt-1 pt-4">{faq.a}</div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  <div hidden={!isOpen}>
+                    <motion.div initial={false} animate={isOpen ? { opacity: 1 } : { opacity: 0 }} transition={{ duration: 0.3 }}>
+                      <div className="px-5 pb-5 text-[14px] text-gray-600 leading-relaxed border-t border-gray-50 mt-1 pt-4">{faq.a}</div>
+                    </motion.div>
+                  </div>
                 </div>
               );
             })}

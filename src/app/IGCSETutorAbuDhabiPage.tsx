@@ -154,6 +154,14 @@ const FAQS = [
     q: 'Do you help IGCSE students preparing for the November series?',
     a: 'Yes. Cambridge offers a November exam series for IGCSE, and some Abu Dhabi schools enter students for it. We run a condensed 8–10 week preparation plan focused on the specific papers available in November, with timed past-paper drills and mark scheme work from June and November series papers.',
   },
+  {
+    q: "Which IGCSE subjects can you tutor in Abu Dhabi?",
+    a: "Maths, Physics, Chemistry, Biology, English, Economics, Business and Accounting, on Cambridge, Edexcel or OxfordAQA papers, each with a tutor who teaches that syllabus.",
+  },
+  {
+    q: "Can you help with IGCSE English Language in Abu Dhabi?",
+    a: "Yes. Cambridge 0500 and Edexcel 4EA1 students practise the reading and writing questions their papers set, with answers marked against the mark scheme during the lesson.",
+  },
 ];
 
 /* ─── Interactive Grade 9 Threshold & Strategy Simulator ─── */
@@ -740,8 +748,8 @@ export default function IGCSETutorAbuDhabiPage() {
   return (
     <Layout>
       <SEOHead
-        title="IGCSE Tutor Abu Dhabi | Cambridge, Edexcel & OxfordAQA"
-        description="Every IGCSE tutor teaching Abu Dhabi students is checked by our academic team first. Cambridge, Edexcel and OxfordAQA papers, taught live, one to one."
+        title="IGCSE Tutor Abu Dhabi | Online Cambridge & Edexcel IGCSE"
+        description="IGCSE tutor in Abu Dhabi for Maths, Sciences and English: online 1-to-1 IGCSE tuition on Cambridge, Edexcel and OxfordAQA. Free 15-min orientation."
         canonical="/igcse-tutor-abu-dhabi"
         ogImage="/UpdatedImages/igcse-abudhabi-hero.jpg"
         placename="Abu Dhabi, UAE"
