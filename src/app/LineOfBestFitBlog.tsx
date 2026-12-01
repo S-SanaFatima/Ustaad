@@ -50,7 +50,7 @@ const BLOG = {
     'Student drawing a straight line of best fit with a ruler and pencil through plotted points on graph paper, with a results table and calculator beside it',
   heroCaption: 'A single thin line with the points balanced either side, not a dot-to-dot.',
   datePublished: '2026-11-30',
-  dateModified: '2026-11-30',
+  dateModified: '2026-12-01',
   publishedText: '30 November 2026',
   author: 'Tabraiz Khan',
   authorRole: 'Cambridge Certified Maths & Physics Specialist',
@@ -610,7 +610,7 @@ export default function LineOfBestFitBlog() {
           />
           <div className={proseCls}>
             <p>
-              In Cambridge IGCSE Physics, Chemistry and Biology, these marks appear most often in Paper 5 (the practical test) and Paper 6 (Alternative to Practical), which many UAE schools use. Pearson Edexcel International GCSE tests the same skills inside its written papers, and at A-Level they return in Cambridge Physics Paper 3 and Paper 5 and in the practical endorsement. Our guide to <a href="/blogs/command-words-igcse-a-level-exams" className={linkCls}>command words</a> explains why "plot" and "sketch" ask for different things.
+              In Cambridge IGCSE Physics, Chemistry and Biology, these marks appear most often in Paper 5 (the practical test) and Paper 6 (Alternative to Practical), which many UAE schools use. Pearson Edexcel International GCSE tests the same skills inside its written papers, and at A-Level they return in Cambridge Physics Papers 3 and 5, in Pearson Edexcel International A Level Units 3 and 6, and in the practical endorsement for UK A-Levels. Our guide to <a href="/blogs/command-words-igcse-a-level-exams" className={linkCls}>command words</a> explains why "plot" and "sketch" ask for different things.
             </p>
           </div>
 
@@ -759,7 +759,7 @@ export default function LineOfBestFitBlog() {
               </a>
             </div>
             <p className="mt-4 text-[11px] text-white/70">
-              Science support by city: <a href="/physics-tutor-dubai" className="underline hover:text-white">Physics tutors in Dubai</a> · <a href="/physics-tutor-abu-dhabi" className="underline hover:text-white">Physics tutors in Abu Dhabi</a> · <a href="/chemistry-tutor-dubai" className="underline hover:text-white">Chemistry tutors in Dubai</a>
+              Science support by city: <a href="/physics-tutor-dubai" className="underline hover:text-white">Physics tutors in Dubai</a> · <a href="/physics-tutor-abu-dhabi" className="underline hover:text-white">Physics tutors in Abu Dhabi</a> · <a href="/chemistry-tutor-dubai" className="underline hover:text-white">Chemistry tutors in Dubai</a> · <a href="/biology-tutor-dubai" className="underline hover:text-white">Biology tutors in Dubai</a>
             </p>
           </div>
 

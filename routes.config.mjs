@@ -88,7 +88,7 @@ export const ROUTES = [
   { path: '/blogs/area-under-graph-meaning-physics-maths', component: 'AreaUnderGraphBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-30' },
   { path: '/blogs/ib-exams-grade-boundaries-uae', component: 'IBExamsGradeBoundariesBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-23' },
   { path: '/blogs/phone-distraction-while-studying-uae', component: 'PhoneDistractionStudyingBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-20' },
-  { path: '/blogs/how-to-draw-line-of-best-fit', component: 'LineOfBestFitBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-30' },
+  { path: '/blogs/how-to-draw-line-of-best-fit', component: 'LineOfBestFitBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-01' },
   { path: '/blogs/american-to-british-curriculum-uae', component: 'AmericanToBritishCurriculumBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-30' },
   { path: '/blogs/how-to-choose-a-level-subjects-uae', component: 'ChooseALevelSubjectsBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-23' },
   { path: '/blogs/what-is-igcse-full-form-meaning-uae', component: 'WhatIsIGCSEBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-16' },
