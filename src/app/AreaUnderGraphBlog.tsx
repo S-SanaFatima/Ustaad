@@ -15,7 +15,7 @@ const BLOG = {
   heroAlt: 'Three graphs with the area under each line shaded: velocity-time gives distance in metres, force-extension gives energy in joules, and current-time gives charge in coulombs',
   heroCaption: 'Same method, three graphs: the units of the shaded area tell you what it means.',
   datePublished: '2026-11-06',
-  dateModified: '2026-12-01',
+  dateModified: '2026-11-16',
   author: 'Tabraiz Khan',
   readTime: '9 min read',
   tags: ['Physics', 'Maths', 'Area Under a Graph', 'Velocity-Time Graphs', 'Trapezium Rule', 'IGCSE', 'GCSE', 'A-Level'],

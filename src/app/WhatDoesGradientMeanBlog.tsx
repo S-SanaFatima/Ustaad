@@ -15,7 +15,7 @@ const BLOG = {
   heroAlt: 'Secondary student in Dubai attending an online one-to-one tutoring session with a specialist teacher explaining motion formulas on a digital board',
   heroCaption: 'One-to-one online coaching breaks down the physical meaning behind kinematics formulas and graph gradients.',
   datePublished: '2026-09-18',
-  dateModified: '2026-12-01',
+  dateModified: '2026-11-06',
   author: 'Tabraiz Khan',
   authorFull: 'Tabraiz Khan | Cambridge Certified Maths & Physics Specialist, Ustaad UAE',
   authorUrl: '/tutors/tabraiz-khan',
