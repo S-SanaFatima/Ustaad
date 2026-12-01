@@ -595,11 +595,11 @@ export const ROUTES: RouteConfig[] = [
     path: '/blogs/what-does-gradient-mean-maths-physics',
     component: 'WhatDoesGradientMeanBlog',
     seo: {
-      title: 'What Is Gradient? Meaning in Maths & Physics | Ustaad',
-      description: 'What is gradient? The rate of change: how much y changes per unit of x. A teacher explains it on straight-line, distance-time and velocity-time graphs.',
+      title: "What Is Gradient? Meaning, Formula & Examples | Ustaad",
+      description: "Gradient = change in y ÷ change in x, or rise over run. See what it means on straight lines and on distance-time and velocity-time graphs, with units.",
       priority: 0.9,
       changefreq: 'monthly',
-      lastmod: '2026-11-23'
+      lastmod: '2026-12-01'
     },
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs' }, { name: 'Academic', url: '/blogs/academic-exam-skills' }, { name: 'What Does the Gradient Mean', url: '/blogs/what-does-gradient-mean-maths-physics' }]
   },
@@ -1265,11 +1265,11 @@ export const ROUTES: RouteConfig[] = [
     path: '/blogs/area-under-graph-meaning-physics-maths',
     component: 'AreaUnderGraphBlog',
     seo: {
-      title: 'Area Under a Graph: What It Means in Physics & Maths | Ustaad',
-      description: 'What the area under a velocity-time, force-extension or current-time graph represents, how to calculate it, and how to estimate it under curves. IGCSE, GCSE and A-Level.',
+      title: "Area Under a Graph: What It Represents (v-t, a-t, F-x)",
+      description: "Velocity-time gives distance, acceleration-time gives change in velocity, force-extension gives work done and current-time gives charge. Table and curves.",
       priority: 0.9,
       changefreq: 'monthly',
-      lastmod: '2026-11-11'
+      lastmod: '2026-12-01'
     },
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs' }, { name: 'Academic', url: '/blogs/academic-exam-skills' }, { name: 'Area Under a Graph', url: '/blogs/area-under-graph-meaning-physics-maths' }]
   },

@@ -6,16 +6,16 @@ import SEOHead from './shared/SEOHead';
 import { localBusinessSchema, breadcrumbSchema, articleSchema, faqSchema } from './shared/schemas';
 
 const BLOG = {
-  title: 'What Is Gradient? Meaning in Maths & Physics | Ustaad',
+  title: "What Is Gradient? Meaning, Formula & Examples | Ustaad",
   titleLine1: 'What Does the Gradient Actually Mean?',
   titleLine2: 'A Teacher Explains It from Maths to Physics',
   slug: 'what-does-gradient-mean-maths-physics',
-  description: 'What is gradient? The rate of change: how much y changes per unit of x. A teacher explains it on straight-line, distance-time and velocity-time graphs.',
+  description: "Gradient = change in y ÷ change in x, or rise over run. See what it means on straight lines and on distance-time and velocity-time graphs, with units.",
   heroImage: '/images/blogs/what-does-gradient-mean-hero.jpg',
   heroAlt: 'Secondary student in Dubai attending an online one-to-one tutoring session with a specialist teacher explaining motion formulas on a digital board',
   heroCaption: 'One-to-one online coaching breaks down the physical meaning behind kinematics formulas and graph gradients.',
   datePublished: '2026-09-18',
-  dateModified: '2026-11-16',
+  dateModified: '2026-12-01',
   author: 'Tabraiz Khan',
   authorFull: 'Tabraiz Khan | Cambridge Certified Maths & Physics Specialist, Ustaad UAE',
   authorUrl: '/tutors/tabraiz-khan',
