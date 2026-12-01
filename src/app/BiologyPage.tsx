@@ -236,9 +236,9 @@ const customPracticesSection = (
 );
 
 /* ─── §8 UAE — dark section (Maths "Results/UAE" style exactly) ─── */
-const uaeLocations = [
-  { name: "Abu Dhabi",      desc: "Capital • Most schools",    icon: <MapPin className="h-4 w-4" /> },
-  { name: "Dubai",          desc: "Largest city • All boards", icon: <MapPin className="h-4 w-4" /> },
+const uaeLocations: { name: string; desc: string; icon: React.ReactNode; href?: string; anchor?: string }[] = [
+  { name: "Abu Dhabi",      desc: "Capital • Most schools",    icon: <MapPin className="h-4 w-4" />, href: "/biology-tutor-abu-dhabi", anchor: "Biology tutor in Abu Dhabi" },
+  { name: "Dubai",          desc: "Largest city • All boards", icon: <MapPin className="h-4 w-4" />, href: "/biology-tutor-dubai", anchor: "Biology tutor in Dubai" },
   { name: "Sharjah",        desc: "Growing IGCSE community",   icon: <MapPin className="h-4 w-4" /> },
   { name: "Ajman",          desc: "Cambridge & Edexcel",       icon: <MapPin className="h-4 w-4" /> },
   { name: "Al Ain",         desc: "Cambridge focused",         icon: <MapPin className="h-4 w-4" /> },
@@ -270,6 +270,11 @@ const customResultsSection = (
             </div>
             <h3 className="text-white font-bold text-base mb-1">{loc.name}</h3>
             <p className="text-white/50 text-xs">{loc.desc}</p>
+            {loc.href && loc.anchor && (
+              <a href={loc.href} className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#C7A24A] hover:underline">
+                {loc.anchor}
+              </a>
+            )}
           </div>
         ))}
       </div>

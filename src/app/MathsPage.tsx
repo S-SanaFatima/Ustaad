@@ -572,7 +572,7 @@ const customResultsSection = (
               </div>
               <div className="w-2 h-2 bg-[#C7A24A] rounded-full" />
             </div>
-            <h3 className="text-white font-bold text-base mb-1">{loc.href ? <a href={loc.href} className="hover:text-[#f0c96a] transition-colors after:absolute after:inset-0">{`Maths tutor ${loc.name}`}</a> : loc.name}</h3>
+            <h3 className="text-white font-bold text-base mb-1">{loc.href ? <a href={loc.href} className="hover:text-[#f0c96a] transition-colors after:absolute after:inset-0">{`Maths tutor in ${loc.name}`}</a> : loc.name}</h3>
             <p className="text-white/50 text-xs">{loc.desc}</p>
           </div>
         ))}

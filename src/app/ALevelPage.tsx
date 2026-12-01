@@ -184,15 +184,15 @@ export default function ALevelPage() {
             </p>
             <p className="text-[#0f4a9b] text-xs sm:text-sm font-semibold mb-4 sm:mb-5">
               <a href="/a-level-tutor-dubai" className="underline font-bold hover:text-[#0a1f3d]">
-                Based in Dubai? See our A-Level Tutor Dubai page.
+                Based in Dubai? See our A-Level tutors in Dubai page.
               </a>{' '}
               Based in Abu Dhabi? See our{' '}
               <a href="/a-level-tutor-abu-dhabi" className="underline font-bold hover:text-[#0a1f3d]">
-                A-Level Tutor Abu Dhabi
+                A-Level tutors in Abu Dhabi
               </a>{' '}
               page. Based in Al Ain? See our{' '}
               <a href="/a-level-tutor-al-ain" className="underline font-bold hover:text-[#0a1f3d]">
-                A-Level Tutor Al Ain
+                A-Level tutors in Al Ain
               </a>{' '}
               page.
             </p>
@@ -1267,7 +1267,7 @@ export default function ALevelPage() {
                 {/* Card Content - Bottom */}
                 <div className="relative z-10 mt-6 pt-3 border-t border-white/15">
                   <p className="text-[10px] uppercase font-bold tracking-wider text-blue-200/80 mb-1.5">
-                    Curriculum Alignment
+                    {item.href.startsWith('/a-level-tutor-') ? `A-Level tutors in ${item.city}` : 'Curriculum Alignment'}
                   </p>
                   <div className="flex items-center gap-2.5 text-[11px] font-semibold text-white/95">
                     <span className="inline-flex items-center gap-1">

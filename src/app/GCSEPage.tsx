@@ -82,9 +82,9 @@ export default function GCSEPage() {
             <p className="text-gray-500 text-xs sm:text-sm mb-4 sm:mb-5 leading-relaxed max-w-2xl">
               Studying IGCSE instead?{' '}
               <a href="/igcse" className="text-[#0f4a9b] font-semibold underline">Read about Ustaad's IGCSE tutoring across Cambridge and Edexcel.</a>{' '}
-              Based in Dubai? <a href="/gcse-tutor-dubai" className="text-[#0f4a9b] font-semibold underline">GCSE tutor Dubai</a> hub available.{' '}
-              Based in Abu Dhabi? <a href="/gcse-tutor-abu-dhabi" className="text-[#0f4a9b] font-semibold underline">GCSE tutor Abu Dhabi</a> hub available.{' '}
-              In Al Ain? See <a href="/gcse-tutor-al-ain" className="text-[#0f4a9b] font-semibold underline">GCSE tutor Al Ain</a>.
+              Based in Dubai? <a href="/gcse-tutor-dubai" className="text-[#0f4a9b] font-semibold underline">GCSE tutors in Dubai</a> hub available.{' '}
+              Based in Abu Dhabi? <a href="/gcse-tutor-abu-dhabi" className="text-[#0f4a9b] font-semibold underline">GCSE tutors in Abu Dhabi</a> hub available.{' '}
+              In Al Ain? See <a href="/gcse-tutor-al-ain" className="text-[#0f4a9b] font-semibold underline">GCSE tutors in Al Ain</a>.
             </p>
             <HeroCTABlock className="mb-0">
               Book Your First GCSE Lesson
@@ -1172,6 +1172,9 @@ export default function GCSEPage() {
                     <p className="text-gray-500 text-[11px] sm:text-xs font-medium mt-1 leading-snug">
                       {loc.note}
                     </p>
+                    {loc.href && (
+                      <p className="text-[#0f4a9b] text-[11px] sm:text-xs font-bold mt-1.5 leading-snug">GCSE tutors in {loc.city}</p>
+                    )}
                   </div>
                 </>
               );

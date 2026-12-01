@@ -87,7 +87,7 @@ export default function IGCSEPage() {
             <p className="text-gray-500 text-xs sm:text-sm mb-5 leading-relaxed max-w-xl">
               Studying GCSE instead?{' '}
               <a href="/gcse" className="text-[#0f4a9b] font-semibold underline">Read about Ustaad's GCSE tutoring across AQA, OCR, and Pearson Edexcel.</a>{' '}
-              Based in Dubai or Abu Dhabi? See our <a href="/igcse-tutor-dubai" className="text-[#0f4a9b] font-semibold underline">IGCSE tutor Dubai</a> and <a href="/igcse-tutor-abu-dhabi" className="text-[#0f4a9b] font-semibold underline">IGCSE tutor Abu Dhabi</a> pages.{' '}
+              Based in Dubai, Abu Dhabi or Al Ain? See our <a href="/igcse-tutor-dubai" className="text-[#0f4a9b] font-semibold underline">IGCSE tutor in Dubai</a>, <a href="/igcse-tutor-abu-dhabi" className="text-[#0f4a9b] font-semibold underline">IGCSE tutor in Abu Dhabi</a> and <a href="/igcse-tutor-al-ain" className="text-[#0f4a9b] font-semibold underline">IGCSE tutor in Al Ain</a> pages.{' '}
               New to the qualification? Read <a href="/blogs/what-is-igcse-full-form-meaning-uae" className="text-[#0f4a9b] font-semibold underline">what IGCSE is and how it is graded</a>.
             </p>
 
@@ -563,7 +563,7 @@ export default function IGCSEPage() {
                 city: "Al Ain",
                 note: "Cambridge focused",
                 image: "/images/emirates/al-ain.jpg",
-                href: "/contact#form",
+                href: "/igcse-tutor-al-ain",
               },
               {
                 city: "Ras Al Khaimah",
@@ -626,7 +626,7 @@ export default function IGCSEPage() {
                 {/* Card Content - Bottom */}
                 <div className="relative z-10 mt-6 pt-3 border-t border-white/15">
                   <p className="text-[10px] uppercase font-bold tracking-wider text-blue-200/80 mb-1.5">
-                    Curriculum Alignment
+                    {item.href.startsWith('/igcse-tutor-') ? `IGCSE tutor in ${item.city}` : 'Curriculum Alignment'}
                   </p>
                   <div className="flex items-center gap-2.5 text-[11px] font-semibold text-white/95">
                     <span className="inline-flex items-center gap-1">
