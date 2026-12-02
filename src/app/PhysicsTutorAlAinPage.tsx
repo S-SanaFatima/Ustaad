@@ -29,7 +29,7 @@ const WA_URL = 'https://wa.me/971561249005?text=Hi%20Ustaad%2C%20I%27m%20in%20Al
 const HERO_IMG = '/UpdatedImages/physics-tutor-al-ain-online-lesson.webp';
 
 const TITLE = 'Physics Tutor in Al Ain | Online 1-to-1 Physics Tuition';
-const DESCRIPTION = 'Physics tutor in Al Ain for IGCSE, A-Level, IB and AP: private online lessons that fix the maths, units and wording behind lost marks. Free 15-min orientation.';
+const DESCRIPTION = 'Physics tutor in Al Ain for IGCSE, A-Level, IB and AP: private 1-to-1 physics tuition online that fixes the maths, units and wording behind lost marks.';
 
 const NAVY = '#0f4a9b';
 const INK = '#0a1f3d';
@@ -123,15 +123,15 @@ const MATHS_LINKS = [
 ];
 
 const LESSON = [
-  { img: '/UpdatedImages/physics-lesson-shared-whiteboard-tablet.webp', alt: 'Tablet showing a circuit diagram on a shared online whiteboard, with a stylus', title: 'Diagrams on a shared whiteboard', text: 'Free-body diagrams, circuits and ray diagrams are drawn together, then your child draws the next one.' },
+  { img: '/UpdatedImages/physics-lesson-shared-whiteboard-tablet.webp', alt: 'Tablet showing a circuit diagram on the shared whiteboard used in online physics lessons for Al Ain students', title: 'Diagrams on a shared whiteboard', text: 'Free-body diagrams, circuits and ray diagrams are drawn together, then your child draws the next one.' },
   { img: '/UpdatedImages/physics-practical-data-clipboard.webp', alt: 'Clipboard with a results table and a plotted graph beside a stopwatch', title: 'Real data for practical questions', text: 'Results tables and graphs from real experiments are worked through, so lab-style questions feel familiar.' },
-  { img: '/UpdatedImages/physics-past-papers-marked.webp', alt: 'Stack of physics past paper booklets with a gold tick and a pencil', title: 'Past papers from the exact course', text: 'Questions come from your child’s own board and are marked against its mark scheme in the lesson.' },
+  { img: '/UpdatedImages/physics-past-papers-marked.webp', alt: 'Physics past paper booklets marked by a private physics tutor, with a gold tick and a pencil', title: 'Past papers from the exact course', text: 'Questions come from your child’s own board and are marked against its mark scheme in the lesson.' },
   { img: '/UpdatedImages/physics-lesson-progress-note.webp', alt: 'Notebook with a short handwritten lesson note, a pen and a message card', title: 'A short note after each lesson', text: 'Parents see what was covered, what improved and what to practise before the next lesson.' },
 ];
 
 const STEPS = [
   { title: 'Tell us the course', text: 'Send the grade or year, the physics course or board, and a recent test if you have one.' },
-  { title: 'We match a physics tutor', text: 'A tutor who teaches that exact course each week, and maths too if you want one tutor.' },
+  { title: 'We match a physics tutor', text: 'A physics teacher who teaches that exact course each week, and maths too if you want one tutor.' },
   { title: 'First lesson and orientation', text: 'A free 15-minute orientation. The tutor checks where marks are going before setting a plan.' },
   { title: 'A weekly plan to the exam', text: 'Lessons follow a plan to the next test or exam, with a short update after each one.' },
 ];
@@ -143,6 +143,7 @@ const FAQS = [
   { q: 'My child understands physics in class but scores low in tests. Why?', a: 'Usually the marks go on the steps around the physics: rearranging an equation, converting units, reading a graph, or writing an explanation with the precise words the mark scheme looks for. The first lesson finds which of these it is.' },
   { q: 'Can practical and lab questions be taught online?', a: 'Yes, for the written parts that carry the marks. Your child works with real results tables, plots graphs, finds gradients and evaluates methods, which is what practical and data-analysis questions test on paper.' },
   { q: 'Do you have tutors who teach both maths and physics?', a: 'Many of our physics tutors also teach maths. Where your child’s levels match, one tutor can cover both, which helps when physics marks are being lost on algebra, trigonometry or graphs.' },
+  { q: 'Do you offer private physics tuition in Al Ain?', a: 'Yes. Every lesson is private and one to one, taught live online by a physics teacher who teaches your child’s exact course each week. Al Ain families choose the lesson times, and the first lesson includes a free 15-minute orientation.' },
   { q: 'How do I choose a good physics tutor in Al Ain?', a: 'Look for a tutor who teaches your child’s exact course every week, uses past papers from that board, marks against the real mark scheme and tells you clearly what has improved. Ask how they will find the gaps before agreeing a plan.' },
   { q: 'How much do physics lessons cost?', a: 'Each lesson is one hour. The fee depends on the course, the level and how many lessons a week your child takes. Message us with those details and we share the price before the first lesson is booked.' },
   { q: 'Can we ask for a female physics tutor?', a: 'Yes. Mention it in your first message and we look for a female physics specialist for that course; if none is free at your preferred times, we tell you before booking.' },
@@ -730,7 +731,7 @@ export default function PhysicsTutorAlAinPage() {
             <span style={GOLD_TEXT}>for IGCSE, A-Level, IB and AP Physics</span>
           </h1>
           <p className="text-blue-100/85 text-xs sm:text-sm lg:text-base leading-relaxed max-w-2xl mb-5 px-4 font-medium">
-            Live one-to-one physics lessons for Al Ain students, with a tutor who teaches your child’s exact course: Cambridge or Edexcel IGCSE, A-Level, the IB, or American high school physics through to AP.
+            Private one-to-one physics tuition for Al Ain students, with a tutor who teaches your child’s exact course: Cambridge or Edexcel IGCSE, A-Level, the IB, or American high school physics through to AP.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full px-4 mb-4">
             <a href={BOOKING} className="inline-flex items-center justify-center gap-2 w-full max-w-[290px] sm:w-auto sm:max-w-none sm:min-w-[220px] px-7 h-11 rounded-full font-bold text-xs sm:text-sm text-white transition-all hover:-translate-y-0.5 shadow-lg"
@@ -770,7 +771,7 @@ export default function PhysicsTutorAlAinPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHead
             eyebrow="Choose the course"
-            title={<>Physics courses we teach <span style={{ color: NAVY }}>for Al Ain students</span></>}
+            title={<>Physics tuition in Al Ain <span style={{ color: NAVY }}>for every course</span></>}
             intro="Each course is a checkpoint on the same trajectory, from Year 10 to Grade 12. Tap one to see what lessons cover."
           />
           <CourseLaunch />

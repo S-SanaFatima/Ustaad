@@ -896,7 +896,7 @@ export const ROUTES: RouteConfig[] = [
     component: 'PhysicsTutorAlAinPage',
     seo: {
       title: "Physics Tutor in Al Ain | Online 1-to-1 Physics Tuition",
-      description: "Physics tutor in Al Ain for IGCSE, A-Level, IB and AP: private online lessons that fix the maths, units and wording behind lost marks. Free 15-min orientation.",
+      description: "Physics tutor in Al Ain for IGCSE, A-Level, IB and AP: private 1-to-1 physics tuition online that fixes the maths, units and wording behind lost marks.",
       keywords: 'physics tutor Al Ain, physics tuition Al Ain, private physics tutor Al Ain, online physics tutor Al Ain, IGCSE physics tutor, A-Level physics tutor, IB physics tutor, AP Physics tutor, Grade 12 physics, maths and physics tutor',
       priority: 0.90,
       changefreq: 'monthly',
