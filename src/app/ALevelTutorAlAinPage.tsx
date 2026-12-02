@@ -820,7 +820,7 @@ const RELATED_PATHWAYS = [
   {
     title: 'A-Level Physics Tutor',
     sub: 'Fields, Waves & Practical',
-    href: '/physics-tutor-abu-dhabi',
+    href: '/physics-tutor-al-ain',
     icon: Atom,
     bg: 'bg-cyan-50 border border-cyan-100',
     color: 'text-cyan-700',

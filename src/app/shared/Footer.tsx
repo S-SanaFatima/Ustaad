@@ -51,10 +51,11 @@ const EMIRATES: Emirate[] = [
     ],
   },
   {
-    id: 'aa', name: 'Al Ain', count: 5,
+    id: 'aa', name: 'Al Ain', count: 6,
     groups: [
-      { label: 'By subject', span: 1, tiles: [
+      { label: 'By subject', span: 2, tiles: [
         { href: '/maths-tutor-al-ain', icon: 'maths', title: 'Maths tutor', city: 'Al Ain', ga: true },
+        { href: '/physics-tutor-al-ain', icon: 'physics', title: 'Physics tutor', city: 'Al Ain', ga: true },
       ] },
       { label: 'By curriculum', span: 4, tiles: [
         { href: '/igcse-tutor-al-ain', icon: 'igcse', title: 'IGCSE tutor', city: 'Al Ain', ga: true },
@@ -62,7 +63,7 @@ const EMIRATES: Emirate[] = [
         { href: '/a-level-tutor-al-ain', icon: 'alevel', title: 'A-Level tutor', city: 'Al Ain', ga: true },
         { href: '/ib-tutor-al-ain', icon: 'ib', title: 'IB tutor', city: 'Al Ain', ga: true },
       ] },
-      { label: 'Other subjects', span: 3, note: 'alain' },
+      { label: 'Other subjects', span: 2, note: 'alain' },
     ],
   },
   {
@@ -126,7 +127,7 @@ function NoteCard({ kind, index }: { kind: 'alain' | 'other'; index: number }) {
   if (kind === 'alain') {
     return (
       <div className="uf-note uf-note--stack" style={{ ['--i' as string]: index }}>
-        <p className="uf-note__text"><strong style={{ color: '#fff' }}>Need Physics, Chemistry or Biology in Al Ain?</strong> Our online specialists work with Al Ain families too. Tell us the subject and year group.</p>
+        <p className="uf-note__text"><strong style={{ color: '#fff' }}>Need Chemistry, Biology or English in Al Ain?</strong> Our online specialists work with Al Ain families too. Tell us the subject and year group.</p>
         <a className="uf-btn-wa" href={WA_URL} target="_blank" rel="noopener noreferrer" data-ga-event="footer_whatsapp_click">
           <WaIcon size={16} /> WhatsApp Us
         </a>

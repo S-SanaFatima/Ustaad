@@ -1132,6 +1132,11 @@ export default function PhysicsTutorDubaiPage() {
             href: '/physics',
             note: 'Comprehensive overview of our physics faculty and curriculum tracks.'
           },
+          {
+            label: 'Physics Tutors in Al Ain',
+            href: '/physics-tutor-al-ain',
+            note: 'IGCSE, A-Level, IB and AP physics for families in Al Ain.'
+          },
         ]}
         curricula={[
           {

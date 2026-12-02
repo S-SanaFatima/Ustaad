@@ -2836,6 +2836,11 @@ export default function PhysicsLanding() {
             note: 'One-to-one IGCSE, A-Level & IB chemistry tutoring in Abu Dhabi.'
           },
           {
+            label: 'Physics Tutor Al Ain',
+            href: '/physics-tutor-al-ain',
+            note: 'Online physics lessons for Al Ain students across four curricula.'
+          },
+          {
             label: 'Physics Subject Hub',
             href: '/physics',
             note: 'Comprehensive overview of physics faculty and syllabus tracks.'

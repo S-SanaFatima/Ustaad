@@ -156,7 +156,7 @@ const IGCSE_RELATED_PATHWAYS = [
   {
     title: 'IGCSE Physics Tutor',
     sub: 'Forces, Waves & Paper 6',
-    href: '/physics',
+    href: '/physics-tutor-al-ain',
     icon: Atom,
     bg: 'bg-cyan-50 border border-cyan-100',
     color: 'text-cyan-700',

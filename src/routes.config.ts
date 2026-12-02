@@ -887,9 +887,22 @@ export const ROUTES: RouteConfig[] = [
       keywords: 'maths tutor Al Ain, math tutor Al Ain, maths tuition Al Ain, online maths tutor Al Ain, private maths tutor Al Ain, IGCSE maths tutor, GCSE maths tutor, A-Level maths tutor, Further Maths tutor, IB Maths AA tutor, IB Maths AI tutor, AP Calculus tutor, SAT Math tutor, non-calculator paper',
       priority: 0.90,
       changefreq: 'monthly',
-      lastmod: '2026-11-30'
+      lastmod: '2026-12-02'
     },
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Maths', url: '/maths' }, { name: 'Maths Tutor Al Ain', url: '/maths-tutor-al-ain' }]
+  },
+  {
+    path: '/physics-tutor-al-ain',
+    component: 'PhysicsTutorAlAinPage',
+    seo: {
+      title: "Physics Tutor in Al Ain | Online 1-to-1 Physics Tuition",
+      description: "Physics tutor in Al Ain for IGCSE, A-Level, IB and AP: private online lessons that fix the maths, units and wording behind lost marks. Free 15-min orientation.",
+      keywords: 'physics tutor Al Ain, physics tuition Al Ain, private physics tutor Al Ain, online physics tutor Al Ain, IGCSE physics tutor, A-Level physics tutor, IB physics tutor, AP Physics tutor, Grade 12 physics, maths and physics tutor',
+      priority: 0.90,
+      changefreq: 'monthly',
+      lastmod: '2026-12-02'
+    },
+    breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Physics', url: '/physics' }, { name: 'Physics Tutor Al Ain', url: '/physics-tutor-al-ain' }]
   },
   {
     path: '/ib-tutor-al-ain',

@@ -242,7 +242,7 @@ const uaeLocations: { name: string; desc: string; icon: React.ReactNode; href?: 
   { name: "Dubai",          desc: "Largest city • All boards", icon: <MapPin className="h-4 w-4" />, href: "/physics-tutor-dubai",     anchor: "Physics tutor in Dubai" },
   { name: "Sharjah",        desc: "Growing IGCSE community",   icon: <MapPin className="h-4 w-4" /> },
   { name: "Ajman",          desc: "Cambridge & Edexcel",       icon: <MapPin className="h-4 w-4" /> },
-  { name: "Al Ain",         desc: "Cambridge focused",         icon: <MapPin className="h-4 w-4" /> },
+  { name: "Al Ain",         desc: "Cambridge focused",         icon: <MapPin className="h-4 w-4" />, href: "/physics-tutor-al-ain", anchor: "Physics tutor in Al Ain" },
   { name: "Ras Al Khaimah", desc: "Northern Emirates",         icon: <MapPin className="h-4 w-4" /> },
   { name: "Fujairah",       desc: "East coast",                icon: <MapPin className="h-4 w-4" /> },
   { name: "Umm Al Quwain",  desc: "Northern Emirates",         icon: <MapPin className="h-4 w-4" /> },
