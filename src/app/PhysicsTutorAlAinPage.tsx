@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode, type UIEvent } from 'react';
+import { useState, type ReactNode, type UIEvent } from 'react';
 import { motion } from 'motion/react';
 import { ChevronDown, MessageCircle, CheckCircle2, Zap, Waves, Magnet, Atom, Thermometer, MoveRight, PenLine, MonitorPlay, FileCheck2, NotebookPen } from 'lucide-react';
 import { Layout, StatsBar, RelatedContent } from './shared';
@@ -162,461 +162,176 @@ function SectionHead({ eyebrow, title, intro, dark }: { eyebrow: string; title: 
   );
 }
 
-/* Hero backdrop: oscilloscope grid, a travelling wave, a projectile arc, an atom with orbiting
-   electrons, a bar magnet with field lines, a circuit trace and faint equations */
+/* Hero backdrop: a quiet grid, one slow wave, and thin line drawings (circuit, pendulum, vectors)
+   at low opacity. One colour only. */
 function HeroScope() {
+  const stroke = 'rgba(191,219,254,0.16)';
   return (
     <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-      <svg className="hidden sm:block absolute inset-0 w-full h-full" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice">
+      <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice">
         <defs>
           <pattern id="pal-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-            <path d="M40 0H0V40" fill="none" stroke="rgba(120,170,255,0.07)" strokeWidth="1" />
+            <path d="M40 0H0V40" fill="none" stroke="rgba(191,219,254,0.05)" strokeWidth="1" />
           </pattern>
-          <linearGradient id="pal-wave" x1="0" x2="1">
-            <stop offset="0" stopColor="#3b82f6" stopOpacity="0" />
-            <stop offset="0.5" stopColor="#60a5fa" stopOpacity="0.5" />
-            <stop offset="1" stopColor="#3b82f6" stopOpacity="0" />
-          </linearGradient>
-          <radialGradient id="pal-glow" cx="0.5" cy="0.45" r="0.55">
-            <stop offset="0" stopColor="#1e4fa0" stopOpacity="0.35" />
-            <stop offset="1" stopColor="#060f22" stopOpacity="0" />
-          </radialGradient>
         </defs>
         <rect width="1200" height="560" fill="url(#pal-grid)" />
-        <rect width="1200" height="560" fill="url(#pal-glow)" />
-
-        {/* travelling wave across the lower third */}
         <g className="pal-wave-move">
-          <path d="M0 430 Q 75 370 150 430 T 300 430 T 450 430 T 600 430 T 750 430 T 900 430 T 1050 430 T 1200 430 T 1350 430 T 1500 430"
-            fill="none" stroke="url(#pal-wave)" strokeWidth="2.5" />
+          <path d="M0 470 Q 75 440 150 470 T 300 470 T 450 470 T 600 470 T 750 470 T 900 470 T 1050 470 T 1200 470 T 1350 470 T 1500 470"
+            fill="none" stroke="rgba(191,219,254,0.22)" strokeWidth="1.5" />
         </g>
-
-        {/* projectile on a parabolic arc */}
-        <path id="pal-arc" d="M150 540 Q 600 60 1050 540" fill="none" stroke="rgba(240,201,106,0.14)" strokeWidth="1.5" strokeDasharray="4 8" />
-        <circle r="5.5" fill="#f0c96a" opacity="0.85">
-          <animateMotion dur="6s" repeatCount="indefinite"><mpath href="#pal-arc" /></animateMotion>
-        </circle>
-
-        {/* atom: nucleus and three orbits with electrons (top left) */}
-        <g transform="translate(150 215)" opacity="0.55">
-          <circle r="7" fill="#f0c96a" />
-          {[0, 60, 120].map((rot, k) => (
-            <g key={rot} transform={`rotate(${rot})`}>
-              <ellipse rx="70" ry="24" fill="none" stroke="rgba(147,197,253,0.45)" strokeWidth="1.2" />
-              <circle r="4" fill="#93c5fd">
-                <animateMotion dur={`${3.2 + k * 0.9}s`} repeatCount="indefinite" path="M70 0 A70 24 0 1 1 -70 0 A70 24 0 1 1 70 0" />
-              </circle>
-            </g>
-          ))}
-        </g>
-
-        {/* bar magnet with field lines (top right) */}
-        <g transform="translate(1040 230)" opacity="0.5">
-          {[22, 40, 60].map((h) => (
-            <g key={h} fill="none" stroke="rgba(147,197,253,0.5)" strokeWidth="1.1" strokeDasharray="5 5" className="pal-field">
-              <path d={`M-38 -4 C -38 ${-h - 18}, 38 ${-h - 18}, 38 -4`} />
-              <path d={`M-38 4 C -38 ${h + 18}, 38 ${h + 18}, 38 4`} />
-            </g>
-          ))}
-          <rect x="-38" y="-10" width="38" height="20" rx="2" fill="#b4432f" opacity="0.8" />
-          <rect x="0" y="-10" width="38" height="20" rx="2" fill="#2563eb" opacity="0.8" />
-          <text x="-19" y="4.5" textAnchor="middle" fontSize="12" fontWeight="700" fill="#fff">N</text>
-          <text x="19" y="4.5" textAnchor="middle" fontSize="12" fontWeight="700" fill="#fff">S</text>
-        </g>
-
-        {/* circuit trace: cell, resistor and a current pulse (bottom left) */}
-        <g transform="translate(70 345)" opacity="0.45" fill="none" stroke="rgba(147,197,253,0.55)" strokeWidth="1.4">
-          <path d="M0 0 H70 M70 -10 V10 M78 -5 V5 M78 0 H140 l6 -8 l10 16 l10 -16 l10 16 l10 -16 l6 8 H230 V80 H0 V0" />
-          <circle r="3.5" fill="#f0c96a" stroke="none">
-            <animateMotion dur="4s" repeatCount="indefinite" path="M0 0 H230 V80 H0 Z" />
-          </circle>
-        </g>
-
-        {/* lens refracting three rays (bottom right) */}
-        <g transform="translate(980 380)" opacity="0.45">
-          <ellipse rx="8" ry="46" fill="rgba(147,197,253,0.18)" stroke="rgba(147,197,253,0.55)" strokeWidth="1.2" />
-          {[-30, 0, 30].map((y) => (
-            <path key={y} d={`M-120 ${y} H0 L110 0`} fill="none" stroke="rgba(240,201,106,0.6)" strokeWidth="1.2" />
-          ))}
-          <circle cx="110" cy="0" r="3" fill="#f0c96a" />
+        <g className="hidden sm:inline" fill="none" stroke={stroke} strokeWidth="1.4">
+          {/* circuit, left */}
+          <path d="M70 200 H150 M150 188 V212 M158 194 V206 M158 200 H220 l6 -8 l10 16 l10 -16 l10 16 l6 -8 H300 V290 H70 V200" />
+          {/* pendulum, right */}
+          <path d="M1000 120 H1120 M1060 120 L1100 250" />
+          <circle cx="1104" cy="262" r="12" />
+          <path d="M1060 120 L1060 260" strokeDasharray="4 6" />
+          <path d="M1060 200 A 80 80 0 0 0 1086 196" />
+          {/* force vectors, lower right */}
+          <path d="M960 380 H1060 M1052 374 L1060 380 L1052 386 M960 380 V320 M954 328 L960 320 L966 328" />
         </g>
       </svg>
-      {/* Mobile layout of the same physics elements, placed around the text */}
-      <svg className="sm:hidden absolute inset-0 w-full h-full" viewBox="0 0 390 624" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <pattern id="pal-grid-m" width="26" height="26" patternUnits="userSpaceOnUse">
-            <path d="M26 0H0V26" fill="none" stroke="rgba(120,170,255,0.07)" strokeWidth="1" />
-          </pattern>
-        </defs>
-        <rect width="390" height="624" fill="url(#pal-grid-m)" />
-        <g className="pal-wave-move">
-          <path d="M0 455 Q 37.5 425 75 455 T 150 455 T 225 455 T 300 455 T 375 455 T 450 455 T 525 455 T 600 455 T 675 455 T 750 455"
-            fill="none" stroke="rgba(96,165,250,0.4)" strokeWidth="2" />
-        </g>
-        <path id="pal-arc-m" d="M10 624 Q 195 200 380 624" fill="none" stroke="rgba(240,201,106,0.16)" strokeWidth="1.2" strokeDasharray="3 6" />
-        <circle r="4" fill="#f0c96a" opacity="0.85">
-          <animateMotion dur="5s" repeatCount="indefinite"><mpath href="#pal-arc-m" /></animateMotion>
-        </circle>
-        {/* atom, top left */}
-        <g transform="translate(56 72)" opacity="0.6">
-          <circle r="4.5" fill="#f0c96a" />
-          {[0, 60, 120].map((rot, k) => (
-            <g key={rot} transform={`rotate(${rot})`}>
-              <ellipse rx="28" ry="9" fill="none" stroke="rgba(147,197,253,0.55)" strokeWidth="1" />
-              <circle r="2.6" fill="#93c5fd">
-                <animateMotion dur={`${3 + k * 0.8}s`} repeatCount="indefinite" path="M28 0 A28 9 0 1 1 -28 0 A28 9 0 1 1 28 0" />
-              </circle>
-            </g>
-          ))}
-        </g>
-        {/* bar magnet with field lines, top right */}
-        <g transform="translate(334 72)" opacity="0.6">
-          {[12, 24].map((h) => (
-            <g key={h} fill="none" stroke="rgba(147,197,253,0.55)" strokeWidth="1" strokeDasharray="4 4" className="pal-field">
-              <path d={`M-24 -3 C -24 ${-h - 12}, 24 ${-h - 12}, 24 -3`} />
-              <path d={`M-24 3 C -24 ${h + 12}, 24 ${h + 12}, 24 3`} />
-            </g>
-          ))}
-          <rect x="-24" y="-7" width="24" height="14" rx="2" fill="#b4432f" opacity="0.85" />
-          <rect x="0" y="-7" width="24" height="14" rx="2" fill="#2563eb" opacity="0.85" />
-          <text x="-12" y="3.5" textAnchor="middle" fontSize="9" fontWeight="700" fill="#fff">N</text>
-          <text x="12" y="3.5" textAnchor="middle" fontSize="9" fontWeight="700" fill="#fff">S</text>
-        </g>
-        {/* circuit with a current pulse, bottom left */}
-        <g transform="translate(18 548)" opacity="0.55" fill="none" stroke="rgba(147,197,253,0.6)" strokeWidth="1.2">
-          <path d="M0 0 H40 M40 -7 V7 M45 -4 V4 M45 0 H78 l4 -5 l7 10 l7 -10 l7 10 l4 -5 H130 V34 H0 V0" />
-          <circle r="2.6" fill="#f0c96a" stroke="none">
-            <animateMotion dur="4s" repeatCount="indefinite" path="M0 0 H130 V34 H0 Z" />
-          </circle>
-        </g>
-        {/* lens focusing rays, bottom right */}
-        <g transform="translate(300 565)" opacity="0.55">
-          <ellipse rx="5" ry="26" fill="rgba(147,197,253,0.18)" stroke="rgba(147,197,253,0.6)" strokeWidth="1" />
-          {[-16, 0, 16].map((y) => (
-            <path key={y} d={`M-60 ${y} H0 L55 0`} fill="none" stroke="rgba(240,201,106,0.65)" strokeWidth="1" />
-          ))}
-          <circle cx="55" cy="0" r="2.2" fill="#f0c96a" />
-        </g>
-      </svg>
-      <span className="hidden sm:block absolute left-[24%] top-[12%] font-serif italic text-2xl sm:text-3xl text-white/[0.08]">F = ma</span>
-      <span className="hidden sm:block absolute right-[22%] top-[10%] font-serif italic text-2xl sm:text-3xl text-white/[0.08]">V = IR</span>
-      <span className="hidden sm:block absolute left-[6%] bottom-[10%] font-serif italic text-xl sm:text-2xl text-white/[0.07]">v = fλ</span>
-      <span className="hidden sm:block absolute right-[6%] bottom-[8%] font-serif italic text-xl sm:text-2xl text-white/[0.07]">E = mcΔθ</span>
-      <span className="hidden sm:block absolute left-[44%] bottom-[5%] font-serif italic text-xl text-white/[0.06]">p = mv</span>
+      <span className="hidden sm:block absolute left-[8%] top-[14%] font-serif italic text-2xl text-white/[0.07]">F = ma</span>
+      <span className="hidden sm:block absolute right-[9%] bottom-[12%] font-serif italic text-2xl text-white/[0.07]">v = fλ</span>
     </div>
   );
 }
 
 const PAGE_CSS = `
 @keyframes pal-wave-scroll { from { transform: translateX(0); } to { transform: translateX(-300px); } }
-.pal-wave-move { animation: pal-wave-scroll 6s linear infinite; }
-@keyframes pal-arrow-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-.pal-arrow { transform-origin: left center; animation: pal-arrow-grow 1.1s cubic-bezier(0.22,1,0.36,1) both; }
-@keyframes pal-force-pulse { 0%,100% { stroke-opacity: 1; } 50% { stroke-opacity: 0.55; } }
-.pal-force-on { animation: pal-force-pulse 1.4s ease-in-out infinite; }
-@keyframes pal-force-fill { from { width: 0; } to { width: 100%; } }
-.pal-force-timer { animation: pal-force-fill 3.8s linear both; }
-@keyframes pal-photon-run { to { stroke-dashoffset: -34; } }
-.pal-photons { animation: pal-photon-run 0.9s linear infinite; }
-@keyframes pal-prism-fill { from { width: 0; } to { width: 100%; } }
-.pal-prism-timer { animation: pal-prism-fill 4.2s linear both; }
-.pal-flip { perspective: 1100px; }
-.pal-flip-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(0.22,1,0.36,1); transform-style: preserve-3d; }
-.pal-flip-inner.is-flipped { transform: rotateY(180deg); }
-.pal-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.pal-back { transform: rotateY(180deg); }
-@keyframes pal-ring-pulse { 0% { box-shadow: 0 0 0 0 rgba(199,162,74,0.55); } 100% { box-shadow: 0 0 0 12px rgba(199,162,74,0); } }
-.pal-station-on { animation: pal-ring-pulse 1.4s ease-out infinite; }
-.pal-particle { background: #fff; border: 3px solid #C7A24A; box-shadow: 0 0 12px rgba(240,201,106,0.9); }
-@keyframes pal-field-flow { to { stroke-dashoffset: -20; } }
-.pal-field path { animation: pal-field-flow 2.4s linear infinite; }
-@media (prefers-reduced-motion: reduce) { .pal-wave-move, .pal-arrow, .pal-field path, .pal-force-on, .pal-photons { animation: none; } .pal-flip-inner { transition: none; } .pal-station-on { animation: none; } }
+.pal-wave-move { animation: pal-wave-scroll 9s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .pal-wave-move { animation: none; } }
 `;
 
-/* Why-support section drawn as a free-body diagram: three forces act on the grade.
-   The forces take turns on their own; tapping one shows it. Every explanation stays in the HTML. */
-const FORCES = [
-  { x1: 142, y1: 112, x2: 48, y2: 40, lx: 40, ly: 26, anchor: 'start' as const },
-  { x1: 270, y1: 138, x2: 392, y2: 138, lx: 388, ly: 122, anchor: 'end' as const },
-  { x1: 205, y1: 170, x2: 205, y2: 250, lx: 216, ly: 246, anchor: 'start' as const },
+/* Small monoline glyphs, navy, for the reason cards */
+const REASON_GLYPHS = [
+  // a rearranged equation
+  <svg key="a" viewBox="0 0 48 32" className="w-12 h-8" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M4 12h12M10 6v12M24 9l6 6m0-6l-6 6M36 12h8M4 24h40" /></svg>,
+  // a written explanation
+  <svg key="b" viewBox="0 0 48 32" className="w-12 h-8" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M4 8h40M4 16h32M4 24h24" /><path d="M36 24l4 4 6-8" /></svg>,
+  // a target course
+  <svg key="c" viewBox="0 0 48 32" className="w-12 h-8" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="24" cy="16" r="12" /><circle cx="24" cy="16" r="6" /><circle cx="24" cy="16" r="1.5" fill="currentColor" /></svg>,
 ];
 
-function ForceDiagram() {
-  const [active, setActive] = useState(0);
-  const [pausedUntil, setPausedUntil] = useState(0);
-  useEffect(() => {
-    const wait = Math.max(3800, pausedUntil - Date.now());
-    const t = window.setTimeout(() => setActive((a) => (a + 1) % REASONS.length), wait);
-    return () => window.clearTimeout(t);
-  }, [active, pausedUntil]);
-  const pick = (i: number) => { setActive(i); setPausedUntil(Date.now() + 9000); };
-
-  return (
-    <div className="grid lg:grid-cols-[1fr_1.05fr] gap-4 lg:gap-8 items-center">
-      {/* diagram */}
-      <div className="relative rounded-2xl border border-[#0f4a9b]/12 bg-white shadow-sm overflow-hidden w-full max-w-[290px] sm:max-w-none mx-auto">
-        <svg viewBox="0 0 410 262" className="w-full h-auto block" role="img" aria-label="Free-body diagram: three forces, maths, wording and specialist fit, acting on a student's physics grade">
-          <defs>
-            <pattern id="pal-fbd-grid" width="20" height="20" patternUnits="userSpaceOnUse">
-              <path d="M20 0H0V20" fill="none" stroke="rgba(15,74,155,0.06)" strokeWidth="1" />
-            </pattern>
-            {['n', 'g'].map((k) => (
-              <marker key={k} id={`pal-head-${k}`} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M0 0 L10 5 L0 10 Z" fill={k === 'g' ? '#C7A24A' : 'rgba(15,74,155,0.35)'} />
-              </marker>
-            ))}
-          </defs>
-          <rect width="410" height="262" fill="url(#pal-fbd-grid)" />
-          {/* ground line */}
-          <line x1="20" y1="170" x2="390" y2="170" stroke="rgba(15,74,155,0.18)" strokeWidth="1.5" strokeDasharray="2 5" />
-          {FORCES.map((f, i) => {
-            const on = i === active;
-            return (
-              <g key={i} onClick={() => pick(i)} style={{ cursor: 'pointer' }}>
-                <line x1={f.x1} y1={f.y1} x2={f.x2} y2={f.y2} stroke="transparent" strokeWidth="22" />
-                <line x1={f.x1} y1={f.y1} x2={f.x2} y2={f.y2}
-                  stroke={on ? '#C7A24A' : 'rgba(15,74,155,0.35)'} strokeWidth={on ? 5 : 3} strokeLinecap="round"
-                  markerEnd={`url(#pal-head-${on ? 'g' : 'n'})`} className={on ? 'pal-force-on' : ''} />
-                <text x={f.lx} y={f.ly} textAnchor={f.anchor} fontSize="14" fontWeight="800" fill={on ? '#8a6a1f' : 'rgba(10,31,61,0.45)'}>
-                  {REASONS[i].sym} <tspan fontWeight="600" fontSize="12.5">{REASONS[i].tag}</tspan>
-                </text>
-              </g>
-            );
-          })}
-          {/* the object: a student's grade */}
-          <g>
-            <rect x="138" y="104" width="134" height="66" rx="10" fill="#0a1f3d" />
-            <rect x="138" y="104" width="134" height="66" rx="10" fill="none" stroke="#C7A24A" strokeOpacity="0.6" />
-            <text x="205" y="132" textAnchor="middle" fontSize="11" fontWeight="700" fill="rgba(191,219,254,0.85)" letterSpacing="1.2">YOUR CHILD’S</text>
-            <text x="205" y="152" textAnchor="middle" fontSize="16" fontWeight="800" fill="#fff">Physics grade</text>
-            <circle cx="205" cy="170" r="3" fill="#C7A24A" />
-          </g>
-        </svg>
-        <p className="absolute left-3 bottom-2 text-[10.5px] font-semibold text-[#0f4a9b]/60">Tap a force</p>
-      </div>
-
-      {/* explanation of the active force; all three are in the HTML */}
-      <div>
-        <div className="flex gap-1.5 mb-3" role="tablist" aria-label="Forces on the grade">
-          {REASONS.map((r, i) => (
-            <button key={r.sym} type="button" role="tab" aria-selected={i === active} aria-controls={`pal-force-${i}`} onClick={() => pick(i)}
-              className="flex-1 rounded-full px-2 py-1.5 text-[12px] sm:text-[12.5px] font-bold transition-colors border"
-              style={i === active ? { background: '#0a1f3d', color: '#fff', borderColor: '#0a1f3d' } : { background: '#fff', color: '#0a1f3d', borderColor: 'rgba(15,74,155,0.18)' }}>
-              {r.sym} {r.tag}
-            </button>
-          ))}
-        </div>
-        {REASONS.map((r, i) => (
-          <div key={r.label} id={`pal-force-${i}`} role="tabpanel" hidden={i !== active}
-            className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm">
-            <div className="flex items-baseline gap-2 mb-1.5">
-              <span className="font-serif italic text-xl text-[#C7A24A]">{r.sym}</span>
-              <h3 className="text-[15.5px] sm:text-[17px] font-extrabold text-[#0a1f3d] leading-snug">{r.label}</h3>
-            </div>
-            <p className="text-[13.5px] sm:text-[14.5px] text-[#4a5a72] leading-relaxed mb-3">{r.text}</p>
-            <p className="text-[12.5px] sm:text-[13px] font-semibold text-[#0f4a9b] bg-[#0f4a9b]/[0.06] rounded-xl px-3 py-2">{r.fix}</p>
-          </div>
-        ))}
-        <div className="mt-2.5 h-1 rounded-full bg-slate-200 overflow-hidden" aria-hidden="true">
-          <div key={active} className="pal-force-timer h-full rounded-full" style={{ background: GOLD }} />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* Topic cards as a quiz: each card shows an answer with one mistake; flipping it reveals the
-   slip and the fix. Both faces are in the HTML. */
-function SlipCards() {
-  const [flipped, setFlipped] = useState<boolean[]>(() => TOPICS.map(() => false));
+/* Why-support: three plain cards, all text visible */
+function ReasonCards() {
   const [slide, setSlide] = useState(0);
-  const flip = (i: number) => setFlipped((f) => f.map((v, k) => (k === i ? !v : v)));
   const onScroll = (e: UIEvent<HTMLDivElement>) => {
     const el = e.currentTarget; const card = el.firstElementChild as HTMLElement | null;
     if (card) setSlide(Math.round(el.scrollLeft / (card.offsetWidth + 12)));
   };
   return (
     <div>
-      <div onScroll={onScroll} 
-        className="flex sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 overflow-x-auto sm:overflow-visible snap-x snap-mandatory pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 no-scrollbar">
-        {TOPICS.map(({ Icon, title, color, answer, slip, fix }, i) => {
-          const on = flipped[i];
+    <div onScroll={onScroll} className="flex md:grid md:grid-cols-3 gap-3 md:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-4 px-4 md:mx-0 md:px-0 no-scrollbar">
+      {REASONS.map((r, i) => (
+        <div key={r.label} className="shrink-0 w-[85%] md:w-auto snap-center rounded-2xl border border-slate-200 bg-white p-4 md:p-6">
+          <div className="flex items-center justify-between mb-2 md:mb-4">
+            <span className="text-[#0f4a9b]">{REASON_GLYPHS[i]}</span>
+            <span className="text-[11px] font-bold text-slate-400 tracking-wider">0{i + 1}</span>
+          </div>
+          <h3 className="text-[15.5px] md:text-[17px] font-extrabold text-[#0a1f3d] leading-snug mb-1.5">{r.label}</h3>
+          <p className="text-[13px] md:text-[14px] text-[#4a5a72] leading-relaxed mb-3">{r.text}</p>
+          <p className="text-[12.5px] md:text-[13px] text-[#0a1f3d] leading-snug border-t border-slate-100 pt-3">
+            <span className="font-bold text-[#8a6a1f]">How lessons help: </span>{r.fix.replace(/^Fix: /, '')}
+          </p>
+        </div>
+      ))}
+    </div>
+    <div className="flex md:hidden justify-center gap-1.5 mt-3" aria-hidden="true">
+      {REASONS.map((r, i) => <span key={r.label} className="h-1.5 rounded-full transition-all" style={{ width: i === slide ? 16 : 6, background: i === slide ? NAVY : '#cbd5e1' }} />)}
+    </div>
+    </div>
+  );
+}
+
+/* Courses: a plain segmented control and one panel. Every panel stays in the HTML. */
+function CourseTabs() {
+  const [active, setActive] = useState(0);
+  return (
+    <div className="max-w-4xl mx-auto">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-1 p-1 rounded-2xl bg-white border border-slate-200" role="tablist" aria-label="Physics courses">
+        {COURSES.map((c, i) => {
+          const on = i === active;
           return (
-            <div key={title} className="pal-flip shrink-0 w-[84%] sm:w-auto snap-center h-[236px] sm:h-[212px]">
-              <div className={`pal-flip-inner ${on ? 'is-flipped' : ''}`}>
-                {/* front: the answer with a slip */}
-                <div className="pal-face rounded-2xl border bg-white p-4 flex flex-col shadow-sm" style={{ borderColor: `${color}33` }}>
-                  <div className="flex items-center gap-2.5 mb-2.5">
-                    <span className="inline-flex w-9 h-9 rounded-xl items-center justify-center text-white flex-shrink-0" style={{ background: color }}><Icon className="w-[18px] h-[18px]" /></span>
-                    <h3 className="text-[15px] font-extrabold text-[#0a1f3d] leading-tight">{title}</h3>
-                  </div>
-                  <div className="relative flex-1 rounded-xl bg-[#fffdf5] border border-dashed border-[#C7A24A]/50 px-3 py-2.5">
-                    <span className="block text-[9.5px] font-extrabold uppercase tracking-[0.14em] text-[#8a6a1f] mb-1">Student answer</span>
-                    <p className="text-[13px] text-[#26364f] leading-snug font-medium">“{answer}”</p>
-                    <span className="absolute right-2 top-1.5 text-[#b4432f] font-extrabold text-lg" aria-hidden="true">✗</span>
-                  </div>
-                  <button type="button" onClick={() => flip(i)} aria-expanded={on}
-                    className="mt-3 w-full h-9 rounded-full text-[12.5px] font-bold text-white transition hover:brightness-110" style={{ background: color }}>
-                    Spot the slip
-                  </button>
-                </div>
-                {/* back: the slip and the fix */}
-                <div className="pal-face pal-back rounded-2xl p-4 sm:py-3.5 flex flex-col text-white shadow-md" style={{ background: `linear-gradient(150deg, #0a1f3d 0%, ${color} 140%)` }}>
-                  <span className="text-[9.5px] font-extrabold uppercase tracking-[0.14em] text-[#f0c96a] mb-1">The slip</span>
-                  <p className="text-[12.5px] text-blue-50/90 leading-snug mb-2.5">{slip}</p>
-                  <span className="text-[9.5px] font-extrabold uppercase tracking-[0.14em] text-[#86efac] mb-1">The fix</span>
-                  <p className="text-[12.5px] text-white leading-snug flex-1">{fix}</p>
-                  <button type="button" onClick={() => flip(i)} className="mt-2 self-start text-[12px] font-bold text-[#f0c96a] underline underline-offset-2">Back to the answer</button>
-                </div>
-              </div>
-            </div>
+            <button key={c.key} type="button" role="tab" aria-selected={on} aria-controls={`pal-course-${c.key}`} onClick={() => setActive(i)}
+              className={`rounded-xl px-3 py-2 md:py-2.5 text-left transition-colors ${on ? 'bg-[#0a1f3d] text-white' : 'text-[#0a1f3d] hover:bg-slate-50'}`}>
+              <span className={`block text-[10px] font-bold uppercase tracking-[0.12em] ${on ? 'text-white/60' : 'text-slate-400'}`}>{c.band}</span>
+              <span className="block text-[12.5px] md:text-[13.5px] font-bold leading-tight">{c.title}</span>
+            </button>
           );
         })}
       </div>
-      <div className="flex sm:hidden justify-center gap-1.5 mt-3" aria-hidden="true">
-        {TOPICS.map((t, i) => <span key={t.title} className="h-1.5 rounded-full transition-all" style={{ width: i === slide ? 18 : 6, background: i === slide ? NAVY : '#cbd5e1' }} />)}
-      </div>
+      {COURSES.map((c, i) => (
+        <div key={c.key} id={`pal-course-${c.key}`} role="tabpanel" hidden={i !== active}
+          className="mt-3 rounded-2xl border border-slate-200 bg-white p-4 md:p-7">
+          <div className="grid md:grid-cols-[1fr_1.1fr] gap-4 md:gap-8">
+            <div>
+              <h3 className="text-lg md:text-xl font-extrabold text-[#0a1f3d] mb-1.5">{c.title}</h3>
+              <p className="text-[13.5px] text-[#4a5a72] leading-relaxed mb-2">{c.who}</p>
+              <p className="text-[12.5px] text-[#4a5a72] leading-relaxed mb-3"><span className="font-semibold text-[#0a1f3d]">Courses: </span>{c.boards}</p>
+              <a href={c.link.href} className={`text-[13px] ${linkCls}`}>{c.link.text}</a>
+            </div>
+            <div className="md:border-l md:border-slate-100 md:pl-8">
+              <span className="block text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400 mb-2">Lessons focus on</span>
+              <ul className="flex flex-col gap-2">
+                {c.focus.map((f) => (
+                  <li key={f} className="flex items-start gap-2.5 text-[13.5px] text-[#26364f] leading-snug">
+                    <CheckCircle2 className="w-4 h-4 mt-0.5 flex-shrink-0 text-[#0f4a9b]" />{f}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      ))}
     </div>
   );
 }
 
-/* Process steps on a motion track: numbered stations sit on a line (a row on desktop, a column
-   on mobile). A gold particle moves station to station; passed stations and their segment turn gold. */
-function MotionSteps() {
-  const [active, setActive] = useState(0);
-  const [pausedUntil, setPausedUntil] = useState(0);
-  useEffect(() => {
-    const wait = Math.max(2600, pausedUntil - Date.now());
-    const t = window.setTimeout(() => setActive((a) => (a + 1) % STEPS.length), wait);
-    return () => window.clearTimeout(t);
-  }, [active, pausedUntil]);
-  const pick = (i: number) => { setActive(i); setPausedUntil(Date.now() + 8000); };
-  const frac = active / (STEPS.length - 1);
-  const GOLD_BADGE = 'linear-gradient(135deg,#d6b25c,#a8832f)';
-  const NAVY_BADGE = 'linear-gradient(135deg,#1e5bb3,#0a3a79)';
-
+/* Topics: six quiet cards with the mistake and the fix, all visible. Swipe row on mobile. */
+function TopicCards() {
+  const [slide, setSlide] = useState(0);
+  const onScroll = (e: UIEvent<HTMLDivElement>) => {
+    const el = e.currentTarget; const card = el.firstElementChild as HTMLElement | null;
+    if (card) setSlide(Math.round(el.scrollLeft / (card.offsetWidth + 12)));
+  };
   return (
-    <ol className="relative flex flex-col md:grid md:grid-cols-4 gap-3 md:gap-4">
-      {/* desktop track through the station centres */}
-      <span aria-hidden="true" className="hidden md:block absolute h-1 rounded-full bg-[#0f4a9b]/12" style={{ left: '12.5%', width: '75%', top: 22 }} />
-      <span aria-hidden="true" className="hidden md:block absolute h-1 rounded-full transition-all duration-700 ease-out" style={{ left: '12.5%', width: `${75 * frac}%`, top: 22, background: 'linear-gradient(90deg,#C7A24A,#f0c96a)' }} />
-      <span aria-hidden="true" className="pal-particle hidden md:block absolute z-20 w-3.5 h-3.5 rounded-full transition-all duration-700 ease-out"
-        style={{ left: `calc(${12.5 + 75 * frac}% - 7px)`, top: 17 }} />
-      {STEPS.map((s, i) => {
-        const on = i === active; const done = i < active;
-        return (
-          <li key={s.title} onClick={() => pick(i)} className="relative cursor-pointer flex md:flex-col md:items-center gap-3 md:gap-3">
-            {/* mobile connector to the next station */}
-            {i < STEPS.length - 1 && (
-              <span aria-hidden="true" className="md:hidden absolute w-1 rounded-full transition-colors duration-500"
-                style={{ left: 20, top: 46, bottom: -14, background: i < active ? '#C7A24A' : 'rgba(15,74,155,0.12)' }} />
-            )}
-            <span className={`relative z-10 flex-shrink-0 inline-flex w-11 h-11 md:w-12 md:h-12 rounded-full items-center justify-center text-white font-extrabold text-lg transition-all duration-300 ${on ? 'pal-station-on' : ''}`}
-              style={{ background: on || done ? GOLD_BADGE : NAVY_BADGE }}>{i + 1}</span>
-            <div className={`flex-1 w-full rounded-2xl border bg-white px-4 py-3 md:p-4 md:text-center transition-all duration-300 ${on ? 'shadow-[0_12px_28px_rgba(15,74,155,0.16)] md:-translate-y-1' : 'shadow-sm'}`}
-              style={{ borderColor: on ? NAVY : 'rgba(15,74,155,0.12)' }}>
-              <h3 className="text-[15px] font-extrabold text-[#0a1f3d] mb-0.5 md:mb-1 leading-snug">{s.title}</h3>
-              <p className="text-[12.5px] md:text-[13px] text-[#4a5a72] leading-snug md:leading-relaxed">{s.text}</p>
+    <div>
+      <div onScroll={onScroll} className="flex sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 overflow-x-auto sm:overflow-visible snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0 no-scrollbar">
+        {TOPICS.map(({ Icon, title, slip, fix }) => (
+          <div key={title} className="shrink-0 w-[85%] sm:w-auto snap-center rounded-2xl border border-slate-200 bg-white p-4">
+            <div className="flex items-center gap-2.5 mb-3">
+              <span className="inline-flex w-9 h-9 rounded-full items-center justify-center border border-[#0f4a9b]/20 text-[#0f4a9b] flex-shrink-0"><Icon className="w-4 h-4" /></span>
+              <h3 className="text-[15px] font-extrabold text-[#0a1f3d] leading-tight">{title}</h3>
             </div>
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
-
-/* Course chooser drawn as white light through a prism: the beam splits into four coloured rays,
-   one per course family. Rays take turns on their own; tapping a ray or its label selects it.
-   Every course panel stays in the HTML. */
-const RAY_COLORS = ['#7c3aed', '#2563eb', '#0d9488', '#d97706'];
-const RAY_SHORT = ['IGCSE & GCSE', 'A-Level', 'IB Physics', 'American & AP'];
-const RAY_Y = [46, 106, 166, 226];
-
-function CoursePrism() {
-  const [active, setActive] = useState(0);
-  const [pausedUntil, setPausedUntil] = useState(0);
-  useEffect(() => {
-    const wait = Math.max(4200, pausedUntil - Date.now());
-    const t = window.setTimeout(() => setActive((a) => (a + 1) % COURSES.length), wait);
-    return () => window.clearTimeout(t);
-  }, [active, pausedUntil]);
-  const pick = (i: number) => { setActive(i); setPausedUntil(Date.now() + 10000); };
-  const exit = { x: 205, y: 150 };
-
-  return (
-    <div className="grid lg:grid-cols-[1fr_1fr] gap-4 lg:gap-7 items-center">
-      {/* prism diagram */}
-      <div className="rounded-2xl bg-white border border-[#0f4a9b]/12 p-1.5 sm:p-3 shadow-[0_10px_28px_rgba(10,31,61,0.08)] overflow-hidden">
-        <svg viewBox="0 30 440 250" className="w-full h-auto block" role="tablist" aria-label="Physics courses">
-          <defs>
-            <pattern id="pal-prism-grid" width="22" height="22" patternUnits="userSpaceOnUse">
-              <path d="M22 0H0V22" fill="none" stroke="rgba(15,74,155,0.06)" strokeWidth="1" />
-            </pattern>
-            <linearGradient id="pal-prism-glass" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="rgba(147,197,253,0.35)" />
-              <stop offset="1" stopColor="rgba(219,234,254,0.15)" />
-            </linearGradient>
-            <filter id="pal-glow-f" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" /></filter>
-          </defs>
-          <rect y="30" width="440" height="250" fill="url(#pal-prism-grid)" />
-
-          {/* incoming white beam */}
-          <text x="8" y="132" fontSize="11" fontWeight="800" fill="#0a1f3d" letterSpacing="1">PHYSICS</text>
-          <line x1="8" y1="150" x2="158" y2="150" stroke="#0a1f3d" strokeWidth="4" strokeLinecap="round" opacity="0.85" />
-          <line x1="8" y1="150" x2="158" y2="150" stroke="#C7A24A" strokeWidth="9" opacity="0.25" filter="url(#pal-glow-f)" />
-          <line x1="158" y1="150" x2={exit.x} y2={exit.y} stroke="#0a1f3d" strokeWidth="3" opacity="0.5" />
-
-          {/* coloured rays to each course */}
-          {COURSES.map((c, i) => {
-            const on = i === active; const col = RAY_COLORS[i];
-            const d = `M${exit.x} ${exit.y} L282 ${RAY_Y[i] + 20}`;
-            return (
-              <g key={c.key} role="tab" tabIndex={0} aria-selected={on} aria-controls={`pal-course-${c.key}`}
-                onClick={() => pick(i)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(i); } }}
-                style={{ cursor: 'pointer', outline: 'none' }}>
-                {on && <path d={d} stroke={col} strokeWidth="12" opacity="0.35" filter="url(#pal-glow-f)" />}
-                <path d={d} stroke={col} strokeWidth={on ? 4 : 2} opacity={on ? 1 : 0.55} strokeLinecap="round" />
-                {on && <path d={d} stroke="#fff" strokeWidth="2" strokeDasharray="3 14" className="pal-photons" />}
-                <rect x="282" y={RAY_Y[i]} width="150" height="40" rx="10"
-                  fill={on ? col : '#f6f9fe'} stroke={on ? col : `${RAY_COLORS[i]}55`} />
-                <text x="294" y={RAY_Y[i] + 15} fontSize="9.5" fontWeight="800" letterSpacing="1.1" fill={on ? 'rgba(255,255,255,0.85)' : RAY_COLORS[i]}>{c.band.toUpperCase()}</text>
-                <text x="294" y={RAY_Y[i] + 31} fontSize="13.5" fontWeight="800" fill={on ? '#fff' : '#0a1f3d'}>{RAY_SHORT[i]}</text>
-              </g>
-            );
-          })}
-
-          {/* prism */}
-          <polygon points="150,212 236,212 193,96" fill="url(#pal-prism-glass)" stroke="#0f4a9b" strokeOpacity="0.6" strokeWidth="1.5" />
-          <text x="193" y="200" textAnchor="middle" fontSize="9" fontWeight="700" fill="#0f4a9b" letterSpacing="1">TUTOR</text>
-        </svg>
-      </div>
-
-      {/* details for the selected course; all four are in the HTML */}
-      <div>
-        {COURSES.map((course, i) => (
-          <div key={course.key} id={`pal-course-${course.key}`} role="tabpanel" hidden={i !== active}
-            className="rounded-2xl border bg-white px-4 py-3.5 sm:p-5 shadow-sm" style={{ borderColor: `${RAY_COLORS[i]}40` }}>
-            <span className="inline-flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.14em] mb-1" style={{ color: RAY_COLORS[i] }}>
-              <span className="w-2 h-2 rounded-full" style={{ background: RAY_COLORS[i] }} />{course.band}
-            </span>
-            <h3 className="text-[17px] sm:text-xl font-extrabold text-[#0a1f3d] mb-0.5 sm:mb-1">{course.title}</h3>
-            <p className="text-[12.5px] sm:text-[13.5px] text-[#4a5a72] leading-snug sm:leading-relaxed mb-1">{course.who}</p>
-            <p className="text-[12px] sm:text-[12.5px] text-[#4a5a72] leading-snug sm:leading-relaxed mb-2 sm:mb-3"><span className="font-bold text-[#0a1f3d]">Courses: </span>{course.boards}</p>
-            <ul className="flex flex-col gap-1 sm:gap-1.5 mb-2 sm:mb-3">
-              {course.focus.map((f) => (
-                <li key={f} className="flex items-start gap-2 text-[12.5px] sm:text-[13px] text-[#26364f] leading-snug">
-                  <span className="mt-[5px] w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: RAY_COLORS[i] }} />{f}
-                </li>
-              ))}
-            </ul>
-            <a href={course.link.href} className={`text-[13px] ${linkCls}`}>{course.link.text}</a>
+            <p className="text-[13px] text-[#4a5a72] leading-normal mb-2"><span className="font-semibold text-[#0a1f3d]">Common mistake: </span>{slip}</p>
+            <p className="text-[13px] text-[#4a5a72] leading-normal"><span className="font-semibold text-[#8a6a1f]">The fix: </span>{fix}</p>
           </div>
         ))}
-        <div className="mt-2.5 h-1 rounded-full bg-slate-200 overflow-hidden" aria-hidden="true">
-          <div key={active} className="pal-prism-timer h-full rounded-full" style={{ background: RAY_COLORS[active] }} />
-        </div>
+      </div>
+      <div className="flex sm:hidden justify-center gap-1.5 mt-3" aria-hidden="true">
+        {TOPICS.map((t, i) => <span key={t.title} className="h-1.5 rounded-full transition-all" style={{ width: i === slide ? 16 : 6, background: i === slide ? NAVY : '#cbd5e1' }} />)}
       </div>
     </div>
+  );
+}
+
+/* Steps: four numbered steps joined by a thin line. Static. */
+function SimpleSteps() {
+  return (
+    <ol className="relative grid md:grid-cols-4 gap-5 md:gap-6">
+      <span aria-hidden="true" className="hidden md:block absolute h-px bg-[#0f4a9b]/20" style={{ left: '12.5%', width: '75%', top: 20 }} />
+      {STEPS.map((s, i) => (
+        <li key={s.title} className="relative flex md:flex-col md:items-center md:text-center gap-4 md:gap-3">
+          {i < STEPS.length - 1 && <span aria-hidden="true" className="md:hidden absolute w-px bg-[#0f4a9b]/20" style={{ left: 20, top: 44, bottom: -16 }} />}
+          <span className="relative z-10 flex-shrink-0 inline-flex w-10 h-10 rounded-full items-center justify-center bg-white border border-[#0f4a9b]/30 text-[#0f4a9b] font-bold">{i + 1}</span>
+          <div className="pt-1.5 md:pt-0">
+            <h3 className="text-[15px] font-extrabold text-[#0a1f3d] mb-1 leading-snug">{s.title}</h3>
+            <p className="text-[13px] text-[#4a5a72] leading-relaxed">{s.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
   );
 }
 
@@ -661,7 +376,7 @@ export default function PhysicsTutorAlAinPage() {
       <style>{PAGE_CSS}</style>
 
       {/* ── 01 HERO ── */}
-      <section className="relative -mt-10 overflow-hidden bg-[#060f22] flex flex-col items-center justify-center pt-[104px] pb-24 sm:pt-20 sm:pb-16">
+      <section className="relative -mt-10 overflow-hidden bg-[#060f22] flex flex-col items-center justify-center pt-16 pb-14 sm:pt-20 sm:pb-16">
         <HeroScope />
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: 'easeOut' }}
           className="relative z-10 flex flex-col items-center text-center px-4 max-w-4xl w-full">
@@ -702,9 +417,9 @@ export default function PhysicsTutorAlAinPage() {
           <SectionHead
             eyebrow="Why families ask"
             title={<>When extra physics help <span style={{ color: NAVY }}>makes a difference</span></>}
-            intro="Three forces pull physics marks down: the maths, the wording and the course fit. Most students are strong against one and losing marks to another."
+            intro="Physics combines three skills in one paper: the ideas, the maths that carries them, and the wording that earns the marks. Most students are strong in one and losing marks on another."
           />
-          <ForceDiagram />
+          <ReasonCards />
         </div>
       </section>
 
@@ -714,9 +429,9 @@ export default function PhysicsTutorAlAinPage() {
           <SectionHead
             eyebrow="Choose the course"
             title={<>Physics courses we teach <span style={{ color: NAVY }}>for Al Ain students</span></>}
-            intro="Al Ain schools follow British, American and IB programmes, so classmates sit very different physics exams. Tap a ray to see each course."
+            intro="Al Ain schools follow British, American and IB programmes, so classmates can sit very different physics exams. Choose your child’s course."
           />
-          <CoursePrism />
+          <CourseTabs />
         </div>
       </section>
 
@@ -726,9 +441,9 @@ export default function PhysicsTutorAlAinPage() {
           <SectionHead
             eyebrow="Topic by topic"
             title={<>Six topic areas, and <span style={{ color: NAVY }}>the slip each one invites</span></>}
-            intro="Each card shows a student answer with one mistake in it. Find it, then flip the card to check."
+            intro="Every physics course covers these areas in some form. These are the mistakes a tutor looks for first, and how lessons fix them."
           />
-          <SlipCards />
+          <TopicCards />
         </div>
       </section>
 
@@ -785,7 +500,7 @@ export default function PhysicsTutorAlAinPage() {
       <section className="py-6 sm:py-10 bg-[#f4f7fc]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHead eyebrow="Getting started" title={<>From first message to <span style={{ color: NAVY }}>a weekly physics lesson</span></>} intro="Four steps to find a suitable physics tutor for your child." />
-          <MotionSteps />
+          <SimpleSteps />
         </div>
       </section>
 
