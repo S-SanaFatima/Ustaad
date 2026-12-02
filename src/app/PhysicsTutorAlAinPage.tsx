@@ -144,38 +144,90 @@ function SectionHead({ eyebrow, title, intro, dark }: { eyebrow: string; title: 
   );
 }
 
-/* Hero backdrop: an oscilloscope grid with a travelling wave and a projectile tracing its arc */
+/* Hero backdrop: oscilloscope grid, a travelling wave, a projectile arc, an atom with orbiting
+   electrons, a bar magnet with field lines, a circuit trace and faint equations */
 function HeroScope() {
   return (
     <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-      <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice">
+      <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice">
         <defs>
           <pattern id="pal-grid" width="40" height="40" patternUnits="userSpaceOnUse">
             <path d="M40 0H0V40" fill="none" stroke="rgba(120,170,255,0.07)" strokeWidth="1" />
           </pattern>
           <linearGradient id="pal-wave" x1="0" x2="1">
             <stop offset="0" stopColor="#3b82f6" stopOpacity="0" />
-            <stop offset="0.5" stopColor="#60a5fa" stopOpacity="0.55" />
+            <stop offset="0.5" stopColor="#60a5fa" stopOpacity="0.5" />
             <stop offset="1" stopColor="#3b82f6" stopOpacity="0" />
           </linearGradient>
+          <radialGradient id="pal-glow" cx="0.5" cy="0.45" r="0.55">
+            <stop offset="0" stopColor="#1e4fa0" stopOpacity="0.35" />
+            <stop offset="1" stopColor="#060f22" stopOpacity="0" />
+          </radialGradient>
         </defs>
-        <rect width="1200" height="520" fill="url(#pal-grid)" />
-        <line x1="0" y1="260" x2="1200" y2="260" stroke="rgba(120,170,255,0.12)" strokeWidth="1" />
+        <rect width="1200" height="560" fill="url(#pal-grid)" />
+        <rect width="1200" height="560" fill="url(#pal-glow)" />
+
+        {/* travelling wave across the lower third */}
         <g className="pal-wave-move">
-          <path d="M0 260 Q 75 170 150 260 T 300 260 T 450 260 T 600 260 T 750 260 T 900 260 T 1050 260 T 1200 260 T 1350 260 T 1500 260"
+          <path d="M0 430 Q 75 370 150 430 T 300 430 T 450 430 T 600 430 T 750 430 T 900 430 T 1050 430 T 1200 430 T 1350 430 T 1500 430"
             fill="none" stroke="url(#pal-wave)" strokeWidth="2.5" />
         </g>
-        <path id="pal-arc" d="M120 470 Q 600 20 1080 470" fill="none" stroke="rgba(240,201,106,0.16)" strokeWidth="1.5" strokeDasharray="4 7" />
-        <circle r="6" fill="#f0c96a" className="pal-ball">
-          <animateMotion dur="5s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear">
-            <mpath href="#pal-arc" />
-          </animateMotion>
+
+        {/* projectile on a parabolic arc */}
+        <path id="pal-arc" d="M150 540 Q 600 60 1050 540" fill="none" stroke="rgba(240,201,106,0.14)" strokeWidth="1.5" strokeDasharray="4 8" />
+        <circle r="5.5" fill="#f0c96a" opacity="0.85">
+          <animateMotion dur="6s" repeatCount="indefinite"><mpath href="#pal-arc" /></animateMotion>
         </circle>
+
+        {/* atom: nucleus and three orbits with electrons (top left) */}
+        <g transform="translate(150 215)" opacity="0.55">
+          <circle r="7" fill="#f0c96a" />
+          {[0, 60, 120].map((rot, k) => (
+            <g key={rot} transform={`rotate(${rot})`}>
+              <ellipse rx="70" ry="24" fill="none" stroke="rgba(147,197,253,0.45)" strokeWidth="1.2" />
+              <circle r="4" fill="#93c5fd">
+                <animateMotion dur={`${3.2 + k * 0.9}s`} repeatCount="indefinite" path="M70 0 A70 24 0 1 1 -70 0 A70 24 0 1 1 70 0" />
+              </circle>
+            </g>
+          ))}
+        </g>
+
+        {/* bar magnet with field lines (top right) */}
+        <g transform="translate(1040 230)" opacity="0.5">
+          {[22, 40, 60].map((h) => (
+            <g key={h} fill="none" stroke="rgba(147,197,253,0.5)" strokeWidth="1.1" strokeDasharray="5 5" className="pal-field">
+              <path d={`M-38 -4 C -38 ${-h - 18}, 38 ${-h - 18}, 38 -4`} />
+              <path d={`M-38 4 C -38 ${h + 18}, 38 ${h + 18}, 38 4`} />
+            </g>
+          ))}
+          <rect x="-38" y="-10" width="38" height="20" rx="2" fill="#b4432f" opacity="0.8" />
+          <rect x="0" y="-10" width="38" height="20" rx="2" fill="#2563eb" opacity="0.8" />
+          <text x="-19" y="4.5" textAnchor="middle" fontSize="12" fontWeight="700" fill="#fff">N</text>
+          <text x="19" y="4.5" textAnchor="middle" fontSize="12" fontWeight="700" fill="#fff">S</text>
+        </g>
+
+        {/* circuit trace: cell, resistor and a current pulse (bottom left) */}
+        <g transform="translate(70 345)" opacity="0.45" fill="none" stroke="rgba(147,197,253,0.55)" strokeWidth="1.4">
+          <path d="M0 0 H70 M70 -10 V10 M78 -5 V5 M78 0 H140 l6 -8 l10 16 l10 -16 l10 16 l10 -16 l6 8 H230 V80 H0 V0" />
+          <circle r="3.5" fill="#f0c96a" stroke="none">
+            <animateMotion dur="4s" repeatCount="indefinite" path="M0 0 H230 V80 H0 Z" />
+          </circle>
+        </g>
+
+        {/* lens refracting three rays (bottom right) */}
+        <g transform="translate(980 380)" opacity="0.45">
+          <ellipse rx="8" ry="46" fill="rgba(147,197,253,0.18)" stroke="rgba(147,197,253,0.55)" strokeWidth="1.2" />
+          {[-30, 0, 30].map((y) => (
+            <path key={y} d={`M-120 ${y} H0 L110 0`} fill="none" stroke="rgba(240,201,106,0.6)" strokeWidth="1.2" />
+          ))}
+          <circle cx="110" cy="0" r="3" fill="#f0c96a" />
+        </g>
       </svg>
-      <span className="absolute left-[6%] top-[16%] font-serif italic text-3xl text-white/[0.07]">F = ma</span>
-      <span className="absolute right-[7%] top-[22%] font-serif italic text-3xl text-white/[0.07]">V = IR</span>
-      <span className="absolute left-[9%] bottom-[14%] font-serif italic text-2xl text-white/[0.06]">v = fλ</span>
-      <span className="absolute right-[10%] bottom-[12%] font-serif italic text-2xl text-white/[0.06]">E = mcΔθ</span>
+      <span className="absolute left-[24%] top-[12%] font-serif italic text-2xl sm:text-3xl text-white/[0.08]">F = ma</span>
+      <span className="absolute right-[22%] top-[10%] font-serif italic text-2xl sm:text-3xl text-white/[0.08]">V = IR</span>
+      <span className="absolute left-[6%] bottom-[10%] font-serif italic text-xl sm:text-2xl text-white/[0.07]">v = fλ</span>
+      <span className="absolute right-[6%] bottom-[8%] font-serif italic text-xl sm:text-2xl text-white/[0.07]">E = mcΔθ</span>
+      <span className="hidden sm:block absolute left-[44%] bottom-[5%] font-serif italic text-xl text-white/[0.06]">p = mv</span>
     </div>
   );
 }
@@ -185,7 +237,9 @@ const PAGE_CSS = `
 .pal-wave-move { animation: pal-wave-scroll 6s linear infinite; }
 @keyframes pal-arrow-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .pal-arrow { transform-origin: left center; animation: pal-arrow-grow 1.1s cubic-bezier(0.22,1,0.36,1) both; }
-@media (prefers-reduced-motion: reduce) { .pal-wave-move, .pal-arrow { animation: none; } }
+@keyframes pal-field-flow { to { stroke-dashoffset: -20; } }
+.pal-field path { animation: pal-field-flow 2.4s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .pal-wave-move, .pal-arrow, .pal-field path { animation: none; } }
 `;
 
 /* Course chooser drawn as a spectrum: each band is one course family */
@@ -273,7 +327,6 @@ export default function PhysicsTutorAlAinPage() {
         canonical={URL_PATH}
         ogImage={HERO_IMG}
         placename="Al Ain, Abu Dhabi, UAE"
-        preloadHeroImage={HERO_IMG}
         schema={[
           breadcrumbSchema([{ name: 'Home', url: '/' }, { name: 'Physics', url: '/physics' }, { name: 'Physics Tutor Al Ain', url: URL_PATH }]),
           serviceSchema,
@@ -283,45 +336,37 @@ export default function PhysicsTutorAlAinPage() {
       <style>{PAGE_CSS}</style>
 
       {/* ── 01 HERO ── */}
-      <section className="relative -mt-10 overflow-hidden bg-[#060f22] pt-14 pb-12 sm:pt-16 sm:pb-14">
+      <section className="relative -mt-10 overflow-hidden bg-[#060f22] flex flex-col items-center justify-center pt-16 pb-14 sm:pt-20 sm:pb-16">
         <HeroScope />
-        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-[1.05fr_1fr] gap-8 lg:gap-10 items-center">
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: 'easeOut' }} className="text-center lg:text-left">
-            <div className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold text-blue-100/90 bg-white/[0.08] border border-white/15 mb-3">
-              AL AIN | GRADE 9 TO 12 · YEAR 10 TO 13 | ONLINE 1-TO-1
-            </div>
-            <h1 className="font-extrabold tracking-tight text-white leading-[1.14] mb-3 text-[clamp(1.75rem,4vw,2.9rem)]">
-              Physics Tutor in Al Ain <span style={GOLD_TEXT}>for IGCSE, A-Level, IB and AP Physics</span>
-            </h1>
-            <p className="text-blue-100/85 text-sm lg:text-base leading-relaxed mb-5 max-w-xl mx-auto lg:mx-0">
-              Live one-to-one physics lessons for Al Ain students, with a tutor who teaches your child’s exact course: Cambridge or Edexcel IGCSE, A-Level, the IB, or American high school physics through to AP.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 mb-4">
-              <a href={BOOKING} className="inline-flex items-center justify-center w-full max-w-[290px] sm:w-auto sm:min-w-[210px] px-7 h-11 rounded-full font-bold text-sm text-white transition-all hover:-translate-y-0.5 shadow-lg"
-                style={{ background: 'linear-gradient(135deg,#1e5bb3,#0f4a9b,#0a3a79)', boxShadow: '0 4px 16px rgba(15,74,155,0.5)' }}>
-                Book Your First Session
-              </a>
-              <a href={WA_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 w-full max-w-[290px] sm:w-auto sm:min-w-[190px] px-6 h-11 rounded-full font-bold text-sm text-white bg-[#25D366] hover:bg-[#20bd5a] transition-all hover:-translate-y-0.5 shadow-md">
-                <MessageCircle className="w-4 h-4" /> WhatsApp Us
-              </a>
-            </div>
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 text-xs text-blue-200/75">
-              {['Online, one to one', 'Free 15-min orientation', 'Four curricula'].map((t) => (
-                <span key={t} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#f0c96a]" /> {t}
-                </span>
-              ))}
-            </div>
-          </motion.div>
-          <motion.figure initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6, delay: 0.1 }} className="relative">
-            <div className="rounded-2xl overflow-hidden border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.45)] aspect-[16/9] bg-[#0b1b33]">
-              <img src={HERO_IMG} alt="Student in Al Ain taking a live online physics lesson, with a circuit diagram and a velocity-time graph on the shared whiteboard" width={1344} height={752} className="w-full h-full object-cover" loading="eager" fetchPriority="high" />
-            </div>
-            <figcaption className="absolute -bottom-3 left-4 right-4 sm:left-auto sm:right-4 sm:max-w-[260px] rounded-xl bg-white/95 px-3.5 py-2 text-[11.5px] text-[#26364f] leading-snug shadow-lg">
-              Circuits and graphs are drawn together on a shared whiteboard, then your child tries the next one.
-            </figcaption>
-          </motion.figure>
-        </div>
+        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: 'easeOut' }}
+          className="relative z-10 flex flex-col items-center text-center px-4 max-w-4xl w-full">
+          <div className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold text-blue-100/90 bg-white/[0.08] border border-white/15 mb-3 shadow-sm">
+            AL AIN | GRADE 9 TO 12 · YEAR 10 TO 13 | ONLINE 1-TO-1
+          </div>
+          <h1 className="font-extrabold tracking-tight text-white leading-[1.14] mb-3 text-[clamp(1.75rem,4.2vw,3rem)] max-w-3xl">
+            Physics Tutor in Al Ain{' '}
+            <span style={GOLD_TEXT}>for IGCSE, A-Level, IB and AP Physics</span>
+          </h1>
+          <p className="text-blue-100/85 text-xs sm:text-sm lg:text-base leading-relaxed max-w-2xl mb-5 px-4 font-medium">
+            Live one-to-one physics lessons for Al Ain students, with a tutor who teaches your child’s exact course: Cambridge or Edexcel IGCSE, A-Level, the IB, or American high school physics through to AP.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full px-4 mb-4">
+            <a href={BOOKING} className="inline-flex items-center justify-center gap-2 w-full max-w-[290px] sm:w-auto sm:max-w-none sm:min-w-[220px] px-7 h-11 rounded-full font-bold text-xs sm:text-sm text-white transition-all hover:-translate-y-0.5 shadow-lg"
+              style={{ background: 'linear-gradient(135deg,#1e5bb3,#0f4a9b,#0a3a79)', boxShadow: '0 4px 16px rgba(15,74,155,0.5)' }}>
+              Book Your First Session
+            </a>
+            <a href={WA_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 w-full max-w-[290px] sm:w-auto sm:max-w-none sm:min-w-[220px] px-6 h-11 rounded-full font-bold text-xs sm:text-sm text-white bg-[#25D366] hover:bg-[#20bd5a] transition-all hover:-translate-y-0.5 shadow-md shadow-[#25D366]/20">
+              <MessageCircle className="w-4 h-4" /> WhatsApp Us
+            </a>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-2 pt-1 text-xs text-blue-200/75">
+            {['Online, one to one', 'Free 15-min orientation', 'Four curricula'].map((t) => (
+              <span key={t} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#f0c96a]" /> {t}
+              </span>
+            ))}
+          </div>
+        </motion.div>
       </section>
 
       <StatsBar />
