@@ -117,9 +117,9 @@ const TOPICS = [
 ];
 
 const MATHS_LINKS = [
-  { mark: 'kΩ → Ω', title: 'Prefixes and standard form', text: 'A current in milliamps or a resistance in kilohms has to become amps and ohms before it goes into an equation. Getting the power of ten wrong changes the answer a thousandfold.' },
-  { mark: 'Δv ÷ Δt', title: 'A gradient that means something', text: 'On a velocity-time graph the gradient is the acceleration, with a unit. Students who see it as just "rise over run" lose the interpretation mark.' },
-  { mark: 'F cos θ', title: 'Resolving a vector', text: 'Forces on a slope or a projectile’s launch speed have to be split into components first. That is trigonometry, and it is where many mechanics answers go wrong.' },
+  { mark: 'kΩ → Ω', title: 'Prefixes and standard form', text: 'Milliamps and kilohms must become amps and ohms before they go into an equation. A wrong power of ten changes the answer a thousandfold.' },
+  { mark: 'Δv ÷ Δt', title: 'A gradient that means something', text: 'On a velocity-time graph the gradient is the acceleration, with a unit. Calling it just “rise over run” loses the interpretation mark.' },
+  { mark: 'mg sin θ', title: 'Resolving a vector', text: 'Forces on a slope and launch speeds must be split into components first. That is trigonometry, and it is where mechanics answers slip.' },
 ];
 
 const LESSON = [
@@ -628,6 +628,45 @@ function CourseLaunch() {
   );
 }
 
+/* Small drawings for the physics-and-maths cards */
+function MathsDiagram({ i }: { i: number }) {
+  const head = (id: string, c: string) => (
+    <marker id={id} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill={c} /></marker>
+  );
+  if (i === 0) return (
+    <svg viewBox="0 0 300 132" className="block w-full h-[120px] sm:h-[132px] bg-[#f4f7fc]" aria-hidden="true">
+      <defs>{head('pal-mh0', '#0f4a9b')}</defs>
+      <g fontFamily="Inter, system-ui" fontWeight="800" textAnchor="middle">
+        <rect x="22" y="44" width="78" height="44" rx="10" fill="#fff" stroke="#c9d3e1" /><text x="61" y="72" fontSize="18" fill="#0a1f3d">4.7 kΩ</text>
+        <path d="M108 66 H186" stroke="#0f4a9b" strokeWidth="2.5" markerEnd="url(#pal-mh0)" className="pal-convert" />
+        <text x="147" y="56" fontSize="12" fill="#8a6a1f">× 10³</text>
+        <rect x="196" y="44" width="84" height="44" rx="10" fill="#0f4a9b" /><text x="238" y="72" fontSize="18" fill="#fff">4700 Ω</text>
+        <text x="150" y="112" fontSize="10.5" fill="#8a96a8" letterSpacing="1">CONVERT BEFORE YOU SUBSTITUTE</text>
+      </g>
+    </svg>
+  );
+  if (i === 1) return (
+    <svg viewBox="0 0 300 132" className="block w-full h-[120px] sm:h-[132px] bg-[#f4f7fc]" aria-hidden="true">
+      <g stroke="#9fb0c8" strokeWidth="1.5"><line x1="40" y1="112" x2="270" y2="112" /><line x1="40" y1="112" x2="40" y2="14" /></g>
+      <line x1="40" y1="104" x2="250" y2="24" stroke="#0f4a9b" strokeWidth="3" />
+      <path d="M95 83 H200 V43" fill="rgba(199,162,74,0.12)" stroke="#C7A24A" strokeWidth="2" />
+      <g fontFamily="Inter, system-ui" fontWeight="800" fontSize="11" fill="#8a6a1f"><text x="140" y="98">Δt</text><text x="206" y="68">Δv</text></g>
+      <g fontFamily="Inter, system-ui" fontSize="9.5" fontWeight="700" fill="#8a96a8"><text x="232" y="126">t / s</text><text x="26" y="20">v</text></g>
+    </svg>
+  );
+  return (
+    <svg viewBox="0 0 300 132" className="block w-full h-[120px] sm:h-[132px] bg-[#f4f7fc]" aria-hidden="true">
+      <defs>{head('pal-mh2a', '#0a1f3d')}{head('pal-mh2b', '#C7A24A')}</defs>
+      <path d="M30 116 L270 116 L270 26 Z" fill="#e8eef8" stroke="#9fb0c8" />
+      <g transform="translate(168 70) rotate(-20.6)"><rect x="-18" y="-18" width="36" height="22" rx="4" fill="#0f4a9b" /></g>
+      <line x1="168" y1="66" x2="168" y2="116" stroke="#0a1f3d" strokeWidth="2.5" markerEnd="url(#pal-mh2a)" />
+      <line x1="168" y1="66" x2="126" y2="82" stroke="#C7A24A" strokeWidth="2.5" markerEnd="url(#pal-mh2b)" />
+      <g fontFamily="Georgia, serif" fontStyle="italic" fontSize="12"><text x="174" y="104" fill="#0a1f3d">mg</text><text x="66" y="80" fill="#8a6a1f">mg sin θ</text></g>
+      <text x="246" y="110" fontFamily="Georgia, serif" fontStyle="italic" fontSize="12" fill="#4a5a72">θ</text>
+    </svg>
+  );
+}
+
 /* ── Page ────────────────────────────────────────────────────────────── */
 
 export default function PhysicsTutorAlAinPage() {
@@ -741,25 +780,29 @@ export default function PhysicsTutorAlAinPage() {
       </section>
 
       {/* ── 05 PHYSICS AND MATHS ── */}
-      <section className="py-10 sm:py-12 bg-[#0a1f3d]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden py-8 sm:py-12" style={{ background: 'linear-gradient(135deg,#1e5bb3 0%,#0f4a9b 55%,#0a3a79 100%)' }}>
+        <div aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px)', backgroundSize: '32px 32px' }} />
+        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHead
             dark
             eyebrow="Physics and maths together"
             title={<>Where physics marks <span style={GOLD_TEXT}>depend on maths</span></>}
-            intro={<>Many Al Ain families ask for one tutor who covers both subjects. Where the levels match, that is possible, and it helps most in these three places. Our <a href="/maths-tutor-al-ain" className="text-[#f0c96a] font-semibold underline">maths tutoring in Al Ain</a> covers the same courses.</>}
+            intro={<>Many Al Ain families ask for one tutor for both subjects. Where the levels match, that is possible, and it helps most here. Our <a href="/maths-tutor-al-ain" className="text-[#fde68a] font-semibold underline">maths tutoring in Al Ain</a> covers the same courses.</>}
           />
-          <div className="grid md:grid-cols-3 gap-4">
-            {MATHS_LINKS.map((m) => (
-              <div key={m.title} className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-                <div className="font-serif italic text-2xl text-[#f0c96a] mb-2">{m.mark}</div>
-                <h3 className="text-[15px] font-extrabold text-white mb-1.5">{m.title}</h3>
-                <p className="text-[13px] text-blue-100/75 leading-relaxed">{m.text}</p>
+          <div className="flex md:grid md:grid-cols-3 gap-3 md:gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-4 px-4 md:mx-0 md:px-0 pb-1 no-scrollbar">
+            {MATHS_LINKS.map((m, i) => (
+              <div key={m.title} className="shrink-0 w-[82%] md:w-auto snap-center flex flex-col rounded-[18px] bg-white overflow-hidden shadow-[0_16px_36px_rgba(5,25,60,0.25)]">
+                <MathsDiagram i={i} />
+                <div className="px-[18px] pt-4 pb-[18px]">
+                  <span className="font-serif italic text-[15px] text-[#8a6a1f]">{m.mark}</span>
+                  <h3 className="text-[16px] font-extrabold text-[#0a1f3d] mt-1 mb-1.5">{m.title}</h3>
+                  <p className="text-[13px] text-[#4a5a72] leading-relaxed">{m.text}</p>
+                </div>
               </div>
             ))}
           </div>
-          <p className="text-center text-[12.5px] text-blue-100/70 mt-5">
-            More on graphs: <a href="/blogs/what-does-gradient-mean-maths-physics" className="text-[#f0c96a] underline">what the gradient means in physics</a> and <a href="/blogs/how-to-draw-line-of-best-fit" className="text-[#f0c96a] underline">how to draw a line of best fit</a>.
+          <p className="text-center text-[12.5px] text-blue-100/85 mt-4 sm:mt-5">
+            More on graphs: <a href="/blogs/what-does-gradient-mean-maths-physics" className="text-[#fde68a] underline">what the gradient means in physics</a> and <a href="/blogs/how-to-draw-line-of-best-fit" className="text-[#fde68a] underline">how to draw a line of best fit</a>.
           </p>
         </div>
       </section>
