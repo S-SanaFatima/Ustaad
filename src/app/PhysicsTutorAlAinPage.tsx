@@ -328,7 +328,7 @@ function ForceDiagram() {
   return (
     <div className="grid lg:grid-cols-[1fr_1.05fr] gap-4 lg:gap-8 items-center">
       {/* diagram */}
-      <div className="relative rounded-2xl border border-[#0f4a9b]/12 bg-[#f6f9fe] overflow-hidden w-full max-w-[290px] sm:max-w-none mx-auto">
+      <div className="relative rounded-2xl border border-[#0f4a9b]/12 bg-white shadow-sm overflow-hidden w-full max-w-[290px] sm:max-w-none mx-auto">
         <svg viewBox="0 0 410 262" className="w-full h-auto block" role="img" aria-label="Free-body diagram: three forces, maths, wording and specialist fit, acting on a student's physics grade">
           <defs>
             <pattern id="pal-fbd-grid" width="20" height="20" patternUnits="userSpaceOnUse">
@@ -420,25 +420,25 @@ function CoursePrism() {
   return (
     <div className="grid lg:grid-cols-[1fr_1fr] gap-4 lg:gap-7 items-center">
       {/* prism diagram */}
-      <div className="rounded-2xl bg-[#0a1f3d] p-1.5 sm:p-3 shadow-[0_12px_32px_rgba(10,31,61,0.22)] overflow-hidden">
+      <div className="rounded-2xl bg-white border border-[#0f4a9b]/12 p-1.5 sm:p-3 shadow-[0_10px_28px_rgba(10,31,61,0.08)] overflow-hidden">
         <svg viewBox="0 30 440 250" className="w-full h-auto block" role="tablist" aria-label="Physics courses">
           <defs>
             <pattern id="pal-prism-grid" width="22" height="22" patternUnits="userSpaceOnUse">
-              <path d="M22 0H0V22" fill="none" stroke="rgba(120,170,255,0.06)" strokeWidth="1" />
+              <path d="M22 0H0V22" fill="none" stroke="rgba(15,74,155,0.06)" strokeWidth="1" />
             </pattern>
             <linearGradient id="pal-prism-glass" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="rgba(255,255,255,0.22)" />
-              <stop offset="1" stopColor="rgba(147,197,253,0.06)" />
+              <stop offset="0" stopColor="rgba(147,197,253,0.35)" />
+              <stop offset="1" stopColor="rgba(219,234,254,0.15)" />
             </linearGradient>
             <filter id="pal-glow-f" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" /></filter>
           </defs>
           <rect y="30" width="440" height="250" fill="url(#pal-prism-grid)" />
 
           {/* incoming white beam */}
-          <text x="8" y="132" fontSize="11" fontWeight="700" fill="rgba(255,255,255,0.75)" letterSpacing="1">PHYSICS</text>
-          <line x1="8" y1="150" x2="158" y2="150" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity="0.9" />
-          <line x1="8" y1="150" x2="158" y2="150" stroke="#fff" strokeWidth="9" opacity="0.18" filter="url(#pal-glow-f)" />
-          <line x1="158" y1="150" x2={exit.x} y2={exit.y} stroke="#fff" strokeWidth="3" opacity="0.6" />
+          <text x="8" y="132" fontSize="11" fontWeight="800" fill="#0a1f3d" letterSpacing="1">PHYSICS</text>
+          <line x1="8" y1="150" x2="158" y2="150" stroke="#0a1f3d" strokeWidth="4" strokeLinecap="round" opacity="0.85" />
+          <line x1="8" y1="150" x2="158" y2="150" stroke="#C7A24A" strokeWidth="9" opacity="0.25" filter="url(#pal-glow-f)" />
+          <line x1="158" y1="150" x2={exit.x} y2={exit.y} stroke="#0a1f3d" strokeWidth="3" opacity="0.5" />
 
           {/* coloured rays to each course */}
           {COURSES.map((c, i) => {
@@ -449,19 +449,19 @@ function CoursePrism() {
                 onClick={() => pick(i)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(i); } }}
                 style={{ cursor: 'pointer', outline: 'none' }}>
                 {on && <path d={d} stroke={col} strokeWidth="12" opacity="0.35" filter="url(#pal-glow-f)" />}
-                <path d={d} stroke={col} strokeWidth={on ? 4 : 2} opacity={on ? 1 : 0.45} strokeLinecap="round" />
+                <path d={d} stroke={col} strokeWidth={on ? 4 : 2} opacity={on ? 1 : 0.55} strokeLinecap="round" />
                 {on && <path d={d} stroke="#fff" strokeWidth="2" strokeDasharray="3 14" className="pal-photons" />}
                 <rect x="282" y={RAY_Y[i]} width="150" height="40" rx="10"
-                  fill={on ? col : 'rgba(255,255,255,0.05)'} stroke={on ? col : 'rgba(255,255,255,0.14)'} />
-                <text x="294" y={RAY_Y[i] + 15} fontSize="9.5" fontWeight="800" letterSpacing="1.1" fill={on ? 'rgba(255,255,255,0.85)' : 'rgba(191,219,254,0.6)'}>{c.band.toUpperCase()}</text>
-                <text x="294" y={RAY_Y[i] + 31} fontSize="13.5" fontWeight="800" fill={on ? '#fff' : 'rgba(219,234,254,0.85)'}>{RAY_SHORT[i]}</text>
+                  fill={on ? col : '#f6f9fe'} stroke={on ? col : `${RAY_COLORS[i]}55`} />
+                <text x="294" y={RAY_Y[i] + 15} fontSize="9.5" fontWeight="800" letterSpacing="1.1" fill={on ? 'rgba(255,255,255,0.85)' : RAY_COLORS[i]}>{c.band.toUpperCase()}</text>
+                <text x="294" y={RAY_Y[i] + 31} fontSize="13.5" fontWeight="800" fill={on ? '#fff' : '#0a1f3d'}>{RAY_SHORT[i]}</text>
               </g>
             );
           })}
 
           {/* prism */}
-          <polygon points="150,212 236,212 193,96" fill="url(#pal-prism-glass)" stroke="rgba(219,234,254,0.7)" strokeWidth="1.5" />
-          <text x="193" y="200" textAnchor="middle" fontSize="9" fontWeight="700" fill="rgba(219,234,254,0.7)" letterSpacing="1">TUTOR</text>
+          <polygon points="150,212 236,212 193,96" fill="url(#pal-prism-glass)" stroke="#0f4a9b" strokeOpacity="0.6" strokeWidth="1.5" />
+          <text x="193" y="200" textAnchor="middle" fontSize="9" fontWeight="700" fill="#0f4a9b" letterSpacing="1">TUTOR</text>
         </svg>
       </div>
 
