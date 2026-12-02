@@ -433,11 +433,11 @@ function SlipSlider() {
           </div>
           <div ref={i === active ? dragRef : undefined} className="relative flex flex-col sm:flex-row sm:min-h-[230px] select-none">
             {/* lost marks */}
-            <div onClick={() => setPos(68)} className="cursor-pointer bg-[#fff7f5] px-5 sm:px-7 pt-5 pb-6 sm:py-6 transition-[flex-basis] duration-200 ease-out"
+            <div onClick={() => setPos(68)} className="cursor-pointer bg-white px-5 sm:px-7 pt-5 pb-6 sm:py-6 transition-[flex-basis] duration-200 ease-out"
               style={{ flexBasis: `${pos}%` }}>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#fde2dd] text-[#9b2c22] px-3 py-1 text-[10.5px] font-extrabold uppercase tracking-[0.13em] mb-3">✗ Marks lost</span>
-              <p className="font-serif text-[15.5px] sm:text-[18.5px] leading-[1.5] sm:leading-[1.6] text-[#4a1d17]">{hl(tp.answer, tp.wrong, tp.wrong.length <= 14 ? 'pal-redpen whitespace-nowrap' : 'pal-redpen')}</p>
-              <p className="mt-2 sm:mt-3 text-[12px] sm:text-[13px] leading-snug sm:leading-relaxed text-[#8a4a40]">{tp.slip}</p>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#c0392b]/30 bg-white text-[#c0392b] px-3 py-1 text-[10.5px] font-extrabold uppercase tracking-[0.13em] mb-3">✗ Marks lost</span>
+              <p className="font-serif text-[15.5px] sm:text-[18.5px] leading-[1.5] sm:leading-[1.6] text-[#1f2f47]">{hl(tp.answer, tp.wrong, tp.wrong.length <= 14 ? 'pal-redpen whitespace-nowrap' : 'pal-redpen')}</p>
+              <p className="mt-2 sm:mt-3 text-[12px] sm:text-[13px] leading-snug sm:leading-relaxed text-[#4a5a72]">{tp.slip}</p>
             </div>
             {/* full marks */}
             <div onClick={() => setPos(32)} className="cursor-pointer bg-[#0a1f3d] px-5 sm:px-7 pt-6 pb-5 sm:py-6 transition-[flex-basis] duration-200 ease-out"
