@@ -57,31 +57,31 @@ const REASONS = [
   },
 ];
 
-type Course = { key: string; band: string; title: string; who: string; boards: string; focus: string[]; link: { href: string; text: string } };
+type Course = { key: string; band: string; title: string; who: string; boards: string; focus: string[]; short: string; link: { href: string; text: string } };
 const COURSES: Course[] = [
   {
-    key: 'igcse', band: 'Year 10–11', title: 'IGCSE and GCSE Physics',
+    key: 'igcse', short: 'Cambridge, Edexcel and UK GCSE boards: tiers, required practicals and six-mark explanations.', band: 'Year 10–11', title: 'IGCSE and GCSE Physics',
     who: 'British-curriculum students in Years 10 and 11, including Combined Science.',
     boards: 'Cambridge IGCSE 0625, Edexcel International GCSE 4PH1, and UK GCSE with AQA, Edexcel or OCR.',
     focus: ['Core or Extended, Foundation or Higher: which tier, and what it changes', 'Required practicals and the questions written about them', 'Six-mark explanations, built one linked point at a time'],
     link: { href: '/igcse-tutor-al-ain', text: 'IGCSE support in Al Ain' },
   },
   {
-    key: 'alevel', band: 'Year 12–13', title: 'A-Level Physics',
+    key: 'alevel', short: 'Cambridge, Edexcel IAL, AQA and OCR: fields, oscillations, decay maths and practical papers.', band: 'Year 12–13', title: 'A-Level Physics',
     who: 'Sixth-form students, often taking physics with maths for engineering or science degrees.',
     boards: 'Cambridge 9702, Edexcel International A Level, AQA and OCR.',
     focus: ['Fields, circular motion and oscillations, where the maths steps up', 'Logarithms and exponentials in decay and capacitor questions', 'Planning and data-analysis questions on the practical skills papers'],
     link: { href: '/a-level-tutor-al-ain', text: 'A-Level tutoring in Al Ain' },
   },
   {
-    key: 'ib', band: 'MYP and DP', title: 'IB Physics',
+    key: 'ib', short: 'MYP Sciences and DP at SL or HL: data-based questions, IA guidance and HL topics.', band: 'MYP and DP', title: 'IB Physics',
     who: 'MYP Sciences students and Diploma students at SL or HL.',
     boards: 'IB MYP Sciences and the current DP Physics course, Themes A to E.',
     focus: ['Data-based questions and uncertainty, which many students rush', 'Internal Assessment guidance: the tutor advises, the student writes', 'HL extension topics that need extra practice time'],
     link: { href: '/ib-tutor-al-ain', text: 'IB tutoring for Al Ain students' },
   },
   {
-    key: 'us', band: 'Grade 9–12', title: 'American Physics and AP',
+    key: 'us', short: 'High school physics to AP 1, 2 and C: unit tests, free-response and calculus for AP C.', band: 'Grade 9–12', title: 'American Physics and AP',
     who: 'Students at American-curriculum schools, from Grade 9 physical science to Grade 12 physics.',
     boards: 'High school physics, AP Physics 1, AP Physics 2 and AP Physics C.',
     focus: ['Grade 11 and 12 unit tests and the semester exams that follow', 'Free-response questions that ask students to justify a claim', 'Calculus-based mechanics and electricity for AP Physics C'],
@@ -312,17 +312,13 @@ const PAGE_CSS = `
 .pal-wave-move { animation: pal-wave-scroll 6s linear infinite; }
 @keyframes pal-arrow-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .pal-arrow { transform-origin: left center; animation: pal-arrow-grow 1.1s cubic-bezier(0.22,1,0.36,1) both; }
-@keyframes pal-photon-run { to { stroke-dashoffset: -34; } }
-.pal-photons { animation: pal-photon-run 0.9s linear infinite; }
-@keyframes pal-prism-fill { from { width: 0; } to { width: 100%; } }
-.pal-prism-timer { animation: pal-prism-fill 4.2s linear both; }
 .pal-redpen { text-decoration: underline wavy #c0392b; text-decoration-thickness: 1.5px; text-underline-offset: 5px; color: #9b2c22; }
 @keyframes pal-ring-pulse { 0% { box-shadow: 0 0 0 0 rgba(199,162,74,0.55); } 100% { box-shadow: 0 0 0 12px rgba(199,162,74,0); } }
 .pal-station-on { animation: pal-ring-pulse 1.4s ease-out infinite; }
 .pal-particle { background: #fff; border: 3px solid #C7A24A; box-shadow: 0 0 12px rgba(240,201,106,0.9); }
 @keyframes pal-field-flow { to { stroke-dashoffset: -20; } }
 .pal-field path { animation: pal-field-flow 2.4s linear infinite; }
-@media (prefers-reduced-motion: reduce) { .pal-wave-move, .pal-arrow, .pal-field path, .pal-photons { animation: none; } .pal-station-on { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .pal-wave-move, .pal-arrow, .pal-field path { animation: none; } .pal-station-on { animation: none; } }
 `;
 
 /* Why-support as three analogue gauges: each needle sits in the "marks lost" zone and sweeps up
@@ -494,96 +490,120 @@ function MotionSteps() {
   );
 }
 
-/* Course chooser drawn as white light through a prism: the beam splits into four coloured rays,
-   one per course family. Rays take turns on their own; tapping a ray or its label selects it.
-   Every course panel stays in the HTML. */
-const RAY_COLORS = ['#7c3aed', '#2563eb', '#0d9488', '#d97706'];
-const RAY_SHORT = ['IGCSE & GCSE', 'A-Level', 'IB Physics', 'American & AP'];
-const RAY_Y = [46, 106, 166, 226];
+/* Courses as a projectile launch: a ball is fired along a parabolic arc with four course
+   checkpoints. The ball flies to the selected checkpoint and the arc fills gold behind it.
+   Four course cards sit underneath, all visible; the current one turns navy. */
+const ARC_SHORT = ['IGCSE', 'A-LEVEL', 'IB', 'AP'];
+const CARD_TITLE = ['IGCSE & GCSE', 'A-Level Physics', 'IB Physics', 'American & AP'];
+const CARD_CTA = ['IGCSE in Al Ain', 'A-Level in Al Ain', 'IB in Al Ain', 'AP support'];
+const ARC_T = [0.2, 0.4, 0.6, 0.8];
 
-function CoursePrism() {
+type Arc = { W: number; H: number; x0: number; x2: number; base: number; ctrlY: number; font: number; r: number };
+const ARC_DESK: Arc = { W: 1040, H: 250, x0: 60, x2: 980, base: 222, ctrlY: -120, font: 12, r: 12 };
+const ARC_MOB: Arc = { W: 400, H: 205, x0: 26, x2: 374, base: 182, ctrlY: -70, font: 13, r: 13 };
+
+const arcPt = (a: Arc, t: number) => {
+  const mx = (a.x0 + a.x2) / 2;
+  return {
+    x: (1 - t) ** 2 * a.x0 + 2 * (1 - t) * t * mx + t * t * a.x2,
+    y: (1 - t) ** 2 * a.base + 2 * (1 - t) * t * a.ctrlY + t * t * a.base,
+  };
+};
+/* first part of the curve, from launch to t (de Casteljau split) */
+const arcPart = (a: Arc, t: number) => {
+  const mx = (a.x0 + a.x2) / 2;
+  const q = { x: a.x0 + (mx - a.x0) * t, y: a.base + (a.ctrlY - a.base) * t };
+  const b = arcPt(a, t);
+  return `M${a.x0} ${a.base} Q${q.x.toFixed(1)} ${q.y.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+};
+
+function ArcSvg({ a, t, active, pick, className }: { a: Arc; t: number; active: number; pick: (i: number) => void; className: string }) {
+  const mx = (a.x0 + a.x2) / 2;
+  const full = `M${a.x0} ${a.base} Q${mx} ${a.ctrlY} ${a.x2} ${a.base}`;
+  const ball = arcPt(a, t);
+  const id = a === ARC_DESK ? 'd' : 'm';
+  return (
+    <svg viewBox={`0 0 ${a.W} ${a.H}`} className={className} role="img" aria-label="Projectile arc with four course checkpoints: IGCSE, A-Level, IB and AP">
+      <defs>
+        <pattern id={`pal-arc-grid-${id}`} width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(15,74,155,0.06)" /></pattern>
+        <linearGradient id={`pal-arc-trail-${id}`} x1="0" x2="1"><stop offset="0" stopColor="#C7A24A" stopOpacity="0.25" /><stop offset="1" stopColor="#C7A24A" /></linearGradient>
+      </defs>
+      <rect width={a.W} height={a.H} fill={`url(#pal-arc-grid-${id})`} />
+      <line x1={a.x0 - 20} y1={a.base} x2={a.x2 + 20} y2={a.base} stroke="#0a1f3d" strokeOpacity="0.22" strokeWidth="2" />
+      <path d={full} fill="none" stroke="#cfd8e6" strokeWidth="2" strokeDasharray="5 7" />
+      <path d={arcPart(a, t)} fill="none" stroke={`url(#pal-arc-trail-${id})`} strokeWidth="3.5" strokeLinecap="round" />
+      {/* launcher */}
+      <g transform={`translate(${a.x0} ${a.base}) rotate(-50)`}><rect x="-6" y="-8" width={a === ARC_DESK ? 48 : 34} height="16" rx="4" fill="#0a1f3d" /></g>
+      <circle cx={a.x0} cy={a.base} r="11" fill="#0a1f3d" />
+      {ARC_T.map((ct, i) => {
+        const p = arcPt(a, ct); const on = i === active; const passed = i < active;
+        return (
+          <g key={ct} onClick={() => pick(i)} style={{ cursor: 'pointer' }}>
+            <line x1={p.x} y1={p.y} x2={p.x} y2={a.base} stroke="#0a1f3d" strokeOpacity="0.12" strokeDasharray="3 4" />
+            <circle cx={p.x} cy={p.y} r={a.r + 10} fill="transparent" />
+            <circle cx={p.x} cy={p.y} r={on ? a.r + 1 : a.r - 1} fill={on ? '#0a1f3d' : passed ? '#fdf6e3' : '#fff'} stroke={on || passed ? '#C7A24A' : '#0f4a9b'} strokeWidth="2.5" />
+            <text x={p.x} y={p.y + a.font * 0.36} textAnchor="middle" fontSize={a.font - 2} fontWeight="800" fill={on ? '#fde68a' : '#0f4a9b'}>{i + 1}</text>
+            <text x={p.x} y={p.y - a.r - 10} textAnchor="middle" fontSize={a.font} fontWeight="800" letterSpacing="1" fill="#0a1f3d">{ARC_SHORT[i]}</text>
+          </g>
+        );
+      })}
+      <circle cx={ball.x} cy={ball.y} r={a === ARC_DESK ? 9 : 8} fill="#f0c96a" stroke="#a8832f" strokeWidth="2" style={{ filter: 'drop-shadow(0 0 6px rgba(240,201,106,0.9))' }} />
+      {a === ARC_DESK && (
+        <g fontFamily="Georgia, serif" fontStyle="italic" fontSize="15" fill="#8a96a8">
+          <text x="110" y="40">θ = 45°</text><text x="850" y="40">v² = u² + 2as</text>
+        </g>
+      )}
+    </svg>
+  );
+}
+
+function CourseLaunch() {
   const [active, setActive] = useState(0);
+  const [t, setT] = useState(ARC_T[0]);
   const [pausedUntil, setPausedUntil] = useState(0);
+  const tRef = useRef(ARC_T[0]);
+
+  // fly the ball to the active checkpoint (relaunch from the ground when going back)
   useEffect(() => {
-    const wait = Math.max(4200, pausedUntil - Date.now());
-    const t = window.setTimeout(() => setActive((a) => (a + 1) % COURSES.length), wait);
-    return () => window.clearTimeout(t);
+    const from = ARC_T[active] < tRef.current ? 0 : tRef.current;
+    const to = ARC_T[active];
+    const start = performance.now(); const dur = 900;
+    let raf = 0;
+    const step = (now: number) => {
+      const k = Math.min(1, (now - start) / dur);
+      const e = 1 - Math.pow(1 - k, 3);
+      const v = from + (to - from) * e;
+      tRef.current = v; setT(v);
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [active]);
+
+  useEffect(() => {
+    const wait = Math.max(3600, pausedUntil - Date.now());
+    const id = window.setTimeout(() => setActive((x) => (x + 1) % COURSES.length), wait);
+    return () => window.clearTimeout(id);
   }, [active, pausedUntil]);
   const pick = (i: number) => { setActive(i); setPausedUntil(Date.now() + 10000); };
-  const exit = { x: 205, y: 150 };
 
   return (
-    <div className="grid lg:grid-cols-[1fr_1fr] gap-4 lg:gap-7 items-center">
-      {/* prism diagram */}
-      <div className="rounded-2xl bg-white border border-[#0f4a9b]/12 p-1.5 sm:p-3 shadow-[0_10px_28px_rgba(10,31,61,0.08)] overflow-hidden">
-        <svg viewBox="0 30 440 250" className="w-full h-auto block" role="tablist" aria-label="Physics courses">
-          <defs>
-            <pattern id="pal-prism-grid" width="22" height="22" patternUnits="userSpaceOnUse">
-              <path d="M22 0H0V22" fill="none" stroke="rgba(15,74,155,0.06)" strokeWidth="1" />
-            </pattern>
-            <linearGradient id="pal-prism-glass" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="rgba(147,197,253,0.35)" />
-              <stop offset="1" stopColor="rgba(219,234,254,0.15)" />
-            </linearGradient>
-            <filter id="pal-glow-f" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" /></filter>
-          </defs>
-          <rect y="30" width="440" height="250" fill="url(#pal-prism-grid)" />
-
-          {/* incoming white beam */}
-          <text x="8" y="132" fontSize="11" fontWeight="800" fill="#0a1f3d" letterSpacing="1">PHYSICS</text>
-          <line x1="8" y1="150" x2="158" y2="150" stroke="#0a1f3d" strokeWidth="4" strokeLinecap="round" opacity="0.85" />
-          <line x1="8" y1="150" x2="158" y2="150" stroke="#C7A24A" strokeWidth="9" opacity="0.25" filter="url(#pal-glow-f)" />
-          <line x1="158" y1="150" x2={exit.x} y2={exit.y} stroke="#0a1f3d" strokeWidth="3" opacity="0.5" />
-
-          {/* coloured rays to each course */}
-          {COURSES.map((c, i) => {
-            const on = i === active; const col = RAY_COLORS[i];
-            const d = `M${exit.x} ${exit.y} L282 ${RAY_Y[i] + 20}`;
-            return (
-              <g key={c.key} role="tab" tabIndex={0} aria-selected={on} aria-controls={`pal-course-${c.key}`}
-                onClick={() => pick(i)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(i); } }}
-                style={{ cursor: 'pointer', outline: 'none' }}>
-                {on && <path d={d} stroke={col} strokeWidth="12" opacity="0.35" filter="url(#pal-glow-f)" />}
-                <path d={d} stroke={col} strokeWidth={on ? 4 : 2} opacity={on ? 1 : 0.55} strokeLinecap="round" />
-                {on && <path d={d} stroke="#fff" strokeWidth="2" strokeDasharray="3 14" className="pal-photons" />}
-                <rect x="282" y={RAY_Y[i]} width="150" height="40" rx="10"
-                  fill={on ? col : '#f6f9fe'} stroke={on ? col : `${RAY_COLORS[i]}55`} />
-                <text x="294" y={RAY_Y[i] + 15} fontSize="9.5" fontWeight="800" letterSpacing="1.1" fill={on ? 'rgba(255,255,255,0.85)' : RAY_COLORS[i]}>{c.band.toUpperCase()}</text>
-                <text x="294" y={RAY_Y[i] + 31} fontSize="13.5" fontWeight="800" fill={on ? '#fff' : '#0a1f3d'}>{RAY_SHORT[i]}</text>
-              </g>
-            );
-          })}
-
-          {/* prism */}
-          <polygon points="150,212 236,212 193,96" fill="url(#pal-prism-glass)" stroke="#0f4a9b" strokeOpacity="0.6" strokeWidth="1.5" />
-          <text x="193" y="200" textAnchor="middle" fontSize="9" fontWeight="700" fill="#0f4a9b" letterSpacing="1">TUTOR</text>
-        </svg>
-      </div>
-
-      {/* details for the selected course; all four are in the HTML */}
-      <div>
-        {COURSES.map((course, i) => (
-          <div key={course.key} id={`pal-course-${course.key}`} role="tabpanel" hidden={i !== active}
-            className="rounded-2xl border bg-white px-4 py-3.5 sm:p-5 shadow-sm" style={{ borderColor: `${RAY_COLORS[i]}40` }}>
-            <span className="inline-flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.14em] mb-1" style={{ color: RAY_COLORS[i] }}>
-              <span className="w-2 h-2 rounded-full" style={{ background: RAY_COLORS[i] }} />{course.band}
-            </span>
-            <h3 className="text-[17px] sm:text-xl font-extrabold text-[#0a1f3d] mb-0.5 sm:mb-1">{course.title}</h3>
-            <p className="text-[12.5px] sm:text-[13.5px] text-[#4a5a72] leading-snug sm:leading-relaxed mb-1">{course.who}</p>
-            <p className="text-[12px] sm:text-[12.5px] text-[#4a5a72] leading-snug sm:leading-relaxed mb-2 sm:mb-3"><span className="font-bold text-[#0a1f3d]">Courses: </span>{course.boards}</p>
-            <ul className="flex flex-col gap-1 sm:gap-1.5 mb-2 sm:mb-3">
-              {course.focus.map((f) => (
-                <li key={f} className="flex items-start gap-2 text-[12.5px] sm:text-[13px] text-[#26364f] leading-snug">
-                  <span className="mt-[5px] w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: RAY_COLORS[i] }} />{f}
-                </li>
-              ))}
-            </ul>
-            <a href={course.link.href} className={`text-[13px] ${linkCls}`}>{course.link.text}</a>
-          </div>
-        ))}
-        <div className="mt-2.5 h-1 rounded-full bg-slate-200 overflow-hidden" aria-hidden="true">
-          <div key={active} className="pal-prism-timer h-full rounded-full" style={{ background: RAY_COLORS[active] }} />
-        </div>
+    <div className="rounded-[22px] bg-white border border-[#e3e9f2] shadow-[0_16px_36px_rgba(10,31,61,0.08)] px-3 sm:px-4 pt-2 pb-3 sm:pb-4">
+      <ArcSvg a={ARC_DESK} t={t} active={active} pick={pick} className="hidden sm:block w-full h-auto" />
+      <ArcSvg a={ARC_MOB} t={t} active={active} pick={pick} className="sm:hidden w-full h-auto" />
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 mt-1">
+        {COURSES.map((c, i) => {
+          const on = i === active;
+          return (
+            <div key={c.key} onClick={() => pick(i)}
+              className={`cursor-pointer rounded-2xl border px-3 py-3 sm:px-4 sm:py-3.5 flex flex-col transition-all duration-300 ${on ? 'bg-[#0a1f3d] border-[#0a1f3d] shadow-[0_12px_26px_rgba(10,31,61,0.25)]' : 'bg-[#f7f9fc] border-[#eef2f7] hover:border-[#0f4a9b]/30'}`}>
+              <span className={`text-[10px] sm:text-[10.5px] font-extrabold uppercase tracking-[0.13em] ${on ? 'text-[#f0c96a]' : 'text-[#8a6a1f]'}`}>{c.band}</span>
+              <h3 className={`text-[14px] sm:text-[15.5px] font-extrabold leading-tight mt-0.5 mb-1 ${on ? 'text-white' : 'text-[#0a1f3d]'}`}>{CARD_TITLE[i]}</h3>
+              <p className={`flex-1 text-[11.5px] sm:text-[12.5px] leading-snug ${on ? 'text-blue-100/80' : 'text-[#4a5a72]'}`}>{c.short}</p>
+              <a href={c.link.href} onClick={(e) => e.stopPropagation()} className={`mt-2 text-[12px] sm:text-[12.5px] font-bold underline underline-offset-2 ${on ? 'text-[#fde68a]' : 'text-[#0f4a9b]'}`}>{CARD_CTA[i]} →</a>
+            </div>
+          );
+        })}
       </div>
     </div>
   );
@@ -683,9 +703,9 @@ export default function PhysicsTutorAlAinPage() {
           <SectionHead
             eyebrow="Choose the course"
             title={<>Physics courses we teach <span style={{ color: NAVY }}>for Al Ain students</span></>}
-            intro="Al Ain schools follow British, American and IB programmes, so classmates sit very different physics exams. Tap a ray to see each course."
+            intro="Each course is a checkpoint on the same trajectory, from Year 10 to Grade 12. Tap one to see what lessons cover."
           />
-          <CoursePrism />
+          <CourseLaunch />
         </div>
       </section>
 
