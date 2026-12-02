@@ -149,7 +149,7 @@ function SectionHead({ eyebrow, title, intro, dark }: { eyebrow: string; title: 
 function HeroScope() {
   return (
     <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-      <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice">
+      <svg className="hidden sm:block absolute inset-0 w-full h-full" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice">
         <defs>
           <pattern id="pal-grid" width="40" height="40" patternUnits="userSpaceOnUse">
             <path d="M40 0H0V40" fill="none" stroke="rgba(120,170,255,0.07)" strokeWidth="1" />
@@ -223,10 +223,67 @@ function HeroScope() {
           <circle cx="110" cy="0" r="3" fill="#f0c96a" />
         </g>
       </svg>
-      <span className="absolute left-[24%] top-[12%] font-serif italic text-2xl sm:text-3xl text-white/[0.08]">F = ma</span>
-      <span className="absolute right-[22%] top-[10%] font-serif italic text-2xl sm:text-3xl text-white/[0.08]">V = IR</span>
-      <span className="absolute left-[6%] bottom-[10%] font-serif italic text-xl sm:text-2xl text-white/[0.07]">v = fλ</span>
-      <span className="absolute right-[6%] bottom-[8%] font-serif italic text-xl sm:text-2xl text-white/[0.07]">E = mcΔθ</span>
+      {/* Mobile layout of the same physics elements, placed around the text */}
+      <svg className="sm:hidden absolute inset-0 w-full h-full" viewBox="0 0 390 624" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <pattern id="pal-grid-m" width="26" height="26" patternUnits="userSpaceOnUse">
+            <path d="M26 0H0V26" fill="none" stroke="rgba(120,170,255,0.07)" strokeWidth="1" />
+          </pattern>
+        </defs>
+        <rect width="390" height="624" fill="url(#pal-grid-m)" />
+        <g className="pal-wave-move">
+          <path d="M0 455 Q 37.5 425 75 455 T 150 455 T 225 455 T 300 455 T 375 455 T 450 455 T 525 455 T 600 455 T 675 455 T 750 455"
+            fill="none" stroke="rgba(96,165,250,0.4)" strokeWidth="2" />
+        </g>
+        <path id="pal-arc-m" d="M10 624 Q 195 200 380 624" fill="none" stroke="rgba(240,201,106,0.16)" strokeWidth="1.2" strokeDasharray="3 6" />
+        <circle r="4" fill="#f0c96a" opacity="0.85">
+          <animateMotion dur="5s" repeatCount="indefinite"><mpath href="#pal-arc-m" /></animateMotion>
+        </circle>
+        {/* atom, top left */}
+        <g transform="translate(56 72)" opacity="0.6">
+          <circle r="4.5" fill="#f0c96a" />
+          {[0, 60, 120].map((rot, k) => (
+            <g key={rot} transform={`rotate(${rot})`}>
+              <ellipse rx="28" ry="9" fill="none" stroke="rgba(147,197,253,0.55)" strokeWidth="1" />
+              <circle r="2.6" fill="#93c5fd">
+                <animateMotion dur={`${3 + k * 0.8}s`} repeatCount="indefinite" path="M28 0 A28 9 0 1 1 -28 0 A28 9 0 1 1 28 0" />
+              </circle>
+            </g>
+          ))}
+        </g>
+        {/* bar magnet with field lines, top right */}
+        <g transform="translate(334 72)" opacity="0.6">
+          {[12, 24].map((h) => (
+            <g key={h} fill="none" stroke="rgba(147,197,253,0.55)" strokeWidth="1" strokeDasharray="4 4" className="pal-field">
+              <path d={`M-24 -3 C -24 ${-h - 12}, 24 ${-h - 12}, 24 -3`} />
+              <path d={`M-24 3 C -24 ${h + 12}, 24 ${h + 12}, 24 3`} />
+            </g>
+          ))}
+          <rect x="-24" y="-7" width="24" height="14" rx="2" fill="#b4432f" opacity="0.85" />
+          <rect x="0" y="-7" width="24" height="14" rx="2" fill="#2563eb" opacity="0.85" />
+          <text x="-12" y="3.5" textAnchor="middle" fontSize="9" fontWeight="700" fill="#fff">N</text>
+          <text x="12" y="3.5" textAnchor="middle" fontSize="9" fontWeight="700" fill="#fff">S</text>
+        </g>
+        {/* circuit with a current pulse, bottom left */}
+        <g transform="translate(18 548)" opacity="0.55" fill="none" stroke="rgba(147,197,253,0.6)" strokeWidth="1.2">
+          <path d="M0 0 H40 M40 -7 V7 M45 -4 V4 M45 0 H78 l4 -5 l7 10 l7 -10 l7 10 l4 -5 H130 V34 H0 V0" />
+          <circle r="2.6" fill="#f0c96a" stroke="none">
+            <animateMotion dur="4s" repeatCount="indefinite" path="M0 0 H130 V34 H0 Z" />
+          </circle>
+        </g>
+        {/* lens focusing rays, bottom right */}
+        <g transform="translate(300 565)" opacity="0.55">
+          <ellipse rx="5" ry="26" fill="rgba(147,197,253,0.18)" stroke="rgba(147,197,253,0.6)" strokeWidth="1" />
+          {[-16, 0, 16].map((y) => (
+            <path key={y} d={`M-60 ${y} H0 L55 0`} fill="none" stroke="rgba(240,201,106,0.65)" strokeWidth="1" />
+          ))}
+          <circle cx="55" cy="0" r="2.2" fill="#f0c96a" />
+        </g>
+      </svg>
+      <span className="hidden sm:block absolute left-[24%] top-[12%] font-serif italic text-2xl sm:text-3xl text-white/[0.08]">F = ma</span>
+      <span className="hidden sm:block absolute right-[22%] top-[10%] font-serif italic text-2xl sm:text-3xl text-white/[0.08]">V = IR</span>
+      <span className="hidden sm:block absolute left-[6%] bottom-[10%] font-serif italic text-xl sm:text-2xl text-white/[0.07]">v = fλ</span>
+      <span className="hidden sm:block absolute right-[6%] bottom-[8%] font-serif italic text-xl sm:text-2xl text-white/[0.07]">E = mcΔθ</span>
       <span className="hidden sm:block absolute left-[44%] bottom-[5%] font-serif italic text-xl text-white/[0.06]">p = mv</span>
     </div>
   );
@@ -336,7 +393,7 @@ export default function PhysicsTutorAlAinPage() {
       <style>{PAGE_CSS}</style>
 
       {/* ── 01 HERO ── */}
-      <section className="relative -mt-10 overflow-hidden bg-[#060f22] flex flex-col items-center justify-center pt-16 pb-14 sm:pt-20 sm:pb-16">
+      <section className="relative -mt-10 overflow-hidden bg-[#060f22] flex flex-col items-center justify-center pt-[104px] pb-24 sm:pt-20 sm:pb-16">
         <HeroScope />
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: 'easeOut' }}
           className="relative z-10 flex flex-col items-center text-center px-4 max-w-4xl w-full">
