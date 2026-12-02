@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode, type UIEvent } from 'react';
 import { motion, useInView } from 'motion/react';
-import { ChevronDown, MessageCircle, CheckCircle2, Zap, Waves, Magnet, Atom, Thermometer, MoveRight, PenLine, MonitorPlay, FileCheck2, NotebookPen } from 'lucide-react';
+import { ChevronDown, MessageCircle, CheckCircle2, Zap, Waves, Magnet, Atom, Thermometer, MoveRight } from 'lucide-react';
 import { Layout, StatsBar, RelatedContent } from './shared';
 import SEOHead from './shared/SEOHead';
 import { breadcrumbSchema, faqSchema } from './shared/schemas';
@@ -123,10 +123,10 @@ const MATHS_LINKS = [
 ];
 
 const LESSON = [
-  { Icon: PenLine, title: 'Diagrams on a shared whiteboard', text: 'Free-body diagrams, circuits and ray diagrams are drawn together, then your child draws the next one.' },
-  { Icon: MonitorPlay, title: 'Real data for practical questions', text: 'Results tables and graphs from real experiments are worked through, so lab-style questions feel familiar.' },
-  { Icon: FileCheck2, title: 'Past papers from the exact course', text: 'Questions come from your child’s own board or course and are marked against its mark scheme in the lesson.' },
-  { Icon: NotebookPen, title: 'A short note after each lesson', text: 'Parents see what was covered, what improved and what to practise before the next lesson.' },
+  { img: '/UpdatedImages/physics-lesson-shared-whiteboard-tablet.webp', alt: 'Tablet showing a circuit diagram on a shared online whiteboard, with a stylus', title: 'Diagrams on a shared whiteboard', text: 'Free-body diagrams, circuits and ray diagrams are drawn together, then your child draws the next one.' },
+  { img: '/UpdatedImages/physics-practical-data-clipboard.webp', alt: 'Clipboard with a results table and a plotted graph beside a stopwatch', title: 'Real data for practical questions', text: 'Results tables and graphs from real experiments are worked through, so lab-style questions feel familiar.' },
+  { img: '/UpdatedImages/physics-past-papers-marked.webp', alt: 'Stack of physics past paper booklets with a gold tick and a pencil', title: 'Past papers from the exact course', text: 'Questions come from your child’s own board and are marked against its mark scheme in the lesson.' },
+  { img: '/UpdatedImages/physics-lesson-progress-note.webp', alt: 'Notebook with a short handwritten lesson note, a pen and a message card', title: 'A short note after each lesson', text: 'Parents see what was covered, what improved and what to practise before the next lesson.' },
 ];
 
 const STEPS = [
@@ -808,25 +808,28 @@ export default function PhysicsTutorAlAinPage() {
       </section>
 
       {/* ── 06 ONLINE LESSONS ── */}
-      <section className="py-10 sm:py-12 bg-white">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-8 sm:py-12 bg-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHead
             eyebrow="Inside a lesson"
             title={<>How online physics lessons <span style={{ color: NAVY }}>work from Al Ain</span></>}
-            intro="Ustaad teaches online only. Tutors do not visit homes, so the full hour goes on teaching, with the same tutor each week."
+            intro="Ustaad teaches online only, so the full hour goes on teaching, with the same tutor each week."
           />
-          <div className="grid sm:grid-cols-2 gap-4">
-            {LESSON.map(({ Icon, title, text }) => (
-              <div key={title} className="flex items-start gap-3.5 rounded-2xl border border-slate-200 bg-[#f8fafd] p-4 sm:p-5">
-                <span className="flex-shrink-0 inline-flex w-10 h-10 rounded-full items-center justify-center bg-[#0f4a9b]/10 text-[#0f4a9b]"><Icon className="w-5 h-5" /></span>
-                <div>
-                  <h3 className="text-[15px] font-extrabold text-[#0a1f3d] mb-1">{title}</h3>
-                  <p className="text-[13px] text-[#4a5a72] leading-relaxed">{text}</p>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-4 sm:gap-5">
+            {LESSON.map(({ img, alt, title, text }, i) => (
+              <motion.div key={title} initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.45, delay: i * 0.08 }}
+                className="group flex flex-col items-center text-center">
+                <div className="relative w-full aspect-square max-w-[104px] sm:max-w-[190px] mb-1 sm:mb-3">
+                  <span aria-hidden="true" className="absolute inset-x-[14%] bottom-[6%] h-[18%] rounded-[50%] bg-[#0f4a9b]/10 blur-md transition-all group-hover:bg-[#0f4a9b]/20" />
+                  <img src={img} alt={alt} width={480} height={480} loading="lazy" decoding="async"
+                    className="relative w-full h-full object-contain transition-transform duration-300 group-hover:-translate-y-1.5" />
                 </div>
-              </div>
+                <h3 className="text-[13.5px] sm:text-[16px] font-extrabold text-[#0a1f3d] leading-tight sm:leading-snug mb-1">{title}</h3>
+                <p className="text-[11.5px] sm:text-[13.5px] text-[#4a5a72] leading-snug sm:leading-relaxed max-w-[240px]">{text}</p>
+              </motion.div>
             ))}
           </div>
-          <p className="mt-5 text-[13.5px] text-[#4a5a72] leading-relaxed text-center max-w-3xl mx-auto">
+          <p className="hidden sm:block mt-5 text-[13.5px] text-[#4a5a72] leading-relaxed text-center max-w-3xl mx-auto">
             One-to-one lessons move at your child’s pace: a topic that clicks is not repeated, and one that does not gets another approach. If your child loses marks on describe-and-explain questions, our guide to <a href="/blogs/command-words-igcse-a-level-exams" className={linkCls}>command words in IGCSE and A-Level exams</a> shows what each one asks for.
           </p>
         </div>
