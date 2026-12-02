@@ -130,10 +130,10 @@ const LESSON = [
 ];
 
 const STEPS = [
-  { title: 'Tell us the course', text: 'Send the grade or year group, the physics course or exam board and, if you have one, a recent test or report.' },
-  { title: 'We match a physics tutor', text: 'We choose a tutor who teaches that exact course each week, and who also teaches maths if you want one tutor for both.' },
-  { title: 'First lesson and orientation', text: 'The first lesson includes a free 15-minute orientation. The tutor checks where the marks are going before setting a plan.' },
-  { title: 'A weekly plan to the next exam', text: 'Lessons follow a plan towards the next test, mock or final exam, and you receive a short update after each one.' },
+  { title: 'Tell us the course', text: 'Send the grade or year, the physics course or board, and a recent test if you have one.' },
+  { title: 'We match a physics tutor', text: 'A tutor who teaches that exact course each week, and maths too if you want one tutor.' },
+  { title: 'First lesson and orientation', text: 'A free 15-minute orientation. The tutor checks where marks are going before setting a plan.' },
+  { title: 'A weekly plan to the exam', text: 'Lessons follow a plan to the next test or exam, with a short update after each one.' },
 ];
 
 const FAQS = [
@@ -313,12 +313,9 @@ const PAGE_CSS = `
 @keyframes pal-arrow-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .pal-arrow { transform-origin: left center; animation: pal-arrow-grow 1.1s cubic-bezier(0.22,1,0.36,1) both; }
 .pal-redpen { text-decoration: underline wavy #c0392b; text-decoration-thickness: 1.5px; text-underline-offset: 5px; color: #9b2c22; }
-@keyframes pal-ring-pulse { 0% { box-shadow: 0 0 0 0 rgba(199,162,74,0.55); } 100% { box-shadow: 0 0 0 12px rgba(199,162,74,0); } }
-.pal-station-on { animation: pal-ring-pulse 1.4s ease-out infinite; }
-.pal-particle { background: #fff; border: 3px solid #C7A24A; box-shadow: 0 0 12px rgba(240,201,106,0.9); }
 @keyframes pal-field-flow { to { stroke-dashoffset: -20; } }
 .pal-field path { animation: pal-field-flow 2.4s linear infinite; }
-@media (prefers-reduced-motion: reduce) { .pal-wave-move, .pal-arrow, .pal-field path { animation: none; } .pal-station-on { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .pal-wave-move, .pal-arrow, .pal-field path { animation: none; } }
 `;
 
 /* Why-support as three analogue gauges: each needle sits in the "marks lost" zone and sweeps up
@@ -464,48 +461,93 @@ function SlipSlider() {
   );
 }
 
-/* Process steps on a motion track: numbered stations sit on a line (a row on desktop, a column
-   on mobile). A gold particle moves station to station; passed stations and their segment turn gold. */
-function MotionSteps() {
+/* Process steps on an oscilloscope trace: one smooth wave with a numbered marker on each of its
+   four peaks. The trace fills gold peak by peak as the steps advance; the current marker and card
+   turn brand blue. Tapping a marker or card selects that step. */
+type Scope = { W: number; H: number; x0: number; x1: number; base: number; amp: number; r: number; font: number; top: number };
+const SCOPE_D: Scope = { W: 900, H: 84, x0: 30, x1: 870, base: 70, amp: 40, r: 14, font: 14, top: 30 };
+const SCOPE_M: Scope = { W: 400, H: 92, x0: 16, x1: 384, base: 78, amp: 50, r: 15, font: 14, top: 28 };
+/* fraction 0..1 along the trace; peaks sit at 1/8, 3/8, 5/8, 7/8 */
+const SCOPE_PEAKS = [0.125, 0.375, 0.625, 0.875];
+const sx = (c: Scope, f: number) => c.x0 + (c.x1 - c.x0) * f;
+const sy = (c: Scope, f: number) => c.base - c.amp * Math.sin(Math.PI * 4 * f) ** 2;
+const scopePath = (c: Scope, fEnd: number) => {
+  let d = `M${c.x0} ${c.base}`;
+  for (let f = 0; f <= fEnd + 1e-9; f += 0.005) d += ` L${sx(c, f).toFixed(1)} ${sy(c, f).toFixed(1)}`;
+  return d;
+};
+
+function ScopeSvg({ c, f, active, pick, className }: { c: Scope; f: number; active: number; pick: (i: number) => void; className: string }) {
+  const id = c === SCOPE_D ? 'd' : 'm';
+  return (
+    <svg viewBox={`0 0 ${c.W} ${c.H}`} className={className} role="img" aria-label="Signal trace with four peaks, one for each step">
+      <defs>
+        <pattern id={`pal-scope-grid-${id}`} width="30" height="21" patternUnits="userSpaceOnUse"><path d="M30 0H0V21" fill="none" stroke="rgba(15,74,155,0.07)" /></pattern>
+      </defs>
+      <rect width={c.W} height={c.H} fill={`url(#pal-scope-grid-${id})`} />
+      <line x1={c.x0 - 10} y1={c.base} x2={c.x1 + 10} y2={c.base} stroke="#cfd8e6" />
+      <path d={scopePath(c, 1)} fill="none" stroke="#cfd8e6" strokeWidth="2.5" />
+      <path d={scopePath(c, f)} fill="none" stroke="#C7A24A" strokeWidth="3.5" strokeLinecap="round" />
+      <circle cx={sx(c, f)} cy={sy(c, f)} r="5" fill="#f0c96a" style={{ filter: 'drop-shadow(0 0 5px rgba(240,201,106,0.9))' }} />
+      {SCOPE_PEAKS.map((pf, i) => {
+        const on = i === active; const done = i < active; const x = sx(c, pf);
+        return (
+          <g key={pf} onClick={() => pick(i)} style={{ cursor: 'pointer' }}>
+            <circle cx={x} cy={c.top} r={c.r + 8} fill="transparent" />
+            <circle cx={x} cy={c.top} r={on ? c.r + 3 : c.r} fill={on ? '#0f4a9b' : done ? '#fdf6e3' : '#fff'} stroke={on || done ? '#C7A24A' : '#0f4a9b'} strokeWidth="2.5" />
+            <text x={x} y={c.top + c.font * 0.36} textAnchor="middle" fontSize={c.font} fontWeight="800" fill={on ? '#fde68a' : '#0f4a9b'}>{i + 1}</text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+function ScopeSteps() {
   const [active, setActive] = useState(0);
   const [pausedUntil, setPausedUntil] = useState(0);
+  const [f, setF] = useState(SCOPE_PEAKS[0]);
+  const fRef = useRef(SCOPE_PEAKS[0]);
+
+  useEffect(() => {
+    const to = SCOPE_PEAKS[active];
+    const from = to < fRef.current ? 0 : fRef.current;
+    const start = performance.now(); const dur = 700; let raf = 0;
+    const step = (now: number) => {
+      const k = Math.min(1, (now - start) / dur);
+      const v = from + (to - from) * (1 - Math.pow(1 - k, 3));
+      fRef.current = v; setF(v);
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [active]);
+
   useEffect(() => {
     const wait = Math.max(2600, pausedUntil - Date.now());
-    const t = window.setTimeout(() => setActive((a) => (a + 1) % STEPS.length), wait);
+    const t = window.setTimeout(() => setActive((x) => (x + 1) % STEPS.length), wait);
     return () => window.clearTimeout(t);
   }, [active, pausedUntil]);
   const pick = (i: number) => { setActive(i); setPausedUntil(Date.now() + 8000); };
-  const frac = active / (STEPS.length - 1);
-  const GOLD_BADGE = 'linear-gradient(135deg,#d6b25c,#a8832f)';
-  const NAVY_BADGE = 'linear-gradient(135deg,#1e5bb3,#0a3a79)';
 
   return (
-    <ol className="relative flex flex-col md:grid md:grid-cols-4 gap-3 md:gap-4">
-      {/* desktop track through the station centres */}
-      <span aria-hidden="true" className="hidden md:block absolute h-1 rounded-full bg-[#0f4a9b]/12" style={{ left: '12.5%', width: '75%', top: 22 }} />
-      <span aria-hidden="true" className="hidden md:block absolute h-1 rounded-full transition-all duration-700 ease-out" style={{ left: '12.5%', width: `${75 * frac}%`, top: 22, background: 'linear-gradient(90deg,#C7A24A,#f0c96a)' }} />
-      <span aria-hidden="true" className="pal-particle hidden md:block absolute z-20 w-3.5 h-3.5 rounded-full transition-all duration-700 ease-out"
-        style={{ left: `calc(${12.5 + 75 * frac}% - 7px)`, top: 17 }} />
-      {STEPS.map((s, i) => {
-        const on = i === active; const done = i < active;
-        return (
-          <li key={s.title} onClick={() => pick(i)} className="relative cursor-pointer flex md:flex-col md:items-center gap-3 md:gap-3">
-            {/* mobile connector to the next station */}
-            {i < STEPS.length - 1 && (
-              <span aria-hidden="true" className="md:hidden absolute w-1 rounded-full transition-colors duration-500"
-                style={{ left: 20, top: 46, bottom: -14, background: i < active ? '#C7A24A' : 'rgba(15,74,155,0.12)' }} />
-            )}
-            <span className={`relative z-10 flex-shrink-0 inline-flex w-11 h-11 md:w-12 md:h-12 rounded-full items-center justify-center text-white font-extrabold text-lg transition-all duration-300 ${on ? 'pal-station-on' : ''}`}
-              style={{ background: on || done ? GOLD_BADGE : NAVY_BADGE }}>{i + 1}</span>
-            <div className={`flex-1 w-full rounded-2xl border bg-white px-4 py-3 md:p-4 md:text-center transition-all duration-300 ${on ? 'shadow-[0_12px_28px_rgba(15,74,155,0.16)] md:-translate-y-1' : 'shadow-sm'}`}
-              style={{ borderColor: on ? NAVY : 'rgba(15,74,155,0.12)' }}>
-              <h3 className="text-[15px] font-extrabold text-[#0a1f3d] mb-0.5 md:mb-1 leading-snug">{s.title}</h3>
-              <p className="text-[12.5px] md:text-[13px] text-[#4a5a72] leading-snug md:leading-relaxed">{s.text}</p>
-            </div>
-          </li>
-        );
-      })}
-    </ol>
+    <div className="rounded-[22px] bg-white border border-[#e3e9f2] shadow-[0_14px_34px_rgba(10,31,61,0.07)] px-3 sm:px-4 pt-3 pb-3 sm:pb-4">
+      <ScopeSvg c={SCOPE_D} f={f} active={active} pick={pick} className="hidden sm:block w-full h-auto overflow-visible" />
+      <ScopeSvg c={SCOPE_M} f={f} active={active} pick={pick} className="sm:hidden w-full h-auto overflow-visible" />
+      <ol className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 mt-2">
+        {STEPS.map((st, i) => {
+          const on = i === active;
+          return (
+            <li key={st.title} onClick={() => pick(i)}
+              className={`cursor-pointer rounded-2xl border px-3 py-3 sm:p-4 transition-colors duration-300 ${on ? 'bg-[#0f4a9b] border-[#0f4a9b]' : 'bg-[#f7f9fc] border-[#eef2f7] hover:border-[#0f4a9b]/30'}`}>
+              <span className={`text-[10.5px] font-extrabold uppercase tracking-[0.12em] ${on ? 'text-[#fde68a]' : 'text-[#8a6a1f]'}`}>Step {i + 1}</span>
+              <h3 className={`text-[13.5px] sm:text-[15px] font-extrabold leading-tight mt-1 mb-1 ${on ? 'text-white' : 'text-[#0a1f3d]'}`}>{st.title}</h3>
+              <p className={`text-[11.5px] sm:text-[12.5px] leading-snug sm:leading-relaxed ${on ? 'text-blue-100/85' : 'text-[#4a5a72]'}`}>{st.text}</p>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
   );
 }
 
@@ -838,8 +880,8 @@ export default function PhysicsTutorAlAinPage() {
       {/* ── 07 PROCESS ── */}
       <section className="py-6 sm:py-10 bg-[#f4f7fc]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHead eyebrow="Getting started" title={<>From first message to <span style={{ color: NAVY }}>a weekly physics lesson</span></>} intro="Four steps to find a suitable physics tutor for your child." />
-          <MotionSteps />
+          <SectionHead eyebrow="Getting started" title={<>From first message to <span style={{ color: NAVY }}>a weekly physics lesson</span></>} intro="Four peaks on one signal, from your first message to a steady weekly lesson." />
+          <ScopeSteps />
         </div>
       </section>
 
