@@ -42,18 +42,18 @@ const linkCls = 'text-[#0f4a9b] font-semibold underline decoration-[#0f4a9b]/30 
 const REASONS = [
   {
     sym: 'F₁', tag: 'Maths', label: 'Physics that turns into maths',
-    text: 'Plenty of students follow the physics in class, then lose the marks when an answer needs a rearranged equation, a unit converted from milliamps or kilojoules, or a value read off a graph.',
+    text: 'Plenty of students follow the physics in class, then lose marks on a rearranged equation, a unit conversion or a value read off a graph.',
     fix: 'Fix: the algebra, units and graph steps are practised inside physics questions.',
   },
   {
-    sym: 'F₂', tag: 'Wording', label: 'Explanations that need precise words',
-    text: 'Describe and explain questions reward exact wording: naming the force, giving its direction, linking each cause to its effect. Knowing the idea is not the same as writing it the way the mark scheme does.',
-    fix: 'Fix: answers are rewritten against the mark scheme until the wording earns every point.',
+    sym: 'F₂', tag: 'Wording', label: 'Explanations that score',
+    text: 'Describe and explain questions reward exact wording: naming the force, giving its direction and linking each cause to its effect.',
+    fix: 'Fix: answers are rewritten against the mark scheme until every point is earned.',
   },
   {
-    sym: 'F₃', tag: 'Specialist', label: 'A specialist for one exact course',
-    text: 'AP Physics C, A-Level Physics and IB Physics HL each need a tutor who teaches that course every week. Online lessons give Al Ain students the same choice of specialist as families anywhere else in the UAE.',
-    fix: 'Fix: your child is matched to a tutor who teaches that exact course and exam board.',
+    sym: 'F₃', tag: 'Specialist', label: 'The right course specialist',
+    text: 'AP Physics C, A-Level Physics and IB Physics HL each need a tutor who teaches that exact course every week, wherever you live.',
+    fix: 'Fix: your child is matched to a tutor who teaches that exact course and board.',
   },
 ];
 
@@ -366,14 +366,14 @@ function GaugeCards() {
       <div onScroll={onScroll}
         className="flex md:grid md:grid-cols-3 gap-3 md:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-4 px-4 md:mx-0 md:px-0 pb-1 no-scrollbar">
         {REASONS.map((r, i) => (
-          <div key={r.label} className="shrink-0 w-[84%] md:w-auto snap-center rounded-[18px] border border-[#e3e9f2] bg-white px-5 pt-5 pb-4 shadow-[0_10px_26px_rgba(10,31,61,0.05)]">
+          <div key={r.label} className="shrink-0 w-[84%] md:w-auto snap-center flex flex-col rounded-[18px] border border-[#e3e9f2] bg-white px-5 pt-5 pb-4 shadow-[0_10px_26px_rgba(10,31,61,0.05)]">
             <Gauge value={GAUGE_VALUES[i]} show={inView} />
             <p className="text-center text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#8a96a8] mb-3">
               <span className="text-[#0a1f3d]">{GAUGE_NAMES[i]}</span> · marks lost here
             </p>
-            <h3 className="text-[16px] md:text-[16.5px] font-extrabold text-[#0a1f3d] leading-snug mb-1.5">{r.label}</h3>
-            <p className="text-[13px] md:text-[13.5px] text-[#4a5a72] leading-relaxed">{r.text}</p>
-            <p className="mt-3 pt-3 border-t border-[#eef2f7] text-[13px] text-[#0a1f3d] leading-snug">
+            <h3 className="text-[16px] md:text-[16.5px] font-extrabold text-[#0a1f3d] leading-snug mb-1.5 whitespace-nowrap overflow-hidden text-ellipsis">{r.label}</h3>
+            <p className="flex-1 text-[13px] md:text-[13.5px] text-[#4a5a72] leading-relaxed">{r.text}</p>
+            <p className="mt-3 pt-3 border-t border-[#eef2f7] text-[13px] text-[#0a1f3d] leading-snug min-h-[3.6em]">
               <span className="font-bold text-[#8a6a1f]">How lessons help: </span>{r.fix.replace(/^Fix: (.)/, (_m, c: string) => c.toUpperCase())}
             </p>
           </div>
