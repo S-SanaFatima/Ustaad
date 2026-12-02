@@ -185,27 +185,12 @@ function HeroScope() {
         <rect width="1200" height="560" fill="url(#pal-grid)" />
         <rect width="1200" height="560" fill="url(#pal-glow)" />
 
-        {/* travelling wave across the lower third */}
-        <g className="pal-wave-move">
-          <path d="M0 430 Q 75 370 150 430 T 300 430 T 450 430 T 600 430 T 750 430 T 900 430 T 1050 430 T 1200 430 T 1350 430 T 1500 430"
-            fill="none" stroke="url(#pal-wave)" strokeWidth="2.5" />
-        </g>
-
-        {/* projectile on a parabolic arc */}
-        <path id="pal-arc" d="M150 540 Q 600 60 1050 540" fill="none" stroke="rgba(240,201,106,0.14)" strokeWidth="1.5" strokeDasharray="4 8" />
-        <circle r="5.5" fill="#f0c96a" opacity="0.85">
-          <animateMotion dur="6s" repeatCount="indefinite"><mpath href="#pal-arc" /></animateMotion>
-        </circle>
-
         {/* atom: nucleus and three orbits with electrons (top left) */}
         <g transform="translate(150 215)" opacity="0.55">
           <circle r="7" fill="#f0c96a" />
-          {[0, 60, 120].map((rot, k) => (
+          {[0, 60, 120].map((rot) => (
             <g key={rot} transform={`rotate(${rot})`}>
               <ellipse rx="70" ry="24" fill="none" stroke="rgba(147,197,253,0.45)" strokeWidth="1.2" />
-              <circle r="4" fill="#93c5fd">
-                <animateMotion dur={`${3.2 + k * 0.9}s`} repeatCount="indefinite" path="M70 0 A70 24 0 1 1 -70 0 A70 24 0 1 1 70 0" />
-              </circle>
             </g>
           ))}
         </g>
@@ -227,9 +212,6 @@ function HeroScope() {
         {/* circuit trace: cell, resistor and a current pulse (bottom left) */}
         <g transform="translate(70 345)" opacity="0.45" fill="none" stroke="rgba(147,197,253,0.55)" strokeWidth="1.4">
           <path d="M0 0 H70 M70 -10 V10 M78 -5 V5 M78 0 H140 l6 -8 l10 16 l10 -16 l10 16 l10 -16 l6 8 H230 V80 H0 V0" />
-          <circle r="3.5" fill="#f0c96a" stroke="none">
-            <animateMotion dur="4s" repeatCount="indefinite" path="M0 0 H230 V80 H0 Z" />
-          </circle>
         </g>
 
         {/* lens refracting three rays (bottom right) */}
@@ -249,23 +231,12 @@ function HeroScope() {
           </pattern>
         </defs>
         <rect width="390" height="624" fill="url(#pal-grid-m)" />
-        <g className="pal-wave-move">
-          <path d="M0 455 Q 37.5 425 75 455 T 150 455 T 225 455 T 300 455 T 375 455 T 450 455 T 525 455 T 600 455 T 675 455 T 750 455"
-            fill="none" stroke="rgba(96,165,250,0.4)" strokeWidth="2" />
-        </g>
-        <path id="pal-arc-m" d="M10 624 Q 195 200 380 624" fill="none" stroke="rgba(240,201,106,0.16)" strokeWidth="1.2" strokeDasharray="3 6" />
-        <circle r="4" fill="#f0c96a" opacity="0.85">
-          <animateMotion dur="5s" repeatCount="indefinite"><mpath href="#pal-arc-m" /></animateMotion>
-        </circle>
         {/* atom, top left */}
         <g transform="translate(56 72)" opacity="0.6">
           <circle r="4.5" fill="#f0c96a" />
-          {[0, 60, 120].map((rot, k) => (
+          {[0, 60, 120].map((rot) => (
             <g key={rot} transform={`rotate(${rot})`}>
               <ellipse rx="28" ry="9" fill="none" stroke="rgba(147,197,253,0.55)" strokeWidth="1" />
-              <circle r="2.6" fill="#93c5fd">
-                <animateMotion dur={`${3 + k * 0.8}s`} repeatCount="indefinite" path="M28 0 A28 9 0 1 1 -28 0 A28 9 0 1 1 28 0" />
-              </circle>
             </g>
           ))}
         </g>
@@ -285,9 +256,6 @@ function HeroScope() {
         {/* circuit with a current pulse, bottom left */}
         <g transform="translate(18 548)" opacity="0.55" fill="none" stroke="rgba(147,197,253,0.6)" strokeWidth="1.2">
           <path d="M0 0 H40 M40 -7 V7 M45 -4 V4 M45 0 H78 l4 -5 l7 10 l7 -10 l7 10 l4 -5 H130 V34 H0 V0" />
-          <circle r="2.6" fill="#f0c96a" stroke="none">
-            <animateMotion dur="4s" repeatCount="indefinite" path="M0 0 H130 V34 H0 Z" />
-          </circle>
         </g>
         {/* lens focusing rays, bottom right */}
         <g transform="translate(300 565)" opacity="0.55">
