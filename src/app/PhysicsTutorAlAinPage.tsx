@@ -298,9 +298,13 @@ const PAGE_CSS = `
 .pal-force-on { animation: pal-force-pulse 1.4s ease-in-out infinite; }
 @keyframes pal-force-fill { from { width: 0; } to { width: 100%; } }
 .pal-force-timer { animation: pal-force-fill 3.8s linear both; }
+@keyframes pal-photon-run { to { stroke-dashoffset: -34; } }
+.pal-photons { animation: pal-photon-run 0.9s linear infinite; }
+@keyframes pal-prism-fill { from { width: 0; } to { width: 100%; } }
+.pal-prism-timer { animation: pal-prism-fill 4.2s linear both; }
 @keyframes pal-field-flow { to { stroke-dashoffset: -20; } }
 .pal-field path { animation: pal-field-flow 2.4s linear infinite; }
-@media (prefers-reduced-motion: reduce) { .pal-wave-move, .pal-arrow, .pal-field path, .pal-force-on { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .pal-wave-move, .pal-arrow, .pal-field path, .pal-force-on, .pal-photons { animation: none; } }
 `;
 
 /* Why-support section drawn as a free-body diagram: three forces act on the grade.
@@ -395,55 +399,97 @@ function ForceDiagram() {
   );
 }
 
-/* Course chooser drawn as a spectrum: each band is one course family */
-function CourseSpectrum() {
+/* Course chooser drawn as white light through a prism: the beam splits into four coloured rays,
+   one per course family. Rays take turns on their own; tapping a ray or its label selects it.
+   Every course panel stays in the HTML. */
+const RAY_COLORS = ['#7c3aed', '#2563eb', '#0d9488', '#d97706'];
+const RAY_SHORT = ['IGCSE & GCSE', 'A-Level', 'IB Physics', 'American & AP'];
+const RAY_Y = [46, 106, 166, 226];
+
+function CoursePrism() {
   const [active, setActive] = useState(0);
-  const c = COURSES[active];
-  const bands = ['#7c3aed', '#2563eb', '#0d9488', '#d97706'];
+  const [pausedUntil, setPausedUntil] = useState(0);
+  useEffect(() => {
+    const wait = Math.max(4200, pausedUntil - Date.now());
+    const t = window.setTimeout(() => setActive((a) => (a + 1) % COURSES.length), wait);
+    return () => window.clearTimeout(t);
+  }, [active, pausedUntil]);
+  const pick = (i: number) => { setActive(i); setPausedUntil(Date.now() + 10000); };
+  const exit = { x: 205, y: 150 };
+
   return (
-    <div>
-      <div className="relative rounded-2xl p-1.5 bg-[#0a1f3d] shadow-[0_10px_30px_rgba(10,31,61,0.18)]">
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5" role="tablist" aria-label="Physics courses">
-          {COURSES.map((course, i) => {
-            const on = i === active;
+    <div className="grid lg:grid-cols-[1fr_1fr] gap-4 lg:gap-7 items-center">
+      {/* prism diagram */}
+      <div className="rounded-2xl bg-[#0a1f3d] p-1.5 sm:p-3 shadow-[0_12px_32px_rgba(10,31,61,0.22)] overflow-hidden">
+        <svg viewBox="0 30 440 250" className="w-full h-auto block" role="tablist" aria-label="Physics courses">
+          <defs>
+            <pattern id="pal-prism-grid" width="22" height="22" patternUnits="userSpaceOnUse">
+              <path d="M22 0H0V22" fill="none" stroke="rgba(120,170,255,0.06)" strokeWidth="1" />
+            </pattern>
+            <linearGradient id="pal-prism-glass" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="rgba(255,255,255,0.22)" />
+              <stop offset="1" stopColor="rgba(147,197,253,0.06)" />
+            </linearGradient>
+            <filter id="pal-glow-f" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" /></filter>
+          </defs>
+          <rect y="30" width="440" height="250" fill="url(#pal-prism-grid)" />
+
+          {/* incoming white beam */}
+          <text x="8" y="132" fontSize="11" fontWeight="700" fill="rgba(255,255,255,0.75)" letterSpacing="1">PHYSICS</text>
+          <line x1="8" y1="150" x2="158" y2="150" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity="0.9" />
+          <line x1="8" y1="150" x2="158" y2="150" stroke="#fff" strokeWidth="9" opacity="0.18" filter="url(#pal-glow-f)" />
+          <line x1="158" y1="150" x2={exit.x} y2={exit.y} stroke="#fff" strokeWidth="3" opacity="0.6" />
+
+          {/* coloured rays to each course */}
+          {COURSES.map((c, i) => {
+            const on = i === active; const col = RAY_COLORS[i];
+            const d = `M${exit.x} ${exit.y} L282 ${RAY_Y[i] + 20}`;
             return (
-              <button key={course.key} type="button" role="tab" aria-selected={on} aria-controls={`pal-course-${course.key}`} onClick={() => setActive(i)}
-                className="relative overflow-hidden rounded-xl px-3 py-3 text-left transition-all"
-                style={{ background: on ? bands[i] : 'rgba(255,255,255,0.04)', boxShadow: on ? `0 0 24px ${bands[i]}66` : 'none' }}>
-                <span className="block text-[10px] font-extrabold uppercase tracking-[0.14em]" style={{ color: on ? 'rgba(255,255,255,0.85)' : 'rgba(191,219,254,0.6)' }}>{course.band}</span>
-                <span className={`block text-[13.5px] sm:text-[14.5px] font-extrabold leading-tight mt-0.5 ${on ? 'text-white' : 'text-blue-100/80'}`}>{course.title}</span>
-                <svg className="absolute right-2 top-2 w-10 h-4 opacity-40" viewBox="0 0 56 20" aria-hidden="true">
-                  <path d={`M0 10 ${Array.from({ length: 8 + i * 3 }, (_, k) => `Q ${(k + 0.5) * (56 / (8 + i * 3))} ${k % 2 ? 18 : 2} ${(k + 1) * (56 / (8 + i * 3))} 10`).join(' ')}`} fill="none" stroke="white" strokeWidth="1.2" />
-                </svg>
-              </button>
+              <g key={c.key} role="tab" tabIndex={0} aria-selected={on} aria-controls={`pal-course-${c.key}`}
+                onClick={() => pick(i)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(i); } }}
+                style={{ cursor: 'pointer', outline: 'none' }}>
+                {on && <path d={d} stroke={col} strokeWidth="12" opacity="0.35" filter="url(#pal-glow-f)" />}
+                <path d={d} stroke={col} strokeWidth={on ? 4 : 2} opacity={on ? 1 : 0.45} strokeLinecap="round" />
+                {on && <path d={d} stroke="#fff" strokeWidth="2" strokeDasharray="3 14" className="pal-photons" />}
+                <rect x="282" y={RAY_Y[i]} width="150" height="40" rx="10"
+                  fill={on ? col : 'rgba(255,255,255,0.05)'} stroke={on ? col : 'rgba(255,255,255,0.14)'} />
+                <text x="294" y={RAY_Y[i] + 15} fontSize="9.5" fontWeight="800" letterSpacing="1.1" fill={on ? 'rgba(255,255,255,0.85)' : 'rgba(191,219,254,0.6)'}>{c.band.toUpperCase()}</text>
+                <text x="294" y={RAY_Y[i] + 31} fontSize="13.5" fontWeight="800" fill={on ? '#fff' : 'rgba(219,234,254,0.85)'}>{RAY_SHORT[i]}</text>
+              </g>
             );
           })}
-        </div>
+
+          {/* prism */}
+          <polygon points="150,212 236,212 193,96" fill="url(#pal-prism-glass)" stroke="rgba(219,234,254,0.7)" strokeWidth="1.5" />
+          <text x="193" y="200" textAnchor="middle" fontSize="9" fontWeight="700" fill="rgba(219,234,254,0.7)" letterSpacing="1">TUTOR</text>
+        </svg>
       </div>
 
-      {/* Every course panel is in the HTML; only the active one is shown */}
-      {COURSES.map((course, i) => (
-        <div key={course.key} id={`pal-course-${course.key}`} role="tabpanel" hidden={i !== active}
-          className="mt-4 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm">
-          <div className="grid md:grid-cols-5 gap-5">
-            <div className="md:col-span-2">
-              <h3 className="text-lg sm:text-xl font-extrabold text-[#0a1f3d] mb-1.5">{course.title}</h3>
-              <p className="text-[13.5px] text-[#4a5a72] leading-relaxed mb-2">{course.who}</p>
-              <p className="text-[12.5px] text-[#4a5a72] leading-relaxed"><span className="font-bold text-[#0a1f3d]">Courses: </span>{course.boards}</p>
-              <a href={course.link.href} className={`inline-block mt-3 text-[13px] ${linkCls}`}>{course.link.text}</a>
-            </div>
-            <ul className="md:col-span-3 flex flex-col gap-2.5">
+      {/* details for the selected course; all four are in the HTML */}
+      <div>
+        {COURSES.map((course, i) => (
+          <div key={course.key} id={`pal-course-${course.key}`} role="tabpanel" hidden={i !== active}
+            className="rounded-2xl border bg-white px-4 py-3.5 sm:p-5 shadow-sm" style={{ borderColor: `${RAY_COLORS[i]}40` }}>
+            <span className="inline-flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.14em] mb-1" style={{ color: RAY_COLORS[i] }}>
+              <span className="w-2 h-2 rounded-full" style={{ background: RAY_COLORS[i] }} />{course.band}
+            </span>
+            <h3 className="text-[17px] sm:text-xl font-extrabold text-[#0a1f3d] mb-0.5 sm:mb-1">{course.title}</h3>
+            <p className="text-[12.5px] sm:text-[13.5px] text-[#4a5a72] leading-snug sm:leading-relaxed mb-1">{course.who}</p>
+            <p className="text-[12px] sm:text-[12.5px] text-[#4a5a72] leading-snug sm:leading-relaxed mb-2 sm:mb-3"><span className="font-bold text-[#0a1f3d]">Courses: </span>{course.boards}</p>
+            <ul className="flex flex-col gap-1 sm:gap-1.5 mb-2 sm:mb-3">
               {course.focus.map((f) => (
-                <li key={f} className="flex items-start gap-2.5 rounded-xl px-3.5 py-2.5 bg-[#f4f7fc] border border-[#0f4a9b]/10">
-                  <span className="mt-1 w-2 h-2 rounded-full flex-shrink-0" style={{ background: bands[i] }} />
-                  <span className="text-[13.5px] text-[#26364f] leading-snug">{f}</span>
+                <li key={f} className="flex items-start gap-2 text-[12.5px] sm:text-[13px] text-[#26364f] leading-snug">
+                  <span className="mt-[5px] w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: RAY_COLORS[i] }} />{f}
                 </li>
               ))}
             </ul>
+            <a href={course.link.href} className={`text-[13px] ${linkCls}`}>{course.link.text}</a>
           </div>
+        ))}
+        <div className="mt-2.5 h-1 rounded-full bg-slate-200 overflow-hidden" aria-hidden="true">
+          <div key={active} className="pal-prism-timer h-full rounded-full" style={{ background: RAY_COLORS[active] }} />
         </div>
-      ))}
-      <p className="sr-only">{c.title} selected.</p>
+      </div>
     </div>
   );
 }
@@ -537,14 +583,14 @@ export default function PhysicsTutorAlAinPage() {
       </section>
 
       {/* ── 03 COURSES ── */}
-      <section className="py-10 sm:py-12 bg-[#f4f7fc]">
+      <section className="py-6 sm:py-10 bg-[#f4f7fc]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHead
             eyebrow="Choose the course"
             title={<>Physics courses we teach <span style={{ color: NAVY }}>for Al Ain students</span></>}
-            intro="Schools in Al Ain follow British, American and IB programmes, so classmates can sit very different physics exams. Pick your child’s course to see what lessons concentrate on."
+            intro="Al Ain schools follow British, American and IB programmes, so classmates sit very different physics exams. Tap a ray to see each course."
           />
-          <CourseSpectrum />
+          <CoursePrism />
         </div>
       </section>
 
