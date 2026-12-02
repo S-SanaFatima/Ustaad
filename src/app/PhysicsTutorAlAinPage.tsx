@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode, type UIEvent } from 'react';
 import { motion } from 'motion/react';
 import { ChevronDown, MessageCircle, CheckCircle2, Zap, Waves, Magnet, Atom, Thermometer, MoveRight, PenLine, MonitorPlay, FileCheck2, NotebookPen } from 'lucide-react';
 import { Layout, StatsBar, RelatedContent } from './shared';
@@ -90,12 +90,30 @@ const COURSES: Course[] = [
 ];
 
 const TOPICS = [
-  { Icon: MoveRight, title: 'Forces and motion', slip: 'Dropping the sign on a velocity or force, so an object slowing down appears to speed up.' },
-  { Icon: Zap, title: 'Electricity and circuits', slip: 'Mixing up the rules: current is shared in parallel branches, while voltage is shared in series.' },
-  { Icon: Waves, title: 'Waves and light', slip: 'Confusing wavelength with frequency, or bending a refracted ray the wrong way at the boundary.' },
-  { Icon: Thermometer, title: 'Energy and thermal physics', slip: 'Using the final temperature instead of the change, or giving efficiency as a percentage above 100.' },
-  { Icon: Magnet, title: 'Magnetism and induction', slip: 'Reaching for the wrong hand rule, then explaining the direction of a force that points the other way.' },
-  { Icon: Atom, title: 'Atomic and nuclear physics', slip: 'Unbalanced decay equations, and half-life read from the wrong point on the graph.' },
+  { Icon: MoveRight, title: 'Forces and motion', color: '#2563eb',
+    answer: 'A car slows from 20 m/s to 5 m/s in 5 s, so its acceleration is +3 m/s².',
+    slip: 'Dropping the sign on a velocity or force, so an object slowing down appears to speed up.',
+    fix: 'Write a = (v − u) ÷ t with the numbers in that order: (5 − 20) ÷ 5 = −3 m/s². The minus sign is the answer.' },
+  { Icon: Zap, title: 'Electricity and circuits', color: '#d97706',
+    answer: 'In a parallel circuit, every branch carries the same current.',
+    slip: 'Mixing up the rules: current is shared in parallel branches, while voltage is shared in series.',
+    fix: 'Parallel branches share the current and each gets the full voltage. Series components share the voltage and carry the same current.' },
+  { Icon: Waves, title: 'Waves and light', color: '#0d9488',
+    answer: 'Light slows down when it enters glass, so the ray bends away from the normal.',
+    slip: 'Confusing wavelength with frequency, or bending a refracted ray the wrong way at the boundary.',
+    fix: 'Into a slower medium, the ray bends towards the normal; into a faster one, away. Frequency stays the same, wavelength changes.' },
+  { Icon: Thermometer, title: 'Energy and thermal physics', color: '#dc2626',
+    answer: 'Water heated from 20 °C to 80 °C: E = mcθ, so I used θ = 80.',
+    slip: 'Using the final temperature instead of the change, or giving efficiency as a percentage above 100.',
+    fix: 'Use the change, Δθ = 80 − 20 = 60 °C. And check any efficiency answer: it can never be more than 100%.' },
+  { Icon: Magnet, title: 'Magnetism and induction', color: '#7c3aed',
+    answer: 'To find the force on a current-carrying wire, I used Fleming’s right-hand rule.',
+    slip: 'Reaching for the wrong hand rule, then explaining the direction of a force that points the other way.',
+    fix: 'Force on a wire (motor effect): left-hand rule. Induced current (generator effect): right-hand rule.' },
+  { Icon: Atom, title: 'Atomic and nuclear physics', color: '#0f4a9b',
+    answer: 'Uranium-238 emits an alpha particle, so its mass number drops by 2.',
+    slip: 'Unbalanced decay equations, and half-life read from the wrong point on the graph.',
+    fix: 'Alpha decay lowers the mass number by 4 and the atomic number by 2. Check both totals balance on each side.' },
 ];
 
 const MATHS_LINKS = [
@@ -302,9 +320,14 @@ const PAGE_CSS = `
 .pal-photons { animation: pal-photon-run 0.9s linear infinite; }
 @keyframes pal-prism-fill { from { width: 0; } to { width: 100%; } }
 .pal-prism-timer { animation: pal-prism-fill 4.2s linear both; }
+.pal-flip { perspective: 1100px; }
+.pal-flip-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(0.22,1,0.36,1); transform-style: preserve-3d; }
+.pal-flip-inner.is-flipped { transform: rotateY(180deg); }
+.pal-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.pal-back { transform: rotateY(180deg); }
 @keyframes pal-field-flow { to { stroke-dashoffset: -20; } }
 .pal-field path { animation: pal-field-flow 2.4s linear infinite; }
-@media (prefers-reduced-motion: reduce) { .pal-wave-move, .pal-arrow, .pal-field path, .pal-force-on, .pal-photons { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .pal-wave-move, .pal-arrow, .pal-field path, .pal-force-on, .pal-photons { animation: none; } .pal-flip-inner { transition: none; } }
 `;
 
 /* Why-support section drawn as a free-body diagram: three forces act on the grade.
@@ -394,6 +417,61 @@ function ForceDiagram() {
         <div className="mt-2.5 h-1 rounded-full bg-slate-200 overflow-hidden" aria-hidden="true">
           <div key={active} className="pal-force-timer h-full rounded-full" style={{ background: GOLD }} />
         </div>
+      </div>
+    </div>
+  );
+}
+
+/* Topic cards as a quiz: each card shows an answer with one mistake; flipping it reveals the
+   slip and the fix. Both faces are in the HTML. */
+function SlipCards() {
+  const [flipped, setFlipped] = useState<boolean[]>(() => TOPICS.map(() => false));
+  const [slide, setSlide] = useState(0);
+  const flip = (i: number) => setFlipped((f) => f.map((v, k) => (k === i ? !v : v)));
+  const onScroll = (e: UIEvent<HTMLDivElement>) => {
+    const el = e.currentTarget; const card = el.firstElementChild as HTMLElement | null;
+    if (card) setSlide(Math.round(el.scrollLeft / (card.offsetWidth + 12)));
+  };
+  return (
+    <div>
+      <div onScroll={onScroll} 
+        className="flex sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 overflow-x-auto sm:overflow-visible snap-x snap-mandatory pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 no-scrollbar">
+        {TOPICS.map(({ Icon, title, color, answer, slip, fix }, i) => {
+          const on = flipped[i];
+          return (
+            <div key={title} className="pal-flip shrink-0 w-[84%] sm:w-auto snap-center h-[236px] sm:h-[212px]">
+              <div className={`pal-flip-inner ${on ? 'is-flipped' : ''}`}>
+                {/* front: the answer with a slip */}
+                <div className="pal-face rounded-2xl border bg-white p-4 flex flex-col shadow-sm" style={{ borderColor: `${color}33` }}>
+                  <div className="flex items-center gap-2.5 mb-2.5">
+                    <span className="inline-flex w-9 h-9 rounded-xl items-center justify-center text-white flex-shrink-0" style={{ background: color }}><Icon className="w-[18px] h-[18px]" /></span>
+                    <h3 className="text-[15px] font-extrabold text-[#0a1f3d] leading-tight">{title}</h3>
+                  </div>
+                  <div className="relative flex-1 rounded-xl bg-[#fffdf5] border border-dashed border-[#C7A24A]/50 px-3 py-2.5">
+                    <span className="block text-[9.5px] font-extrabold uppercase tracking-[0.14em] text-[#8a6a1f] mb-1">Student answer</span>
+                    <p className="text-[13px] text-[#26364f] leading-snug font-medium">“{answer}”</p>
+                    <span className="absolute right-2 top-1.5 text-[#b4432f] font-extrabold text-lg" aria-hidden="true">✗</span>
+                  </div>
+                  <button type="button" onClick={() => flip(i)} aria-expanded={on}
+                    className="mt-3 w-full h-9 rounded-full text-[12.5px] font-bold text-white transition hover:brightness-110" style={{ background: color }}>
+                    Spot the slip
+                  </button>
+                </div>
+                {/* back: the slip and the fix */}
+                <div className="pal-face pal-back rounded-2xl p-4 sm:py-3.5 flex flex-col text-white shadow-md" style={{ background: `linear-gradient(150deg, #0a1f3d 0%, ${color} 140%)` }}>
+                  <span className="text-[9.5px] font-extrabold uppercase tracking-[0.14em] text-[#f0c96a] mb-1">The slip</span>
+                  <p className="text-[12.5px] text-blue-50/90 leading-snug mb-2.5">{slip}</p>
+                  <span className="text-[9.5px] font-extrabold uppercase tracking-[0.14em] text-[#86efac] mb-1">The fix</span>
+                  <p className="text-[12.5px] text-white leading-snug flex-1">{fix}</p>
+                  <button type="button" onClick={() => flip(i)} className="mt-2 self-start text-[12px] font-bold text-[#f0c96a] underline underline-offset-2">Back to the answer</button>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      <div className="flex sm:hidden justify-center gap-1.5 mt-3" aria-hidden="true">
+        {TOPICS.map((t, i) => <span key={t.title} className="h-1.5 rounded-full transition-all" style={{ width: i === slide ? 18 : 6, background: i === slide ? NAVY : '#cbd5e1' }} />)}
       </div>
     </div>
   );
@@ -595,30 +673,14 @@ export default function PhysicsTutorAlAinPage() {
       </section>
 
       {/* ── 04 TOPICS ── */}
-      <section className="py-10 sm:py-12 bg-white">
+      <section className="py-6 sm:py-10 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHead
             eyebrow="Topic by topic"
             title={<>Six topic areas, and <span style={{ color: NAVY }}>the slip each one invites</span></>}
-            intro="Every physics course covers these areas in some form. These are the mistakes a tutor looks for first."
+            intro="Each card shows a student answer with one mistake in it. Find it, then flip the card to check."
           />
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {TOPICS.map(({ Icon, title, slip }) => (
-              <div key={title}
-                className="group relative rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-[#0f4a9b]/30 transition">
-                {/* circuit trace accent */}
-                <svg className="absolute right-3 top-3 w-16 h-8 text-[#0f4a9b]/15 group-hover:text-[#0f4a9b]/35 transition" viewBox="0 0 64 32" aria-hidden="true">
-                  <path d="M0 24 H18 V8 H40 V24 H64" fill="none" stroke="currentColor" strokeWidth="2" />
-                  <circle cx="18" cy="24" r="2.5" fill="currentColor" /><circle cx="40" cy="8" r="2.5" fill="currentColor" />
-                </svg>
-                <span className="inline-flex w-10 h-10 rounded-xl items-center justify-center mb-3 text-white" style={{ background: 'linear-gradient(135deg,#1e5bb3,#0a3a79)' }}>
-                  <Icon className="w-5 h-5" />
-                </span>
-                <h3 className="text-[15.5px] font-extrabold text-[#0a1f3d] mb-1.5">{title}</h3>
-                <p className="text-[13px] text-[#4a5a72] leading-relaxed"><span className="font-bold text-[#b4432f]">Common slip: </span>{slip}</p>
-              </div>
-            ))}
-          </div>
+          <SlipCards />
         </div>
       </section>
 
