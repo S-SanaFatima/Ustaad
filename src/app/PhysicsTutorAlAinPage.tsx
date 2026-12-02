@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { motion } from 'motion/react';
 import { ChevronDown, MessageCircle, CheckCircle2, Zap, Waves, Magnet, Atom, Thermometer, MoveRight, PenLine, MonitorPlay, FileCheck2, NotebookPen } from 'lucide-react';
 import { Layout, StatsBar, RelatedContent } from './shared';
@@ -41,19 +41,19 @@ const linkCls = 'text-[#0f4a9b] font-semibold underline decoration-[#0f4a9b]/30 
 
 const REASONS = [
   {
-    label: 'Physics that turns into maths',
-    len: 92,
+    sym: 'F₁', tag: 'Maths', label: 'Physics that turns into maths',
     text: 'Plenty of students follow the physics in class, then lose the marks when an answer needs a rearranged equation, a unit converted from milliamps or kilojoules, or a value read off a graph.',
+    fix: 'Fix: the algebra, units and graph steps are practised inside physics questions.',
   },
   {
-    label: 'Explanations that need precise words',
-    len: 74,
+    sym: 'F₂', tag: 'Wording', label: 'Explanations that need precise words',
     text: 'Describe and explain questions reward exact wording: naming the force, giving its direction, linking each cause to its effect. Knowing the idea is not the same as writing it the way the mark scheme does.',
+    fix: 'Fix: answers are rewritten against the mark scheme until the wording earns every point.',
   },
   {
-    label: 'A specialist for one exact course',
-    len: 58,
+    sym: 'F₃', tag: 'Specialist', label: 'A specialist for one exact course',
     text: 'AP Physics C, A-Level Physics and IB Physics HL each need a tutor who teaches that course every week. Online lessons give Al Ain students the same choice of specialist as families anywhere else in the UAE.',
+    fix: 'Fix: your child is matched to a tutor who teaches that exact course and exam board.',
   },
 ];
 
@@ -294,10 +294,106 @@ const PAGE_CSS = `
 .pal-wave-move { animation: pal-wave-scroll 6s linear infinite; }
 @keyframes pal-arrow-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .pal-arrow { transform-origin: left center; animation: pal-arrow-grow 1.1s cubic-bezier(0.22,1,0.36,1) both; }
+@keyframes pal-force-pulse { 0%,100% { stroke-opacity: 1; } 50% { stroke-opacity: 0.55; } }
+.pal-force-on { animation: pal-force-pulse 1.4s ease-in-out infinite; }
+@keyframes pal-force-fill { from { width: 0; } to { width: 100%; } }
+.pal-force-timer { animation: pal-force-fill 3.8s linear both; }
 @keyframes pal-field-flow { to { stroke-dashoffset: -20; } }
 .pal-field path { animation: pal-field-flow 2.4s linear infinite; }
-@media (prefers-reduced-motion: reduce) { .pal-wave-move, .pal-arrow, .pal-field path { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .pal-wave-move, .pal-arrow, .pal-field path, .pal-force-on { animation: none; } }
 `;
+
+/* Why-support section drawn as a free-body diagram: three forces act on the grade.
+   The forces take turns on their own; tapping one shows it. Every explanation stays in the HTML. */
+const FORCES = [
+  { x1: 142, y1: 112, x2: 48, y2: 40, lx: 40, ly: 26, anchor: 'start' as const },
+  { x1: 270, y1: 138, x2: 392, y2: 138, lx: 388, ly: 122, anchor: 'end' as const },
+  { x1: 205, y1: 170, x2: 205, y2: 250, lx: 216, ly: 246, anchor: 'start' as const },
+];
+
+function ForceDiagram() {
+  const [active, setActive] = useState(0);
+  const [pausedUntil, setPausedUntil] = useState(0);
+  useEffect(() => {
+    const wait = Math.max(3800, pausedUntil - Date.now());
+    const t = window.setTimeout(() => setActive((a) => (a + 1) % REASONS.length), wait);
+    return () => window.clearTimeout(t);
+  }, [active, pausedUntil]);
+  const pick = (i: number) => { setActive(i); setPausedUntil(Date.now() + 9000); };
+
+  return (
+    <div className="grid lg:grid-cols-[1fr_1.05fr] gap-4 lg:gap-8 items-center">
+      {/* diagram */}
+      <div className="relative rounded-2xl border border-[#0f4a9b]/12 bg-[#f6f9fe] overflow-hidden w-full max-w-[290px] sm:max-w-none mx-auto">
+        <svg viewBox="0 0 410 262" className="w-full h-auto block" role="img" aria-label="Free-body diagram: three forces, maths, wording and specialist fit, acting on a student's physics grade">
+          <defs>
+            <pattern id="pal-fbd-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M20 0H0V20" fill="none" stroke="rgba(15,74,155,0.06)" strokeWidth="1" />
+            </pattern>
+            {['n', 'g'].map((k) => (
+              <marker key={k} id={`pal-head-${k}`} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M0 0 L10 5 L0 10 Z" fill={k === 'g' ? '#C7A24A' : 'rgba(15,74,155,0.35)'} />
+              </marker>
+            ))}
+          </defs>
+          <rect width="410" height="262" fill="url(#pal-fbd-grid)" />
+          {/* ground line */}
+          <line x1="20" y1="170" x2="390" y2="170" stroke="rgba(15,74,155,0.18)" strokeWidth="1.5" strokeDasharray="2 5" />
+          {FORCES.map((f, i) => {
+            const on = i === active;
+            return (
+              <g key={i} onClick={() => pick(i)} style={{ cursor: 'pointer' }}>
+                <line x1={f.x1} y1={f.y1} x2={f.x2} y2={f.y2} stroke="transparent" strokeWidth="22" />
+                <line x1={f.x1} y1={f.y1} x2={f.x2} y2={f.y2}
+                  stroke={on ? '#C7A24A' : 'rgba(15,74,155,0.35)'} strokeWidth={on ? 5 : 3} strokeLinecap="round"
+                  markerEnd={`url(#pal-head-${on ? 'g' : 'n'})`} className={on ? 'pal-force-on' : ''} />
+                <text x={f.lx} y={f.ly} textAnchor={f.anchor} fontSize="14" fontWeight="800" fill={on ? '#8a6a1f' : 'rgba(10,31,61,0.45)'}>
+                  {REASONS[i].sym} <tspan fontWeight="600" fontSize="12.5">{REASONS[i].tag}</tspan>
+                </text>
+              </g>
+            );
+          })}
+          {/* the object: a student's grade */}
+          <g>
+            <rect x="138" y="104" width="134" height="66" rx="10" fill="#0a1f3d" />
+            <rect x="138" y="104" width="134" height="66" rx="10" fill="none" stroke="#C7A24A" strokeOpacity="0.6" />
+            <text x="205" y="132" textAnchor="middle" fontSize="11" fontWeight="700" fill="rgba(191,219,254,0.85)" letterSpacing="1.2">YOUR CHILD’S</text>
+            <text x="205" y="152" textAnchor="middle" fontSize="16" fontWeight="800" fill="#fff">Physics grade</text>
+            <circle cx="205" cy="170" r="3" fill="#C7A24A" />
+          </g>
+        </svg>
+        <p className="absolute left-3 bottom-2 text-[10.5px] font-semibold text-[#0f4a9b]/60">Tap a force</p>
+      </div>
+
+      {/* explanation of the active force; all three are in the HTML */}
+      <div>
+        <div className="flex gap-1.5 mb-3" role="tablist" aria-label="Forces on the grade">
+          {REASONS.map((r, i) => (
+            <button key={r.sym} type="button" role="tab" aria-selected={i === active} aria-controls={`pal-force-${i}`} onClick={() => pick(i)}
+              className="flex-1 rounded-full px-2 py-1.5 text-[12px] sm:text-[12.5px] font-bold transition-colors border"
+              style={i === active ? { background: '#0a1f3d', color: '#fff', borderColor: '#0a1f3d' } : { background: '#fff', color: '#0a1f3d', borderColor: 'rgba(15,74,155,0.18)' }}>
+              {r.sym} {r.tag}
+            </button>
+          ))}
+        </div>
+        {REASONS.map((r, i) => (
+          <div key={r.label} id={`pal-force-${i}`} role="tabpanel" hidden={i !== active}
+            className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm">
+            <div className="flex items-baseline gap-2 mb-1.5">
+              <span className="font-serif italic text-xl text-[#C7A24A]">{r.sym}</span>
+              <h3 className="text-[15.5px] sm:text-[17px] font-extrabold text-[#0a1f3d] leading-snug">{r.label}</h3>
+            </div>
+            <p className="text-[13.5px] sm:text-[14.5px] text-[#4a5a72] leading-relaxed mb-3">{r.text}</p>
+            <p className="text-[12.5px] sm:text-[13px] font-semibold text-[#0f4a9b] bg-[#0f4a9b]/[0.06] rounded-xl px-3 py-2">{r.fix}</p>
+          </div>
+        ))}
+        <div className="mt-2.5 h-1 rounded-full bg-slate-200 overflow-hidden" aria-hidden="true">
+          <div key={active} className="pal-force-timer h-full rounded-full" style={{ background: GOLD }} />
+        </div>
+      </div>
+    </div>
+  );
+}
 
 /* Course chooser drawn as a spectrum: each band is one course family */
 function CourseSpectrum() {
@@ -429,31 +525,14 @@ export default function PhysicsTutorAlAinPage() {
       <StatsBar />
 
       {/* ── 02 WHY PHYSICS SUPPORT ── */}
-      <section className="py-10 sm:py-12 bg-white">
+      <section className="py-6 sm:py-10 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHead
             eyebrow="Why families ask"
             title={<>When extra physics help <span style={{ color: NAVY }}>makes a difference</span></>}
-            intro="Physics combines three skills in one paper: the ideas, the maths that carries them, and the wording that earns the marks. Most students are strong in one and losing marks on another."
+            intro="Three forces pull physics marks down: the maths, the wording and the course fit. Most students are strong against one and losing marks to another."
           />
-          <div className="flex flex-col gap-4">
-            {REASONS.map((r, i) => (
-              <div key={r.label} className="grid sm:grid-cols-[minmax(0,300px)_1fr] gap-3 sm:gap-6 items-center rounded-2xl border border-slate-200 bg-[#f8fafd] p-4 sm:p-5">
-                <div>
-                  <h3 className="text-[15px] sm:text-base font-extrabold text-[#0a1f3d] mb-2">{r.label}</h3>
-                  {/* Each reason drawn as a force arrow on a scale */}
-                  <svg viewBox="0 0 120 16" className="w-full h-4" aria-hidden="true">
-                    <line x1="2" y1="8" x2="118" y2="8" stroke="#dbe4f0" strokeWidth="2" strokeLinecap="round" />
-                    <g className="pal-arrow" style={{ animationDelay: `${0.15 * i}s` }}>
-                      <line x1="2" y1="8" x2={r.len} y2="8" stroke={NAVY} strokeWidth="3" strokeLinecap="round" />
-                      <path d={`M${r.len - 1} 3 L${r.len + 8} 8 L${r.len - 1} 13 Z`} fill={NAVY} />
-                    </g>
-                  </svg>
-                </div>
-                <p className="text-[13.5px] sm:text-[14.5px] text-[#4a5a72] leading-relaxed">{r.text}</p>
-              </div>
-            ))}
-          </div>
+          <ForceDiagram />
         </div>
       </section>
 
