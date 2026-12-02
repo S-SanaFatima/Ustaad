@@ -90,27 +90,27 @@ const COURSES: Course[] = [
 ];
 
 const TOPICS = [
-  { Icon: MoveRight, title: 'Forces and motion', color: '#2563eb', tag: 'Signs and direction', wrong: '+3 m/s²',
+  { Icon: MoveRight, title: 'Forces and motion', color: '#2563eb', tag: 'Signs and direction', wrong: '+3 m/s²', sym: 'F', short: 'Forces', right: 'a = (v − u) ÷ t = (5 − 20) ÷ 5 = −3 m/s². The car is decelerating.', hi: '−3 m/s²',
     answer: 'A car slows from 20 m/s to 5 m/s in 5 s, so its acceleration is +3 m/s².',
     slip: 'Dropping the sign on a velocity or force, so an object slowing down appears to speed up.',
     fix: 'Write a = (v − u) ÷ t with the numbers in that order: (5 − 20) ÷ 5 = −3 m/s². The minus sign is the answer.' },
-  { Icon: Zap, title: 'Electricity and circuits', color: '#d97706', tag: 'Series or parallel', wrong: 'every branch carries the same current',
+  { Icon: Zap, title: 'Electricity and circuits', color: '#d97706', tag: 'Series or parallel', wrong: 'every branch carries the same current', sym: 'V', short: 'Electricity', right: 'In a parallel circuit, every branch has the same voltage, and the current splits between the branches.', hi: 'the same voltage',
     answer: 'In a parallel circuit, every branch carries the same current.',
     slip: 'Mixing up the rules: current is shared in parallel branches, while voltage is shared in series.',
     fix: 'Parallel branches share the current and each gets the full voltage. Series components share the voltage and carry the same current.' },
-  { Icon: Waves, title: 'Waves and light', color: '#0d9488', tag: 'Which way a ray bends', wrong: 'bends away from the normal',
+  { Icon: Waves, title: 'Waves and light', color: '#0d9488', tag: 'Which way a ray bends', wrong: 'bends away from the normal', sym: 'λ', short: 'Waves', right: 'Light slows down when it enters glass, so the ray bends towards the normal.', hi: 'towards the normal',
     answer: 'Light slows down when it enters glass, so the ray bends away from the normal.',
     slip: 'Confusing wavelength with frequency, or bending a refracted ray the wrong way at the boundary.',
     fix: 'Into a slower medium, the ray bends towards the normal; into a faster one, away. Frequency stays the same, wavelength changes.' },
-  { Icon: Thermometer, title: 'Energy and thermal physics', color: '#dc2626', tag: 'Temperature change', wrong: 'θ = 80',
+  { Icon: Thermometer, title: 'Energy and thermal physics', color: '#dc2626', tag: 'Temperature change', wrong: 'θ = 80', sym: 'Q', short: 'Energy', right: 'E = mcΔθ, using the change in temperature: Δθ = 80 − 20 = 60 °C.', hi: 'Δθ = 80 − 20 = 60 °C',
     answer: 'Water heated from 20 °C to 80 °C: E = mcθ, so I used θ = 80.',
     slip: 'Using the final temperature instead of the change, or giving efficiency as a percentage above 100.',
     fix: 'Use the change, Δθ = 80 − 20 = 60 °C. And check any efficiency answer: it can never be more than 100%.' },
-  { Icon: Magnet, title: 'Magnetism and induction', color: '#7c3aed', tag: 'Choosing the hand rule', wrong: 'right-hand rule',
+  { Icon: Magnet, title: 'Magnetism and induction', color: '#7c3aed', tag: 'Choosing the hand rule', wrong: 'right-hand rule', sym: 'B', short: 'Magnetism', right: 'Force on a current-carrying wire is the motor effect, so use Fleming’s left-hand rule.', hi: 'left-hand rule',
     answer: 'To find the force on a current-carrying wire, I used Fleming’s right-hand rule.',
     slip: 'Reaching for the wrong hand rule, then explaining the direction of a force that points the other way.',
     fix: 'Force on a wire (motor effect): left-hand rule. Induced current (generator effect): right-hand rule.' },
-  { Icon: Atom, title: 'Atomic and nuclear physics', color: '#0f4a9b', tag: 'Balancing decay', wrong: 'drops by 2',
+  { Icon: Atom, title: 'Atomic and nuclear physics', color: '#0f4a9b', tag: 'Balancing decay', wrong: 'drops by 2', sym: 't½', short: 'Nuclear', right: 'Alpha decay lowers the mass number by 4 and the atomic number by 2, so U-238 becomes Th-234.', hi: 'by 4',
     answer: 'Uranium-238 emits an alpha particle, so its mass number drops by 2.',
     slip: 'Unbalanced decay equations, and half-life read from the wrong point on the graph.',
     fix: 'Alpha decay lowers the mass number by 4 and the atomic number by 2. Check both totals balance on each side.' },
@@ -382,65 +382,84 @@ function GaugeCards() {
   );
 }
 
-/* Topics as a marked exam script: pick a topic; the script shows a student answer with the wrong
-   part underlined in red pen, the examiner's note and the correct approach. Navy, gold and white,
-   plus the red of a marking pen. Every script is in the HTML; only the selected one is shown. */
-function MarkedScript() {
+/* Topics as a before-and-after slider: pick a topic; a split card shows the lost-mark answer
+   (left, red pen) against the full-mark answer (right, navy). Drag the gold handle, or tap a
+   side, to widen it. Stacked on mobile. Every topic is in the HTML; only the selected one shows. */
+function SlipSlider() {
   const [active, setActive] = useState(0);
-  const mark = (answer: string, wrong: string) => {
-    const k = answer.indexOf(wrong);
-    if (k < 0) return answer;
-    return (<>{answer.slice(0, k)}<span className="pal-redpen" style={{ whiteSpace: wrong.length <= 14 ? 'nowrap' : 'normal' }}>{wrong}</span>{answer.slice(k + wrong.length)}</>);
+  const [pos, setPos] = useState(50);
+  const dragRef = useRef<HTMLDivElement | null>(null);
+  const dragging = useRef(false);
+
+  const hl = (text: string, part: string, cls: string) => {
+    const k = text.indexOf(part);
+    if (k < 0) return text;
+    return (<>{text.slice(0, k)}<span className={cls}>{part}</span>{text.slice(k + part.length)}</>);
   };
+  const move = (clientX: number) => {
+    const el = dragRef.current; if (!el) return;
+    const r = el.getBoundingClientRect();
+    setPos(Math.min(72, Math.max(28, ((clientX - r.left) / r.width) * 100)));
+  };
+  useEffect(() => {
+    const up = () => { dragging.current = false; };
+    const mv = (e: PointerEvent) => { if (dragging.current) move(e.clientX); };
+    window.addEventListener('pointerup', up); window.addEventListener('pointermove', mv);
+    return () => { window.removeEventListener('pointerup', up); window.removeEventListener('pointermove', mv); };
+  }, []);
+  const pick = (i: number) => { setActive(i); setPos(50); };
+
   return (
-    <div className="grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] gap-4 lg:gap-8 items-start">
+    <div>
       <div role="tablist" aria-label="Physics topics"
-        className="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible no-scrollbar -mx-4 px-4 lg:mx-0 lg:px-0 pb-1 lg:pb-0">
-        {TOPICS.map(({ Icon, title, tag }, i) => {
+        className="flex sm:flex-wrap sm:justify-center gap-2 overflow-x-auto sm:overflow-visible no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-1 mb-4">
+        {TOPICS.map((tp, i) => {
           const on = i === active;
           return (
-            <button key={title} type="button" role="tab" aria-selected={on} aria-controls={`pal-script-${i}`} onClick={() => setActive(i)}
-              className={`group flex-shrink-0 flex items-center gap-3 rounded-xl border text-left transition-all px-3 py-2 lg:px-4 lg:py-3 ${on ? 'bg-[#0a1f3d] border-[#0a1f3d] shadow-[0_8px_20px_rgba(10,31,61,0.18)]' : 'bg-white border-slate-200 hover:border-[#0f4a9b]/40'}`}>
-              <span className={`inline-flex w-8 h-8 lg:w-9 lg:h-9 rounded-lg items-center justify-center flex-shrink-0 ${on ? 'bg-white/10 text-[#f0c96a]' : 'bg-[#0f4a9b]/[0.07] text-[#0f4a9b]'}`}>
-                <Icon className="w-4 h-4" />
-              </span>
-              <span className="min-w-0">
-                <span className={`block text-[13px] lg:text-[14.5px] font-bold leading-tight whitespace-nowrap ${on ? 'text-white' : 'text-[#0a1f3d]'}`}>{title}</span>
-                <span className={`hidden lg:block text-[12px] leading-tight mt-0.5 ${on ? 'text-blue-100/70' : 'text-[#6b7a90]'}`}>{tag}</span>
-              </span>
-              <span className={`hidden lg:block ml-auto text-[#C7A24A] transition-opacity ${on ? 'opacity-100' : 'opacity-0 group-hover:opacity-60'}`} aria-hidden="true">→</span>
+            <button key={tp.title} type="button" role="tab" aria-selected={on} aria-controls={`pal-slip-${i}`} onClick={() => pick(i)}
+              className={`flex-shrink-0 inline-flex items-center gap-2 h-10 px-4 rounded-full border text-[13px] font-bold transition-colors ${on ? 'bg-[#0a1f3d] border-[#0a1f3d] text-white' : 'bg-white border-[#e3e9f2] text-[#0a1f3d] hover:border-[#0f4a9b]/40'}`}>
+              <span className="font-serif text-[15px] text-[#C7A24A]">{tp.sym}</span>{tp.short}
             </button>
           );
         })}
       </div>
 
-      <div>
-        {TOPICS.map(({ title, answer, wrong, slip, fix }, i) => (
-          <article key={title} id={`pal-script-${i}`} role="tabpanel" hidden={i !== active}
-            className="relative rounded-2xl bg-white border border-slate-200 shadow-[0_14px_36px_rgba(10,31,61,0.08)] overflow-hidden">
-            <div className="flex items-center justify-between px-5 py-3 border-b border-slate-100 bg-[#fbfcfe]">
-              <h3 className="text-[14.5px] sm:text-[15.5px] font-extrabold text-[#0a1f3d]">{title}</h3>
-              <span className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#8a6a1f]">Marked answer</span>
+      {TOPICS.map((tp, i) => (
+        <article key={tp.title} id={`pal-slip-${i}`} role="tabpanel" hidden={i !== active}
+          className="max-w-[880px] mx-auto rounded-[22px] overflow-hidden shadow-[0_18px_40px_rgba(10,31,61,0.12)] bg-white">
+          <div className="flex items-center justify-between px-5 sm:px-7 py-2.5 border-b border-[#eef2f7]">
+            <h3 className="text-[14.5px] sm:text-[15.5px] font-extrabold text-[#0a1f3d]">{tp.title}</h3>
+            <span className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#8a96a8]">{tp.tag}</span>
+          </div>
+          <div ref={i === active ? dragRef : undefined} className="relative flex flex-col sm:flex-row sm:min-h-[230px] select-none">
+            {/* lost marks */}
+            <div onClick={() => setPos(68)} className="cursor-pointer bg-[#fff7f5] px-5 sm:px-7 pt-5 pb-6 sm:py-6 transition-[flex-basis] duration-200 ease-out"
+              style={{ flexBasis: `${pos}%` }}>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#fde2dd] text-[#9b2c22] px-3 py-1 text-[10.5px] font-extrabold uppercase tracking-[0.13em] mb-3">✗ Marks lost</span>
+              <p className="font-serif text-[15.5px] sm:text-[18.5px] leading-[1.5] sm:leading-[1.6] text-[#4a1d17]">{hl(tp.answer, tp.wrong, tp.wrong.length <= 14 ? 'pal-redpen whitespace-nowrap' : 'pal-redpen')}</p>
+              <p className="mt-2 sm:mt-3 text-[12px] sm:text-[13px] leading-snug sm:leading-relaxed text-[#8a4a40]">{tp.slip}</p>
             </div>
-            <div className="relative px-5 pt-4 pb-4 pr-14">
-              <span className="block text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#6b7a90] mb-1.5">Student answer</span>
-              <p className="font-serif italic text-[16px] sm:text-[17.5px] text-[#1f2f47] leading-[1.7]">{mark(answer, wrong)}</p>
-              <span className="absolute right-5 top-5 font-serif text-[28px] leading-none text-[#c0392b] rotate-[-8deg]" aria-hidden="true">✗</span>
+            {/* full marks */}
+            <div onClick={() => setPos(32)} className="cursor-pointer bg-[#0a1f3d] px-5 sm:px-7 pt-6 pb-5 sm:py-6 transition-[flex-basis] duration-200 ease-out"
+              style={{ flexBasis: `${100 - pos}%` }}>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f0c96a]/15 text-[#f0c96a] px-3 py-1 text-[10.5px] font-extrabold uppercase tracking-[0.13em] mb-3">✓ Full marks</span>
+              <p className="font-serif text-[15.5px] sm:text-[18.5px] leading-[1.5] sm:leading-[1.6] text-white">{hl(tp.right, tp.hi, 'text-[#f0c96a] font-bold')}</p>
+              <p className="mt-2 sm:mt-3 text-[12px] sm:text-[13px] leading-snug sm:leading-relaxed text-blue-100/75">{tp.fix}</p>
             </div>
-            <div className="grid sm:grid-cols-2 border-t border-slate-100">
-              <div className="px-5 py-4 sm:border-r border-slate-100">
-                <span className="block text-[10.5px] font-extrabold uppercase tracking-[0.12em] text-[#c0392b] mb-1">Examiner’s note</span>
-                <p className="text-[13px] text-[#4a5a72] leading-relaxed">{slip}</p>
-              </div>
-              <div className="px-5 py-4 bg-[#0f4a9b]/[0.03]">
-                <span className="block text-[10.5px] font-extrabold uppercase tracking-[0.12em] text-[#0f4a9b] mb-1">Correct approach</span>
-                <p className="text-[13px] text-[#26364f] leading-relaxed font-medium">{fix}</p>
-              </div>
-            </div>
-          </article>
-        ))}
-        <p className="mt-3 text-[12px] text-[#6b7a90] text-center lg:text-left">One slip tutors look for first in each topic area.</p>
-      </div>
+            {/* divider and handle */}
+            <div aria-hidden="true" className="hidden sm:block absolute top-0 bottom-0 w-[3px] bg-[#C7A24A] pointer-events-none transition-[left] duration-200 ease-out" style={{ left: `calc(${pos}% - 1.5px)` }} />
+            <button type="button" aria-label="Drag to compare the two answers"
+              onPointerDown={(e) => { dragging.current = true; e.currentTarget.setPointerCapture?.(e.pointerId); }}
+              onKeyDown={(e) => { if (e.key === 'ArrowLeft') setPos((p) => Math.max(28, p - 6)); if (e.key === 'ArrowRight') setPos((p) => Math.min(72, p + 6)); }}
+              className="hidden sm:flex absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-[#C7A24A] text-[#0a1f3d] font-extrabold items-center justify-center shadow-[0_6px_16px_rgba(0,0,0,0.25)] cursor-ew-resize touch-none transition-[left] duration-200 ease-out"
+              style={{ left: `${pos}%` }}>⇆</button>
+            {/* mobile seam */}
+            <span aria-hidden="true" className="sm:hidden absolute left-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-[#C7A24A] text-[#0a1f3d] font-extrabold flex items-center justify-center shadow-md pointer-events-none"
+              style={{ top: 'calc(50% - 18px)' }}>⇅</span>
+          </div>
+        </article>
+      ))}
+      <p className="mt-3 text-center text-[12px] text-[#8a96a8]"><span className="hidden sm:inline">Drag the gold handle, or tap either side. </span>One slip tutors look for first in each topic.</p>
     </div>
   );
 }
@@ -541,7 +560,7 @@ function ArcSvg({ a, t, active, pick, className }: { a: Arc; t: number; active: 
           <g key={ct} onClick={() => pick(i)} style={{ cursor: 'pointer' }}>
             <line x1={p.x} y1={p.y} x2={p.x} y2={a.base} stroke="#0a1f3d" strokeOpacity="0.12" strokeDasharray="3 4" />
             <circle cx={p.x} cy={p.y} r={a.r + 10} fill="transparent" />
-            <circle cx={p.x} cy={p.y} r={on ? a.r + 1 : a.r - 1} fill={on ? '#0a1f3d' : passed ? '#fdf6e3' : '#fff'} stroke={on || passed ? '#C7A24A' : '#0f4a9b'} strokeWidth="2.5" />
+            <circle cx={p.x} cy={p.y} r={on ? a.r + 1 : a.r - 1} fill={on ? '#0f4a9b' : passed ? '#fdf6e3' : '#fff'} stroke={on || passed ? '#C7A24A' : '#0f4a9b'} strokeWidth="2.5" />
             <text x={p.x} y={p.y + a.font * 0.36} textAnchor="middle" fontSize={a.font - 2} fontWeight="800" fill={on ? '#fde68a' : '#0f4a9b'}>{i + 1}</text>
             <text x={p.x} y={p.y - a.r - 10} textAnchor="middle" fontSize={a.font} fontWeight="800" letterSpacing="1" fill="#0a1f3d">{ARC_SHORT[i]}</text>
           </g>
@@ -567,7 +586,7 @@ function CourseLaunch() {
   useEffect(() => {
     const from = ARC_T[active] < tRef.current ? 0 : tRef.current;
     const to = ARC_T[active];
-    const start = performance.now(); const dur = 900;
+    const start = performance.now(); const dur = 550;
     let raf = 0;
     const step = (now: number) => {
       const k = Math.min(1, (now - start) / dur);
@@ -581,7 +600,7 @@ function CourseLaunch() {
   }, [active]);
 
   useEffect(() => {
-    const wait = Math.max(3600, pausedUntil - Date.now());
+    const wait = Math.max(2200, pausedUntil - Date.now());
     const id = window.setTimeout(() => setActive((x) => (x + 1) % COURSES.length), wait);
     return () => window.clearTimeout(id);
   }, [active, pausedUntil]);
@@ -596,11 +615,11 @@ function CourseLaunch() {
           const on = i === active;
           return (
             <div key={c.key} onClick={() => pick(i)}
-              className={`cursor-pointer rounded-2xl border px-3 py-3 sm:px-4 sm:py-3.5 flex flex-col transition-all duration-300 ${on ? 'bg-[#0a1f3d] border-[#0a1f3d] shadow-[0_12px_26px_rgba(10,31,61,0.25)]' : 'bg-[#f7f9fc] border-[#eef2f7] hover:border-[#0f4a9b]/30'}`}>
+              className={`cursor-pointer rounded-2xl border px-3 py-3 sm:px-4 sm:py-3.5 flex flex-col transition-all duration-300 ${on ? 'bg-[#0f4a9b] border-[#0f4a9b] shadow-[0_12px_26px_rgba(15,74,155,0.3)]' : 'bg-[#f7f9fc] border-[#eef2f7] hover:border-[#0f4a9b]/30'}`}>
               <span className={`text-[10px] sm:text-[10.5px] font-extrabold uppercase tracking-[0.13em] ${on ? 'text-[#f0c96a]' : 'text-[#8a6a1f]'}`}>{c.band}</span>
               <h3 className={`text-[14px] sm:text-[15.5px] font-extrabold leading-tight mt-0.5 mb-1 ${on ? 'text-white' : 'text-[#0a1f3d]'}`}>{CARD_TITLE[i]}</h3>
               <p className={`flex-1 text-[11.5px] sm:text-[12.5px] leading-snug ${on ? 'text-blue-100/80' : 'text-[#4a5a72]'}`}>{c.short}</p>
-              <a href={c.link.href} onClick={(e) => e.stopPropagation()} className={`mt-2 text-[12px] sm:text-[12.5px] font-bold underline underline-offset-2 ${on ? 'text-[#fde68a]' : 'text-[#0f4a9b]'}`}>{CARD_CTA[i]} →</a>
+              <a href={c.link.href} onClick={(e) => e.stopPropagation()} className={`mt-2 text-[12px] sm:text-[12.5px] font-bold underline underline-offset-2 ${on ? 'text-[#fde68a]' : 'text-[#0f4a9b]'}`}>{CARD_CTA[i]}</a>
             </div>
           );
         })}
@@ -715,9 +734,9 @@ export default function PhysicsTutorAlAinPage() {
           <SectionHead
             eyebrow="Topic by topic"
             title={<>Six topic areas, and <span style={{ color: NAVY }}>the slip each one invites</span></>}
-            intro="Every physics course covers these six areas. Pick one to see a marked answer: the slip, and how to get it right."
+            intro="Turn a lost-mark answer into a full-mark answer. Pick a topic to see the slip and the fix side by side."
           />
-          <MarkedScript />
+          <SlipSlider />
         </div>
       </section>
 
