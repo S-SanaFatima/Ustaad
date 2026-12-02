@@ -325,9 +325,12 @@ const PAGE_CSS = `
 .pal-flip-inner.is-flipped { transform: rotateY(180deg); }
 .pal-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .pal-back { transform: rotateY(180deg); }
+@keyframes pal-ring-pulse { 0% { box-shadow: 0 0 0 0 rgba(199,162,74,0.55); } 100% { box-shadow: 0 0 0 12px rgba(199,162,74,0); } }
+.pal-station-on { animation: pal-ring-pulse 1.4s ease-out infinite; }
+.pal-particle { background: #fff; border: 3px solid #C7A24A; box-shadow: 0 0 12px rgba(240,201,106,0.9); }
 @keyframes pal-field-flow { to { stroke-dashoffset: -20; } }
 .pal-field path { animation: pal-field-flow 2.4s linear infinite; }
-@media (prefers-reduced-motion: reduce) { .pal-wave-move, .pal-arrow, .pal-field path, .pal-force-on, .pal-photons { animation: none; } .pal-flip-inner { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .pal-wave-move, .pal-arrow, .pal-field path, .pal-force-on, .pal-photons { animation: none; } .pal-flip-inner { transition: none; } .pal-station-on { animation: none; } }
 `;
 
 /* Why-support section drawn as a free-body diagram: three forces act on the grade.
@@ -474,6 +477,51 @@ function SlipCards() {
         {TOPICS.map((t, i) => <span key={t.title} className="h-1.5 rounded-full transition-all" style={{ width: i === slide ? 18 : 6, background: i === slide ? NAVY : '#cbd5e1' }} />)}
       </div>
     </div>
+  );
+}
+
+/* Process steps on a motion track: numbered stations sit on a line (a row on desktop, a column
+   on mobile). A gold particle moves station to station; passed stations and their segment turn gold. */
+function MotionSteps() {
+  const [active, setActive] = useState(0);
+  const [pausedUntil, setPausedUntil] = useState(0);
+  useEffect(() => {
+    const wait = Math.max(2600, pausedUntil - Date.now());
+    const t = window.setTimeout(() => setActive((a) => (a + 1) % STEPS.length), wait);
+    return () => window.clearTimeout(t);
+  }, [active, pausedUntil]);
+  const pick = (i: number) => { setActive(i); setPausedUntil(Date.now() + 8000); };
+  const frac = active / (STEPS.length - 1);
+  const GOLD_BADGE = 'linear-gradient(135deg,#d6b25c,#a8832f)';
+  const NAVY_BADGE = 'linear-gradient(135deg,#1e5bb3,#0a3a79)';
+
+  return (
+    <ol className="relative flex flex-col md:grid md:grid-cols-4 gap-3 md:gap-4">
+      {/* desktop track through the station centres */}
+      <span aria-hidden="true" className="hidden md:block absolute h-1 rounded-full bg-[#0f4a9b]/12" style={{ left: '12.5%', width: '75%', top: 22 }} />
+      <span aria-hidden="true" className="hidden md:block absolute h-1 rounded-full transition-all duration-700 ease-out" style={{ left: '12.5%', width: `${75 * frac}%`, top: 22, background: 'linear-gradient(90deg,#C7A24A,#f0c96a)' }} />
+      <span aria-hidden="true" className="pal-particle hidden md:block absolute z-20 w-3.5 h-3.5 rounded-full transition-all duration-700 ease-out"
+        style={{ left: `calc(${12.5 + 75 * frac}% - 7px)`, top: 17 }} />
+      {STEPS.map((s, i) => {
+        const on = i === active; const done = i < active;
+        return (
+          <li key={s.title} onClick={() => pick(i)} className="relative cursor-pointer flex md:flex-col md:items-center gap-3 md:gap-3">
+            {/* mobile connector to the next station */}
+            {i < STEPS.length - 1 && (
+              <span aria-hidden="true" className="md:hidden absolute w-1 rounded-full transition-colors duration-500"
+                style={{ left: 20, top: 46, bottom: -14, background: i < active ? '#C7A24A' : 'rgba(15,74,155,0.12)' }} />
+            )}
+            <span className={`relative z-10 flex-shrink-0 inline-flex w-11 h-11 md:w-12 md:h-12 rounded-full items-center justify-center text-white font-extrabold text-lg transition-all duration-300 ${on ? 'pal-station-on' : ''}`}
+              style={{ background: on || done ? GOLD_BADGE : NAVY_BADGE }}>{i + 1}</span>
+            <div className={`flex-1 w-full rounded-2xl border bg-white px-4 py-3 md:p-4 md:text-center transition-all duration-300 ${on ? 'shadow-[0_12px_28px_rgba(15,74,155,0.16)] md:-translate-y-1' : 'shadow-sm'}`}
+              style={{ borderColor: on ? NAVY : 'rgba(15,74,155,0.12)' }}>
+              <h3 className="text-[15px] font-extrabold text-[#0a1f3d] mb-0.5 md:mb-1 leading-snug">{s.title}</h3>
+              <p className="text-[12.5px] md:text-[13px] text-[#4a5a72] leading-snug md:leading-relaxed">{s.text}</p>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
   );
 }
 
@@ -734,22 +782,10 @@ export default function PhysicsTutorAlAinPage() {
       </section>
 
       {/* ── 07 PROCESS ── */}
-      <section className="py-10 sm:py-12 bg-[#f4f7fc]">
+      <section className="py-6 sm:py-10 bg-[#f4f7fc]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHead eyebrow="Getting started" title={<>From first message to <span style={{ color: NAVY }}>a weekly physics lesson</span></>} intro="How we find a suitable physics tutor for your child." />
-          <ol className="relative grid md:grid-cols-4 gap-4">
-            {/* signal line */}
-            <svg className="hidden md:block absolute left-0 right-0 top-6 w-full h-6" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M0 12 H60 L70 2 L80 22 L90 12 H160 L170 2 L180 22 L190 12 H260 L270 2 L280 22 L290 12 H400" fill="none" stroke="#C7A24A" strokeOpacity="0.5" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
-            </svg>
-            {STEPS.map((s, i) => (
-              <li key={s.title} className="relative rounded-2xl bg-white border border-slate-200 p-4 shadow-sm">
-                <span className="relative z-10 inline-flex w-12 h-12 rounded-full items-center justify-center text-white font-extrabold text-lg mb-3" style={{ background: 'linear-gradient(135deg,#1e5bb3,#0a3a79)' }}>{i + 1}</span>
-                <h3 className="text-[15px] font-extrabold text-[#0a1f3d] mb-1">{s.title}</h3>
-                <p className="text-[13px] text-[#4a5a72] leading-relaxed">{s.text}</p>
-              </li>
-            ))}
-          </ol>
+          <SectionHead eyebrow="Getting started" title={<>From first message to <span style={{ color: NAVY }}>a weekly physics lesson</span></>} intro="Four steps to find a suitable physics tutor for your child." />
+          <MotionSteps />
         </div>
       </section>
 
