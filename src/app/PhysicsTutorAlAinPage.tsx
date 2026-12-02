@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode, type UIEvent } from 'react';
 import { motion, useInView } from 'motion/react';
 import { ChevronDown, MessageCircle, CheckCircle2, Zap, Waves, Magnet, Atom, Thermometer, MoveRight } from 'lucide-react';
-import { Layout, StatsBar, RelatedContent } from './shared';
+import { Layout, StatsBar } from './shared';
 import SEOHead from './shared/SEOHead';
 import { breadcrumbSchema, faqSchema } from './shared/schemas';
 
@@ -152,7 +152,7 @@ const FAQS = [
 
 function SectionHead({ eyebrow, title, intro, dark }: { eyebrow: string; title: ReactNode; intro?: ReactNode; dark?: boolean }) {
   return (
-    <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-8">
+    <div className="text-center max-w-3xl mx-auto mb-5 sm:mb-6">
       <span className={`inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] mb-2 ${dark ? 'text-[#f0c96a]' : 'text-[#8a6a1f]'}`}>
         <span className="w-5 h-[2px] rounded-full" style={{ background: GOLD }} />{eyebrow}<span className="w-5 h-[2px] rounded-full" style={{ background: GOLD }} />
       </span>
@@ -680,7 +680,7 @@ function MathsDiagram({ i }: { i: number }) {
 /* ── Page ────────────────────────────────────────────────────────────── */
 
 export default function PhysicsTutorAlAinPage() {
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const serviceSchema = {
     '@context': 'https://schema.org',
@@ -754,7 +754,7 @@ export default function PhysicsTutorAlAinPage() {
       <StatsBar />
 
       {/* ── 02 WHY PHYSICS SUPPORT ── */}
-      <section className="py-6 sm:py-10 bg-white">
+      <section className="py-6 sm:py-8 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHead
             eyebrow="Why families ask"
@@ -766,7 +766,7 @@ export default function PhysicsTutorAlAinPage() {
       </section>
 
       {/* ── 03 COURSES ── */}
-      <section className="py-6 sm:py-10 bg-[#f4f7fc]">
+      <section className="py-6 sm:py-8 bg-[#f4f7fc]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHead
             eyebrow="Choose the course"
@@ -778,7 +778,7 @@ export default function PhysicsTutorAlAinPage() {
       </section>
 
       {/* ── 04 TOPICS ── */}
-      <section className="py-6 sm:py-10 bg-white">
+      <section className="py-6 sm:py-8 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHead
             eyebrow="Topic by topic"
@@ -790,7 +790,7 @@ export default function PhysicsTutorAlAinPage() {
       </section>
 
       {/* ── 05 PHYSICS AND MATHS ── */}
-      <section className="relative overflow-hidden py-8 sm:py-12" style={{ background: 'linear-gradient(135deg,#1e5bb3 0%,#0f4a9b 55%,#0a3a79 100%)' }}>
+      <section className="relative overflow-hidden py-6 sm:py-8" style={{ background: 'linear-gradient(135deg,#1e5bb3 0%,#0f4a9b 55%,#0a3a79 100%)' }}>
         <div aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px)', backgroundSize: '32px 32px' }} />
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHead
@@ -818,7 +818,7 @@ export default function PhysicsTutorAlAinPage() {
       </section>
 
       {/* ── 06 ONLINE LESSONS ── */}
-      <section className="py-8 sm:py-12 bg-white">
+      <section className="py-6 sm:py-8 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHead
             eyebrow="Inside a lesson"
@@ -846,7 +846,7 @@ export default function PhysicsTutorAlAinPage() {
       </section>
 
       {/* ── 07 PROCESS ── */}
-      <section className="py-6 sm:py-10 bg-[#f4f7fc]">
+      <section className="py-6 sm:py-8 bg-[#f4f7fc]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHead eyebrow="Getting started" title={<>From first message to <span style={{ color: NAVY }}>a weekly physics lesson</span></>} intro="Four peaks on one signal, from your first message to a steady weekly lesson." />
           <ScopeSteps />
@@ -854,9 +854,9 @@ export default function PhysicsTutorAlAinPage() {
       </section>
 
       {/* ── 08 FAQ ── */}
-      <section id="faqs" className="py-10 sm:py-12 bg-white border-b border-gray-100">
+      <section id="faqs" className="py-6 sm:py-8 bg-white border-b border-gray-100">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          <div className="grid lg:grid-cols-12 gap-4 lg:gap-8 items-start">
             <div className="lg:col-span-4 lg:sticky lg:top-20">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0f4a9b]/5 border border-[#0f4a9b]/12 text-[#0f4a9b] text-xs font-bold mb-2.5">
                 <span className="flex items-center justify-center w-4 h-4 rounded-full bg-[#0f4a9b]/10 text-[10px]">?</span>
@@ -865,18 +865,18 @@ export default function PhysicsTutorAlAinPage() {
               <h2 className="text-xl sm:text-2xl lg:text-[27px] font-extrabold text-[#0a1f3d] leading-tight mb-2">
                 Physics tutoring in Al Ain: <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0f4a9b] to-[#1e5ba8]">your questions</span>
               </h2>
-              <p className="text-gray-600 text-[13.5px] leading-relaxed">Home or online lessons, courses, AP and Grade 12, practicals, fees and choosing a tutor.</p>
+              <p className="hidden sm:block text-gray-600 text-[13.5px] leading-relaxed">Home or online lessons, courses, AP and Grade 12, practicals, fees and choosing a tutor.</p>
             </div>
 
-            <div className="lg:col-span-8 flex flex-col gap-2">
+            <div className="lg:col-span-8 flex flex-col gap-1.5 sm:gap-2">
               {FAQS.map((faq, i) => {
                 const isOpen = openFaq === i;
                 return (
                   <div key={faq.q} className="rounded-2xl border bg-white transition-colors" style={{ borderColor: isOpen ? NAVY : 'rgba(15,74,155,0.14)' }}>
                     <button type="button" onClick={() => setOpenFaq(isOpen ? null : i)} aria-expanded={isOpen} aria-controls={`physics-al-ain-faq-${i}`}
-                      className="w-full flex items-center gap-3 text-left px-4 py-3">
+                      className="w-full flex items-center gap-3 text-left px-3 py-2 sm:px-4 sm:py-2.5">
                       <span className="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-extrabold" style={{ background: isOpen ? NAVY : 'rgba(15,74,155,0.08)', color: isOpen ? '#fff' : NAVY }}>{String(i + 1).padStart(2, '0')}</span>
-                      <h3 className="flex-1 font-semibold text-[#0a1f3d] text-[14px] leading-snug">{faq.q}</h3>
+                      <h3 className="flex-1 font-semibold text-[#0a1f3d] text-[13px] sm:text-[14px] leading-snug">{faq.q}</h3>
                       <ChevronDown className="w-4 h-4 text-[#0f4a9b] transition-transform" style={{ transform: isOpen ? 'rotate(180deg)' : 'none' }} />
                     </button>
                     {/* Always in the HTML (indexable); shown when open */}
@@ -892,7 +892,7 @@ export default function PhysicsTutorAlAinPage() {
       </section>
 
       {/* ── 09 CTA ── */}
-      <section className="py-10 sm:py-12 bg-white">
+      <section className="py-6 sm:py-8 bg-white">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="relative overflow-hidden rounded-2xl p-6 sm:p-8 text-center text-white shadow-lg" style={{ background: `linear-gradient(135deg, ${INK} 0%, #0f3a7a 60%, #1e5ba8 100%)` }}>
             <svg className="absolute inset-x-0 bottom-0 w-full h-16 opacity-20" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true">
@@ -912,22 +912,40 @@ export default function PhysicsTutorAlAinPage() {
         </div>
       </section>
 
-      <RelatedContent
-        title="More physics support and Al Ain pages"
-        subtitle="Other Ustaad pages for physics students and for families in Al Ain."
-        subjects={[
-          { label: 'Physics Tutoring UAE', href: '/physics', note: 'Our main physics page, for every emirate and curriculum.' },
-          { label: 'Physics Tutor Abu Dhabi', href: '/physics-tutor-abu-dhabi', note: 'Cambridge and Edexcel physics for families in the capital.' },
-          { label: 'Physics Tutor Dubai', href: '/physics-tutor-dubai', note: 'IB-focused physics support, including the IA.' },
-          { label: 'Maths Tutor Al Ain', href: '/maths-tutor-al-ain', note: 'Maths lessons for the same courses, from Year 7 to 13.' },
-        ]}
-        curricula={[
-          { label: 'IGCSE Tutor Al Ain', href: '/igcse-tutor-al-ain', note: 'Every IGCSE subject for Years 9 to 11.' },
-          { label: 'A-Level Tutor Al Ain', href: '/a-level-tutor-al-ain', note: 'Year 12 and 13 support across all A-Level subjects.' },
-          { label: 'IB Tutor Al Ain', href: '/ib-tutor-al-ain', note: 'MYP and Diploma, including the IA, EE and TOK.' },
-          { label: 'GCSE Tutor Al Ain', href: '/gcse-tutor-al-ain', note: 'UK GCSE with AQA, Edexcel and OCR.' },
-        ]}
-      />
+      <section className="py-6 sm:py-8 bg-[#f4f7fc] border-t border-slate-200/80">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-lg sm:text-2xl font-extrabold text-[#0a1f3d] mb-1">More physics support and Al Ain pages</h2>
+          <p className="text-[12.5px] sm:text-sm text-[#4a5a72] mb-4">Other Ustaad pages for physics students and for families in Al Ain.</p>
+          <div className="grid md:grid-cols-2 gap-3 sm:gap-4">
+            {[
+              { head: 'Physics and maths', links: [
+                { label: 'Physics Tutoring UAE', href: '/physics', note: 'Every emirate and curriculum' },
+                { label: 'Physics Tutor Abu Dhabi', href: '/physics-tutor-abu-dhabi', note: 'Cambridge and Edexcel physics' },
+                { label: 'Physics Tutor Dubai', href: '/physics-tutor-dubai', note: 'IB physics and the IA' },
+                { label: 'Maths Tutor Al Ain', href: '/maths-tutor-al-ain', note: 'Same courses, Year 7 to 13' },
+              ] },
+              { head: 'Al Ain by curriculum', links: [
+                { label: 'IGCSE Tutor Al Ain', href: '/igcse-tutor-al-ain', note: 'Years 9 to 11' },
+                { label: 'A-Level Tutor Al Ain', href: '/a-level-tutor-al-ain', note: 'Years 12 and 13' },
+                { label: 'IB Tutor Al Ain', href: '/ib-tutor-al-ain', note: 'MYP and Diploma' },
+                { label: 'GCSE Tutor Al Ain', href: '/gcse-tutor-al-ain', note: 'AQA, Edexcel and OCR' },
+              ] },
+            ].map((g) => (
+              <div key={g.head} className="rounded-2xl bg-white border border-[#e3e9f2] p-3 sm:p-4">
+                <h3 className="text-[11px] font-extrabold uppercase tracking-[0.13em] text-[#8a6a1f] mb-2">{g.head}</h3>
+                <div className="grid grid-cols-2 gap-2">
+                  {g.links.map((l) => (
+                    <a key={l.href} href={l.href} className="group rounded-xl border border-[#eef2f7] bg-[#f7f9fc] px-3 py-2 hover:border-[#0f4a9b]/40 hover:bg-white transition-colors">
+                      <span className="block text-[12.5px] sm:text-[13.5px] font-bold text-[#0a1f3d] group-hover:text-[#0f4a9b] leading-tight">{l.label}</span>
+                      <span className="block text-[11px] sm:text-[12px] text-[#6b7a90] leading-tight mt-0.5">{l.note}</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
     </Layout>
   );
 }
