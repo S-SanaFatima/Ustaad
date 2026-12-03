@@ -116,7 +116,7 @@ export const teamPersonSchemas = TEAM.map((member) =>
     image: member.image,
     ...(member.profileHref && { url: member.profileHref }),
     ...(member.profileHref && {
-      sameAs: 'https://www.linkedin.com/company/ustaad-ae',
+      sameAs: 'https://www.linkedin.com/company/ustaaduae',
     }),
   })
 );

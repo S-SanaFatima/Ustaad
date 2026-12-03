@@ -32,7 +32,8 @@ export const organizationSchema = {
   "sameAs": [
     "https://www.facebook.com/share/1DaNLFKHg1/",
     "https://www.instagram.com/ustaad.ae",
-    "https://www.linkedin.com/company/ustaad-ae"
+    "https://www.linkedin.com/company/ustaaduae",
+    "https://x.com/ustaadAE"
   ]
 };
 
@@ -120,7 +121,8 @@ export const localBusinessSchema = {
   sameAs: [
     "https://www.instagram.com/ustaad.ae",
     "https://www.facebook.com/share/1DaNLFKHg1/",
-    "https://www.linkedin.com/company/ustaad-ae",
+    "https://www.linkedin.com/company/ustaaduae",
+    "https://x.com/ustaadAE",
   ],
   additionalProperty: [
     { "@type": "PropertyValue", name: "Exam Success Rate", value: "90%+" },

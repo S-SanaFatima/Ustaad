@@ -102,6 +102,10 @@ const FAQS = [
     q: "What IGCSE subjects are taught online?",
     a: "Eight subjects: English, Maths, the three sciences, Economics, Business and Accounting. Cambridge and Edexcel are both covered, and your child’s tutor teaches that board’s syllabus week in, week out.",
   },
+  {
+    q: "How are IGCSE tutors in Dubai matched to my child?",
+    a: "Tell us the board (Cambridge or Pearson Edexcel), the subjects and your child’s school year. We match a tutor who teaches that syllabus every week, and lessons run online, so it works from any part of Dubai.",
+  },
 ];
 
 function ReviewsScroller() {

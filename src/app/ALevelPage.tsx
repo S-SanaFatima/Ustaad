@@ -183,9 +183,10 @@ export default function ALevelPage() {
               One-to-one online tutoring for Cambridge, Edexcel, AQA and OCR. Your child works with a tutor who teaches their subject and follows their school's specification.
             </p>
             <p className="text-[#0f4a9b] text-xs sm:text-sm font-semibold mb-4 sm:mb-5">
+              Looking for{' '}
               <a href="/a-level-tutor-dubai" className="underline font-bold hover:text-[#0a1f3d]">
-                Based in Dubai? See our A-Level tutors in Dubai page.
-              </a>{' '}
+                A-Level tutors in Dubai
+              </a>?{' '}
               Based in Abu Dhabi? See our{' '}
               <a href="/a-level-tutor-abu-dhabi" className="underline font-bold hover:text-[#0a1f3d]">
                 A-Level tutors in Abu Dhabi

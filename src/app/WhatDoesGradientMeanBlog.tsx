@@ -6,11 +6,11 @@ import SEOHead from './shared/SEOHead';
 import { localBusinessSchema, breadcrumbSchema, articleSchema, faqSchema } from './shared/schemas';
 
 const BLOG = {
-  title: "What Is Gradient? Meaning, Formula & Examples | Ustaad",
+  title: "What Is Gradient? Definition, Formula & Units | Ustaad",
   titleLine1: 'What Does the Gradient Actually Mean?',
   titleLine2: 'A Teacher Explains It from Maths to Physics',
   slug: 'what-does-gradient-mean-maths-physics',
-  description: "Gradient = change in y ÷ change in x, or rise over run. See what it means on straight lines and on distance-time and velocity-time graphs, with units.",
+  description: "Gradient definition: change in y ÷ change in x, or rise over run. What it means on straight lines and distance-time and velocity-time graphs, and its units.",
   heroImage: '/images/blogs/what-does-gradient-mean-hero.jpg',
   heroAlt: 'Secondary student in Dubai attending an online one-to-one tutoring session with a specialist teacher explaining motion formulas on a digital board',
   heroCaption: 'One-to-one online coaching breaks down the physical meaning behind kinematics formulas and graph gradients.',
@@ -44,6 +44,10 @@ const FAQS = [
   {
     q: 'Is the gradient formula different in physics compared to maths?',
     a: 'No, the formula (change in y ÷ change in x) never changes. What changes is the meaning of the result, because physics axes carry physical units that mathematical coordinate systems usually do not.',
+  },
+  {
+    q: 'Does gradient have units?',
+    a: 'In maths, the gradient of a line drawn on plain x and y axes is just a number. In physics it has units: the units of the y-axis divided by the units of the x-axis. A distance-time graph gives m/s, a velocity-time graph gives m/s², and a force-extension graph gives N/m.',
   },
 ];
 
@@ -460,13 +464,13 @@ export default function WhatDoesGradientMeanBlog() {
               name: 'Tabraiz Khan',
               url: '/tutors/tabraiz-khan',
               jobTitle: 'Cambridge Certified Maths & Physics Specialist | Ustaad UAE',
-              sameAs: 'https://www.linkedin.com/company/ustaad-ae',
+              sameAs: 'https://www.linkedin.com/company/ustaaduae',
             },
             reviewer: {
               name: 'Nida Iqbal',
               url: '/authors/nida-iqbal',
               jobTitle: 'MPhil in Education Leadership and Management',
-              sameAs: 'https://www.linkedin.com/company/ustaad-ae',
+              sameAs: 'https://www.linkedin.com/company/ustaaduae',
             },
             image: BLOG.heroImage,
           }),

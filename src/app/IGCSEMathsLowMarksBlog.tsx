@@ -291,7 +291,7 @@ export default function IGCSEMathsLowMarksBlog() {
               name: 'Nida Iqbal',
               url: '/authors/nida-iqbal',
               jobTitle: 'MPhil in Education Leadership and Management',
-              sameAs: 'https://www.linkedin.com/company/ustaad-ae',
+              sameAs: 'https://www.linkedin.com/company/ustaaduae',
             },
             image: BLOG.heroImage,
           }),

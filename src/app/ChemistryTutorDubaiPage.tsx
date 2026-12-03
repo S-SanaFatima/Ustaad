@@ -1059,6 +1059,10 @@ const CHEMISTRY_FAQS = [
     q: "Are chemistry lessons in Dubai online or in person?",
     a: "Online only. Every lesson is live and one to one, with the tutor working through mechanisms, calculations and past paper questions on a shared whiteboard. Families across Dubai keep the same tutor without any travel time.",
   },
+  {
+    q: "Do you have IGCSE chemistry tutors in Dubai?",
+    a: "Yes, for Cambridge IGCSE Chemistry (0620) and Pearson Edexcel International GCSE Chemistry (4CH1). The tutor works from your child’s own board’s past papers, including the practical-based paper, and marks answers against that board’s mark scheme.",
+  },
 ];
 
 // --- SECTION 12: REVIEWS DATA ---

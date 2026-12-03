@@ -55,6 +55,10 @@ const FAQS_DATA = [
     q: "Do you offer MYP tutoring in Dubai?",
     a: "Yes. MYP lessons in Maths, Sciences and English follow the criteria A to D your child is assessed on, so homework and unit tasks line up with what the school marks.",
   },
+  {
+    q: "Which IBDP subjects can you tutor in Dubai?",
+    a: "Maths AA and AI, Physics, Chemistry, Biology, Economics and English, at SL and HL. Diploma students can also get guidance on the Internal Assessment and the Extended Essay in those subjects. Lessons run online, one to one.",
+  },
 ];
 
 // 8 Verified IB Schools in Dubai

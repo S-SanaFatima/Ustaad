@@ -32,7 +32,7 @@ export const AUTHORS: Author[] = [
     ],
     photo: '/UpdatedImages/ustaad-personalised-one-to-one-online-lesson-abu-dhabi.webp',
     photoAlt: 'Saira S, Content Writer & Exam Specialist at Ustaad UAE',
-    linkedIn: 'https://www.linkedin.com/company/ustaad-ae',
+    linkedIn: 'https://www.linkedin.com/company/ustaaduae',
     articles: [
       { title: 'Why Students Forget Chemistry So Quickly (And How Parents Can Help)', href: '/blogs/why-chemistry-fades-from-memory', role: 'authored' },
     ],
@@ -50,7 +50,7 @@ export const AUTHORS: Author[] = [
     ],
     photo: '/images/team/nimra-shahzada-v2.jpg',
     photoAlt: 'Nimra Shahzada, Writer on learning and the psychology of studying at Ustaad UAE',
-    linkedIn: 'https://www.linkedin.com/company/ustaad-ae',
+    linkedIn: 'https://www.linkedin.com/company/ustaaduae',
     articles: [
       { title: 'ChatGPT for Studying: Does AI Hurt Memory? How UAE Students Can Use It the Smart Way', href: '/blogs/chatgpt-for-studying-does-ai-hurt-memory', role: 'authored' },
       { title: 'Winter Break Revision Plan for UAE Students: How to Rest, Reset and Be Ready for the New Term', href: '/blogs/winter-break-revision-plan-uae-students', role: 'authored' },
@@ -83,7 +83,7 @@ export const AUTHORS: Author[] = [
     ],
     photo: '/images/team/nida-iqbal-v3.jpg',
     photoAlt: 'Nida Iqbal, Editorial Reviewer at Ustaad UAE',
-    linkedIn: 'https://www.linkedin.com/company/ustaad-ae',
+    linkedIn: 'https://www.linkedin.com/company/ustaaduae',
     articles: [
       { title: "Why Teenagers Procrastinate on Revision (And Why It Isn't Laziness)", href: '/blogs/why-teenagers-procrastinate-on-revision', role: 'reviewed' },
       { title: "How Much Should Parents Help With Homework? A UAE Parent's Guide to Getting the Balance Right", href: '/blogs/how-much-should-parents-help-with-homework', role: 'reviewed' },
@@ -117,7 +117,7 @@ export const AUTHORS: Author[] = [
     ],
     photo: '/images/tutors/fahad-khan.jpg',
     photoAlt: 'Fahad Khan, Maths Tutor at Ustaad UAE',
-    linkedIn: 'https://www.linkedin.com/company/ustaad-ae',
+    linkedIn: 'https://www.linkedin.com/company/ustaaduae',
     articles: [
       { title: 'Silly Mistakes in Maths Exams: Why They Happen and a 3-Minute Checking Routine', href: '/blogs/silly-mistakes-maths-exams', role: 'authored' },
       { title: 'What Does the y-Intercept Actually Mean? (And When It Means Nothing at All)', href: '/blogs/what-does-y-intercept-mean-maths', role: 'authored' },
@@ -137,7 +137,7 @@ export const AUTHORS: Author[] = [
     ],
     photo: '/UpdatedImages/private-tutor-student-1-to-1-session-uae.webp',
     photoAlt: 'Ustaad Subject Specialists contributing Maths, Science and English guidance for UAE families',
-    linkedIn: 'https://www.linkedin.com/company/ustaad-ae',
+    linkedIn: 'https://www.linkedin.com/company/ustaaduae',
     articles: [
       { title: 'IB Exams and Grade Boundaries Explained: How 1–7 Grades, 45 Points and Predicted Grades Work', href: '/blogs/ib-exams-grade-boundaries-uae', role: 'authored' },
       { title: 'How to Read an Examiner Report for IGCSE, A-Level and IB', href: '/blogs/how-to-read-examiner-reports-igcse-a-level', role: 'authored' },

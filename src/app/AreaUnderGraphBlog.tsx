@@ -6,11 +6,11 @@ import SEOHead from './shared/SEOHead';
 import { localBusinessSchema, breadcrumbSchema, articleSchema, faqSchema } from './shared/schemas';
 
 const BLOG = {
-  title: "Area Under a Graph: What It Represents (v-t, a-t, F-x)",
+  title: "Area Under a Graph: What It Gives (v-t, a-t, F-x, F-t)",
   titleLine1: 'What Does the Area Under a Graph Mean?',
   titleLine2: 'Velocity-Time, Force-Extension and More, Explained',
   slug: 'area-under-graph-meaning-physics-maths',
-  description: "Velocity-time gives distance, acceleration-time gives change in velocity, force-extension gives work done and current-time gives charge. Table and curves.",
+  description: "What the area under a graph gives: v-t is distance, a-t is change in velocity, F-x is work done, F-t is impulse, I-t is charge. With units and a table.",
   heroImage: '/images/blogs/area-under-graph-three-graphs-hero.webp',
   heroAlt: 'Three graphs with the area under each line shaded: velocity-time gives distance in metres, force-extension gives energy in joules, and current-time gives charge in coulombs',
   heroCaption: 'Same method, three graphs: the units of the shaded area tell you what it means.',
@@ -45,6 +45,18 @@ const FAQS = [
   {
     q: 'What is the difference between gradient and area under a graph?',
     a: 'The gradient divides the y-quantity by the x-quantity, so it gives a rate (for example speed or acceleration). The area multiplies them, so it gives a total (for example distance or energy). Checking the units of y × x tells you instantly what any area means.',
+  },
+  {
+    q: 'What does the area under an acceleration-time graph give?',
+    a: 'The change in velocity. Acceleration in m/s² multiplied by time in s gives m/s, so the area tells you how much the velocity has increased (or decreased, if the area is below the time axis). It does not give the final velocity unless the object started from rest.',
+  },
+  {
+    q: 'What does the area under a force-time graph give?',
+    a: 'The impulse, which equals the change in momentum. Force in N multiplied by time in s gives N s, the same unit as momentum (kg m/s). This is why a longer collision time with the same change in momentum means a smaller average force.',
+  },
+  {
+    q: 'What does the area under a distance-time graph give?',
+    a: 'Nothing useful. Distance multiplied by time gives metre-seconds, which is not a quantity used in GCSE, IGCSE or A-Level physics. On a distance-time graph, use the gradient to find speed; to find distance from a graph, use the area under a velocity-time or speed-time graph.',
   },
 ];
 
@@ -461,7 +473,7 @@ export default function AreaUnderGraphBlog() {
               name: 'Tabraiz Khan',
               url: '/tutors/tabraiz-khan',
               jobTitle: 'Cambridge Certified Maths & Physics Specialist | Ustaad UAE',
-              sameAs: 'https://www.linkedin.com/company/ustaad-ae',
+              sameAs: 'https://www.linkedin.com/company/ustaaduae',
             },
             reviewer: {
               name: 'Ustaad Editorial Team',

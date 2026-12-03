@@ -206,7 +206,7 @@ export default function EarlySignsChemistryBlog() {
               name: 'Nimra Shahzada',
               url: '/authors/nimra-shahzada',
               jobTitle: 'Education Counsellor & Student Support Specialist',
-              sameAs: 'https://www.linkedin.com/company/ustaad-ae',
+              sameAs: 'https://www.linkedin.com/company/ustaaduae',
               description: 'Bachelor of Psychology, works with UAE families on early academic support',
               affiliation: 'Ustaad UAE'
             },
@@ -214,7 +214,7 @@ export default function EarlySignsChemistryBlog() {
               name: 'Nida Iqbal',
               url: '/authors/nida-iqbal',
               jobTitle: 'MPhil in Education Leadership and Management',
-              sameAs: 'https://www.linkedin.com/company/ustaad-ae',
+              sameAs: 'https://www.linkedin.com/company/ustaaduae',
             },
             image: BLOG.heroImage,
           }),

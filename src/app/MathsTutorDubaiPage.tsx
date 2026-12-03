@@ -79,6 +79,10 @@ const FAQS = [
     q: "Do you offer A-Level maths tuition in Dubai?",
     a: "Yes. A-Level Maths and Further Maths are taught for Cambridge, Edexcel IAL and AQA, covering pure maths, statistics and mechanics. Lessons run online, one to one.",
   },
+  {
+    q: "Is there maths tuition near me in Dubai?",
+    a: "Maths tuition with Ustaad is online, so it reaches every part of Dubai, from Mirdif to Jumeirah Village Circle, with no drive to a centre. Each lesson is one to one with a maths specialist for your child’s board, at a time that fits the school week.",
+  },
 ];
 
 function ReviewsScroller() {
