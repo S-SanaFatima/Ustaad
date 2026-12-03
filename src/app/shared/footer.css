@@ -439,3 +439,45 @@
   .uf-bar__legal > span { flex-basis: 100%; }
   .uf-bar__legal a { min-height: 36px; display: inline-flex; align-items: center; }
 }
+
+/* ---------- Phone: links and contact written out as vertical lists (no dropdowns) ---------- */
+.uf-mob-title { display: none; }
+@media (max-width: 767px) {
+  .uf-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; row-gap: 26px; }
+  .uf-brand { display: contents; }
+  .uf-logo { order: 1; grid-column: 1; align-self: center; }
+  .uf-social { order: 2; grid-column: 2; justify-self: end; align-self: center; gap: 8px; }
+  .uf-social a { width: 38px; height: 38px; }
+  .uf-brand__desc { display: block; order: 3; grid-column: 1 / -1; margin: -10px 0 0; font-size: 13px; line-height: 1.6; color: var(--uf-on-navy-dim); }
+  .uf-col--company { order: 4; }
+  .uf-col--subjects { order: 5; }
+  .uf-col--curriculum { order: 6; }
+  .uf-contact { order: 7; }
+
+  /* Column headings: gold capitals with a thin rule, like the earlier footer */
+  .uf-col, .uf-col.is-open { margin: 0; background: none; border: 0; border-radius: 0; overflow: visible; }
+  .uf-col__title-wrap { margin: 0 0 12px; }
+  .uf-col__header, .uf-col__header:hover { pointer-events: none; cursor: default; display: block; min-height: 0; padding: 0 0 9px; background: none; border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
+  .uf-col__header-right { display: none; }
+  .uf-col__title, .uf-col.is-open .uf-col__title, .uf-mob-title { display: block; margin: 0; font-size: 12.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--uf-gold); }
+  .uf-mob-title { padding-bottom: 9px; margin-bottom: 4px; border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
+  .uf--js .uf-col:not(.is-open) .uf-col__body, .uf-col.is-open .uf-col__body, .uf-col__body { display: block !important; padding: 0; border: 0; animation: none; }
+
+  /* Plain text links, one per line */
+  .uf-links--1, .uf-links--2 { display: flex; flex-direction: column; align-items: flex-start; gap: 0; margin: 0; }
+  .uf-links a, .uf-inline a, .uf-links a.uf-more, .uf-col--curriculum .uf-more { display: flex; align-items: center; justify-content: flex-start; min-height: 32px; padding: 0; border: 0; border-radius: 0; background: none; font-size: 13.5px; font-weight: 400; text-align: left; color: var(--uf-on-navy); }
+  .uf-links a.uf-more, .uf-col--curriculum .uf-more { margin-top: 2px; font-weight: 700; color: var(--uf-gold); }
+  .uf-links li:has(> a.uf-more) { flex-basis: auto; }
+  .uf-cur, .uf-cur:first-child { margin: 0; padding: 0; background: none; border-radius: 0; }
+  .uf-cur + .uf-cur { margin-top: 6px; }
+  .uf-cur__hub { display: flex; align-items: center; min-height: 32px; margin: 0; font-size: 13.5px; font-weight: 700; color: #fff; }
+  .uf-inline { display: flex; flex-direction: column; gap: 0; padding-left: 10px; border-left: 1px solid rgba(199, 162, 74, 0.35); }
+
+  /* Contact: vertical list with round icons */
+  .uf-contact { display: flex; flex-direction: column; gap: 10px; width: auto; }
+  .uf-contact a, .uf-contact__item { flex: none; min-height: 0; padding: 0; gap: 10px; align-items: flex-start; border: 0; border-radius: 0; background: none; }
+  .uf-contact__icon { width: 30px; height: 30px; }
+  .uf-contact strong { font-size: 12.5px; line-height: 1.35; }
+  .uf-contact small { font-size: 11px; line-height: 1.35; }
+  .uf-contact > :last-child { grid-column: auto; }
+}
