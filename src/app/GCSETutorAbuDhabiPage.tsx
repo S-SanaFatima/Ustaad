@@ -246,7 +246,19 @@ export default function GCSETutorAbuDhabiPage() {
       <SchoolsMarquee logoList={gcseSchoolLogos} />
 
       {/* ── SECTION 04: HOW ONLINE GCSE SESSIONS RUN 3D ── */}
-      <HowOnlineSessions3DSection location="Abu Dhabi" />
+      <HowOnlineSessions3DSection
+        location="Abu Dhabi"
+        title="Inside a GCSE Lesson"
+        subtitle="What happens in and after a GCSE lesson, from the first paper to the final mock."
+        steps={[
+          { title: 'Board Papers on Screen', desc: 'Your child’s AQA, OCR or Edexcel paper is opened on a shared screen, and tutor and student annotate it together.', highlight: 'Annotated Together' },
+          { title: 'Marked in the Lesson', desc: 'Each answer is checked against the board’s mark scheme there and then, so a lost mark is spotted before it becomes a habit.', highlight: 'Examiner-Style Marking' },
+          { title: 'Lesson Video to Keep', desc: 'Every session is recorded in full HD, so proofs and tricky methods can be watched again before a mock.', highlight: 'Rewatch Before Mocks' },
+          { title: 'One GCSE Specialist', desc: 'The same subject teacher each week, who already knows where your child left off.', highlight: 'Weekly Continuity' },
+          { title: 'Fortnightly Parent Note', desc: 'Every other week you receive a written summary: syllabus covered, exam pacing, and the gaps still to close.', highlight: 'Written Updates' },
+          { title: 'From Home, Anywhere in Abu Dhabi', desc: 'A laptop and a steady connection are all your child needs; we set up the rest.', highlight: 'No Commute' },
+        ]}
+      />
 
 
       {/* ── SECTION 04: WHERE GCSE MARKS VANISH (Accordion) ── */}

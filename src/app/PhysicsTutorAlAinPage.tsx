@@ -52,8 +52,8 @@ const REASONS = [
   },
   {
     sym: 'F₃', tag: 'Specialist', label: 'The right course specialist',
-    text: 'AP Physics C, A-Level Physics and IB Physics HL each need a tutor who teaches that exact course every week, wherever you live.',
-    fix: 'Fix: your child is matched to a tutor who teaches that exact course and board.',
+    text: 'AP Physics C, A-Level Physics and IB Physics HL each ask different things of a student, so the tutor needs to know that syllabus from the inside.',
+    fix: 'Fix: your child is paired with a teacher who has that course and board on their timetable every week.',
   },
 ];
 
@@ -125,28 +125,27 @@ const MATHS_LINKS = [
 const LESSON = [
   { img: '/UpdatedImages/physics-lesson-shared-whiteboard-tablet.webp', alt: 'Tablet showing a circuit diagram on the shared whiteboard used in online physics lessons for Al Ain students', title: 'Diagrams on a shared whiteboard', text: 'Free-body diagrams, circuits and ray diagrams are drawn together, then your child draws the next one.' },
   { img: '/UpdatedImages/physics-practical-data-clipboard.webp', alt: 'Clipboard with a results table and a plotted graph beside a stopwatch', title: 'Real data for practical questions', text: 'Results tables and graphs from real experiments are worked through, so lab-style questions feel familiar.' },
-  { img: '/UpdatedImages/physics-past-papers-marked.webp', alt: 'Physics past paper booklets marked by a private physics tutor, with a gold tick and a pencil', title: 'Past papers from the exact course', text: 'Questions come from your child’s own board and are marked against its mark scheme in the lesson.' },
+  { img: '/UpdatedImages/physics-past-papers-marked.webp', alt: 'Physics past paper booklets marked by a private physics tutor, with a gold tick and a pencil', title: 'Past papers from your child’s board', text: 'Questions come from your child’s own board and are marked against its mark scheme in the lesson.' },
   { img: '/UpdatedImages/physics-lesson-progress-note.webp', alt: 'Notebook with a short handwritten lesson note, a pen and a message card', title: 'A short note after each lesson', text: 'Parents see what was covered, what improved and what to practise before the next lesson.' },
 ];
 
 const STEPS = [
   { title: 'Tell us the course', text: 'Send the grade or year, the physics course or board, and a recent test if you have one.' },
-  { title: 'We match a physics tutor', text: 'A physics teacher who teaches that exact course each week, and maths too if you want one tutor.' },
+  { title: 'We match a physics tutor', text: 'A physics teacher who teaches your child’s board every week, and maths too if you want one tutor.' },
   { title: 'First lesson and orientation', text: 'A free 15-minute orientation. The tutor checks where marks are going before setting a plan.' },
   { title: 'A weekly plan to the exam', text: 'Lessons follow a plan to the next test or exam, with a short update after each one.' },
 ];
 
 const FAQS = [
-  { q: 'Is there a home physics tutor in Al Ain?', a: 'Ustaad teaches online only, so tutors do not travel to homes in Al Ain. Lessons are live and one to one on a shared whiteboard, which lets us match your child with a physics specialist for their exact course rather than whoever lives nearby.' },
+  { q: 'Is there a home physics tutor in Al Ain?', a: 'Ustaad teaches online only, so tutors do not travel to homes in Al Ain. Lessons are live and one to one on a shared whiteboard, which lets us match your child with a physics specialist for their course and board, not whoever lives nearby.' },
   { q: 'Which physics courses do you teach for Al Ain students?', a: 'Cambridge and Edexcel IGCSE Physics, UK GCSE Physics including Combined Science, A-Level Physics (Cambridge, Edexcel International A Level, AQA and OCR), IB MYP Sciences and DP Physics at SL and HL, and American high school physics through to AP Physics 1, 2 and C.' },
   { q: 'Can my child get help with Grade 12 or AP Physics?', a: 'Yes. Students at American-curriculum schools get help with Grade 11 and 12 physics units and semester exams, and with AP Physics 1, 2 or C, including the free-response questions and, for Physics C, the calculus.' },
   { q: 'My child understands physics in class but scores low in tests. Why?', a: 'Usually the marks go on the steps around the physics: rearranging an equation, converting units, reading a graph, or writing an explanation with the precise words the mark scheme looks for. The first lesson finds which of these it is.' },
   { q: 'Can practical and lab questions be taught online?', a: 'Yes, for the written parts that carry the marks. Your child works with real results tables, plots graphs, finds gradients and evaluates methods, which is what practical and data-analysis questions test on paper.' },
-  { q: 'Do you have tutors who teach both maths and physics?', a: 'Many of our physics tutors also teach maths. Where your child’s levels match, one tutor can cover both, which helps when physics marks are being lost on algebra, trigonometry or graphs.' },
-  { q: 'Do you offer private physics tuition in Al Ain?', a: 'Yes. Every lesson is private and one to one, taught live online by a physics teacher who teaches your child’s exact course each week. Al Ain families choose the lesson times, and the first lesson includes a free 15-minute orientation.' },
-  { q: 'How do I choose a good physics tutor in Al Ain?', a: 'Look for a tutor who teaches your child’s exact course every week, uses past papers from that board, marks against the real mark scheme and tells you clearly what has improved. Ask how they will find the gaps before agreeing a plan.' },
-  { q: 'How much do physics lessons cost?', a: 'Each lesson is one hour. The fee depends on the course, the level and how many lessons a week your child takes. Message us with those details and we share the price before the first lesson is booked.' },
-  { q: 'Can we ask for a female physics tutor?', a: 'Yes. Mention it in your first message and we look for a female physics specialist for that course; if none is free at your preferred times, we tell you before booking.' },
+  { q: 'Can my child watch a physics lesson again?', a: 'Yes. Every lesson is recorded and your child gets the video afterwards, so a derivation, a circuit or a worked past-paper question can be replayed before homework or a test.' },
+  { q: 'Does the tutor need to know my child’s school in Al Ain?', a: 'It helps less than knowing the course. Private schools in Al Ain teach British, IB, American and other programmes, and the marks are decided by the board’s mark scheme. We match on course and board first, then ask which school your child attends so lessons follow its test calendar.' },
+  { q: 'Does the fee change between IGCSE, A-Level and AP Physics?', a: 'It can. The fee depends on the course and level, and on how many one-hour lessons you want each week. Tell us both and we confirm the price on WhatsApp before anything is booked.' },
+  { q: 'Do you have female physics teachers?', a: 'Yes, where one is available for your child’s course. Ask for it when you first contact us. If no female physics teacher is free at the times you need, we say so straight away, so you can decide before anything is booked.' },
 ];
 
 /* ── Small components ────────────────────────────────────────────────── */
@@ -866,7 +865,7 @@ export default function PhysicsTutorAlAinPage() {
               <h2 className="text-xl sm:text-2xl lg:text-[27px] font-extrabold text-[#0a1f3d] leading-tight mb-2">
                 Physics tutoring in Al Ain: <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0f4a9b] to-[#1e5ba8]">your questions</span>
               </h2>
-              <p className="hidden sm:block text-gray-600 text-[13.5px] leading-relaxed">Home or online lessons, courses, AP and Grade 12, practicals, fees and choosing a tutor.</p>
+              <p className="hidden sm:block text-gray-600 text-[13.5px] leading-relaxed">Home or online lessons, courses, AP and Grade 12, practicals, lesson recordings, fees and female teachers.</p>
             </div>
 
             <div className="lg:col-span-8 flex flex-col gap-1.5 sm:gap-2">

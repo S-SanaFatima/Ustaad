@@ -90,8 +90,8 @@ const FAQS = [
   { q: 'My child is homeschooled or a private candidate. Can you help with GCSE?', a: 'Yes. We tutor homeschooled students and private candidates through the course, following the exact specification they will sit. Private candidates book their exams through a registered centre, such as the British Council, so share the entry and exam dates and we plan the lessons around them.' },
   { q: 'My child takes some subjects at GCSE and others at IGCSE. Can you cover both?', a: 'Yes. We match each subject to its own specification code, so AQA 8300 Maths and Cambridge 0620 Chemistry, for example, are taught by tutors who know those exact papers and mark schemes.' },
   { q: 'Can you help with a GCSE resit?', a: 'Yes. GCSE Maths and English Language can be resat in November as well as in the summer, for students who meet the board’s age rule. Other subjects are resat in the summer series. A resit plan starts from the marks lost on the last attempt.' },
-  { q: "Can my child get a GCSE maths tutor in Al Ain?", a: "Yes. GCSE Maths is taught online at Foundation or Higher on AQA, Edexcel or OCR, with timed past papers marked in the lesson." },
-  { q: "Do you have GCSE science tutors in Al Ain?", a: "Yes. Biology, Chemistry and Physics are covered for Combined Science and Separate Sciences, including the required practicals, by tutors who teach your child's board." },
+  { q: "Can my child get a GCSE maths tutor in Al Ain?", a: "Yes, for AQA, Edexcel and OCR. The tutor teaches to your child’s tier, Foundation or Higher, and practises calculator and non-calculator papers against the clock." },
+  { q: "Do you have GCSE science tutors in Al Ain?", a: "Yes. Whether your child sits Combined Science (two GCSEs) or the three separate sciences, a tutor who teaches their board covers biology, chemistry and physics, including the required practical questions that appear in the written papers." },
 ];
 
 /* ── Small building blocks ───────────────────────────────────────────── */

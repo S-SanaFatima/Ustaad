@@ -1525,8 +1525,8 @@ export default function GCSETutorDubaiPage() {
       <section className="py-14 lg:py-18 bg-[#f4f7fc] relative overflow-hidden">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#0f4a9b]/5 border border-[#0f4a9b]/10 text-[#0f4a9b] rounded-full text-xs font-bold mb-3"><TrendingUp className="w-3.5 h-3.5" /> Typical Outcomes</div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0a1f3d] mb-3">Most students move one to three grades</h2>
-          <p className="text-gray-600 text-[15px] mb-10 max-w-xl mx-auto leading-relaxed italic">It shows first in mocks, then confidence, then the grade that counts.</p>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0a1f3d] mb-3">How GCSE progress tends to show</h2>
+          <p className="text-gray-600 text-[15px] mb-10 max-w-xl mx-auto leading-relaxed italic">Mock marks usually move first; the summer grade follows.</p>
           <div className="rounded-3xl p-8 text-center max-w-sm mx-auto" style={{ background: 'linear-gradient(135deg, #0a1f3d 0%, #0f4a9b 100%)' }}>
             <div className="flex items-center justify-center gap-4 mb-4">
               <div>
@@ -1550,7 +1550,21 @@ export default function GCSETutorDubaiPage() {
       <GCSESubjectsSection />
 
       {/* ── WHY DUBAI FAMILIES 3D CENTERPIECE ── */}
-      <WhyFamiliesChoose3DSection location="Dubai" />
+      <WhyFamiliesChoose3DSection
+        location="Dubai"
+        title="What GCSE support looks like with Ustaad"
+        subtitle="One GCSE subject specialist, your child’s board and tier, and lessons that fit around a Dubai school week."
+        leftCards={[
+          { title: 'GCSE specialists, checked first', desc: 'Each tutor is interviewed on how they teach their subject, and references are checked before they take a student.' },
+          { title: 'Board and tier first', desc: 'AQA, Edexcel or OCR, Foundation or Higher: lessons follow the papers your child will actually sit, and the school’s mock dates.' },
+          { title: 'One tutor, week after week', desc: 'The same subject specialist each week, so nothing has to be explained again to someone new.' },
+        ]}
+        rightCards={[
+          { title: 'Method shown, not just answers', desc: 'Past-paper questions are worked line by line until your child can do the next one alone.' },
+          { title: 'Progress you can see', desc: 'Every two weeks, a written note on what has been covered, how exam pacing is going, and what comes next.' },
+          { title: 'Times that fit Dubai life', desc: 'After-school, weekend and Ramadan slots, rescheduled when the family is away.' },
+        ]}
+      />
 
 
       {/* ── DUBAI AREAS + TURNAROUNDS ── */}
@@ -1660,16 +1674,8 @@ export default function GCSETutorDubaiPage() {
             <p className="text-gray-500 text-sm italic">Anonymised, everyday outcomes from families across the emirate.</p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6 items-stretch">
+          <div className="grid md:grid-cols-2 gap-6 items-stretch max-w-4xl mx-auto">
             {[
-              {
-                area: 'Year 11, Arabian Ranches',
-                outcome: 'A grade 5 autumn mock became a secure grade 7 by summer.',
-                before: '5',
-                after: '7',
-                accentColor: '#0f4a9b',
-                jump: '+2 Grades',
-              },
               {
                 area: 'Year 10, Emirates Hills',
                 outcome: 'Panicked six-mark answers turned into full-mark responses within a term.',

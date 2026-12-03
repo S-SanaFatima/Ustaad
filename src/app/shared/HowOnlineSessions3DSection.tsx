@@ -832,6 +832,7 @@ export interface HowOnlineSessions3DSectionProps {
   badge?: string;
   title?: string;
   subtitle?: string;
+  steps?: Array<{ title: string; desc: string; highlight: string }>;
 }
 
 export function HowOnlineSessions3DSection({
@@ -839,8 +840,9 @@ export function HowOnlineSessions3DSection({
   badge = 'Session Blueprint',
   title = 'How Online GCSE Sessions Run',
   subtitle = 'Live past papers, marked in real time, with your child on screen.',
+  steps,
 }: HowOnlineSessions3DSectionProps) {
-  const stepsData = [
+  const defaultSteps = [
     {
       step: '01',
       title: 'Live Past Papers',
@@ -884,6 +886,9 @@ export function HowOnlineSessions3DSection({
       renderEmblem: (isHovered: boolean) => <LaptopConnect3D isHovered={isHovered} location={location} />,
     },
   ];
+  const stepsData = steps
+    ? defaultSteps.map((d, i) => (steps[i] ? { ...d, ...steps[i] } : d))
+    : defaultSteps;
 
   const [activeMobileIdx, setActiveMobileIdx] = useState(0);
   const scrollContainerRef = useRef<HTMLDivElement>(null);

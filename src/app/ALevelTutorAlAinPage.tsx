@@ -629,8 +629,8 @@ const AL_AIN_A_LEVEL_FAQS: AlAinFaqItem[] = [
     a: "Weekday lessons start once school finishes, and the shorter school day on Friday leaves room for an earlier slot. Weekend lessons are available too, and lessons can be moved around prayer times."
   },
   {
-    q: "Do you offer A-Level home tuition in Al Ain?",
-    a: "No. Ustaad teaches online only, so tutors do not visit homes. Al Ain students get the same A-Level specialists as families in Dubai and Abu Dhabi, live and one to one, without anyone driving between cities.",
+    q: "Will the A-Level tutor teach at our house in Al Ain?",
+    a: "Lessons are online, not at home. That is what lets an Al Ain student learn from someone who teaches their own A-Level paper, such as Cambridge 9701 Chemistry or an Edexcel IAL unit, rather than being limited to tutors within driving distance.",
   },
   {
     q: "Can my child get an A-Level maths tutor in Al Ain?",

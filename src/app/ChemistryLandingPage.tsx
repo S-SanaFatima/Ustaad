@@ -44,7 +44,7 @@ const FAQS = [
   { q: 'Can your tutors help with IB Chemistry HL and SL?', a: "Yes. We cover both IB Chemistry SL and HL syllabuses, including Internal Assessment and the full Option topics." },
   { q: 'Do you support GCSE Chemistry, Edexcel A-Level, and AP Chemistry?', a: "Yes. Tutors specialise in GCSE Chemistry, Edexcel A-Level Chemistry, AP Chemistry, and Cambridge A-Level. The right tutor is matched to your child's exact board." },
   { q: 'Do you offer online chemistry tutor sessions across Abu Dhabi?', a: "Yes. Online chemistry tutor sessions are available across Abu Dhabi, including Khalifa City, Al Reem Island, Saadiyat Island, Mohammed Bin Zayed City, Al Mushrif, Al Bateen, and Yas Island." },
-  { q: 'How quickly do students see real chemistry progress?', a: "Topic confidence usually shifts within four to six weeks. Visible mark improvement on mocks normally follows in the second assessment cycle, depending on starting level." },
+  { q: 'When do chemistry marks usually start to improve?', a: "Most students feel steadier on topics after four to six weeks of lessons. The marks tend to catch up by the second round of school assessments, though that depends on where your child starts." },
   { q: "How do I find a good chemistry tutor in Abu Dhabi?", a: "Choose a tutor who teaches your child's exact board and paper, marks past papers against the mark scheme, and can explain where the marks are being lost. Ustaad matches each student to a chemistry specialist for their board and teaches online, one to one." },
   { q: "Do you offer IGCSE chemistry tuition in Abu Dhabi?", a: "Yes. Cambridge 0620 and Edexcel 4CH1 students get a tutor who teaches their exact papers, including the practical and Alternative to Practical questions." },
 ];

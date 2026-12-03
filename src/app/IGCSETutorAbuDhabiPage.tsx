@@ -127,16 +127,16 @@ const FAQS = [
     a: 'Ideally in Year 9 or the start of Year 10, while foundations are still being set. That said, focused Year 11 work in the final months still lifts grades by one to three points.',
   },
   {
-    q: 'Do you offer group classes or one-to-one?',
-    a: 'Ustaad is a one-to-one IGCSE tutoring service. Group settings can hide specific weaknesses for months; in a 1-to-1 session the tutor spots the gap in the first lesson and rebuilds it directly.',
+    q: 'Is IGCSE tutoring done in small groups?',
+    a: 'No. Every lesson is one-to-one. With one student on the whiteboard, the tutor sees every step of the working, so a weak topic shows up early and is fixed before it costs marks in a mock.',
   },
   {
     q: 'Can you help with coursework and required practicals?',
     a: 'Yes. We support IGCSE coursework in English composition and required practical write-ups across biology, chemistry and physics, using annotated whiteboards and shared documents.',
   },
   {
-    q: 'What if my child does not connect with the tutor?',
-    a: 'Rematching is always free. A better fit usually happens within 48 hours, and lessons pick up from where the previous tutor reached.',
+    q: 'Can we change IGCSE tutors if it is not working?',
+    a: 'Yes, at no cost. Tell us what is not working and we suggest another specialist for that subject, usually within two days. The new tutor starts from the topic your child had reached.',
   },
   {
     q: 'Do you support IGCSE students at Cranleigh Abu Dhabi or Brighton College Abu Dhabi?',
@@ -147,8 +147,8 @@ const FAQS = [
     a: 'Yes. Cambridge IGCSE Maths (0580) and Edexcel IGCSE Maths (4MA1) have different paper structures and mark scheme styles. Our tutors are board-specific: your child gets a tutor who teaches their exact specification, not a generic Maths tutor.',
   },
   {
-    q: 'Can lessons shift to post-Iftar timing during Ramadan?',
-    a: 'Yes, automatically. During Ramadan we move evening lesson slots to post-Iftar windows (typically 9 pm–11 pm UAE time) or pre-Suhoor slots on request. No re-booking needed: we adjust the schedule and confirm the new times with parents by message.',
+    q: 'What happens to IGCSE lesson times in Ramadan?',
+    a: 'They move with the day. Evening lessons shift to after Iftar, usually between 9 pm and 11 pm UAE time, and pre-Suhoor slots are possible if you ask. You do not need to rebook: we send parents the new times by message.',
   },
   {
     q: 'Do you help IGCSE students preparing for the November series?',

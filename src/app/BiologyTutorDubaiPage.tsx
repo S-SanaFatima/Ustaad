@@ -1183,7 +1183,7 @@ function BiologyDecisionHelper() {
           </h2>
           
           <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-            Not a quiz. Four things worth being truthful about before your child's IB subject choices are locked in.
+            Four questions to talk through at home before the HL or SL choice becomes final.
           </p>
           <p className="text-[11px] font-bold text-[#0f4a9b] mt-1.5">
             Tap any biology book to inspect the question and mark-scheme reality.
@@ -1959,7 +1959,7 @@ function CurriculumTransition() {
           </h2>
           
           <p className="text-slate-600 text-xs sm:text-[13px] leading-relaxed">
-            Students arriving from another curriculum or moving up from Year 11 are rarely behind on content. They are behind on how the work is judged.
+            Most students who switch already know plenty of biology. What changes is what earns the marks: applying ideas to unfamiliar data, and designing investigations rather than following them.
           </p>
         </div>
 
@@ -2134,8 +2134,8 @@ const FAQS = [
   },
   {
     q: "What is the IB Biology Internal Assessment, and how much does it count?",
-    plain: "The Internal Assessment (IA) is an individual scientific investigation that contributes 20% of the final IB Biology grade. Students formulate their own research question, design an experimental method or database simulation, process the biological data with statistical tests, and evaluate limitations. It is completed before written examinations, making it the most controllable mark on the course.",
-    a: <>The Internal Assessment (IA) is an individual scientific investigation that contributes 20% of the final IB Biology grade. Students formulate their own research question, design an experimental method or database simulation, process the biological data with statistical tests, and evaluate limitations. It is completed before written examinations, making it the most controllable mark on the course.</>
+    plain: "The Internal Assessment (IA) is an individual scientific investigation that contributes 20% of the final IB Biology grade. Students formulate their own research question, design an experimental method or database simulation, process the biological data with statistical tests, and evaluate limitations. Because it is finished before the written papers, it is the part of the grade your child has the most time to get right.",
+    a: <>The Internal Assessment (IA) is an individual scientific investigation that contributes 20% of the final IB Biology grade. Students formulate their own research question, design an experimental method or database simulation, process the biological data with statistical tests, and evaluate limitations. Because it is finished before the written papers, it is the part of the grade your child has the most time to get right.</>
   },
   {
     q: "My child understands Biology but loses marks in exams. Why?",
@@ -2168,7 +2168,7 @@ const FAQS = [
     a: <>Yes. All our tutors teach the current specifications, including the latest IB DP Biology curriculum organised around Themes A to D (Unity and Diversity, Form and Function, Interaction and Interdependence, and Continuity and Change), alongside the updated Cambridge 9700 and Pearson Edexcel IAL syllabuses.</>
   },
   {
-    q: "Who will actually teach my child?",
+    q: "What qualifications do the biology tutors have?",
     plain: "Your child will be matched with a verified, degree-qualified biology specialist with extensive experience teaching British and IB curricula in UAE schools. Every tutor is checked by our academic team for syllabus knowledge, teaching clarity and exam-board experience before their first lesson.",
     a: <>Your child will be matched with a verified, degree-qualified biology specialist with extensive experience teaching British and IB curricula in UAE schools. Every tutor is checked by our academic team for syllabus knowledge, teaching clarity and exam-board experience before their first lesson. You can <a href="/tutors" className="text-[#0f4a9b] font-semibold underline">meet our faculty</a> or book your first session to begin.</>
   },

@@ -75,8 +75,8 @@ const FAQS = [
     a: "UCAT coaching runs as an extra weekly slot or as two-week intensive blocks before the test date. UCAT registration closes late September, so most Abu Dhabi families start prep in July or August. LNAT and MAT run on their own test dates and are coached in the same intensive-block format."
   },
   {
-    q: "We only need help for the final six weeks before A-Level papers. Is that possible?",
-    a: "Yes. Three online sessions per week for the final six weeks, focused only on the papers still to be sat. Content teaching is dropped. Sessions become past-paper drills, mark-scheme discipline and grade-boundary work only."
+    q: "Can A-Level help start just before the exams?",
+    a: "Yes. In the last six weeks we usually run three online sessions a week, planned around the papers still to be sat. New content stops; the time goes on timed papers, mark schemes and the grade boundaries for each unit."
   },
   {
     q: "Is there an A-Level tutor near me in Abu Dhabi?",

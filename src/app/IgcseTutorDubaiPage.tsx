@@ -99,8 +99,8 @@ const FAQS = [
     a: "Ustaad is not a tuition centre. Every IGCSE lesson runs live online, one to one, so your child gets a Cambridge or Edexcel specialist without the drive or a group class. Lessons fit around school, from Year 9 to Year 11.",
   },
   {
-    q: "Which IGCSE subjects can you tutor online?",
-    a: "Maths, Physics, Chemistry, Biology, English, Economics, Business and Accounting, on Cambridge or Edexcel papers. Each subject is taught by a tutor who teaches that syllabus every week.",
+    q: "What IGCSE subjects are taught online?",
+    a: "Eight subjects: English, Maths, the three sciences, Economics, Business and Accounting. Cambridge and Edexcel are both covered, and your child’s tutor teaches that board’s syllabus week in, week out.",
   },
 ];
 

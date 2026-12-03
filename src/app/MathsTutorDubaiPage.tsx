@@ -72,8 +72,8 @@ const FAQS = [
     a: 'UK engineering degrees require A-Level Maths, usually A-Level Physics, and often Further Maths. Sessions can be coordinated across Maths and Physics with the same weekly plan. See Physics Tutor Dubai for the paired subject page.',
   },
   {
-    q: "How do I find a good maths tutor in Dubai?",
-    a: "Look for a tutor who teaches your child's exact board and level, marks past papers the way examiners do, and tells you what changed after each lesson. Ustaad matches every student to a maths specialist for their board and teaches online, one to one, so where you live in Dubai does not matter.",
+    q: "What should I ask a maths tutor before booking in Dubai?",
+    a: "Ask which board and paper they teach most weeks, how they mark past papers, and what they do in the first lesson. A good answer names your child’s paper, mentions the official mark scheme, and starts by finding where marks are lost before teaching anything new. Lessons are online, so a family in Mirdif gets the same specialist as one in Dubai Marina.",
   },
   {
     q: "Do you offer A-Level maths tuition in Dubai?",

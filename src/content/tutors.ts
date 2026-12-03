@@ -193,8 +193,8 @@ export const TUTORS: Record<string, TutorProfile> = {
         a: 'Years 9 to 13 across IGCSE, GCSE and A-Level Mathematics. For younger students preparing to enter these pathways, get in touch and we will advise.',
       },
       {
-        q: 'Are lessons online or in person?',
-        a: "All of Fahad's Ustaad lessons run online. Families across Dubai, Abu Dhabi and the wider UAE can book him without commute time.",
+        q: 'Does Fahad teach online or at home?',
+        a: "Online only. Each lesson with Fahad is live on a shared whiteboard, which means students from any emirate can book the same weekly slot.",
       },
       {
         q: 'Which exam boards does Fahad handle?',
@@ -205,8 +205,8 @@ export const TUTORS: Record<string, TutorProfile> = {
         a: "Yes. The first lesson is designed for exactly that decision. If Fahad is not the right match, we will pair you with another Ustaad tutor at no extra cost.",
       },
       {
-        q: 'How quickly can the first lesson be booked?',
-        a: 'Most first lessons with Fahad are scheduled within 2 to 3 days of your enquiry, subject to his open slots that week. Message us on WhatsApp for the fastest response.',
+        q: 'When could Fahad’s first lesson with my child happen?',
+        a: 'Usually two or three days after you get in touch, depending on which of Fahad’s weekly slots are free. A WhatsApp message is the quickest way to check his times.',
       },
     ],
     seo: {

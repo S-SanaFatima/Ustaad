@@ -57,7 +57,7 @@ export default function HighSchoolPage() {
     },
     {
       q: 'What is the difference between Honors and AP?',
-      a: <>Honors are advanced versions of standard High School courses, graded at school. <a href="/ap" className="text-[#0f4a9b] font-semibold underline">AP</a> courses run at first-year college level and end with a standardised May exam scored 1 to 5, recognised by US universities for college credit.</>,
+      a: <>An Honors class is the school’s own harder version of a regular course, and the school sets and grades the work. <a href="/ap" className="text-[#0f4a9b] font-semibold underline">AP</a> is set by the College Board: the course runs at first-year university level and ends with a May exam scored from 1 to 5, which many US universities accept for credit or placement.</>,
     },
     {
       q: 'How does Ustaad handle a school change mid-High School?',
