@@ -583,8 +583,8 @@ export default function PhysicsTutorDubaiPage() {
     },
     {
       q: 'What is the Internal Assessment, and how much does it affect the final grade?',
-      plain: 'The IA is an investigation your child designs, runs and writes up over several weeks, assessed on the research question, the data and the evaluation rather than on getting a tidy result. It carries a significant share of the DP Physics grade and is completed long before the exams, which makes it the most controllable mark on the course.',
-      a: <>The IA is an investigation your child designs, runs and writes up over several weeks, assessed on the research question, the data and the evaluation rather than on getting a tidy result. It carries a significant share of the DP Physics grade and is completed long before the exams, which makes it the most controllable mark on the course.</>
+      plain: 'The IA is an investigation your child designs, runs and writes up over several weeks, assessed on the research question, the data and the evaluation rather than on getting a tidy result. It carries a significant share of the DP Physics grade and is finished long before the written papers, so it is the part of the grade your child has the most time to get right.',
+      a: <>The IA is an investigation your child designs, runs and writes up over several weeks, assessed on the research question, the data and the evaluation rather than on getting a tidy result. It carries a significant share of the DP Physics grade and is finished long before the written papers, so it is the part of the grade your child has the most time to get right.</>
     },
     {
       q: "My child's IA keeps losing marks in the data section. What is usually wrong?",
@@ -612,7 +612,7 @@ export default function PhysicsTutorDubaiPage() {
       a: <>Yes. All our IB Physics tutors are fully aligned with the current IB DP Physics syllabus organized around Themes A through E (Space, Time and Motion; The Particulate Nature of Matter; Wave Behaviour; Fields; and Nuclear and Quantum Physics).</>
     },
     {
-      q: 'Who will actually teach my child?',
+      q: 'What qualifications do the physics tutors have?',
       plain: 'Your child will be taught 1-to-1 by a verified IB Physics specialist, such as Tabraiz Khan (Cambridge certified, MSc in Statistics with 9+ years of IB teaching experience). Every tutor is screened and approved by Ustaad academic leadership before their first session.',
       a: <>Your child will be taught 1-to-1 by a verified IB Physics specialist, such as <a href="/tutors/tabraiz-khan" className="text-[#0f4a9b] font-semibold underline">Tabraiz Khan</a> (Cambridge certified, MSc in Statistics with 9+ years of IB teaching experience). Every tutor is screened and approved by Ustaad academic leadership before their first session.</>
     },
