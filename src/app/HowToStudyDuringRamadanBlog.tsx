@@ -463,6 +463,13 @@ export default function HowToStudyDuringRamadanBlog() {
             <p>
               Most students feel reasonably alert in the morning after suhoor. Energy tends to fall through the afternoon, reaching its lowest point in the last hour or two before iftar, when hunger and thirst make it hard to hold attention on anything demanding. After iftar and a short rest, energy returns, often strongly. Tasks that need sustained attention, such as a long maths problem or a structured essay, suffer most in the low window.
             </p>
+          </div>
+          <BlogFigure
+            src="/images/blogs/ramadan-afternoon-light-study-task.webp"
+            alt="Teenage student sitting on a sofa in a Dubai apartment in late afternoon light, sorting revision flashcards into piles beside a closed laptop and a stack of notes"
+            caption="The low-energy afternoon suits light jobs such as sorting flashcards, not new learning."
+          />
+          <div className={proseCls}>
             <h3 className="mt-5 mb-1 text-base sm:text-lg font-extrabold text-[#0a1f3d]">Hydration</h3>
             <p>
               Even mild dehydration has been linked to poorer concentration, more fatigue and headaches. Students cannot drink during the fast, so the hours between iftar and suhoor matter. Spreading water across the evening works better than a large amount at once.
@@ -544,6 +551,11 @@ export default function HowToStudyDuringRamadanBlog() {
               ]}
             />
           </div>
+          <BlogFigure
+            src="/images/blogs/ramadan-timed-past-paper-after-iftar.webp"
+            alt="Teenage student in a hijab working through a timed past paper at a desk in the evening, with a desk timer, a glass of water and a highlighted mark scheme beside her"
+            caption="Timed past-paper practice before mocks works best in the evening block after iftar."
+          />
           <NarrativeBox label="STUDENT TAKEAWAY">
             Do not try to keep your normal timetable and add fasting on top. Keep the same total goal for the week, and move the hard work to the evening.
           </NarrativeBox>
@@ -562,6 +574,13 @@ export default function HowToStudyDuringRamadanBlog() {
                 'Praise steady effort rather than long hours. Two good blocks matter more than a late night.',
               ]}
             />
+          </div>
+          <BlogFigure
+            src="/images/blogs/ramadan-parent-teen-study-plan-after-iftar.webp"
+            alt="Father and teenage son at a cleared dining table after iftar, agreeing evening study times on a paper weekly planner, with dates, water and a Ramadan lantern nearby"
+            caption="Agreeing the evening study blocks together, before Ramadan starts, saves a nightly negotiation."
+          />
+          <div className={proseCls}>
             <p>
               Watch for signs that the routine is not working: brain fog, trouble concentrating in lessons, more careless mistakes than usual, or irritability that lasts. These usually mean too little sleep or too much study in the wrong window, and the fix is to adjust the timetable rather than add more hours.
             </p>
