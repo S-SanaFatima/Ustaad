@@ -108,6 +108,7 @@ const loadChooseIGCSESubjectsBlog = () => import('./app/ChooseIGCSESubjectsBlog'
 const loadWhatIsIGCSEBlog = () => import('./app/WhatIsIGCSEBlog');
 const loadIBExamsGradeBoundariesBlog = () => import('./app/IBExamsGradeBoundariesBlog');
 const loadPhoneDistractionStudyingBlog = () => import('./app/PhoneDistractionStudyingBlog');
+const loadHowToStudyDuringRamadanBlog = () => import('./app/HowToStudyDuringRamadanBlog');
 const loadChooseALevelSubjectsBlog = () => import('./app/ChooseALevelSubjectsBlog');
 const loadAmericanToBritishCurriculumBlog = () => import('./app/AmericanToBritishCurriculumBlog');
 const loadLineOfBestFitBlog = () => import('./app/LineOfBestFitBlog');
@@ -118,6 +119,7 @@ const PAGE_LOADERS: Record<string, PageLoader> = {
   '/blogs/what-is-igcse-full-form-meaning-uae': loadWhatIsIGCSEBlog,
   '/blogs/ib-exams-grade-boundaries-uae': loadIBExamsGradeBoundariesBlog,
   '/blogs/phone-distraction-while-studying-uae': loadPhoneDistractionStudyingBlog,
+  '/blogs/how-to-study-during-ramadan-uae': loadHowToStudyDuringRamadanBlog,
   '/blogs/how-to-choose-a-level-subjects-uae': loadChooseALevelSubjectsBlog,
   '/blogs/american-to-british-curriculum-uae': loadAmericanToBritishCurriculumBlog,
   '/blogs/how-to-draw-line-of-best-fit': loadLineOfBestFitBlog,
@@ -312,6 +314,7 @@ const ChooseIGCSESubjectsBlog = lazy(loadChooseIGCSESubjectsBlog);
 const WhatIsIGCSEBlog = lazy(loadWhatIsIGCSEBlog);
 const IBExamsGradeBoundariesBlog = lazy(loadIBExamsGradeBoundariesBlog);
 const PhoneDistractionStudyingBlog = lazy(loadPhoneDistractionStudyingBlog);
+const HowToStudyDuringRamadanBlog = lazy(loadHowToStudyDuringRamadanBlog);
 const ChooseALevelSubjectsBlog = lazy(loadChooseALevelSubjectsBlog);
 const AmericanToBritishCurriculumBlog = lazy(loadAmericanToBritishCurriculumBlog);
 const LineOfBestFitBlog = lazy(loadLineOfBestFitBlog);
@@ -463,6 +466,7 @@ function AppRoutes() {
           <Route path="/blogs/what-is-igcse-full-form-meaning-uae" element={<WhatIsIGCSEBlog />} />
           <Route path="/blogs/ib-exams-grade-boundaries-uae" element={<IBExamsGradeBoundariesBlog />} />
           <Route path="/blogs/phone-distraction-while-studying-uae" element={<PhoneDistractionStudyingBlog />} />
+          <Route path="/blogs/how-to-study-during-ramadan-uae" element={<HowToStudyDuringRamadanBlog />} />
           <Route path="/blogs/how-to-choose-a-level-subjects-uae" element={<ChooseALevelSubjectsBlog />} />
           <Route path="/blogs/american-to-british-curriculum-uae" element={<AmericanToBritishCurriculumBlog />} />
           <Route path="/blogs/how-to-draw-line-of-best-fit" element={<LineOfBestFitBlog />} />

@@ -50,6 +50,18 @@ export const CATEGORY_META = {
 
 export const BLOGS: BlogPost[] = [
   {
+    slug: 'how-to-study-during-ramadan-uae',
+    image: '/images/blogs/how-to-study-during-ramadan-uae-hero.webp',
+    alt: 'Teenage student revising a maths past paper at a desk in a Dubai apartment after iftar, with water, dates and a timer on the desk and a Ramadan lantern behind',
+    category: 'Psychology of Learning',
+    title: 'How to Study During Ramadan: A Revision Routine That Works With Fasting, for UAE Students',
+    description: 'When focus peaks while fasting, a revision timetable around suhoor and iftar, and how to plan mocks and coursework for Ramadan 2027.',
+    date: '4 Dec 2026',
+    readTime: '8 min read',
+    author: 'Nimra Shahzada',
+    featured: true,
+  },
+  {
     slug: 'how-to-draw-line-of-best-fit',
     image: '/images/blogs/how-to-draw-line-of-best-fit-hero.webp',
     alt: 'Student drawing a straight line of best fit with a ruler and pencil through plotted points on graph paper, with a results table and calculator beside it',

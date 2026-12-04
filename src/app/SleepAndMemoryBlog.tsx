@@ -776,6 +776,10 @@ export default function SleepAndMemoryBlog() {
               </li>
             </ul>
 
+            <p>
+              For a full revision timetable around suhoor and iftar, see our guide on <a href="/blogs/how-to-study-during-ramadan-uae" className="text-[#0f4a9b] font-semibold underline hover:text-[#0a3a79]">how to study during Ramadan</a>.
+            </p>
+
             <p className="text-xs text-slate-500 italic">
               Families with a student who has a medical condition should follow their doctor's advice on fasting and routine. This guide is educational and does not replace medical advice.
             </p>

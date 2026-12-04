@@ -1237,6 +1237,19 @@ export const ROUTES: RouteConfig[] = [
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs' }, { name: 'Parent Guidance', url: '/blogs/parent-guidance' }, { name: 'How to Choose A-Level Subjects', url: '/blogs/how-to-choose-a-level-subjects-uae' }]
   },
   {
+    path: '/blogs/how-to-study-during-ramadan-uae',
+    component: 'HowToStudyDuringRamadanBlog',
+    seo: {
+      title: 'How to Study During Ramadan: UAE Revision Guide | Ustaad',
+      description: 'How to study during Ramadan in the UAE: when focus peaks while fasting, a revision timetable built around suhoor and iftar, and how to plan 2027 mocks.',
+      keywords: 'how to study during Ramadan, studying while fasting, Ramadan study timetable, best time to study in Ramadan, revising for mocks in Ramadan, Ramadan 2027 UAE schools, how many hours to study in Ramadan',
+      priority: 0.9,
+      changefreq: 'monthly',
+      lastmod: '2026-12-04'
+    },
+    breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs' }, { name: 'Psychology of Learning', url: '/blogs/psychology-of-learning' }, { name: 'How to Study During Ramadan', url: '/blogs/how-to-study-during-ramadan-uae' }]
+  },
+  {
     path: '/blogs/phone-distraction-while-studying-uae',
     component: 'PhoneDistractionStudyingBlog',
     seo: {

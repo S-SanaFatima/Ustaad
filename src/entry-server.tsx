@@ -63,6 +63,7 @@ import ChooseIGCSESubjectsBlog from "./app/ChooseIGCSESubjectsBlog.tsx";
 import WhatIsIGCSEBlog from "./app/WhatIsIGCSEBlog.tsx";
 import IBExamsGradeBoundariesBlog from "./app/IBExamsGradeBoundariesBlog.tsx";
 import PhoneDistractionStudyingBlog from "./app/PhoneDistractionStudyingBlog.tsx";
+import HowToStudyDuringRamadanBlog from "./app/HowToStudyDuringRamadanBlog.tsx";
 import ChooseALevelSubjectsBlog from "./app/ChooseALevelSubjectsBlog.tsx";
 import AmericanToBritishCurriculumBlog from "./app/AmericanToBritishCurriculumBlog.tsx";
 import LineOfBestFitBlog from "./app/LineOfBestFitBlog.tsx";
@@ -191,6 +192,7 @@ const COMPONENT_REGISTRY: Record<string, React.ComponentType> = {
   WhatIsIGCSEBlog,
   IBExamsGradeBoundariesBlog,
   PhoneDistractionStudyingBlog,
+  HowToStudyDuringRamadanBlog,
   ChooseALevelSubjectsBlog,
   AmericanToBritishCurriculumBlog,
   LineOfBestFitBlog,
