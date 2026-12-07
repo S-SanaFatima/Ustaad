@@ -1198,6 +1198,19 @@ export const ROUTES: RouteConfig[] = [
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs' }, { name: 'Academic & Exam Skills', url: '/blogs/academic-exam-skills' }, { name: 'IB Exams and Grade Boundaries', url: '/blogs/ib-exams-grade-boundaries-uae' }]
   },
   {
+    path: '/blogs/how-to-calculate-percentage-uncertainty-physics',
+    component: 'PercentageUncertaintyBlog',
+    seo: {
+      title: 'How to Calculate Percentage Uncertainty in Physics | Ustaad',
+      description: 'How to calculate percentage uncertainty in physics: one reading, repeated readings, combining uncertainties and the gradient from a graph, with worked examples.',
+      keywords: 'how to calculate percentage uncertainty, percentage uncertainty formula, absolute uncertainty, combining uncertainties, uncertainty in gradient, worst acceptable line, A-Level physics uncertainties',
+      priority: 0.9,
+      changefreq: 'monthly',
+      lastmod: '2026-12-07'
+    },
+    breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs' }, { name: 'Academic & Exam Skills', url: '/blogs/academic-exam-skills' }, { name: 'How to Calculate Percentage Uncertainty', url: '/blogs/how-to-calculate-percentage-uncertainty-physics' }]
+  },
+  {
     path: '/blogs/how-to-draw-line-of-best-fit',
     component: 'LineOfBestFitBlog',
     seo: {

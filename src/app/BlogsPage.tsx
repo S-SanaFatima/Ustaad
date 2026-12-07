@@ -50,6 +50,18 @@ export const CATEGORY_META = {
 
 export const BLOGS: BlogPost[] = [
   {
+    slug: 'how-to-calculate-percentage-uncertainty-physics',
+    image: '/images/blogs/how-to-calculate-percentage-uncertainty-physics-hero.webp',
+    alt: 'Student in a Dubai school physics lab measuring the diameter of a thin copper wire with a micrometer screw gauge, with a results table, calculator and metre rule on the bench',
+    category: 'Academic',
+    title: 'How to Calculate Percentage Uncertainty in Physics: Readings, Combined Answers and Graphs',
+    description: 'One reading, repeated readings, combining uncertainties and the worst acceptable line, worked through with real numbers for A-Level and IB physics.',
+    date: '7 Dec 2026',
+    readTime: '9 min read',
+    author: 'Tabraiz Khan',
+    featured: true,
+  },
+  {
     slug: 'how-to-study-during-ramadan-uae',
     image: '/images/blogs/how-to-study-during-ramadan-uae-hero.webp',
     alt: 'Teenage student revising a maths past paper at a desk in a Dubai apartment after iftar, with water, dates and a timer on the desk and a Ramadan lantern behind',

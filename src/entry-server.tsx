@@ -67,6 +67,7 @@ import HowToStudyDuringRamadanBlog from "./app/HowToStudyDuringRamadanBlog.tsx";
 import ChooseALevelSubjectsBlog from "./app/ChooseALevelSubjectsBlog.tsx";
 import AmericanToBritishCurriculumBlog from "./app/AmericanToBritishCurriculumBlog.tsx";
 import LineOfBestFitBlog from "./app/LineOfBestFitBlog.tsx";
+import PercentageUncertaintyBlog from "./app/PercentageUncertaintyBlog.tsx";
 
 import MathematicsLanding from "./app/MathematicsLanding.tsx";
 import MathsPage from "./app/MathsPage.tsx";
@@ -196,6 +197,7 @@ const COMPONENT_REGISTRY: Record<string, React.ComponentType> = {
   ChooseALevelSubjectsBlog,
   AmericanToBritishCurriculumBlog,
   LineOfBestFitBlog,
+  PercentageUncertaintyBlog,
   IllusionOfCompetenceBlog,
   CommandWordsBlog,
   SleepAndMemoryBlog,

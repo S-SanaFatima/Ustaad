@@ -112,6 +112,7 @@ const loadHowToStudyDuringRamadanBlog = () => import('./app/HowToStudyDuringRama
 const loadChooseALevelSubjectsBlog = () => import('./app/ChooseALevelSubjectsBlog');
 const loadAmericanToBritishCurriculumBlog = () => import('./app/AmericanToBritishCurriculumBlog');
 const loadLineOfBestFitBlog = () => import('./app/LineOfBestFitBlog');
+const loadPercentageUncertaintyBlog = () => import('./app/PercentageUncertaintyBlog');
 
 
 const PAGE_LOADERS: Record<string, PageLoader> = {
@@ -123,6 +124,7 @@ const PAGE_LOADERS: Record<string, PageLoader> = {
   '/blogs/how-to-choose-a-level-subjects-uae': loadChooseALevelSubjectsBlog,
   '/blogs/american-to-british-curriculum-uae': loadAmericanToBritishCurriculumBlog,
   '/blogs/how-to-draw-line-of-best-fit': loadLineOfBestFitBlog,
+  '/blogs/how-to-calculate-percentage-uncertainty-physics': loadPercentageUncertaintyBlog,
   '/blog/how-to-choose-igcse-subjects-uae': loadChooseIGCSESubjectsBlog,
   '/blogs/area-under-graph-meaning-physics-maths': loadAreaUnderGraphBlog,
   '/blog/area-under-graph-meaning-physics-maths': loadAreaUnderGraphBlog,
@@ -318,6 +320,7 @@ const HowToStudyDuringRamadanBlog = lazy(loadHowToStudyDuringRamadanBlog);
 const ChooseALevelSubjectsBlog = lazy(loadChooseALevelSubjectsBlog);
 const AmericanToBritishCurriculumBlog = lazy(loadAmericanToBritishCurriculumBlog);
 const LineOfBestFitBlog = lazy(loadLineOfBestFitBlog);
+const PercentageUncertaintyBlog = lazy(loadPercentageUncertaintyBlog);
 const BiologyLanding = lazy(loadBiologyLanding);
 
 const IGCSETutorLanding = lazy(loadIGCSETutorLanding);
@@ -470,6 +473,7 @@ function AppRoutes() {
           <Route path="/blogs/how-to-choose-a-level-subjects-uae" element={<ChooseALevelSubjectsBlog />} />
           <Route path="/blogs/american-to-british-curriculum-uae" element={<AmericanToBritishCurriculumBlog />} />
           <Route path="/blogs/how-to-draw-line-of-best-fit" element={<LineOfBestFitBlog />} />
+          <Route path="/blogs/how-to-calculate-percentage-uncertainty-physics" element={<PercentageUncertaintyBlog />} />
           <Route path="/blogs/how-to-choose-igcse-subjects-uae" element={<ChooseIGCSESubjectsBlog />} />
           <Route path="/blog/how-to-choose-igcse-subjects-uae" element={<ChooseIGCSESubjectsBlog />} />
           <Route path="/sciences"                            element={<SciencesPage />} />
