@@ -551,7 +551,7 @@ export const ROUTES: RouteConfig[] = [
       description: 'UAE A-Level exams move to portfolios and coursework in 2026, so more past papers are not enough. See how independent thinking lifts your teen\'s grades.',
       priority: 0.9,
       changefreq: 'monthly',
-      lastmod: '2026-11-23'
+      lastmod: '2026-12-07'
     },
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs' }, { name: 'Psychology of Learning', url: '/blogs/psychology-of-learning' }, { name: 'A-Level Independent Thinking', url: '/blogs/a-level-tutoring-uae-independent-thinking' }]
   },
@@ -798,7 +798,7 @@ export const ROUTES: RouteConfig[] = [
       keywords: 'biology tutor Dubai, IB Biology tutor Dubai, IGCSE Biology tutor Dubai, A-Level Biology tutor Dubai, private Biology tutor Dubai, online Biology tutor UAE, IB Biology HL tutor, Biology IA help Dubai, Biology tuition Dubai, best Biology tutor in Dubai',
       priority: 0.90,
       changefreq: 'monthly',
-      lastmod: '2026-11-30'
+      lastmod: '2026-12-07'
     },
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Biology', url: '/biology' }, { name: 'Biology Tutor Dubai', url: '/biology-tutor-dubai' }]
   },
@@ -824,7 +824,7 @@ export const ROUTES: RouteConfig[] = [
       keywords: 'IB tutor Dubai, IB DP tutor Dubai, private IB tutor Dubai, online IB tutor UAE, IB Maths tutor Dubai, IB Physics tutor Dubai, IB Chemistry tutor Dubai, IB Biology tutor Dubai, IB Economics tutor Dubai, IB IA help Dubai, IB Extended Essay help, MYP tutor Dubai, IB HL / SL tutor',
       priority: 0.95,
       changefreq: 'weekly',
-      lastmod: '2026-11-30'
+      lastmod: '2026-12-07'
     },
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'IB Curriculum', url: '/ib-curriculum' }, { name: 'IB Tutor Dubai', url: '/ib-tutor-dubai' }]
   },
@@ -981,7 +981,7 @@ export const ROUTES: RouteConfig[] = [
       keywords: 'understands physics but low marks, why do I lose marks in physics, physics method marks, physics exam technique, IGCSE physics marks, A-Level physics marks',
       priority: 0.9,
       changefreq: 'monthly',
-      lastmod: '2026-11-25'
+      lastmod: '2026-12-07'
     },
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs' }, { name: 'Psychology of Learning', url: '/blogs/psychology-of-learning' }, { name: 'Understands Physics but Low Marks', url: '/blogs/physics-understanding-vs-marks' }]
   },
@@ -1175,7 +1175,7 @@ export const ROUTES: RouteConfig[] = [
       description: 'UAE winter break runs 14 Dec to 3 Jan. A realistic three-week revision plan for IGCSE and A-Level students, with rest built in, before mocks.',
       priority: 0.9,
       changefreq: 'monthly',
-      lastmod: '2026-11-23'
+      lastmod: '2026-12-07'
     },
     breadcrumbs: [
       { name: 'Home', url: '/' },
@@ -1258,7 +1258,7 @@ export const ROUTES: RouteConfig[] = [
       keywords: 'how to study during Ramadan, studying while fasting, Ramadan study timetable, best time to study in Ramadan, revising for mocks in Ramadan, Ramadan 2027 UAE schools, how many hours to study in Ramadan',
       priority: 0.9,
       changefreq: 'monthly',
-      lastmod: '2026-12-04'
+      lastmod: '2026-12-07'
     },
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs' }, { name: 'Psychology of Learning', url: '/blogs/psychology-of-learning' }, { name: 'How to Study During Ramadan', url: '/blogs/how-to-study-during-ramadan-uae' }]
   },
