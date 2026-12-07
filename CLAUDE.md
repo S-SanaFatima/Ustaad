@@ -27,6 +27,7 @@ Set `lastmod` in `routes.config.mjs` whenever a page's content changes. The site
 ## SEO tooling
 - OpenSEO project `USTAAD.AE` (id `77c926ea-3ced-4795-83b1-d62436f105a8`) is connected to Search Console property `sc-domain:ustaad.ae`.
 - IndexNow keys hosted in `public/`: `82c9829535fe4e56949b90607d53f4c6.txt` (repo script) and `d90272b0d0644d408fc4ea6c62d4de10.txt` (OpenSEO).
+- Weekly report: before writing the next weekly SEO report, read `WEEKLY_REPORT_NOTES.md`. It lists which statements in Miss Nimra's revision PDFs were true or false; include that section in the report.
 - Indexing status and backlink plan: `INDEXING_AND_BACKLINK_PLAN.md`. More architecture notes: `TECHNICAL_CONTEXT.md`.
 
 ## Commits
