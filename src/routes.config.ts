@@ -505,7 +505,7 @@ export const ROUTES: RouteConfig[] = [
       description: 'Your child revises for hours but fades halfway through a paper. Exam stamina is the missing skill, and here is how to build it before exams start.',
       priority: 0.9,
       changefreq: 'monthly',
-      lastmod: '2026-11-23'
+      lastmod: '2026-12-07'
     },
     breadcrumbs: [
       { name: 'Home', url: '/' },
@@ -623,7 +623,7 @@ export const ROUTES: RouteConfig[] = [
       description: 'Does sleep matter more than extra revision? Learn how sleep builds memory, why all-nighters backfire, and how UAE students can plan revision around sleep.',
       priority: 0.9,
       changefreq: 'monthly',
-      lastmod: '2026-09-28'
+      lastmod: '2026-12-07'
     },
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs' }, { name: 'Psychology of Learning', url: '/blogs/psychology-of-learning' }, { name: 'Sleep and Memory', url: '/blogs/sleep-and-memory-why-all-nighters-backfire' }]
   },
@@ -1090,7 +1090,7 @@ export const ROUTES: RouteConfig[] = [
       description: "How much homework help is too much? A practical UAE parent's guide to supporting your child without doing the work for them, by subject and age.",
       priority: 0.9,
       changefreq: 'monthly',
-      lastmod: '2026-10-05'
+      lastmod: '2026-12-07'
     },
     breadcrumbs: [
       { name: 'Home', url: '/' },
@@ -1107,7 +1107,7 @@ export const ROUTES: RouteConfig[] = [
       description: "Your teenager won't start revising? Procrastination is rarely laziness. Learn the psychology behind it and 7 evidence-based ways UAE parents can help.",
       priority: 0.9,
       changefreq: 'monthly',
-      lastmod: '2026-10-09'
+      lastmod: '2026-12-07'
     },
     breadcrumbs: [
       { name: 'Home', url: '/' },

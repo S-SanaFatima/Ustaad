@@ -741,7 +741,7 @@ export default function ExamStaminaBlog() {
 
             <NarrativeBox title="The Three Essential Rules of Stamina Training">
               <p>
-                <strong>Rule 1: The phone leaves the room entirely.</strong> Not on silent, not face down on the desk. Research from the University of Texas found that a smartphone visible on the desk measurably reduced working memory scores, even when the phone was powered off.
+                <strong>Rule 1: The phone leaves the room entirely.</strong> Not on silent, not face down on the desk. Research from the University of Texas found that a smartphone visible on the desk measurably reduced working memory scores, even when the phone was powered off. Our guide to <a href="/blogs/phone-distraction-while-studying-uae" className="text-[#0f4a9b] font-semibold underline hover:text-[#0a3a79]">phone distraction while studying</a> covers how to agree phone rules at home without a daily argument.
               </p>
               <p>
                 <strong>Rule 2: Every session must require active production.</strong> Reading study guides builds zero endurance. Endurance is built exclusively through output under time: writing solutions, deriving equations, and formulating essays.

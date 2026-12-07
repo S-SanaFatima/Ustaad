@@ -727,6 +727,9 @@ export default function SleepAndMemoryBlog() {
             alt="Phone charging on a shelf outside a bedroom with an analogue alarm clock by the bed"
             caption="A phone left charging outside the bedroom."
           />
+          <p className="text-sm lg:text-[15px] text-gray-700 leading-[1.8] text-justify">
+            The same phone that delays sleep also breaks up revision in the evening. Our guide to <a href="/blogs/phone-distraction-while-studying-uae" className="text-[#0f4a9b] font-semibold underline hover:text-[#0a3a79]">phone distraction while studying</a> explains why and what helps.
+          </p>
 
           {/* 06. Ramadan, mocks and shifted sleep */}
           <SectionHeading num="06" id="ramadan-mocks-shifted-sleep">

@@ -816,7 +816,7 @@ export default function WhyTeenagersProcrastinateBlog() {
               </p>
               <ul className="list-disc pl-5 space-y-1 text-gray-700 mt-2">
                 <li>The same desk, at the same time, most days</li>
-                <li>Phone out of the room, not on silent beside the book (see the research in our <a href="/blogs/exam-stamina-uae-students" className="text-[#0f4a9b] underline hover:text-[#0a3a79]">Exam Stamina</a> guide)</li>
+                <li>Phone out of the room, not on silent beside the book (see the research in our <a href="/blogs/exam-stamina-uae-students" className="text-[#0f4a9b] underline hover:text-[#0a3a79]">Exam Stamina</a> guide, and our guide to <a href="/blogs/phone-distraction-while-studying-uae" className="text-[#0f4a9b] underline hover:text-[#0a3a79]">phone distraction while studying</a>)</li>
                 <li>Books and materials laid out the night before, so starting needs no setup</li>
                 <li>Browser tabs closed except the one needed</li>
               </ul>
