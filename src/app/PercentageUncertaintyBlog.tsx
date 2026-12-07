@@ -560,9 +560,14 @@ export default function PercentageUncertaintyBlog() {
           <h3 className="mt-5 mb-1 text-base sm:text-lg font-extrabold text-[#0a1f3d]">Worked example: resistivity of a wire</h3>
           <div className={proseCls}>
             <p>
-              Resistivity is ρ = RA ÷ L, where the cross-sectional area A = πd² ÷ 4. A student measures:
+              Resistivity is ρ = RA ÷ L, where the cross-sectional area A = πd² ÷ 4. The wire is fixed along a metre rule, its resistance is measured with a multimeter and its diameter with a micrometer. A student measures:
             </p>
           </div>
+          <BlogFigure
+            src="/images/blogs/resistivity-experiment-wire-metre-rule.webp"
+            alt="Resistivity experiment on a school lab bench in Dubai: a thin wire taped along a metre rule, connected by crocodile clips to a digital multimeter and power supply, with a micrometer and a blank results table beside it"
+            caption="A resistivity experiment: three readings, three uncertainties, one combined answer."
+          />
           <ResponsiveTable
             headers={['Reading', 'Value and uncertainty', 'Percentage uncertainty']}
             widths={['w-[28%]', 'w-[36%]', 'w-[36%]']}
@@ -590,6 +595,16 @@ export default function PercentageUncertaintyBlog() {
           <div className={proseCls}>
             <p>
               At A-Level, many answers come from a graph rather than a formula. You plot each point with an <strong>error bar</strong> showing its absolute uncertainty, draw the line of best fit, then draw a <strong>worst acceptable line</strong>: the steepest or shallowest straight line that still passes through every error bar. Our guide to <a href="/blogs/how-to-draw-line-of-best-fit" className={linkCls}>drawing a line of best fit</a> covers the first line; this section covers the second.
+            </p>
+          </div>
+          <BlogFigure
+            src="/images/blogs/drawing-error-bars-on-graph-paper.webp"
+            alt="Close-up of a student drawing vertical error bars with a pencil and ruler above and below six plotted crosses on graph paper, with a scientific calculator beside the page"
+            caption="Draw every error bar before any line: each bar runs from the value minus its uncertainty to the value plus it."
+          />
+          <div className={proseCls}>
+            <p>
+              Once every error bar is in place, draw the line of best fit through them. Then look for the steepest line, or the shallowest, that still touches every bar. That second line is the worst acceptable line.
             </p>
           </div>
           <WorstLineGraph />
@@ -646,6 +661,11 @@ export default function PercentageUncertaintyBlog() {
               Because the rules are the same across boards, past papers are the best practice once the steps are secure. Our guide to <a href="/blogs/how-to-read-examiner-reports-igcse-a-level" className={linkCls}>reading examiner reports</a> shows how to find the exact slips that cost marks on your board.
             </p>
           </div>
+          <BlogFigure
+            src="/images/blogs/online-physics-tutoring-error-bars-graph.webp"
+            alt="Student in a UAE apartment in an online 1-to-1 physics lesson on a laptop, with the tutor on video and a shared whiteboard showing a line of best fit through error bars"
+            caption="In an online lesson, the tutor and student work on the same graph in real time, one error bar at a time."
+          />
 
           {/* FAQs */}
           <SectionHeading num="09" id="faqs">Frequently asked questions</SectionHeading>
