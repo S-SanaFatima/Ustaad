@@ -89,11 +89,11 @@ const FAQS = [
   },
   {
     q: 'Do UAE schools change their timings during Ramadan?',
-    a: 'Yes. Schools shorten the school day during Ramadan. In recent years the Dubai and Abu Dhabi regulators have limited the Ramadan school day to about five hours, but exact start and finish times vary by school, so check the timetable your school sends home.',
+    a: 'Yes. In Dubai and Abu Dhabi the Ramadan school day has been capped at five hours in recent years, and Dubai private schools also finish early on Fridays for prayers. Each school sets its own start and finish times, so use the timetable your school sends home.',
   },
   {
-    q: 'Can tutoring lessons continue during Ramadan?',
-    a: 'Yes. With Ustaad, lessons are online, so they move with the fasting day: evening lessons shift to after iftar, usually between 9 pm and 11 pm UAE time, and pre-suhoor slots are possible on request. Your child keeps the same tutor and families are sent the new times by message.',
+    q: 'Should my child pause tutoring during Ramadan?',
+    a: 'Most students are better off keeping it going, because the month overlaps mocks and coursework deadlines. What changes is the timing. An online lesson can sit in the strong window after iftar, so it uses the hours when your child can concentrate rather than the tired afternoon.',
   },
 ];
 
@@ -438,7 +438,7 @@ export default function HowToStudyDuringRamadanBlog() {
           <SectionHeading num="01" id="ramadan-2027-school-year">Why Ramadan 2027 matters for UAE students</SectionHeading>
           <div className={proseCls}>
             <p>
-              Ramadan moves about 11 days earlier each year. Ramadan 2027 is expected to begin around <strong>8 February 2027</strong>, subject to moon sighting, and to end in early March. For students in British, IB and American schools in Dubai, Abu Dhabi, Sharjah and Al Ain, that is one of the busiest stretches of the year:
+              Because the Islamic calendar is lunar, the month arrives about 11 days earlier every year. In 2027 that places it from around the second week of February into early March, with the exact start depending on the moon sighting. For students in British, IB and American schools in Dubai, Abu Dhabi, Sharjah and Al Ain, that is one of the busiest stretches of the year:
             </p>
             <CheckList
               items={[
@@ -578,7 +578,7 @@ export default function HowToStudyDuringRamadanBlog() {
           <BlogFigure
             src="/images/blogs/ramadan-parent-teen-study-plan-after-iftar.webp"
             alt="Father and teenage son at a cleared dining table after iftar, agreeing evening study times on a paper weekly planner, with dates, water and a Ramadan lantern nearby"
-            caption="Agreeing the evening study blocks together, before Ramadan starts, saves a nightly negotiation."
+            caption="A shared plan on the table: each evening block has a subject and a time."
           />
           <div className={proseCls}>
             <p>
@@ -648,7 +648,7 @@ export default function HowToStudyDuringRamadanBlog() {
               Mocks in Ramadan? Use the best hours of the evening.
             </h3>
             <p className="text-xs sm:text-sm text-white/85 leading-relaxed mb-6 max-w-lg mx-auto">
-              Ustaad lessons are online and 1-to-1, so they move with the fasting day: after iftar, usually between 9 pm and 11 pm UAE time, or before suhoor on request. Your child keeps the same subject specialist, and every first 1-hour lesson includes a free 15-minute orientation.
+              Ustaad lessons are online and 1-to-1, so they can move to the late evening after iftar (9 pm to 11 pm is the usual slot) or to before suhoor if that suits your family better. Your child keeps the same subject specialist, and every first 1-hour lesson includes a free 15-minute orientation.
             </p>
             <div className="flex flex-col sm:flex-row justify-center items-center gap-3">
               <a href={BOOKING_URL}

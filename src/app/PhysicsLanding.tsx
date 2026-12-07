@@ -1688,7 +1688,7 @@ export default function PhysicsLanding() {
     },
     {
       q: 'My child is at an American or IB school in Abu Dhabi. Can you help with physics?',
-      plain: 'Yes. Students at American-curriculum schools are taught to the AP Physics course their school offers, and IB students to DP Physics at SL or HL. We confirm the course and the school\'s order of topics before the first lesson.',
+      plain: 'Yes. Students at American-curriculum schools are taught to the AP Physics course their school offers, and IB students to DP Physics at SL or HL with our IB tutors in Abu Dhabi. We confirm the course and the school\'s order of topics before the first lesson.',
       a: <>Yes. Students at American-curriculum schools are taught to the <a href="/ap" className="text-[#0f4a9b] font-semibold underline">AP Physics</a> course their school offers, and IB students to DP Physics at SL or HL with our <a href="/ib-tutor-abu-dhabi" className="text-[#0f4a9b] font-semibold underline">IB tutors in Abu Dhabi</a>. We confirm the course and the school&apos;s order of topics before the first lesson.</>,
     },
     {
@@ -1697,9 +1697,9 @@ export default function PhysicsLanding() {
       a: <>Every first lesson includes 15 free minutes with a matched tutor to meet and discuss learning goals, followed by an honest look at where marks are lost. You leave with a clear starting point and plan.</>,
     },
     {
-      q: "How do I find a good physics tutor in Abu Dhabi?",
-      plain: "Choose a tutor who teaches your child's exact paper, can explain the method behind each calculation, and marks past papers against the mark scheme. Ustaad matches every student to a physics specialist for their board, online and one to one.",
-      a: <>Choose a tutor who teaches your child's exact paper, can explain the method behind each calculation, and marks past papers against the mark scheme. Ustaad matches every student to a physics specialist for their board, online and one to one.</>,
+      q: "How can I tell if a physics tutor is right for my child?",
+      plain: "Watch the first few weeks. A good fit explains each method in a way your child can repeat alone, practises on past papers from the board your child sits, and can say which question types are costing marks. If that is not happening by the third or fourth lesson, ask us for a different physics specialist; changing is free.",
+      a: <>Watch the first few weeks. A good fit explains each method in a way your child can repeat alone, practises on past papers from the board your child sits, and can say which question types are costing marks. If that is not happening by the third or fourth lesson, ask us for a different physics specialist; changing is free.</>,
     },
     {
       q: "Do you offer A-Level physics tuition in Abu Dhabi?",

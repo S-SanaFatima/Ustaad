@@ -90,7 +90,7 @@ const FAQ_SCHEMA_DATA = {
     },
     {
       '@type': 'Question',
-      name: 'What if we are travelling for most of the winter break?',
+      name: 'What if we are travelling for most of the break?',
       acceptedAnswer: {
         '@type': 'Answer',
         text: 'Use a minimum plan: three 20 to 25-minute recall sessions a week, plus one longer session in the last few days. Online lessons can continue from abroad if you are working with a tutor, subject to time zones and availability.',
@@ -114,7 +114,7 @@ const FAQ_SCHEMA_DATA = {
     },
     {
       '@type': 'Question',
-      name: 'Is it okay if my child takes the first week of the winter break completely off?',
+      name: 'Is it okay if my child takes the first week completely off?',
       acceptedAnswer: {
         '@type': 'Answer',
         text: 'Yes. A few days of proper rest at the start makes the later sessions more effective. That is why the plan begins with a reset week.',

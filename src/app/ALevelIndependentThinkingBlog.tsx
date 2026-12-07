@@ -37,7 +37,7 @@ const FAQS = [
   },
   {
     q: 'Does this apply to every A-Level subject and exam board?',
-    a: 'Yes. In sciences and maths it shows in method selection, in essay subjects it shows in argument and evaluation. The underlying skill of committing to your own reasoning stays the same across Cambridge, Edexcel and OxfordAQA courses, whether lessons are in person or online.',
+    a: 'Yes. In sciences and maths it shows in method selection, in essay subjects it shows in argument and evaluation. The underlying skill of committing to your own reasoning stays the same across Cambridge, Edexcel and OxfordAQA courses, whichever board your child’s school follows.',
   },
 ];
 

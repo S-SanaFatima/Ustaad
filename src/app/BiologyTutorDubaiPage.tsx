@@ -2144,7 +2144,7 @@ const FAQS = [
   },
   {
     q: "How do I help my child answer 6-mark questions?",
-    plain: "Top-tier 6-mark responses require an unbroken chain of cause and effect: Cause → Mechanism → Effect. Rather than writing a disorganised list of facts, students should plan their points, integrate exact mark-scheme keywords, and quote quantitative data from accompanying graphs. Our structured 6-mark drills train students to secure full credit systematically.",
+    plain: "Top-tier 6-mark responses require an unbroken chain of cause and effect: Cause → Mechanism → Effect. Rather than writing a disorganised list of facts, students should plan their points, integrate exact mark-scheme keywords, and quote quantitative data from accompanying graphs. Read our guide to 6-mark biology questions for step-by-step examples.",
     a: <>Top-tier 6-mark responses require an unbroken chain of cause and effect: Cause → Mechanism → Effect. Rather than writing a disorganised list of facts, students should plan their points, integrate exact mark-scheme keywords, and quote quantitative data from accompanying graphs. Read our <a href="/blogs/why-igcse-biology-students-lose-marks-on-6-mark-questions" className="text-[#0f4a9b] font-semibold underline">guide to 6-mark biology questions</a> for step-by-step examples.</>
   },
   {

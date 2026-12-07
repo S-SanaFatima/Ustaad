@@ -683,7 +683,7 @@ export default function IBTutorDubaiPage() {
     if (f.q === "Should my child take HL or SL?") {
       return {
         q: f.q,
-        a: "It depends on the university course your child is aiming for and where their strengths are. In the first lesson, the tutor looks at current grades and target courses and suggests which subjects to take at HL. See DP HL tutoring (/dp-hl) and DP SL tutoring (/dp-sl) for how each level is taught."
+        a: "It depends on the university course your child is aiming for and where their strengths are. In the first lesson, the tutor looks at current grades and target courses and suggests which subjects to take at HL. See DP HL tutoring and DP SL tutoring for how each level is taught."
       };
     }
     return f;

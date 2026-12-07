@@ -48,8 +48,8 @@ export default function HighSchoolPage() {
       a: 'Most families come to us in Grade 9, the first year that counts toward the GPA universities see. Starting then lets the student build a steady record from the first semester rather than rebuilding it later.',
     },
     {
-      q: 'Can Ustaad help with Honors and AP course selection?',
-      a: <>Yes. Tutors and academic mentors walk through which Honors and <a href="/ap" className="text-[#0f4a9b] font-semibold underline">AP</a> courses fit the student's target university course, the GPA implications, and whether the current workload realistically supports another rigorous subject.</>,
+      q: 'How do we decide how many Honors and AP classes to take?',
+      a: <>Start from the degree your child hopes to study, then look honestly at the current workload. The tutor and an academic mentor go through which classes support that goal, how each one affects the GPA, and whether one more demanding course would cost grades elsewhere.</>,
     },
     {
       q: 'What GPA is considered competitive for university admissions?',
