@@ -169,6 +169,45 @@ function SectionHead({ eyebrow, title, intro, dark, id }: { eyebrow: string; tit
   );
 }
 
+const SERIF = { fontFamily: "Georgia, 'Times New Roman', serif" } as const;
+const RULED = { backgroundImage: 'repeating-linear-gradient(to bottom, transparent 0, transparent 25px, #dfe7f3 25px, #dfe7f3 26px)', backgroundPosition: '0 2px' } as const;
+
+/** A skill group drawn as an exercise-book page: spiral rings, red margin, ruled lines. */
+function NotebookCard({ n, Icon, title, items }: { n: number; Icon: typeof FileText; title: string; items: string[][] }) {
+  return (
+    <div className="ge-page group relative pt-4">
+      <div aria-hidden="true" className="absolute top-0 left-6 right-6 flex justify-between z-10">
+        {Array.from({ length: 9 }).map((_, k) => (
+          <span key={k} className="w-2.5 h-7 rounded-full border-2 border-[#9aa8bd] bg-gradient-to-b from-white to-[#dfe5ee]" />
+        ))}
+      </div>
+      <div className="relative h-full rounded-xl bg-white border border-[#e3e9f2] shadow-[0_10px_30px_rgba(10,31,61,0.08)] transition-transform duration-300 group-hover:-translate-y-1 overflow-hidden">
+        <span aria-hidden="true" className="absolute top-0 bottom-0 left-[38px] w-px bg-[#f2a7a7]" />
+        <div className="pl-[52px] pr-4 sm:pr-5 pt-7 pb-5">
+          <div className="flex items-center justify-between mb-3">
+            <span className="w-10 h-10 rounded-full grid place-items-center bg-[#0f4a9b]/[0.08] border border-dashed border-[#0f4a9b]/40">
+              <Icon className="w-5 h-5 text-[#0f4a9b]" aria-hidden="true" />
+            </span>
+            <span className="text-[30px] leading-none font-bold text-[#C7A24A]/80" style={SERIF} aria-hidden="true">{String(n).padStart(2, '0')}</span>
+          </div>
+          <h3 className="text-[17px] sm:text-[18px] font-extrabold text-[#0a1f3d] mb-2">
+            <span style={{ background: 'linear-gradient(transparent 58%, rgba(240,201,106,0.55) 58%)' }}>{title}</span>
+          </h3>
+          <ul style={RULED}>
+            {items.map(([k, v]) => (
+              <li key={k} className="text-[13.5px] text-[#4a5a72] leading-[26px]">
+                <strong className="text-[#0a1f3d]">{k}:</strong> {v}.
+              </li>
+            ))}
+          </ul>
+        </div>
+        <span aria-hidden="true" className="absolute left-[11px] top-[38%] w-3.5 h-3.5 rounded-full bg-[#eef2f8] border border-[#dbe3ee]" />
+        <span aria-hidden="true" className="absolute left-[11px] top-[72%] w-3.5 h-3.5 rounded-full bg-[#eef2f8] border border-[#dbe3ee]" />
+      </div>
+    </div>
+  );
+}
+
 function PaperCard({ p }: { p: Paper }) {
   return (
     <div className="rounded-xl bg-white border border-[#e3e9f2] p-3.5 sm:p-4">
@@ -474,27 +513,45 @@ export default function GCSEEnglishTutorDubaiPage() {
             title={<>GCSE English Language <span style={{ color: NAVY }}>tuition</span></>}
             intro="English Language papers are unseen: your child cannot revise the extracts in advance. Marks come from skills that improve with feedback, which is why one-to-one practice helps here."
           />
-          <div className="grid lg:grid-cols-12 gap-5 lg:gap-8 items-start">
-            <div className="lg:col-span-7 grid gap-3 sm:gap-4">
-              {LANGUAGE_GROUPS.map(({ Icon, title, items }) => (
-                <div key={title} className="rounded-2xl border border-[#e3e9f2] bg-[#fbfcfe] p-4 sm:p-5">
-                  <h3 className="flex items-center gap-2 text-[16px] sm:text-[17px] font-extrabold text-[#0a1f3d] mb-2.5">
-                    <Icon className="w-5 h-5 text-[#0f4a9b]" aria-hidden="true" /> {title}
-                  </h3>
-                  <ul className="grid gap-1.5">
-                    {items.map(([k, v]) => (
-                      <li key={k} className="text-[13.5px] text-[#4a5a72] leading-relaxed"><strong className="text-[#0a1f3d]">{k}:</strong> {v}.</li>
-                    ))}
-                  </ul>
+          <div className="grid md:grid-cols-3 gap-5 lg:gap-6">
+            {LANGUAGE_GROUPS.map((g, i) => <NotebookCard key={g.title} n={i + 1} {...g} />)}
+          </div>
+
+          <div className="mt-8 sm:mt-10 grid lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+            <figure className="lg:col-span-5 relative mx-auto w-full max-w-[520px] rotate-[-1.5deg]">
+              <span aria-hidden="true" className="absolute -top-3 left-1/2 -translate-x-1/2 z-10 w-24 h-6 rotate-[3deg] rounded-[2px] bg-[#f0c96a]/70 shadow-sm" />
+              <div className="bg-white p-2.5 sm:p-3 pb-9 sm:pb-10 rounded-md shadow-[0_18px_40px_rgba(10,31,61,0.18)] border border-[#e9edf3]">
+                <img src="/UpdatedImages/gcse-english-timed-exam-practice-dubai.webp" alt="GCSE English student in Dubai writing a timed practice answer with a countdown timer on the desk"
+                  width={1344} height={752} loading="lazy" decoding="async" className="w-full h-auto rounded-[3px]" />
+                <figcaption className="absolute bottom-2.5 sm:bottom-3 left-0 right-0 text-center text-[13px] italic text-[#4a5a72]" style={SERIF}>
+                  timed practice on past papers
+                </figcaption>
+              </div>
+            </figure>
+
+            <div className="lg:col-span-7">
+              <div className="relative rounded-2xl bg-[#0a1f3d] text-white p-5 sm:p-7 overflow-hidden">
+                <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#f0c96a] mb-2">
+                  <Clock className="w-4 h-4" aria-hidden="true" /> Timing is a skill of its own
+                </span>
+                <p className="text-[14px] sm:text-[15px] text-blue-100/90 leading-relaxed mb-5 max-w-xl">
+                  Every board splits English Language between reading and writing, and the writing task at the end is the one most often rushed. Lessons practise the split until it is automatic.
+                </p>
+                <div aria-hidden="true">
+                  <div className="flex rounded-lg overflow-hidden text-[12px] sm:text-[13px] font-bold">
+                    <div className="flex-1 bg-[#0f4a9b] px-3 py-2.5">Section A · Reading</div>
+                    <div className="flex-1 px-3 py-2.5 text-[#0a1f3d]" style={{ background: GOLD }}>Section B · Writing</div>
+                  </div>
+                  <div className="relative h-10 sm:h-11">
+                    <svg className="absolute right-[18%] top-0 w-14 h-10 text-[#f0c96a]" viewBox="0 0 56 40" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                      <path d="M8 36 C 14 22, 26 12, 40 6" /><path d="M32 4 L41 5.5 L37 13" />
+                    </svg>
+                    <span className="absolute right-[34%] sm:right-[30%] top-4 text-[13px] sm:text-[14px] italic text-[#f0c96a]" style={SERIF}>
+                      where marks slip when time runs out
+                    </span>
+                  </div>
                 </div>
-              ))}
-            </div>
-            <div className="lg:col-span-5 lg:sticky lg:top-24">
-              <img src="/UpdatedImages/gcse-english-timed-exam-practice-dubai.webp" alt="GCSE English student in Dubai writing a timed practice answer with a countdown timer on the desk"
-                width={1344} height={752} loading="lazy" decoding="async" className="w-full h-auto rounded-2xl shadow-[0_16px_40px_rgba(10,31,61,0.15)]" />
-              <p className="mt-3 text-[13.5px] text-[#4a5a72] leading-relaxed">
-                Timing is a skill of its own. Every board splits English Language between reading and writing, and the writing task at the end is the one most often rushed. Lessons practise the split until it is automatic.
-              </p>
+              </div>
             </div>
           </div>
         </div>
