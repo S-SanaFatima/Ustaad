@@ -1,4 +1,4 @@
-import { useState, type ReactNode, type KeyboardEvent } from 'react';
+import { useState, type ReactNode, type KeyboardEvent, type UIEvent } from 'react';
 import { ChevronDown, MessageCircle, CheckCircle2, BookOpen, PenTool, Clock, Users, Target, FileText, Video, CalendarDays, Laptop, ArrowRight } from 'lucide-react';
 import { Layout, StatsBar } from './shared';
 import SEOHead from './shared/SEOHead';
@@ -175,7 +175,7 @@ const RULED = { backgroundImage: 'repeating-linear-gradient(to bottom, transpare
 /** A skill group drawn as an exercise-book page: spiral rings, red margin, ruled lines. */
 function NotebookCard({ n, Icon, title, items }: { n: number; Icon: typeof FileText; title: string; items: string[][] }) {
   return (
-    <div className="ge-page group relative pt-4">
+    <div className="ge-page group relative pt-4 h-full">
       <div aria-hidden="true" className="absolute top-0 left-6 right-6 flex justify-between z-10">
         {Array.from({ length: 9 }).map((_, k) => (
           <span key={k} className="w-2.5 h-7 rounded-full border-2 border-[#9aa8bd] bg-gradient-to-b from-white to-[#dfe5ee]" />
@@ -203,6 +203,34 @@ function NotebookCard({ n, Icon, title, items }: { n: number; Icon: typeof FileT
         </div>
         <span aria-hidden="true" className="absolute left-[11px] top-[38%] w-3.5 h-3.5 rounded-full bg-[#eef2f8] border border-[#dbe3ee]" />
         <span aria-hidden="true" className="absolute left-[11px] top-[72%] w-3.5 h-3.5 rounded-full bg-[#eef2f8] border border-[#dbe3ee]" />
+      </div>
+    </div>
+  );
+}
+
+/** Three notebook cards: a swipeable row on phones, a 3-column grid from md up. */
+function NotebookStrip() {
+  const [active, setActive] = useState(0);
+  const onScroll = (e: UIEvent<HTMLDivElement>) => {
+    const el = e.currentTarget;
+    const card = el.firstElementChild as HTMLElement | null;
+    if (!card) return;
+    setActive(Math.min(LANGUAGE_GROUPS.length - 1, Math.round(el.scrollLeft / (card.offsetWidth + 16))));
+  };
+  return (
+    <div>
+      <div onScroll={onScroll} className="ge-noscroll -mx-4 px-4 flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-4 pb-2 md:mx-0 md:px-0 md:grid md:grid-cols-3 md:gap-5 lg:gap-6 md:overflow-visible md:pb-0">
+        {LANGUAGE_GROUPS.map((g, i) => (
+          <div key={g.title} className="snap-start shrink-0 w-[84%] md:w-auto">
+            <NotebookCard n={i + 1} {...g} />
+          </div>
+        ))}
+      </div>
+      <div className="md:hidden flex items-center justify-center gap-2 mt-2" aria-hidden="true">
+        {LANGUAGE_GROUPS.map((g, i) => (
+          <span key={g.title} className={`h-1.5 rounded-full transition-all duration-300 ${i === active ? 'w-6 bg-[#C7A24A]' : 'w-1.5 bg-[#cfd8e6]'}`} />
+        ))}
+        <span className="ml-2 text-[12px] italic text-[#8a6a1f]" style={SERIF}>swipe for more</span>
       </div>
     </div>
   );
@@ -361,6 +389,9 @@ function HeroPaper() {
 const PAGE_CSS = `
 @keyframes ge-ink-draw { from { stroke-dashoffset: 160; } to { stroke-dashoffset: 0; } }
 .ge-ink { stroke-dasharray: 160; animation: ge-ink-draw 1.4s cubic-bezier(0.22,1,0.36,1) 0.3s both; }
+
+.ge-noscroll { scrollbar-width: none; }
+.ge-noscroll::-webkit-scrollbar { display: none; }
 @media (prefers-reduced-motion: reduce) { .ge-ink { animation: none; stroke-dasharray: none; } }
 `;
 
@@ -513,9 +544,7 @@ export default function GCSEEnglishTutorDubaiPage() {
             title={<>GCSE English Language <span style={{ color: NAVY }}>tuition</span></>}
             intro="English Language papers are unseen: your child cannot revise the extracts in advance. Marks come from skills that improve with feedback, which is why one-to-one practice helps here."
           />
-          <div className="grid md:grid-cols-3 gap-5 lg:gap-6">
-            {LANGUAGE_GROUPS.map((g, i) => <NotebookCard key={g.title} n={i + 1} {...g} />)}
-          </div>
+          <NotebookStrip />
 
           <div className="mt-8 sm:mt-10 grid lg:grid-cols-12 gap-6 lg:gap-10 items-center">
             <figure className="lg:col-span-5 relative mx-auto w-full max-w-[520px] rotate-[-1.5deg]">
