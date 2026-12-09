@@ -255,8 +255,30 @@ function HeroPaper() {
       <div className="absolute inset-0" style={{ backgroundImage: 'repeating-linear-gradient(180deg, transparent 0 35px, rgba(255,255,255,0.05) 35px 36px)' }} />
       <div className="absolute left-[9%] top-0 bottom-0 w-px bg-[#c0392b]/30 hidden sm:block" />
       <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse 60% 55% at 50% 45%, rgba(15,74,155,0.28), transparent 70%)' }} />
-      <span className="absolute left-[3%] sm:left-[24%] top-[8%] font-serif text-[110px] sm:text-[180px] leading-none text-white/[0.06] select-none">“</span>
-      <span className="absolute right-[3%] sm:right-[24%] bottom-[-2%] font-serif text-[110px] sm:text-[180px] leading-none text-white/[0.06] select-none">”</span>
+      <span className="absolute left-[3%] sm:left-[24%] top-[8%] font-serif text-[110px] sm:text-[180px] leading-none text-white/[0.09] sm:text-white/[0.06] select-none">“</span>
+      <span className="hidden sm:block absolute right-[3%] sm:right-[24%] bottom-[-2%] font-serif text-[110px] sm:text-[180px] leading-none text-white/[0.09] sm:text-white/[0.06] select-none">”</span>
+      {/* Mobile: a smaller open book (bottom right) and fountain pen (bottom left), kept to the edges so they never sit behind text */}
+      <svg className="md:hidden absolute inset-0 w-full h-full" viewBox="0 0 390 640" preserveAspectRatio="xMidYMid slice">
+        <g transform="translate(294 536) scale(0.42)">
+          <g fill="none" stroke="#ffffff" strokeOpacity="0.22" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round">
+            <path d="M100 18 C 70 2, 30 0, -3 6 V 126 C 30 120, 70 122, 100 138 Z" />
+            <path d="M100 18 C 130 2, 170 0, 203 6 V 126 C 170 120, 130 122, 100 138 Z" />
+            <path d="M100 18 V 138" />
+          </g>
+          <g stroke="#ffffff" strokeOpacity="0.14" strokeWidth="2.4" strokeLinecap="round">
+            <path d="M13 30 H 85 M13 48 H 85 M13 66 H 75 M13 84 H 85 M13 102 H 65" />
+            <path d="M115 30 H 187 M115 48 H 187 M115 84 H 180 M115 102 H 187" />
+          </g>
+          <path d="M115 66 H 173" stroke="#f0c96a" strokeOpacity="0.6" strokeWidth="3.4" strokeLinecap="round" />
+        </g>
+        <g transform="translate(-8 520) rotate(-38) scale(0.55)" fill="none" stroke="#ffffff" strokeOpacity="0.22" strokeWidth="3" strokeLinejoin="round">
+          <rect x="0" y="0" width="48" height="128" rx="10" />
+          <path d="M0 40 H 48" />
+          <path d="M6 128 L 24 180 L 42 128" />
+          <circle cx="24" cy="154" r="4" fill="#f0c96a" fillOpacity="0.6" stroke="none" />
+        </g>
+        <path className="ge-ink" d="M150 628 q45 -7 90 0" fill="none" stroke="#f0c96a" strokeOpacity="0.4" strokeWidth="2.5" strokeLinecap="round" />
+      </svg>
       <svg className="hidden md:block absolute inset-0 w-full h-full" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice">
         <g fill="none" strokeLinecap="round">
           <path className="ge-ink" d="M330 478 q60 -8 120 0" stroke="#f0c96a" strokeOpacity="0.35" strokeWidth="2.5" />
