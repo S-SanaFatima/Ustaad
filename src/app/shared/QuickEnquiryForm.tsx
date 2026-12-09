@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { CheckCircle2, MessageCircle, Phone, Mail, Loader2 } from 'lucide-react';
+import { trackEvent } from './analytics';
 
 /*
  * Compact on-page enquiry form for landing pages.
@@ -22,13 +23,15 @@ interface QuickEnquiryFormProps {
   boardOptions: Option[];
   whatsappUrl: string;
   idPrefix: string;
+  /** GA4 lead_source label, e.g. "gcse_english_dubai". */
+  leadSource: string;
 }
 
 const PHONE_HREF = 'tel:8009005';
 const PHONE_LABEL = '800 9005';
 const EMAIL = 'support@ustaad.ae';
 
-export default function QuickEnquiryForm({ subject, curriculum, area, yearOptions, boardOptions, whatsappUrl, idPrefix }: QuickEnquiryFormProps) {
+export default function QuickEnquiryForm({ subject, curriculum, area, yearOptions, boardOptions, whatsappUrl, idPrefix, leadSource }: QuickEnquiryFormProps) {
   const [form, setForm] = useState({ parentName: '', phone: '', email: '', year: '', board: '', message: '' });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');
@@ -50,7 +53,8 @@ export default function QuickEnquiryForm({ subject, curriculum, area, yearOption
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (status === 'sending' || !validate()) return;
+    if (status === 'sending') return;
+    if (!validate()) { trackEvent('form_validation_error', { lead_source: leadSource, form_id: idPrefix }); return; }
     setStatus('sending');
 
     const yearLabel = yearOptions.find((o) => o.value === form.year)?.label || form.year;
@@ -101,8 +105,10 @@ Message: ${requirements}`,
         }),
       });
       setStatus(res.ok ? 'sent' : 'failed');
+      trackEvent(res.ok ? 'form_submit_success' : 'form_submit_error', { lead_source: leadSource, form_id: idPrefix, year_group: form.year, exam_board: form.board || 'not_sure', status_code: res.status });
     } catch {
       setStatus('failed');
+      trackEvent('form_submit_error', { lead_source: leadSource, form_id: idPrefix, status_code: 0 });
     }
   };
 
@@ -115,13 +121,13 @@ Message: ${requirements}`,
 
   const contactRow = (
     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 h-11 rounded-full font-bold text-[13px] text-white bg-[#25D366] hover:bg-[#20bd5a] transition">
+      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('whatsapp_click', { location: status === 'sent' ? 'form_success' : 'form_block', lead_source: leadSource })} className="inline-flex items-center justify-center gap-2 h-11 rounded-full font-bold text-[13px] text-white bg-[#25D366] hover:bg-[#20bd5a] transition">
         <MessageCircle className="w-4 h-4" aria-hidden="true" /> WhatsApp
       </a>
-      <a href={PHONE_HREF} className="inline-flex items-center justify-center gap-2 h-11 rounded-full font-bold text-[13px] text-[#0a1f3d] bg-white border border-[#d6dfec] hover:border-[#0f4a9b] transition">
+      <a href={PHONE_HREF} onClick={() => trackEvent('phone_click', { location: status === 'sent' ? 'form_success' : 'form_block', lead_source: leadSource })} className="inline-flex items-center justify-center gap-2 h-11 rounded-full font-bold text-[13px] text-[#0a1f3d] bg-white border border-[#d6dfec] hover:border-[#0f4a9b] transition">
         <Phone className="w-4 h-4 text-[#0f4a9b]" aria-hidden="true" /> Call {PHONE_LABEL}
       </a>
-      <a href={`mailto:${EMAIL}?subject=${encodeURIComponent(`${subject} enquiry`)}`} className="inline-flex items-center justify-center gap-2 h-11 rounded-full font-bold text-[13px] text-[#0a1f3d] bg-white border border-[#d6dfec] hover:border-[#0f4a9b] transition">
+      <a href={`mailto:${EMAIL}?subject=${encodeURIComponent(`${subject} enquiry`)}`} onClick={() => trackEvent('email_click', { location: status === 'sent' ? 'form_success' : 'form_block', lead_source: leadSource })} className="inline-flex items-center justify-center gap-2 h-11 rounded-full font-bold text-[13px] text-[#0a1f3d] bg-white border border-[#d6dfec] hover:border-[#0f4a9b] transition">
         <Mail className="w-4 h-4 text-[#0f4a9b]" aria-hidden="true" /> Email us
       </a>
     </div>

@@ -4,6 +4,9 @@ import { Layout } from './shared';
 import SEOHead from './shared/SEOHead';
 import { breadcrumbSchema, faqSchema } from './shared/schemas';
 import QuickEnquiryForm from './shared/QuickEnquiryForm';
+import { trackDelegatedClick } from './shared/analytics';
+
+const LEAD_SOURCE = 'gcse_english_dubai';
 
 /*
  * GCSE English Tutor Dubai — landing page.
@@ -270,6 +273,7 @@ export default function GCSEEnglishTutorDubaiPage() {
 
   return (
     <Layout>
+      <div onClick={(e) => trackDelegatedClick(e, LEAD_SOURCE)}>
       <SEOHead
         title={TITLE}
         description={DESCRIPTION}
@@ -299,11 +303,11 @@ export default function GCSEEnglishTutorDubaiPage() {
               One-to-one online GCSE English tuition for Year 10 and Year 11 students in Dubai, planned around your child’s exam board, set texts and the feedback on their last essay or mock.
             </p>
             <div className="flex flex-col sm:flex-row items-center lg:items-start justify-center lg:justify-start gap-3 mb-4">
-              <a href={ENQUIRE} className="inline-flex items-center justify-center gap-2 w-full max-w-[300px] sm:w-auto sm:max-w-none px-7 h-12 rounded-full font-bold text-[14px] text-white transition hover:-translate-y-0.5 shadow-lg"
+              <a href={ENQUIRE} data-ga-event="orientation_cta_click" data-ga-location="hero" className="inline-flex items-center justify-center gap-2 w-full max-w-[300px] sm:w-auto sm:max-w-none px-7 h-12 rounded-full font-bold text-[14px] text-white transition hover:-translate-y-0.5 shadow-lg"
                 style={{ background: 'linear-gradient(135deg,#1e5bb3,#0f4a9b,#0a3a79)', boxShadow: '0 4px 16px rgba(15,74,155,0.5)' }}>
                 Book a free 15-min orientation
               </a>
-              <a href={WA_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 w-full max-w-[300px] sm:w-auto sm:max-w-none px-6 h-12 rounded-full font-bold text-[14px] text-white bg-[#25D366] hover:bg-[#20bd5a] transition hover:-translate-y-0.5 shadow-md">
+              <a href={WA_URL} target="_blank" rel="noopener noreferrer" data-ga-event="whatsapp_click" data-ga-location="hero" className="inline-flex items-center justify-center gap-2 w-full max-w-[300px] sm:w-auto sm:max-w-none px-6 h-12 rounded-full font-bold text-[14px] text-white bg-[#25D366] hover:bg-[#20bd5a] transition hover:-translate-y-0.5 shadow-md">
                 <MessageCircle className="w-4 h-4" aria-hidden="true" /> WhatsApp us
               </a>
             </div>
@@ -574,6 +578,7 @@ export default function GCSEEnglishTutorDubaiPage() {
           <div className="lg:col-span-7">
             <QuickEnquiryForm
               idPrefix="gcse-eng"
+              leadSource={LEAD_SOURCE}
               subject="GCSE English"
               curriculum="GCSE"
               area="Dubai"
@@ -615,6 +620,7 @@ export default function GCSEEnglishTutorDubaiPage() {
           </div>
         </div>
       </section>
+      </div>
     </Layout>
   );
 }
