@@ -538,36 +538,38 @@ export default function GCSEEnglishTutorDubaiPage() {
       </section>
 
       {/* ── 03 GCSE OR IGCSE ── */}
-      <section className="py-8 sm:py-12 bg-[#f4f7fc]">
+      <section className="py-7 sm:py-10 bg-[#f4f7fc]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHead
             eyebrow="Check first"
             title={<>GCSE or IGCSE English? <span style={{ color: NAVY }}>Check before you book</span></>}
-            intro="Many British-curriculum schools in Dubai enter students for IGCSE English rather than UK GCSE English, and parents often use the two names for the same thing. The papers are different, so the first thing we ask is which qualification is on your child’s exam entry."
+            intro="Many British-curriculum schools in Dubai enter students for IGCSE English, not UK GCSE English, and the papers are different. So the first thing we check is which qualification is on your child’s exam entry."
           />
-          <div className="overflow-hidden rounded-2xl border border-[#e3e9f2] bg-white">
-            <table className="w-full text-left text-[13px] sm:text-[14px]">
-              <caption className="sr-only">Which English qualification your child sits and where to find tutoring for it</caption>
-              <thead className="bg-[#0a1f3d] text-white">
-                <tr>
-                  <th scope="col" className="px-3 sm:px-4 py-2.5 font-bold">If your child sits…</th>
-                  <th scope="col" className="px-3 sm:px-4 py-2.5 font-bold hidden sm:table-cell">Specifications</th>
-                  <th scope="col" className="px-3 sm:px-4 py-2.5 font-bold">Where to look</th>
-                </tr>
-              </thead>
-              <tbody>
-                {QUAL_ROWS.map((r) => (
-                  <tr key={r.sits} className="border-t border-[#eef2f7] align-top">
-                    <th scope="row" className="px-3 sm:px-4 py-3 font-bold text-[#0a1f3d]">
-                      {r.sits}
-                      <span className="block sm:hidden mt-1 text-[12px] font-normal text-[#6b7a90]">{r.boards}</span>
-                    </th>
-                    <td className="px-3 sm:px-4 py-3 text-[#4a5a72] hidden sm:table-cell">{r.boards}</td>
-                    <td className="px-3 sm:px-4 py-3 text-[#4a5a72]">{r.where}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="grid md:grid-cols-3 gap-2.5 sm:gap-4" role="list" aria-label="Which English qualification your child sits and where to find tutoring for it">
+            {QUAL_ROWS.map((r, i) => {
+              const here = i === 0;
+              return (
+                <div key={r.sits} role="listitem" className={`relative rounded-xl bg-white border overflow-hidden ${here ? 'border-[#C7A24A] shadow-[0_10px_28px_rgba(199,162,74,0.18)]' : 'border-[#e3e9f2]'}`}>
+                  <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px]" style={{ background: here ? GOLD : '#f2a7a7' }} />
+                  <div className="p-3 sm:p-4 pt-3.5 sm:pt-5">
+                    <h3 className={`text-[14.5px] sm:text-[15.5px] font-extrabold text-[#0a1f3d] leading-snug ${here ? 'pr-24' : ''}`}><span className="sr-only">If your child sits </span>{r.sits}</h3>
+                    <p className="mt-1.5 sm:mt-2 flex flex-wrap gap-1">
+                      {r.boards.split(' · ').map((c) => (
+                        <span key={c} className="text-[11px] sm:text-[11.5px] font-semibold text-[#0f4a9b] bg-[#0f4a9b]/[0.06] border border-[#0f4a9b]/15 rounded-md px-1.5 py-0.5">{c}</span>
+                      ))}
+                    </p>
+                    <p className="mt-2 sm:mt-3 sm:pt-2.5 sm:border-t sm:border-dashed sm:border-[#dfe5ee] text-[12.5px] sm:text-[13px] text-[#4a5a72]">
+                      <span className="font-bold text-[#0a1f3d]">Where to look: </span>{r.where}
+                    </p>
+                  </div>
+                  {here && (
+                    <span aria-hidden="true" className="absolute top-3 right-2.5 rotate-[6deg] rounded-md border-2 border-[#C7A24A] px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#8a6a1f] bg-white/80" style={SERIF}>
+                      You are here
+                    </span>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
