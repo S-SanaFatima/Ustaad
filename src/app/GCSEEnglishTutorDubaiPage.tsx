@@ -170,39 +170,39 @@ function SectionHead({ eyebrow, title, intro, dark, id }: { eyebrow: string; tit
 }
 
 const SERIF = { fontFamily: "Georgia, 'Times New Roman', serif" } as const;
-const RULED = { backgroundImage: 'repeating-linear-gradient(to bottom, transparent 0, transparent 25px, #dfe7f3 25px, #dfe7f3 26px)', backgroundPosition: '0 2px' } as const;
+const RULED = { backgroundImage: 'repeating-linear-gradient(to bottom, transparent 0, transparent 21px, #dfe7f3 21px, #dfe7f3 22px)', backgroundPosition: '0 1px' } as const;
 
 /** A skill group drawn as an exercise-book page: spiral rings, red margin, ruled lines. */
 function NotebookCard({ n, Icon, title, items }: { n: number; Icon: typeof FileText; title: string; items: string[][] }) {
   return (
-    <div className="ge-page group relative pt-4 h-full">
+    <div className="ge-page group relative pt-3 h-full">
       <div aria-hidden="true" className="absolute top-0 left-6 right-6 flex justify-between z-10">
         {Array.from({ length: 9 }).map((_, k) => (
-          <span key={k} className="w-2.5 h-7 rounded-full border-2 border-[#9aa8bd] bg-gradient-to-b from-white to-[#dfe5ee]" />
+          <span key={k} className="w-2 h-5 rounded-full border-2 border-[#9aa8bd] bg-gradient-to-b from-white to-[#dfe5ee]" />
         ))}
       </div>
       <div className="relative h-full rounded-xl bg-white border border-[#e3e9f2] shadow-[0_10px_30px_rgba(10,31,61,0.08)] transition-transform duration-300 group-hover:-translate-y-1 overflow-hidden">
-        <span aria-hidden="true" className="absolute top-0 bottom-0 left-[38px] w-px bg-[#f2a7a7]" />
-        <div className="pl-[52px] pr-4 sm:pr-5 pt-7 pb-5">
-          <div className="flex items-center justify-between mb-3">
-            <span className="w-10 h-10 rounded-full grid place-items-center bg-[#0f4a9b]/[0.08] border border-dashed border-[#0f4a9b]/40">
-              <Icon className="w-5 h-5 text-[#0f4a9b]" aria-hidden="true" />
+        <span aria-hidden="true" className="absolute top-0 bottom-0 left-[30px] w-px bg-[#f2a7a7]" />
+        <div className="pl-[42px] pr-3.5 sm:pr-4 pt-5 pb-3.5">
+          <div className="flex items-center gap-2.5 mb-1.5">
+            <span className="w-8 h-8 shrink-0 rounded-full grid place-items-center bg-[#0f4a9b]/[0.08] border border-dashed border-[#0f4a9b]/40">
+              <Icon className="w-4 h-4 text-[#0f4a9b]" aria-hidden="true" />
             </span>
-            <span className="text-[30px] leading-none font-bold text-[#C7A24A]/80" style={SERIF} aria-hidden="true">{String(n).padStart(2, '0')}</span>
+            <h3 className="flex-1 text-[16px] font-extrabold text-[#0a1f3d]">
+              <span style={{ background: 'linear-gradient(transparent 58%, rgba(240,201,106,0.55) 58%)' }}>{title}</span>
+            </h3>
+            <span className="text-[22px] leading-none font-bold text-[#C7A24A]/80" style={SERIF} aria-hidden="true">{String(n).padStart(2, '0')}</span>
           </div>
-          <h3 className="text-[17px] sm:text-[18px] font-extrabold text-[#0a1f3d] mb-2">
-            <span style={{ background: 'linear-gradient(transparent 58%, rgba(240,201,106,0.55) 58%)' }}>{title}</span>
-          </h3>
           <ul style={RULED}>
             {items.map(([k, v]) => (
-              <li key={k} className="text-[13.5px] text-[#4a5a72] leading-[26px]">
+              <li key={k} className="text-[13px] text-[#4a5a72] leading-[22px]">
                 <strong className="text-[#0a1f3d]">{k}:</strong> {v}.
               </li>
             ))}
           </ul>
         </div>
-        <span aria-hidden="true" className="absolute left-[11px] top-[38%] w-3.5 h-3.5 rounded-full bg-[#eef2f8] border border-[#dbe3ee]" />
-        <span aria-hidden="true" className="absolute left-[11px] top-[72%] w-3.5 h-3.5 rounded-full bg-[#eef2f8] border border-[#dbe3ee]" />
+        <span aria-hidden="true" className="absolute left-[9px] top-[38%] w-3 h-3 rounded-full bg-[#eef2f8] border border-[#dbe3ee]" />
+        <span aria-hidden="true" className="absolute left-[9px] top-[72%] w-3 h-3 rounded-full bg-[#eef2f8] border border-[#dbe3ee]" />
       </div>
     </div>
   );
@@ -236,43 +236,30 @@ function NotebookStrip() {
   );
 }
 
-/** A paper drawn as an exam-paper front cover: candidate boxes, folded corner, time, marks and weighting. */
-function PaperCard({ p, board, code }: { p: Paper; board: string; code: string }) {
+/** A paper drawn as a compact exam-paper cover: folded corner, time, marks and a weighting ring. */
+function PaperCard({ p }: { p: Paper }) {
   const [label, title] = p.name.split(': ');
   const pct = parseInt(p.weight, 10);
   const C = 2 * Math.PI * 16;
   return (
-    <article className="relative rounded-lg bg-white border border-[#dfe5ee] shadow-[0_8px_22px_rgba(10,31,61,0.07)] overflow-hidden">
-      <span aria-hidden="true" className="absolute top-0 right-0 w-7 h-7" style={{ background: 'linear-gradient(225deg, #f4f7fc 50%, #dfe5ee 50%, #eef2f8 100%)' }} />
-      <div className="flex items-center justify-between gap-3 px-4 pt-3 pb-2 border-b border-dashed border-[#dfe5ee]">
-        <span className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#8a6a1f]">{board} · {code}</span>
-        <span aria-hidden="true" className="flex gap-[3px] mr-6">
-          {Array.from({ length: 4 }).map((_, k) => <span key={k} className="w-3.5 h-4 border border-[#c9d3e1] rounded-[2px]" />)}
-        </span>
+    <article className="relative flex gap-3 rounded-lg bg-white border border-[#dfe5ee] shadow-[0_6px_16px_rgba(10,31,61,0.06)] px-3.5 py-3 overflow-hidden">
+      <span aria-hidden="true" className="absolute top-0 right-0 w-5 h-5" style={{ background: 'linear-gradient(225deg, #f7f3e8 50%, #dfe5ee 50%, #eef2f8 100%)' }} />
+      <div className="flex-1 min-w-0">
+        <h4 className="text-[13.5px] sm:text-[14px] font-extrabold text-[#0a1f3d] leading-snug">
+          <span className="block text-[15px] font-bold text-[#0f4a9b]" style={SERIF}>{label}</span>{title}
+        </h4>
+        <p className="text-[12.5px] text-[#4a5a72] leading-snug mt-1">{p.what}</p>
+        <p className="mt-1.5 flex flex-wrap gap-x-3 text-[12px] font-bold text-[#0a1f3d]">
+          <span className="inline-flex items-center gap-1"><Clock className="w-3.5 h-3.5 text-[#8a6a1f]" aria-hidden="true" />{p.time}</span>
+          <span className="inline-flex items-center gap-1"><FileText className="w-3.5 h-3.5 text-[#8a6a1f]" aria-hidden="true" />{p.marks}</span>
+        </p>
       </div>
-      <div className="px-4 pt-3 pb-4">
-        <p className="text-[22px] leading-none font-bold text-[#0f4a9b] mb-1" style={SERIF}>{label}</p>
-        <h4 className="text-[14px] sm:text-[15px] font-extrabold text-[#0a1f3d] leading-snug mb-1.5">{title}</h4>
-        <p className="text-[12.5px] sm:text-[13px] text-[#4a5a72] leading-relaxed mb-3">{p.what}</p>
-        <div className="flex items-center gap-3 pt-3 border-t border-[#eef2f8]">
-          <dl className="flex-1 grid grid-cols-2 gap-2">
-            <div>
-              <dt className="text-[10px] font-bold uppercase tracking-wider text-[#6b7a90]">Time allowed</dt>
-              <dd className="text-[13.5px] font-extrabold text-[#0a1f3d]">{p.time}</dd>
-            </div>
-            <div>
-              <dt className="text-[10px] font-bold uppercase tracking-wider text-[#6b7a90]">Total</dt>
-              <dd className="text-[13.5px] font-extrabold text-[#0a1f3d]">{p.marks}</dd>
-            </div>
-          </dl>
-          <div className="relative w-12 h-12 shrink-0" role="img" aria-label={`${p.weight} of the GCSE`}>
-            <svg viewBox="0 0 40 40" className="w-12 h-12 -rotate-90" aria-hidden="true">
-              <circle cx="20" cy="20" r="16" fill="none" stroke="#eef2f8" strokeWidth="4" />
-              <circle cx="20" cy="20" r="16" fill="none" stroke="#C7A24A" strokeWidth="4" strokeLinecap="round" strokeDasharray={`${(C * pct) / 100} ${C}`} />
-            </svg>
-            <span className="absolute inset-0 grid place-items-center text-[11px] font-extrabold text-[#0a1f3d]">{p.weight}</span>
-          </div>
-        </div>
+      <div className="relative w-11 h-11 shrink-0 self-center" role="img" aria-label={`${p.weight} of the GCSE`}>
+        <svg viewBox="0 0 40 40" className="w-11 h-11 -rotate-90" aria-hidden="true">
+          <circle cx="20" cy="20" r="16" fill="none" stroke="#eef2f8" strokeWidth="4" />
+          <circle cx="20" cy="20" r="16" fill="none" stroke="#C7A24A" strokeWidth="4" strokeLinecap="round" strokeDasharray={`${(C * pct) / 100} ${C}`} />
+        </svg>
+        <span className="absolute inset-0 grid place-items-center text-[10.5px] font-extrabold text-[#0a1f3d]">{p.weight}</span>
       </div>
     </article>
   );
@@ -288,15 +275,13 @@ function SwipeRow({ labels, children }: { labels: string[]; children: ReactNode[
   };
   return (
     <div>
-      <div className="md:hidden flex items-center justify-center gap-2 mb-3" aria-hidden="true">
-        {labels.map((l, i) => (
-          <span key={l} className={`text-[11.5px] font-bold rounded-full px-3 py-1 transition ${i === active ? 'text-[#0a1f3d] bg-[#f0c96a]/50' : 'text-[#6b7a90] bg-[#eef2f8]'}`}>{l}</span>
-        ))}
-      </div>
       <div onScroll={onScroll} className="ge-noscroll -mx-4 px-4 flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-4 pb-2 md:mx-0 md:px-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:pb-0">
         {children.map((c, i) => <div key={labels[i]} className="snap-start shrink-0 w-[88%] md:w-auto">{c}</div>)}
       </div>
-      <p className="md:hidden mt-1 text-center text-[12px] italic text-[#8a6a1f]" style={SERIF} aria-hidden="true">swipe for {labels[1]}</p>
+      <div className="md:hidden flex items-center justify-center gap-2 mt-1.5" aria-hidden="true">
+        {labels.map((l, i) => <span key={l} className={`h-1.5 rounded-full transition-all duration-300 ${i === active ? 'w-6 bg-[#C7A24A]' : 'w-1.5 bg-[#cfd8e6]'}`} />)}
+        <span className="ml-1 text-[12px] italic text-[#8a6a1f]" style={SERIF}>swipe for {labels[active === 0 ? 1 : 0]}</span>
+      </div>
     </div>
   );
 }
@@ -318,7 +303,7 @@ function PaperMap() {
         {BOARDS.map((b, i) => (
           <button key={b.key} id={`gcse-eng-tab-${b.key}`} type="button" role="tab" aria-selected={active === i} aria-controls={`gcse-eng-panel-${b.key}`} tabIndex={active === i ? 0 : -1}
             onClick={() => setActive(i)} onKeyDown={onKey}
-            className={`min-h-[52px] px-3.5 sm:px-6 rounded-2xl text-[13px] sm:text-[14px] font-extrabold border transition ${active === i ? 'text-white border-transparent shadow-md' : 'text-[#0a1f3d] bg-white border-[#d6dfec] hover:border-[#0f4a9b]'}`}
+            className={`min-h-[46px] px-3.5 sm:px-6 rounded-2xl text-[13px] sm:text-[14px] font-extrabold border transition ${active === i ? 'text-white border-transparent shadow-md' : 'text-[#0a1f3d] bg-white border-[#d6dfec] hover:border-[#0f4a9b]'}`}
             style={active === i ? { background: 'linear-gradient(135deg,#1e5bb3,#0f4a9b,#0a3a79)' } : undefined}>
             <span className="block leading-tight">{b.label}</span>
             <span className={`block text-[10.5px] font-bold tracking-wide ${active === i ? 'text-[#f0c96a]' : 'text-[#8a6a1f]'}`}>{b.lang.code} · {b.lit.code}</span>
@@ -330,20 +315,11 @@ function PaperMap() {
           <SwipeRow labels={['English Language', 'English Literature']}>
             {[{ label: 'English Language', d: b.lang, Icon: PenTool }, { label: 'English Literature', d: b.lit, Icon: BookOpen }].map(({ label, d, Icon }) => (
               <div key={label} className="h-full">
-                <div className="inline-flex items-center gap-2 rounded-t-xl bg-[#0a1f3d] text-white px-4 py-2 text-[13px] font-extrabold">
-                  <Icon className="w-4 h-4 text-[#f0c96a]" aria-hidden="true" /> {label}
-                </div>
-                <div className="rounded-b-2xl rounded-tr-2xl bg-[#f7f3e8] border border-[#eadfc4] p-3 sm:p-4">
-                  <h3 className="text-[14.5px] sm:text-[15.5px] font-extrabold text-[#0a1f3d] mb-1">{b.label} GCSE {label} <span className="text-[#8a6a1f]">({d.code})</span></h3>
-                  <div className="mb-3" aria-hidden="true">
-                    <div className="flex h-2 rounded-full overflow-hidden gap-[2px]">
-                      {d.papers.map((p, k) => <span key={p.name} style={{ width: p.weight, background: k ? GOLD : NAVY }} />)}
-                    </div>
-                    <div className="flex justify-between mt-1 text-[10.5px] font-bold text-[#6b7a90]">
-                      {d.papers.map((p) => <span key={p.name}>{p.name.split(':')[0]} · {p.weight}</span>)}
-                    </div>
-                  </div>
-                  <div className="flex flex-col gap-3">{d.papers.map((p) => <PaperCard key={p.name} p={p} board={b.label} code={d.code} />)}</div>
+                <h3 className="inline-flex items-center gap-2 rounded-t-xl bg-[#0a1f3d] text-white px-3.5 py-1.5 text-[13px] font-extrabold">
+                  <Icon className="w-4 h-4 text-[#f0c96a]" aria-hidden="true" /><span className="sr-only">{b.label} GCSE </span>{label} <span className="text-[#f0c96a]">{d.code}</span>
+                </h3>
+                <div className="rounded-b-2xl rounded-tr-2xl bg-[#f7f3e8] border border-[#eadfc4] p-2.5 sm:p-3">
+                  <div className="flex flex-col gap-2.5">{d.papers.map((p) => <PaperCard key={p.name} p={p} />)}</div>
                 </div>
               </div>
             ))}
@@ -608,10 +584,10 @@ export default function GCSEEnglishTutorDubaiPage() {
           />
           <NotebookStrip />
 
-          <div className="mt-8 sm:mt-10 grid lg:grid-cols-12 gap-6 lg:gap-10 items-center">
-            <figure className="lg:col-span-5 relative mx-auto w-full max-w-[520px] rotate-[-1.5deg]">
+          <div className="mt-5 sm:mt-7 grid lg:grid-cols-12 gap-5 lg:gap-8 items-center">
+            <figure className="hidden lg:block lg:col-span-4 relative mx-auto w-full max-w-[380px] rotate-[-1.5deg]">
               <span aria-hidden="true" className="absolute -top-3 left-1/2 -translate-x-1/2 z-10 w-24 h-6 rotate-[3deg] rounded-[2px] bg-[#f0c96a]/70 shadow-sm" />
-              <div className="bg-white p-2.5 sm:p-3 pb-9 sm:pb-10 rounded-md shadow-[0_18px_40px_rgba(10,31,61,0.18)] border border-[#e9edf3]">
+              <div className="bg-white p-2.5 pb-8 rounded-md shadow-[0_18px_40px_rgba(10,31,61,0.18)] border border-[#e9edf3]">
                 <img src="/UpdatedImages/gcse-english-timed-exam-practice-dubai.webp" alt="GCSE English student in Dubai writing a timed practice answer with a countdown timer on the desk"
                   width={1344} height={752} loading="lazy" decoding="async" className="w-full h-auto rounded-[3px]" />
                 <figcaption className="absolute bottom-2.5 sm:bottom-3 left-0 right-0 text-center text-[13px] italic text-[#4a5a72]" style={SERIF}>
@@ -620,24 +596,24 @@ export default function GCSEEnglishTutorDubaiPage() {
               </div>
             </figure>
 
-            <div className="lg:col-span-7">
-              <div className="relative rounded-2xl bg-[#0a1f3d] text-white p-5 sm:p-7 overflow-hidden">
+            <div className="lg:col-span-8">
+              <div className="relative rounded-2xl bg-[#0a1f3d] text-white p-4 sm:p-6 overflow-hidden">
                 <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#f0c96a] mb-2">
                   <Clock className="w-4 h-4" aria-hidden="true" /> Timing is a skill of its own
                 </span>
-                <p className="text-[14px] sm:text-[15px] text-blue-100/90 leading-relaxed mb-5 max-w-xl">
+                <p className="text-[14px] sm:text-[15px] text-blue-100/90 leading-relaxed mb-3.5 max-w-2xl">
                   Every board splits English Language between reading and writing, and the writing task at the end is the one most often rushed. Lessons practise the split until it is automatic.
                 </p>
                 <div aria-hidden="true">
                   <div className="flex rounded-lg overflow-hidden text-[12px] sm:text-[13px] font-bold">
-                    <div className="flex-1 bg-[#0f4a9b] px-3 py-2.5">Section A · Reading</div>
-                    <div className="flex-1 px-3 py-2.5 text-[#0a1f3d]" style={{ background: GOLD }}>Section B · Writing</div>
+                    <div className="flex-1 bg-[#0f4a9b] px-3 py-2">Section A · Reading</div>
+                    <div className="flex-1 px-3 py-2 text-[#0a1f3d]" style={{ background: GOLD }}>Section B · Writing</div>
                   </div>
-                  <div className="relative h-10 sm:h-11">
-                    <svg className="absolute right-[18%] top-0 w-14 h-10 text-[#f0c96a]" viewBox="0 0 56 40" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                  <div className="relative h-8">
+                    <svg className="absolute right-[18%] top-0 w-12 h-8 text-[#f0c96a]" viewBox="0 0 56 40" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                       <path d="M8 36 C 14 22, 26 12, 40 6" /><path d="M32 4 L41 5.5 L37 13" />
                     </svg>
-                    <span className="absolute right-[34%] sm:right-[30%] top-4 text-[13px] sm:text-[14px] italic text-[#f0c96a]" style={SERIF}>
+                    <span className="absolute right-[32%] sm:right-[28%] top-3 text-[12.5px] sm:text-[14px] italic text-[#f0c96a]" style={SERIF}>
                       where marks slip when time runs out
                     </span>
                   </div>
