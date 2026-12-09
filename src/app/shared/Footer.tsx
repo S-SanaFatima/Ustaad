@@ -8,10 +8,10 @@ import './footer.css';
  * `hidden` attribute, so all 18 landing-page URLs are in the HTML of every page.
  */
 
-type IconName = 'maths' | 'physics' | 'chemistry' | 'biology' | 'igcse' | 'gcse' | 'alevel' | 'ib' | 'pin';
+type IconName = 'maths' | 'physics' | 'chemistry' | 'biology' | 'english' | 'igcse' | 'gcse' | 'alevel' | 'ib' | 'pin';
 type Tile = { href: string; icon: IconName; title: string; city: string; ga?: boolean };
 type Group = { label: string; span: number; tiles?: Tile[]; note?: 'alain' | 'other' };
-type Emirate = { id: string; name: string; count?: number; groups: Group[] };
+type Emirate = { id: string; name: string; count?: number; cols?: number; groups: Group[] };
 
 const WA_URL = 'https://wa.me/971561249005';
 
@@ -34,13 +34,14 @@ const EMIRATES: Emirate[] = [
     ],
   },
   {
-    id: 'du', name: 'Dubai', count: 8,
+    id: 'du', name: 'Dubai', count: 9, cols: 9,
     groups: [
-      { label: 'By subject', span: 4, tiles: [
+      { label: 'By subject', span: 5, tiles: [
         { href: '/maths-tutor-dubai', icon: 'maths', title: 'Maths tutor', city: 'Dubai', ga: true },
         { href: '/physics-tutor-dubai', icon: 'physics', title: 'Physics tutor', city: 'Dubai', ga: true },
         { href: '/chemistry-tutor-dubai', icon: 'chemistry', title: 'Chemistry tutor', city: 'Dubai', ga: true },
         { href: '/biology-tutor-dubai', icon: 'biology', title: 'Biology tutor', city: 'Dubai', ga: true },
+        { href: '/gcse-english-tutor-dubai', icon: 'english', title: 'GCSE English', city: 'Dubai', ga: true },
       ] },
       { label: 'By curriculum', span: 4, tiles: [
         { href: '/igcse-tutor-dubai', icon: 'igcse', title: 'IGCSE tutor', city: 'Dubai', ga: true },
@@ -114,6 +115,7 @@ const IconSprite = () => (
       <symbol id="uf-i-physics" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" strokeWidth="1.75"><ellipse cx="16" cy="16" rx="12" ry="4.75" /><ellipse cx="16" cy="16" rx="12" ry="4.75" transform="rotate(60 16 16)" /><ellipse cx="16" cy="16" rx="12" ry="4.75" transform="rotate(120 16 16)" /></g><circle cx="16" cy="16" r="2.5" {...ACCF} /></symbol>
       <symbol id="uf-i-chemistry" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M12 4.5h8" /><path d="M13.5 4.5v8L6.9 24.3A2.5 2.5 0 0 0 9.1 28h13.8a2.5 2.5 0 0 0 2.2-3.7L18.5 12.5v-8" /></g><path d="M9.4 20h13.2" fill="none" strokeWidth="1.75" strokeLinecap="round" {...ACC} /><circle cx="13.8" cy="24" r="1.4" {...ACCF} /><circle cx="18.6" cy="23.1" r="1.05" {...ACCF} /></symbol>
       <symbol id="uf-i-biology" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round"><path d="M10 4c0 6 12 6 12 12s-12 6-12 12" /><path d="M22 4c0 6-12 6-12 12s12 6 12 12" /></g><g fill="none" strokeWidth="1.75" strokeLinecap="round" {...ACC}><path d="M12.8 7.6h6.4" /><path d="M12.8 12.6h6.4" /><path d="M12.8 19.4h6.4" /><path d="M12.8 24.4h6.4" /></g></symbol>
+      <symbol id="uf-i-english" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M7 5.5h13l5 5v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-20a1 1 0 0 1 1-1z" /><path d="M20 5.5v5h5" /><path d="M10.5 15h11" /><path d="M10.5 19h11" /></g><path d="M10.5 23h6.5" fill="none" strokeWidth="1.75" strokeLinecap="round" {...ACC} /></symbol>
       <symbol id="uf-i-igcse" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round"><circle cx="16" cy="16" r="11" /><ellipse cx="16" cy="16" rx="4.6" ry="11" /><path d="M6.6 10.5h18.8" /><path d="M6.6 21.5h18.8" /></g><path d="M5 16h22" fill="none" strokeWidth="1.75" strokeLinecap="round" {...ACC} /></symbol>
       <symbol id="uf-i-gcse" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M16 9c-2.6-2-6.4-2.6-11-2.2v17.4c4.6-.4 8.4.2 11 2.2 2.6-2 6.4-2.6 11-2.2V6.8C22.4 6.4 18.6 7 16 9z" /><path d="M16 9v17.4" /></g><path d="M20.6 7.5v7l1.9-1.5 1.9 1.5V7" fill="none" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" {...ACC} /></symbol>
       <symbol id="uf-i-alevel" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M3 12.5 16 6.5l13 6-13 6z" /><path d="M8.5 15.3v5.9c0 2.2 3.4 4.3 7.5 4.3s7.5-2.1 7.5-4.3v-5.9" /></g><path d="M27 13.4v6.4" fill="none" strokeWidth="1.75" strokeLinecap="round" {...ACC} /><circle cx="27" cy="21.5" r="1.7" {...ACCF} /></symbol>
@@ -298,6 +300,7 @@ export default function Footer({ logoAlt = 'Ustaad logo' }: { logoAlt?: string }
                 <div
                   key={em.id}
                   className="uf-panel"
+                  style={em.cols ? { ['--cols' as string]: em.cols } : undefined}
                   role="tabpanel"
                   id={`uf-panel-${em.id}`}
                   aria-labelledby={`uf-tab-${em.id}`}
