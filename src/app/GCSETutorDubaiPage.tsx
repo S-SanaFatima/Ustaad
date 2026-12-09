@@ -491,7 +491,7 @@ function DubaiGcseStudentsSlipSection() {
 
 const GCSE_SUBJECTS = [
   { Icon: Calculator, title: 'Maths', tag: 'Algebraic Fractions · Trigonometry · Vectors', href: '/maths', body: 'Foundation and Higher, calculator and non-calculator.', Artifact: MathsArtifact },
-  { Icon: BookOpen, title: 'English', tag: 'Poetry · Analysis · Writing', href: '/english', body: 'Language and Literature, from unseen texts to essays.', Artifact: EnglishArtifact },
+  { Icon: BookOpen, title: 'English', tag: 'Poetry · Analysis · Writing', href: '/gcse-english-tutor-dubai', body: 'Language and Literature, from unseen texts to essays.', Artifact: EnglishArtifact },
   { Icon: Atom, title: 'Physics', tag: 'Forces · Electricity · Waves', href: '/physics', body: 'Combined or Triple Science route.', Artifact: PhysicsArtifact },
   { Icon: FlaskConical, title: 'Chemistry', tag: 'Bonding · Organic · Rates', href: '/chemistry', body: 'Combined or Triple Science route.', Artifact: ChemistryArtifact },
   { Icon: Dna, title: 'Biology', tag: 'Cells · Ecology · Inheritance', href: '/biology', body: 'Combined or Triple Science route.', Artifact: BiologyArtifact },

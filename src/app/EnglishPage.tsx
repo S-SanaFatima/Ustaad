@@ -168,7 +168,7 @@ const customMethodsSection = (
             <GradientHeadingText text="English Specifications Covered" />
           </h2>
           <p className="text-gray-600 text-base lg:text-lg leading-relaxed">
-            Each specification follows a distinct examiner mark scheme. Your child's writing stays exam-ready across all four curricula.
+            Each specification follows a distinct examiner mark scheme. Your child's writing stays exam-ready across all four curricula. For UK GCSE English on AQA, Edexcel or OCR, see our <a href="/gcse-english-tutor-dubai" className="text-[#0f4a9b] font-semibold underline">GCSE English tutor in Dubai</a> page.
           </p>
         </div>
         <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto mb-6">

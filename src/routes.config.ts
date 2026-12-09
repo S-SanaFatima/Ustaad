@@ -539,7 +539,7 @@ export const ROUTES: RouteConfig[] = [
       description: 'IGCSE vs GCSE explained for UAE parents: the curriculum, assessment and recognition differences, and how to pick the right fit for your child.',
       priority: 0.9,
       changefreq: 'monthly',
-      lastmod: '2026-08-21'
+      lastmod: '2026-12-09'
     },
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs' }, { name: 'IGCSE vs GCSE', url: '/blogs/igcse-vs-gcse-curriculum-differences-uae' }]
   },
@@ -903,6 +903,19 @@ export const ROUTES: RouteConfig[] = [
       lastmod: '2026-12-02'
     },
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Physics', url: '/physics' }, { name: 'Physics Tutor Al Ain', url: '/physics-tutor-al-ain' }]
+  },
+  {
+    path: '/gcse-english-tutor-dubai',
+    component: 'GCSEEnglishTutorDubaiPage',
+    seo: {
+      title: "GCSE English Tutor in Dubai | AQA, Edexcel & OCR Online",
+      description: "GCSE English tutor in Dubai for Language and Literature: online 1-to-1 lessons on AQA, Edexcel or OCR papers, set texts and timed essays. Free 15-min orientation.",
+      keywords: 'GCSE English tutor Dubai, GCSE English tutor, online GCSE English tutor, GCSE English Language tutor, GCSE English Literature tutor, GCSE English tuition Dubai, AQA GCSE English, Edexcel GCSE English, OCR GCSE English',
+      priority: 0.90,
+      changefreq: 'monthly',
+      lastmod: '2026-12-09'
+    },
+    breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'GCSE', url: '/gcse' }, { name: 'GCSE Tutor Dubai', url: '/gcse-tutor-dubai' }, { name: 'GCSE English Tutor Dubai', url: '/gcse-english-tutor-dubai' }]
   },
   {
     path: '/ib-tutor-al-ain',

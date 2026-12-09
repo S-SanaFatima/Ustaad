@@ -1,0 +1,620 @@
+import { useState, type ReactNode, type KeyboardEvent } from 'react';
+import { ChevronDown, MessageCircle, CheckCircle2, BookOpen, PenTool, Clock, Users, Target, FileText, Video, CalendarDays, Laptop, ArrowRight } from 'lucide-react';
+import { Layout } from './shared';
+import SEOHead from './shared/SEOHead';
+import { breadcrumbSchema, faqSchema } from './shared/schemas';
+import QuickEnquiryForm from './shared/QuickEnquiryForm';
+
+/*
+ * GCSE English Tutor Dubai — landing page.
+ * Primary keyword: "GCSE English tutor in Dubai".
+ * Secondary: GCSE English tutor, online GCSE English tutor, GCSE English Language tutor,
+ * GCSE English Literature tutor, GCSE English tuition Dubai.
+ *
+ * How this page differs from related pages:
+ * - /english is the all-curriculum English hub (IGCSE, A-Level, IB, AP) and ranks for IGCSE English
+ *   queries, so this page keeps "IGCSE" out of its title and H1 and sends IGCSE families there.
+ * - /gcse-tutor-dubai covers every GCSE subject; this page covers GCSE English only, paper by paper,
+ *   for AQA, Pearson Edexcel and OCR.
+ *
+ * Facts used: online one-to-one lessons only (no home visits, no Dubai premises), recorded lessons,
+ * free 15-minute orientation, AQA / Pearson Edexcel / OCR GCSE English. No named tutor, testimonial,
+ * set-text list, price or grade outcome is stated, because none has been verified for this page.
+ * Paper details are taken from each board's published specification (checked December 2026).
+ *
+ * Schema: Service (areaServed Dubai, provider = the Ustaad organisation), BreadcrumbList, FAQPage.
+ * No LocalBusiness (no Dubai address) and no Review or AggregateRating markup.
+ */
+
+const URL_PATH = '/gcse-english-tutor-dubai';
+const ENQUIRE = '#enquire';
+const WA_URL = 'https://wa.me/971561249005?text=Hi%20Ustaad%2C%20I%27m%20in%20Dubai%20and%20looking%20for%20a%20GCSE%20English%20tutor.%20My%20child%20is%20in%20Year%20__%20and%20their%20exam%20board%20is%20__';
+const HERO_IMG = '/UpdatedImages/gcse-english-tutor-dubai-online-lesson.webp';
+
+const TITLE = 'GCSE English Tutor in Dubai | AQA, Edexcel & OCR Online';
+const DESCRIPTION = 'GCSE English tutor in Dubai for Language and Literature: online 1-to-1 lessons on AQA, Edexcel or OCR papers, set texts and timed essays. Free 15-min orientation.';
+
+const NAVY = '#0f4a9b';
+const INK = '#0a1f3d';
+const GOLD = 'linear-gradient(90deg, #C7A24A 0%, #A8892A 50%, #7A5E10 100%)';
+const GOLD_TEXT = { background: 'linear-gradient(92deg,#f0c96a 0%,#fde68a 50%,#C7A24A 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' } as const;
+const linkCls = 'text-[#0f4a9b] font-semibold underline decoration-[#0f4a9b]/30 underline-offset-2 hover:decoration-[#0f4a9b]';
+
+/* ── Content ─────────────────────────────────────────────────────────── */
+
+const REASONS = [
+  { Icon: BookOpen, title: 'An English specialist', text: 'Your child is matched with a tutor who teaches English, not someone covering several subjects at once.' },
+  { Icon: Target, title: 'Your board, your texts', text: 'Lessons follow the AQA, Pearson Edexcel or OCR papers your child will sit and the texts their school has chosen, not a generic GCSE course.' },
+  { Icon: Users, title: 'One to one, live', text: 'Every minute is spent on your child’s own reading and writing, with the tutor correcting habits as they appear.' },
+  { Icon: Video, title: 'Recorded lessons', text: 'Each lesson is recorded, so a model paragraph or an essay plan can be replayed before the next piece of homework.' },
+];
+
+const QUAL_ROWS = [
+  { sits: 'UK GCSE English (graded 9 to 1)', boards: 'AQA 8700 / 8702 · Pearson Edexcel 1EN0 / 1ET0 · OCR J351 / J352', where: <>This page</> },
+  { sits: 'Cambridge IGCSE English', boards: 'Language 0500 / 0990 · Literature 0475 / 0992', where: <><a href="/english" className={linkCls}>English tutoring</a></> },
+  { sits: 'Pearson Edexcel International GCSE English', boards: 'Language 4EA1 · Literature 4ET1', where: <><a href="/english" className={linkCls}>English tutoring</a> · <a href="/igcse-tutor-dubai" className={linkCls}>IGCSE tutor Dubai</a></> },
+];
+
+const LANGUAGE_GROUPS = [
+  { Icon: FileText, title: 'Reading and analysis', items: [
+    ['Reading comprehension', 'retrieving and inferring precisely from unseen fiction and non-fiction, under time pressure'],
+    ['Language analysis', 'picking the words worth writing about and explaining their effect on a reader'],
+    ['Structure', 'how a writer shifts focus through a text, and why that matters'],
+    ['Evaluation and comparison', 'reaching a judgement, or comparing two writers’ views and methods, with evidence'],
+  ] },
+  { Icon: PenTool, title: 'Writing', items: [
+    ['Creative writing', 'description and narrative that are planned, controlled and finished on time'],
+    ['Transactional writing', 'articles, letters and speeches with a clear viewpoint and the right form for the audience'],
+    ['Analytical writing', 'paragraphs that make a point, prove it and explain it, instead of listing techniques'],
+    ['Technical accuracy', 'sentence variety, punctuation and spelling, which carry marks of their own in the writing sections'],
+  ] },
+  { Icon: Clock, title: 'Exam technique', items: [
+    ['Reading the question', 'spotting exactly what each question rewards before writing anything'],
+    ['Timing', 'splitting the paper between reading and writing so the last question is not rushed'],
+    ['Planning fast', 'a five-minute plan for a writing task that still leaves time to check'],
+    ['Mark schemes', 'practising on your child’s own board’s past papers and level descriptors'],
+  ] },
+];
+
+const LITERATURE_ITEMS = [
+  ['Shakespeare', 'character, theme and dramatic method, with context used only where it supports the argument'],
+  ['The 19th-century novel', 'moving from the printed extract to the whole novel without retelling the plot'],
+  ['Modern texts', 'essays on a post-1914 play or novel that argue a clear line from start to finish'],
+  ['Poetry analysis', 'anthology comparison and unseen poems, naming the method and explaining what it does'],
+  ['Essay structure', 'a thesis in the opening, topic sentences that argue, and a conclusion the essay has earned'],
+  ['Textual evidence', 'short, well-chosen quotations, learned for recall in a closed-book exam'],
+];
+
+type Paper = { name: string; time: string; marks: string; weight: string; what: string };
+type Board = { key: string; label: string; lang: { code: string; papers: Paper[] }; lit: { code: string; papers: Paper[] } };
+
+const BOARDS: Board[] = [
+  {
+    key: 'aqa', label: 'AQA',
+    lang: { code: '8700', papers: [
+      { name: 'Paper 1: Explorations in Creative Reading and Writing', time: '1 h 45 min', marks: '80 marks', weight: '50%', what: 'An unseen literary fiction extract, then a descriptive or narrative writing task.' },
+      { name: 'Paper 2: Writers’ Viewpoints and Perspectives', time: '1 h 45 min', marks: '80 marks', weight: '50%', what: 'Two linked non-fiction sources from different centuries, then writing to present a viewpoint.' },
+    ] },
+    lit: { code: '8702', papers: [
+      { name: 'Paper 1: Shakespeare and the 19th-century novel', time: '1 h 45 min', marks: '64 marks', weight: '40%', what: 'Extract-to-whole-text essays on the Shakespeare play and the 19th-century novel.' },
+      { name: 'Paper 2: Modern texts and poetry', time: '2 h 15 min', marks: '96 marks', weight: '60%', what: 'A modern prose or drama essay, an anthology poetry comparison and unseen poetry.' },
+    ] },
+  },
+  {
+    key: 'edexcel', label: 'Pearson Edexcel',
+    lang: { code: '1EN0', papers: [
+      { name: 'Paper 1: Fiction and Imaginative Writing', time: '1 h 45 min', marks: '64 marks', weight: '40%', what: 'An unseen 19th-century fiction extract, then an imaginative writing task.' },
+      { name: 'Paper 2: Non-fiction and Transactional Writing', time: '2 h 5 min', marks: '96 marks', weight: '60%', what: 'Two unseen 20th or 21st-century non-fiction texts, then a transactional writing task.' },
+    ] },
+    lit: { code: '1ET0', papers: [
+      { name: 'Paper 1: Shakespeare and Post-1914 Literature', time: '1 h 45 min', marks: '80 marks', weight: '50%', what: 'A Shakespeare extract and essay, then an essay on a post-1914 British play or novel.' },
+      { name: 'Paper 2: 19th-century Novel and Poetry since 1789', time: '2 h 15 min', marks: '80 marks', weight: '50%', what: 'A 19th-century novel essay, an anthology poetry comparison and an unseen poetry comparison.' },
+    ] },
+  },
+  {
+    key: 'ocr', label: 'OCR',
+    lang: { code: 'J351', papers: [
+      { name: 'Component 01: Communicating information and ideas', time: '2 h', marks: '80 marks', weight: '50%', what: 'Two unseen non-fiction texts, one from the 19th century, then a non-fiction writing task.' },
+      { name: 'Component 02: Exploring effects and impact', time: '2 h', marks: '80 marks', weight: '50%', what: 'Unseen literary prose texts, then a creative writing task.' },
+    ] },
+    lit: { code: 'J352', papers: [
+      { name: 'Component 01: Exploring modern and literary heritage texts', time: '2 h', marks: '80 marks', weight: '50%', what: 'A modern prose or drama text with an unseen comparison extract, and a 19th-century prose text.' },
+      { name: 'Component 02: Exploring poetry and Shakespeare', time: '2 h', marks: '80 marks', weight: '50%', what: 'An anthology poetry cluster with unseen poetry, and the Shakespeare play.' },
+    ] },
+  },
+];
+
+const STEPS = [
+  { title: 'Initial assessment', text: 'We look at a recent mock, essay or school report, and your child completes a short live reading-and-writing task.' },
+  { title: 'Finding the gaps', text: 'The tutor pins down where marks drop: analysis, structure, timing, accuracy, or knowledge of the set texts.' },
+  { title: 'A personal plan', text: 'The weekly focus is mapped to your child’s board, papers and school calendar, including mock dates.' },
+  { title: 'Guided practice', text: 'Answers are planned and drafted live, so the tutor can correct a habit the moment it appears.' },
+  { title: 'Exam preparation', text: 'Timed questions and full papers from your child’s own board, built up towards mocks and the summer exams.' },
+  { title: 'Progress checks', text: 'New timed pieces are compared with the first one, so you can see what has changed in your child’s writing.' },
+];
+
+const AUDIENCE = [
+  { title: 'Year 10 students', text: 'Building analysis and essay habits early, and learning the set texts properly the first time.' },
+  { title: 'Year 11 students', text: 'Following up on mocks, timed practice, and revising texts and quotations before the summer exams.' },
+  { title: 'Students who need extra support', text: 'A steadier pace, more worked examples, and growing confidence with longer written answers.' },
+  { title: 'Students preparing for exams', text: 'Paper-by-paper timing and practice against the board’s own mark schemes.' },
+  { title: 'Students strengthening their English', text: 'Wider reading, sharper analysis and more accurate writing, useful well beyond the exam.' },
+];
+
+const FAQS = [
+  { q: 'What does GCSE English tutoring include?', a: 'One-to-one online lessons covering the reading and writing skills for GCSE English Language, and the set texts, poetry and essay skills for GCSE English Literature, practised on your child’s own exam board’s papers. Every lesson is recorded.' },
+  { q: 'Do you teach GCSE English Language?', a: 'Yes. Lessons cover both English Language papers: reading unseen fiction and non-fiction, language and structure analysis, evaluation and comparison, creative writing and transactional writing, with technical accuracy and timing throughout.' },
+  { q: 'Do you teach GCSE English Literature?', a: 'Yes. Lessons cover Shakespeare, the 19th-century novel, modern texts and poetry, including the anthology and unseen poems, with a focus on essay structure and short, well-chosen quotations for a closed-book exam.' },
+  { q: 'Which exam boards do you support?', a: 'AQA (English Language 8700 and English Literature 8702), Pearson Edexcel (1EN0 and 1ET0) and OCR (J351 and J352). The boards set different papers, texts and mark schemes, so the tutor works from your child’s own board. For Cambridge or Edexcel IGCSE English, see our English tutoring page.' },
+  { q: 'Do you provide one-to-one tutoring?', a: 'Yes. Every lesson is one tutor and one student, so the whole lesson is spent on your child’s own work.' },
+  { q: 'Are online lessons available?', a: 'All Ustaad lessons are live and online, so your child can join from anywhere in Dubai. We do not offer home visits or in-person lessons.' },
+  { q: 'Do you teach Year 10 and Year 11 students?', a: 'Yes. Year 10 lessons build analysis and essay habits and cover the set texts. Year 11 lessons focus on mock follow-up, timed practice and revision before the summer exams.' },
+  { q: 'How can parents arrange a consultation?', a: 'Request a free 15-minute orientation with the form on this page, message us on WhatsApp at +971 56 124 9005, or call 800 9005. It helps to have your child’s exam board and a recent piece of English work to hand.' },
+];
+
+/* ── Small components ────────────────────────────────────────────────── */
+
+function SectionHead({ eyebrow, title, intro, dark, id }: { eyebrow: string; title: ReactNode; intro?: ReactNode; dark?: boolean; id?: string }) {
+  return (
+    <div className="text-center max-w-3xl mx-auto mb-5 sm:mb-7">
+      <span className={`inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] mb-2 ${dark ? 'text-[#f0c96a]' : 'text-[#8a6a1f]'}`}>
+        <span className="w-5 h-[2px] rounded-full" style={{ background: GOLD }} />{eyebrow}<span className="w-5 h-[2px] rounded-full" style={{ background: GOLD }} />
+      </span>
+      <h2 id={id} className={`text-[22px] sm:text-[28px] lg:text-[32px] font-extrabold leading-tight mb-2 ${dark ? 'text-white' : 'text-[#0a1f3d]'}`}>{title}</h2>
+      {intro && <p className={`text-[13.5px] sm:text-[15px] leading-relaxed ${dark ? 'text-blue-100/85' : 'text-[#4a5a72]'}`}>{intro}</p>}
+    </div>
+  );
+}
+
+function PaperCard({ p }: { p: Paper }) {
+  return (
+    <div className="rounded-xl bg-white border border-[#e3e9f2] p-3.5 sm:p-4">
+      <h4 className="text-[13.5px] sm:text-[14.5px] font-extrabold text-[#0a1f3d] leading-snug mb-2">{p.name}</h4>
+      <div className="flex flex-wrap gap-1.5 mb-2">
+        {[p.time, p.marks, `${p.weight} of the GCSE`].map((t) => (
+          <span key={t} className="text-[11.5px] font-bold text-[#0f4a9b] bg-[#0f4a9b]/[0.07] border border-[#0f4a9b]/15 rounded-full px-2.5 py-0.5">{t}</span>
+        ))}
+      </div>
+      <p className="text-[12.5px] sm:text-[13px] text-[#4a5a72] leading-relaxed">{p.what}</p>
+    </div>
+  );
+}
+
+/* Exam board paper map: one tab per board. Every panel is in the server-rendered HTML;
+   inactive panels use the hidden attribute. Arrow keys move between tabs. */
+function PaperMap() {
+  const [active, setActive] = useState(0);
+  const onKey = (e: KeyboardEvent<HTMLButtonElement>) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    const next = (active + (e.key === 'ArrowRight' ? 1 : BOARDS.length - 1)) % BOARDS.length;
+    setActive(next);
+    document.getElementById(`gcse-eng-tab-${BOARDS[next].key}`)?.focus();
+  };
+  return (
+    <div>
+      <div role="tablist" aria-label="GCSE English exam boards" className="flex justify-center gap-1.5 sm:gap-2 mb-4">
+        {BOARDS.map((b, i) => (
+          <button key={b.key} id={`gcse-eng-tab-${b.key}`} type="button" role="tab" aria-selected={active === i} aria-controls={`gcse-eng-panel-${b.key}`} tabIndex={active === i ? 0 : -1}
+            onClick={() => setActive(i)} onKeyDown={onKey}
+            className={`h-11 px-4 sm:px-6 rounded-full text-[13px] sm:text-[14px] font-extrabold border transition ${active === i ? 'text-white border-transparent shadow-md' : 'text-[#0a1f3d] bg-white border-[#d6dfec] hover:border-[#0f4a9b]'}`}
+            style={active === i ? { background: 'linear-gradient(135deg,#1e5bb3,#0f4a9b,#0a3a79)' } : undefined}>
+            {b.label}
+          </button>
+        ))}
+      </div>
+      {BOARDS.map((b, i) => (
+        <div key={b.key} id={`gcse-eng-panel-${b.key}`} role="tabpanel" aria-labelledby={`gcse-eng-tab-${b.key}`} hidden={active !== i}>
+          <div className="grid md:grid-cols-2 gap-3 sm:gap-4">
+            {[{ label: 'English Language', d: b.lang }, { label: 'English Literature', d: b.lit }].map(({ label, d }) => (
+              <div key={label} className="rounded-2xl bg-[#f4f7fc] border border-[#e3e9f2] p-3 sm:p-4">
+                <h3 className="flex items-baseline justify-between gap-2 text-[15px] sm:text-[16px] font-extrabold text-[#0a1f3d] mb-2.5">
+                  <span>{b.label} GCSE {label}</span>
+                  <span className="text-[12px] font-bold text-[#8a6a1f] whitespace-nowrap">{d.code}</span>
+                </h3>
+                <div className="flex flex-col gap-2.5">{d.papers.map((p) => <PaperCard key={p.name} p={p} />)}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+      <p className="mt-3 text-center text-[12px] text-[#6b7a90] max-w-3xl mx-auto">
+        Paper details from each board’s published specification, checked December 2026. English Language also has a separately reported Spoken Language endorsement. Your child’s exam entry confirms the exact papers they will sit.
+      </p>
+    </div>
+  );
+}
+
+/* Literature: the same sentence before and after a lesson, to show what "analysis" means */
+function BeforeAfter() {
+  return (
+    <div className="grid md:grid-cols-2 gap-3 sm:gap-4">
+      <figure className="rounded-2xl border border-red-200 bg-red-50/60 p-4">
+        <figcaption className="text-[11px] font-extrabold uppercase tracking-[0.13em] text-red-700 mb-2">Retelling the plot</figcaption>
+        <p className="font-serif text-[15px] sm:text-[16px] text-[#3b2a2a] leading-relaxed">“In Act 1, Macbeth meets the witches and they tell him he will be king, so he starts thinking about killing Duncan.”</p>
+        <p className="mt-2 text-[12.5px] text-red-800/80">Accurate, but it only says what happens. There is no method and no argument.</p>
+      </figure>
+      <figure className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4">
+        <figcaption className="text-[11px] font-extrabold uppercase tracking-[0.13em] text-emerald-700 mb-2">Analysing the method</figcaption>
+        <p className="font-serif text-[15px] sm:text-[16px] text-[#1f3329] leading-relaxed">“Shakespeare shows ambition taking hold before Macbeth acts: the aside ‘why do I yield to that suggestion’ presents murder as a temptation he is already obeying.”</p>
+        <p className="mt-2 text-[12.5px] text-emerald-800/80">A short quotation, the method named (the aside), and a point that answers the question.</p>
+      </figure>
+    </div>
+  );
+}
+
+/* ── Page ────────────────────────────────────────────────────────────── */
+
+export default function GCSEEnglishTutorDubaiPage() {
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  const serviceSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `https://ustaad.ae${URL_PATH}#service`,
+    name: 'GCSE English Tutor in Dubai',
+    serviceType: 'GCSE English tutoring',
+    description: DESCRIPTION,
+    url: `https://ustaad.ae${URL_PATH}`,
+    image: `https://ustaad.ae${HERO_IMG}`,
+    provider: { '@type': 'EducationalOrganization', '@id': 'https://ustaad.ae/#organization', name: 'Ustaad', url: 'https://ustaad.ae' },
+    areaServed: { '@type': 'City', name: 'Dubai' },
+    availableChannel: { '@type': 'ServiceChannel', serviceUrl: `https://ustaad.ae${URL_PATH}`, name: 'Live online one-to-one lessons' },
+    audience: { '@type': 'EducationalAudience', educationalRole: 'student', audienceType: 'GCSE students in Year 10 and Year 11' },
+    about: [
+      { '@type': 'Thing', name: 'GCSE English Language' },
+      { '@type': 'Thing', name: 'GCSE English Literature' },
+    ],
+    offers: { '@type': 'Offer', priceCurrency: 'AED', category: 'Paid', availability: 'https://schema.org/InStock' },
+  };
+
+  return (
+    <Layout>
+      <SEOHead
+        title={TITLE}
+        description={DESCRIPTION}
+        canonical={URL_PATH}
+        ogImage={HERO_IMG}
+        placename="Dubai, UAE"
+        schema={[
+          breadcrumbSchema([{ name: 'Home', url: '/' }, { name: 'GCSE', url: '/gcse' }, { name: 'GCSE Tutor Dubai', url: '/gcse-tutor-dubai' }, { name: 'GCSE English Tutor Dubai', url: URL_PATH }]),
+          serviceSchema,
+          faqSchema(FAQS),
+        ]}
+      />
+
+      {/* ── 01 HERO ── */}
+      <section className="relative -mt-10 overflow-hidden bg-[#060f22] pt-[104px] pb-12 sm:pt-24 sm:pb-16">
+        <div aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{ backgroundImage: 'repeating-linear-gradient(180deg, transparent 0 31px, rgba(255,255,255,0.045) 31px 32px)' }} />
+        <div aria-hidden="true" className="absolute left-[7%] top-0 bottom-0 w-px bg-[#c0392b]/25 hidden sm:block" />
+        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+          <div className="lg:col-span-6 text-center lg:text-left">
+            <div className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold text-blue-100/90 bg-white/[0.08] border border-white/15 mb-3">
+              GCSE ENGLISH · DUBAI · ONLINE 1-TO-1
+            </div>
+            <h1 className="font-extrabold tracking-tight text-white leading-[1.12] mb-3 text-[clamp(1.9rem,4.4vw,3.1rem)]">
+              GCSE English Tutor in Dubai <span style={GOLD_TEXT}>for Language and Literature</span>
+            </h1>
+            <p className="text-blue-100/85 text-[14px] sm:text-[15.5px] leading-relaxed mb-5 max-w-xl mx-auto lg:mx-0">
+              One-to-one online GCSE English tuition for Year 10 and Year 11 students in Dubai, planned around your child’s exam board, set texts and the feedback on their last essay or mock.
+            </p>
+            <div className="flex flex-col sm:flex-row items-center lg:items-start justify-center lg:justify-start gap-3 mb-4">
+              <a href={ENQUIRE} className="inline-flex items-center justify-center gap-2 w-full max-w-[300px] sm:w-auto sm:max-w-none px-7 h-12 rounded-full font-bold text-[14px] text-white transition hover:-translate-y-0.5 shadow-lg"
+                style={{ background: 'linear-gradient(135deg,#1e5bb3,#0f4a9b,#0a3a79)', boxShadow: '0 4px 16px rgba(15,74,155,0.5)' }}>
+                Book a free 15-min orientation
+              </a>
+              <a href={WA_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 w-full max-w-[300px] sm:w-auto sm:max-w-none px-6 h-12 rounded-full font-bold text-[14px] text-white bg-[#25D366] hover:bg-[#20bd5a] transition hover:-translate-y-0.5 shadow-md">
+                <MessageCircle className="w-4 h-4" aria-hidden="true" /> WhatsApp us
+              </a>
+            </div>
+            <ul className="flex flex-wrap items-center justify-center lg:justify-start gap-2 text-[12px] text-blue-100/80">
+              {['AQA · Pearson Edexcel · OCR', 'Live one-to-one, online', 'Every lesson recorded'].map((t) => (
+                <li key={t} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#f0c96a]" aria-hidden="true" /> {t}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="lg:col-span-6">
+            <img src={HERO_IMG} alt="Online GCSE English tutor in Dubai going through an annotated prose extract with a Year 11 student on a laptop"
+              width={1344} height={752} fetchPriority="high" decoding="async"
+              className="w-full h-auto rounded-2xl border border-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.45)]" />
+            <p className="mt-2 text-center lg:text-left text-[12px] text-blue-100/60">Lessons are online, so it does not matter which part of Dubai you live in.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 02 WHY CHOOSE ── */}
+      <section className="py-8 sm:py-12 bg-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHead
+            eyebrow="Why families choose Ustaad"
+            title={<>Why choose our <span style={{ color: NAVY }}>GCSE English tutoring</span></>}
+            intro="Most GCSE English marks are lost in how an answer is built: plot summary where analysis was needed, a quotation with nothing said about it, a writing task that runs out of time. Lessons work on those habits directly."
+          />
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            {REASONS.map(({ Icon, title, text }) => (
+              <div key={title} className="rounded-2xl border border-[#e3e9f2] bg-white p-4 sm:p-5 hover:shadow-[0_14px_34px_rgba(15,74,155,0.10)] transition-shadow">
+                <span className="inline-flex w-11 h-11 rounded-xl items-center justify-center bg-[#f0f5ff] mb-3"><Icon className="w-5 h-5 text-[#0f4a9b]" aria-hidden="true" /></span>
+                <h3 className="text-[16px] font-extrabold text-[#0a1f3d] mb-1">{title}</h3>
+                <p className="text-[13.5px] text-[#4a5a72] leading-relaxed">{text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── 03 GCSE OR IGCSE ── */}
+      <section className="py-8 sm:py-12 bg-[#f4f7fc]">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHead
+            eyebrow="Check first"
+            title={<>GCSE or IGCSE English? <span style={{ color: NAVY }}>Check before you book</span></>}
+            intro="Many British-curriculum schools in Dubai enter students for IGCSE English rather than UK GCSE English, and parents often use the two names for the same thing. The papers are different, so the first thing we ask is which qualification is on your child’s exam entry."
+          />
+          <div className="overflow-hidden rounded-2xl border border-[#e3e9f2] bg-white">
+            <table className="w-full text-left text-[13px] sm:text-[14px]">
+              <caption className="sr-only">Which English qualification your child sits and where to find tutoring for it</caption>
+              <thead className="bg-[#0a1f3d] text-white">
+                <tr>
+                  <th scope="col" className="px-3 sm:px-4 py-2.5 font-bold">If your child sits…</th>
+                  <th scope="col" className="px-3 sm:px-4 py-2.5 font-bold hidden sm:table-cell">Specifications</th>
+                  <th scope="col" className="px-3 sm:px-4 py-2.5 font-bold">Where to look</th>
+                </tr>
+              </thead>
+              <tbody>
+                {QUAL_ROWS.map((r) => (
+                  <tr key={r.sits} className="border-t border-[#eef2f7] align-top">
+                    <th scope="row" className="px-3 sm:px-4 py-3 font-bold text-[#0a1f3d]">
+                      {r.sits}
+                      <span className="block sm:hidden mt-1 text-[12px] font-normal text-[#6b7a90]">{r.boards}</span>
+                    </th>
+                    <td className="px-3 sm:px-4 py-3 text-[#4a5a72] hidden sm:table-cell">{r.boards}</td>
+                    <td className="px-3 sm:px-4 py-3 text-[#4a5a72]">{r.where}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 04 LANGUAGE ── */}
+      <section className="py-8 sm:py-12 bg-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHead
+            eyebrow="English Language"
+            title={<>GCSE English Language <span style={{ color: NAVY }}>tuition</span></>}
+            intro="English Language papers are unseen: your child cannot revise the extracts in advance. Marks come from skills that improve with feedback, which is why one-to-one practice helps here."
+          />
+          <div className="grid lg:grid-cols-12 gap-5 lg:gap-8 items-start">
+            <div className="lg:col-span-7 grid gap-3 sm:gap-4">
+              {LANGUAGE_GROUPS.map(({ Icon, title, items }) => (
+                <div key={title} className="rounded-2xl border border-[#e3e9f2] bg-[#fbfcfe] p-4 sm:p-5">
+                  <h3 className="flex items-center gap-2 text-[16px] sm:text-[17px] font-extrabold text-[#0a1f3d] mb-2.5">
+                    <Icon className="w-5 h-5 text-[#0f4a9b]" aria-hidden="true" /> {title}
+                  </h3>
+                  <ul className="grid gap-1.5">
+                    {items.map(([k, v]) => (
+                      <li key={k} className="text-[13.5px] text-[#4a5a72] leading-relaxed"><strong className="text-[#0a1f3d]">{k}:</strong> {v}.</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <div className="lg:col-span-5 lg:sticky lg:top-24">
+              <img src="/UpdatedImages/gcse-english-timed-exam-practice-dubai.webp" alt="GCSE English student in Dubai writing a timed practice answer with a countdown timer on the desk"
+                width={1344} height={752} loading="lazy" decoding="async" className="w-full h-auto rounded-2xl shadow-[0_16px_40px_rgba(10,31,61,0.15)]" />
+              <p className="mt-3 text-[13.5px] text-[#4a5a72] leading-relaxed">
+                Timing is a skill of its own. Every board splits English Language between reading and writing, and the writing task at the end is the one most often rushed. Lessons practise the split until it is automatic.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 05 LITERATURE ── */}
+      <section className="py-8 sm:py-12 bg-[#f4f7fc]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHead
+            eyebrow="English Literature"
+            title={<>GCSE English Literature <span style={{ color: NAVY }}>tuition</span></>}
+            intro="GCSE English Literature exams are closed book on every board, so your child quotes from memory. Lessons cover the texts their school has chosen and the essay skills that turn knowing a text into marks."
+          />
+          <div className="grid lg:grid-cols-12 gap-5 lg:gap-8 items-start mb-6">
+            <div className="lg:col-span-5">
+              <img src="/UpdatedImages/gcse-english-literature-quotation-cards-poetry.webp" alt="Annotated GCSE English Literature poetry anthology with colour-coded quotation revision cards"
+                width={1344} height={752} loading="lazy" decoding="async" className="w-full h-auto rounded-2xl shadow-[0_16px_40px_rgba(10,31,61,0.15)]" />
+            </div>
+            <div className="lg:col-span-7">
+              <h3 className="text-[17px] sm:text-[19px] font-extrabold text-[#0a1f3d] mb-3">What Literature lessons cover</h3>
+              <ul className="grid sm:grid-cols-2 gap-2.5">
+                {LITERATURE_ITEMS.map(([k, v]) => (
+                  <li key={k} className="rounded-xl bg-white border border-[#e3e9f2] p-3">
+                    <span className="block text-[14px] font-extrabold text-[#0a1f3d] mb-0.5">{k}</span>
+                    <span className="block text-[13px] text-[#4a5a72] leading-relaxed">{v.charAt(0).toUpperCase() + v.slice(1)}.</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <h3 className="text-[17px] sm:text-[19px] font-extrabold text-[#0a1f3d] mb-1 text-center">The same point, before and after</h3>
+          <p className="text-[13.5px] text-[#4a5a72] text-center mb-4 max-w-2xl mx-auto">The most common Literature problem is retelling the story. Here is what changes when a sentence starts analysing instead.</p>
+          <BeforeAfter />
+        </div>
+      </section>
+
+      {/* ── 06 EXAM BOARDS ── */}
+      <section className="py-8 sm:py-12 bg-white">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHead
+            eyebrow="Exam board support"
+            title={<>GCSE English for <span style={{ color: NAVY }}>AQA, Pearson Edexcel and OCR</span></>}
+            intro="GCSE English specifications are not interchangeable. Paper titles, text choices, question styles, timings and mark schemes all differ by board. At the first lesson the tutor confirms your child’s board and works from that board’s own past papers. Choose a board to see its papers."
+          />
+          <PaperMap />
+        </div>
+      </section>
+
+      {/* ── 07 TEACHING APPROACH ── */}
+      <section className="relative overflow-hidden py-8 sm:py-12" style={{ background: 'linear-gradient(135deg,#1e5bb3 0%,#0f4a9b 55%,#0a3a79 100%)' }}>
+        <div aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{ backgroundImage: 'repeating-linear-gradient(180deg, transparent 0 31px, rgba(255,255,255,0.06) 31px 32px)' }} />
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHead dark eyebrow="Our teaching approach" title={<>How our GCSE English <span style={GOLD_TEXT}>lessons work</span></>}
+            intro="Six steps, from the first look at your child’s work to regular checks on how it is changing." />
+          <ol className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+            {STEPS.map((s, i) => (
+              <li key={s.title} className="rounded-2xl bg-white p-4 sm:p-5 shadow-[0_16px_36px_rgba(5,25,60,0.25)]">
+                <span className="inline-flex items-center justify-center w-9 h-9 rounded-full text-[13px] font-extrabold text-white mb-2" style={{ background: GOLD }}>{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="text-[16px] font-extrabold text-[#0a1f3d] mb-1">{s.title}</h3>
+                <p className="text-[13.5px] text-[#4a5a72] leading-relaxed">{s.text}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-5 text-center text-[13.5px] text-blue-100/90 max-w-2xl mx-auto">
+            We do not promise a particular grade. We will show you what we are working on and how your child’s answers are changing.
+          </p>
+        </div>
+      </section>
+
+      {/* ── 08 WHO CAN BENEFIT ── */}
+      <section className="py-8 sm:py-12 bg-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHead eyebrow="Who it is for" title={<>Who GCSE English tutoring <span style={{ color: NAVY }}>is for</span></>} />
+          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            {AUDIENCE.map((a) => (
+              <div key={a.title} className="rounded-2xl border border-[#e3e9f2] bg-[#fbfcfe] p-4">
+                <h3 className="text-[15px] font-extrabold text-[#0a1f3d] mb-1">{a.title}</h3>
+                <p className="text-[13px] text-[#4a5a72] leading-relaxed">{a.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── 09 TUTORS AND DELIVERY ── */}
+      <section className="py-8 sm:py-12 bg-[#f4f7fc]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-6 lg:gap-10 items-start">
+          <div>
+            <SectionHead eyebrow="Your tutor" title={<>Who teaches <span style={{ color: NAVY }}>your child</span></>} />
+            <div className="rounded-2xl bg-white border border-[#e3e9f2] p-4 sm:p-5 text-[14px] text-[#4a5a72] leading-relaxed">
+              <p className="mb-3">Your child is matched with an English specialist whose experience fits their exam board and year group, and the same tutor teaches them each week.</p>
+              <p className="mb-3">At the free 15-minute orientation you can ask about the tutor’s background and teaching experience before you book anything.</p>
+              <p>You can read more about how we choose tutors on <a href="/tutors" className={linkCls}>our tutors page</a>.</p>
+            </div>
+          </div>
+          <div>
+            <SectionHead eyebrow="Location and delivery" title={<>Online GCSE English lessons <span style={{ color: NAVY }}>across Dubai</span></>} />
+            <img src="/UpdatedImages/gcse-english-creative-writing-feedback-tablet.webp" alt="English tutor marking a GCSE creative writing answer on a tablet during an online lesson"
+              width={1344} height={752} loading="lazy" decoding="async" className="w-full h-auto rounded-2xl shadow-[0_16px_40px_rgba(10,31,61,0.15)] mb-3" />
+            <ul className="grid gap-2 text-[13.5px] text-[#4a5a72]">
+              {[
+                { Icon: Laptop, t: <><strong className="text-[#0a1f3d]">Online only.</strong> Ustaad has no tutoring centre in Dubai and does not offer home visits, so families anywhere in Dubai use the same service.</> },
+                { Icon: CalendarDays, t: <><strong className="text-[#0a1f3d]">Scheduling.</strong> Lessons are booked at times that fit around school, on UAE time (GMT+4).</> },
+                { Icon: Video, t: <><strong className="text-[#0a1f3d]">Recorded.</strong> Every lesson is recorded, and essays are shared and marked on screen.</> },
+              ].map(({ Icon, t }, i) => (
+                <li key={i} className="flex gap-2.5 rounded-xl bg-white border border-[#e3e9f2] p-3"><Icon className="w-5 h-5 text-[#0f4a9b] shrink-0 mt-0.5" aria-hidden="true" /><span>{t}</span></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 10 FAQ ── */}
+      <section id="faqs" className="py-8 sm:py-12 bg-white border-b border-gray-100">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-12 gap-4 lg:gap-8 items-start">
+            <div className="lg:col-span-4 lg:sticky lg:top-24">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0f4a9b]/5 border border-[#0f4a9b]/12 text-[#0f4a9b] text-xs font-bold mb-2.5">FAQ</div>
+              <h2 className="text-xl sm:text-2xl lg:text-[27px] font-extrabold text-[#0a1f3d] leading-tight mb-2">
+                GCSE English tutor in Dubai: <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0f4a9b] to-[#1e5ba8]">questions parents ask</span>
+              </h2>
+              <p className="hidden sm:block text-gray-600 text-[13.5px] leading-relaxed">What lessons include, exam boards, year groups, online lessons and how to get started.</p>
+            </div>
+            <div className="lg:col-span-8 flex flex-col gap-2">
+              {FAQS.map((faq, i) => {
+                const isOpen = openFaq === i;
+                return (
+                  <div key={faq.q} className="rounded-2xl border bg-white transition-colors" style={{ borderColor: isOpen ? NAVY : 'rgba(15,74,155,0.14)' }}>
+                    <button type="button" onClick={() => setOpenFaq(isOpen ? null : i)} aria-expanded={isOpen} aria-controls={`gcse-eng-faq-${i}`}
+                      className="w-full flex items-center gap-3 text-left px-3 py-2.5 sm:px-4 min-h-[48px]">
+                      <span className="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-extrabold" style={{ background: isOpen ? NAVY : 'rgba(15,74,155,0.08)', color: isOpen ? '#fff' : NAVY }}>{String(i + 1).padStart(2, '0')}</span>
+                      <h3 className="flex-1 font-semibold text-[#0a1f3d] text-[14px] leading-snug">{faq.q}</h3>
+                      <ChevronDown className="w-4 h-4 text-[#0f4a9b] transition-transform" style={{ transform: isOpen ? 'rotate(180deg)' : 'none' }} aria-hidden="true" />
+                    </button>
+                    <div id={`gcse-eng-faq-${i}`} hidden={!isOpen} className="px-4 pb-4 pl-14">
+                      <p className="text-gray-600 text-[13.5px] leading-relaxed">
+                        {faq.a.includes('English tutoring page') ? (
+                          <>{faq.a.split('English tutoring page')[0]}<a href="/english" className={linkCls}>English tutoring page</a>{faq.a.split('English tutoring page')[1]}</>
+                        ) : faq.a}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 11 FINAL CTA ── */}
+      <section id="enquire" className="scroll-mt-24 py-8 sm:py-12" style={{ background: `linear-gradient(135deg, ${INK} 0%, #0f3a7a 60%, #1e5ba8 100%)` }}>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+          <div className="lg:col-span-5 text-center lg:text-left text-white">
+            <h2 className="text-[24px] sm:text-[30px] font-extrabold leading-tight mb-2">Book a free 15-minute orientation</h2>
+            <p className="text-blue-100/85 text-[14px] sm:text-[15px] leading-relaxed mb-4">
+              Tell us your child’s year group, exam board and what their last English feedback said. We will suggest a starting point and match a GCSE English tutor.
+            </p>
+            <ul className="grid gap-1.5 text-[13.5px] text-blue-100/85 max-w-sm mx-auto lg:mx-0">
+              {['No obligation to book lessons', 'Same-board tutor matching', 'Lessons online across Dubai'].map((t) => (
+                <li key={t} className="flex items-center gap-2 justify-center lg:justify-start"><CheckCircle2 className="w-4 h-4 text-[#f0c96a]" aria-hidden="true" /> {t}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="lg:col-span-7">
+            <QuickEnquiryForm
+              idPrefix="gcse-eng"
+              subject="GCSE English"
+              curriculum="GCSE"
+              area="Dubai"
+              whatsappUrl={WA_URL}
+              yearOptions={[
+                { value: 'year-9', label: 'Year 9' },
+                { value: 'year-10', label: 'Year 10' },
+                { value: 'year-11', label: 'Year 11' },
+                { value: 'other', label: 'Other' },
+              ]}
+              boardOptions={[
+                { value: 'aqa', label: 'AQA' },
+                { value: 'edexcel', label: 'Pearson Edexcel' },
+                { value: 'ocr', label: 'OCR' },
+                { value: 'igcse', label: 'IGCSE (Cambridge or Edexcel)' },
+              ]}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* ── RELATED ── */}
+      <section className="py-8 sm:py-10 bg-[#f4f7fc] border-t border-slate-200/80">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-lg sm:text-2xl font-extrabold text-[#0a1f3d] mb-1">More English and GCSE support</h2>
+          <p className="text-[13px] sm:text-sm text-[#4a5a72] mb-4">Other Ustaad pages for English students and GCSE families in Dubai.</p>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5">
+            {[
+              { label: 'English Tutoring UAE', href: '/english', note: 'IGCSE, A-Level, IB and AP' },
+              { label: 'GCSE Tutor Dubai', href: '/gcse-tutor-dubai', note: 'Every GCSE subject' },
+              { label: 'IGCSE Tutor Dubai', href: '/igcse-tutor-dubai', note: 'Cambridge and Edexcel' },
+              { label: 'GCSE Tutors UAE', href: '/gcse', note: 'AQA, Edexcel and OCR' },
+            ].map((l) => (
+              <a key={l.href} href={l.href} className="group rounded-xl border border-[#e3e9f2] bg-white px-3 py-2.5 hover:border-[#0f4a9b]/40 transition-colors">
+                <span className="flex items-center justify-between text-[13.5px] font-bold text-[#0a1f3d] group-hover:text-[#0f4a9b] leading-tight">{l.label}<ArrowRight className="w-3.5 h-3.5" aria-hidden="true" /></span>
+                <span className="block text-[12px] text-[#6b7a90] leading-tight mt-0.5">{l.note}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    </Layout>
+  );
+}
