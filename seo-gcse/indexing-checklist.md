@@ -3,7 +3,7 @@
 **Page:** https://ustaad.ae/gcse-english-tutor-dubai
 `/gcse-english-tutor-dubai/` (with a trailing slash) 301-redirects here, using the existing `.htaccess` rule.
 
-**Status:** built and tested locally on 9 Dec 2026. **Not yet deployed.** The live checks below are run after the deploy to `main`.
+**Status:** deployed 9 Dec 2026 (run 48245664218 succeeded). Search Console on day 1: "URL is unknown to Google". Indexing has **not** happened yet; request it manually.
 
 Legend: ✅ verified · ⏳ verify after deploy · ❌ problem
 

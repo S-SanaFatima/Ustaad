@@ -1,7 +1,7 @@
 # GCSE English Tutor Dubai: 90-day performance tracker
 
 **Page:** https://ustaad.ae/gcse-english-tutor-dubai
-**Launch date (deploy):** ____ (fill in)
+**Launch date (deploy):** 9 Dec 2026 (GitHub Actions run 48245664218, commit c2243f9)
 
 Fill one block per checkpoint. Search Console data lags about 2–3 days. Use the date ranges shown.
 
@@ -70,3 +70,16 @@ Fill one block per checkpoint. Search Console data lags about 2–3 days. Use th
 - A named English tutor profile with real credentials.
 - Genuine, consented parent reviews.
 - Published pricing.
+
+---
+
+## Day 1: 9 Dec 2026 (recorded)
+- Deploy: ✅ success; page HTML, JS chunk and 4 images uploaded via FTP.
+- IndexNow (Bing): ✅ 200 accepted. A second endpoint returned ECONNRESET, which is a known, harmless repeat.
+- URL Inspection (Search Console API): **"URL is unknown to Google"**. This is expected on launch day. Not indexed.
+- Linking pages, all "Submitted and indexed":
+  - /english, last crawled 8 Dec
+  - /gcse-tutor-dubai, last crawled 8 Dec
+  - IGCSE vs GCSE blog, last crawled 14 Sep. Request a recrawl.
+- Search impressions, clicks, leads: none yet.
+- Next: manual **Request indexing** in Search Console (see indexing-checklist.md).
