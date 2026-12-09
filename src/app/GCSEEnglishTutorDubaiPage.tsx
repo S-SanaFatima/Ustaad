@@ -128,12 +128,12 @@ const BOARDS: Board[] = [
 ];
 
 const STEPS = [
-  { title: 'Initial assessment', text: 'We look at a recent mock, essay or school report, and your child completes a short live reading-and-writing task.' },
-  { title: 'Finding the gaps', text: 'The tutor pins down where marks drop: analysis, structure, timing, accuracy, or knowledge of the set texts.' },
-  { title: 'A personal plan', text: 'The weekly focus is mapped to your child’s board, papers and school calendar, including mock dates.' },
-  { title: 'Guided practice', text: 'Answers are planned and drafted live, so the tutor can correct a habit the moment it appears.' },
-  { title: 'Exam preparation', text: 'Timed questions and full papers from your child’s own board, built up towards mocks and the summer exams.' },
-  { title: 'Progress checks', text: 'New timed pieces are compared with the first one, so you can see what has changed in your child’s writing.' },
+  { Icon: FileText, title: 'Initial assessment', text: 'We look at a recent mock, essay or school report, and your child completes a short live reading-and-writing task.' },
+  { Icon: Target, title: 'Finding the gaps', text: 'The tutor pins down where marks drop: analysis, structure, timing, accuracy, or knowledge of the set texts.' },
+  { Icon: CalendarDays, title: 'A personal plan', text: 'The weekly focus is mapped to your child’s board, papers and school calendar, including mock dates.' },
+  { Icon: PenTool, title: 'Guided practice', text: 'Answers are planned and drafted live, so the tutor can correct a habit the moment it appears.' },
+  { Icon: Clock, title: 'Exam preparation', text: 'Timed questions and full papers from your child’s own board, built up towards mocks and the summer exams.' },
+  { Icon: CheckCircle2, title: 'Progress checks', text: 'New timed pieces are compared with the first one, so you can see what has changed in your child’s writing.' },
 ];
 
 const AUDIENCE = [
@@ -237,6 +237,45 @@ function NotebookStrip() {
 }
 
 /** A paper drawn as a compact exam-paper cover: folded corner, time, marks and a weighting ring. */
+/** Teaching steps drawn as six closed books: gold spine with the step number, page edges, ribbon bookmark.
+    A swipe row on phones, a grid from md up. */
+function BookSteps() {
+  const [active, setActive] = useState(0);
+  const onScroll = (e: UIEvent<HTMLOListElement>) => {
+    const el = e.currentTarget;
+    const card = el.firstElementChild as HTMLElement | null;
+    if (card) setActive(Math.min(STEPS.length - 1, Math.round(el.scrollLeft / (card.offsetWidth + 20))));
+  };
+  return (
+    <div>
+      <ol onScroll={onScroll} className="ge-noscroll -mx-4 px-4 flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-px-4 pt-2 pb-7 md:mx-0 md:px-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-x-7 md:gap-y-8 md:overflow-visible md:pb-4">
+        {STEPS.map(({ Icon, title, text }, i) => (
+          <li key={title} className="snap-start shrink-0 w-[80%] md:w-auto">
+            <div className="ge-book relative h-full rounded-r-xl rounded-l-[4px] bg-white pl-12 pr-4 py-4 sm:py-5">
+              <span aria-hidden="true" className="absolute left-0 top-0 bottom-0 w-9 rounded-l-[4px] flex flex-col items-center justify-between py-3"
+                style={{ background: 'linear-gradient(90deg,#7A5E10 0%,#C7A24A 35%,#f0c96a 55%,#A8892A 80%,#7A5E10 100%)', boxShadow: 'inset -3px 0 4px rgba(0,0,0,0.25)' }}>
+                <span className="w-5 h-[2px] bg-[#0a1f3d]/40 rounded-full" />
+                <span className="text-[15px] font-bold text-[#0a1f3d]" style={SERIF}>{String(i + 1).padStart(2, '0')}</span>
+                <span className="w-5 h-[2px] bg-[#0a1f3d]/40 rounded-full" />
+              </span>
+              <span aria-hidden="true" className="absolute right-5 -top-1.5 w-3.5 h-10" style={{ background: 'linear-gradient(180deg,#b3261e,#8f1d17)', clipPath: 'polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)' }} />
+              <span aria-hidden="true" className="ge-coin w-10 h-10 rounded-full grid place-items-center mb-2.5">
+                <Icon className="w-5 h-5 text-[#0a1f3d]" aria-hidden="true" />
+              </span>
+              <h3 className="text-[15.5px] sm:text-[16px] font-extrabold text-[#0a1f3d] mb-1"><span className="sr-only">Step {i + 1}: </span>{title}</h3>
+              <p className="text-[13px] sm:text-[13.5px] text-[#4a5a72] leading-relaxed">{text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div className="md:hidden flex items-center justify-center gap-1.5 -mt-3" aria-hidden="true">
+        {STEPS.map((st, i) => <span key={st.title} className={`h-1.5 rounded-full transition-all duration-300 ${i === active ? 'w-6 bg-[#f0c96a]' : 'w-1.5 bg-white/35'}`} />)}
+        <span className="ml-2 text-[12px] italic text-[#f0c96a]" style={SERIF}>swipe through the steps</span>
+      </div>
+    </div>
+  );
+}
+
 function PaperCard({ p }: { p: Paper }) {
   const [label, title] = p.name.split(': ');
   const pct = parseInt(p.weight, 10);
@@ -426,6 +465,12 @@ const PAGE_CSS = `
 @keyframes ge-ink-draw { from { stroke-dashoffset: 160; } to { stroke-dashoffset: 0; } }
 .ge-ink { stroke-dasharray: 160; animation: ge-ink-draw 1.4s cubic-bezier(0.22,1,0.36,1) 0.3s both; }
 
+.ge-book { transform: perspective(1100px) rotateY(-6deg); transform-origin: left center; transition: transform .45s cubic-bezier(0.22,1,0.36,1);
+  box-shadow: 3px 3px 0 #f4efe2, 5px 5px 0 #d8d0bd, 7px 7px 0 #f4efe2, 9px 9px 0 #cfc6b0, 18px 22px 30px rgba(3,15,40,0.45); }
+.ge-book:hover { transform: perspective(1100px) rotateY(0deg) translateY(-4px); }
+.ge-coin { background: radial-gradient(circle at 32% 28%, #fff7d6 0%, #f0c96a 35%, #C7A24A 65%, #8a6a1f 100%);
+  box-shadow: inset 0 -3px 5px rgba(90,60,0,0.45), inset 0 2px 3px rgba(255,255,255,0.7), 0 4px 10px rgba(122,94,16,0.35); }
+@media (prefers-reduced-motion: reduce) { .ge-book { transition: none; } }
 .ge-noscroll { scrollbar-width: none; }
 .ge-noscroll::-webkit-scrollbar { display: none; }
 @media (prefers-reduced-motion: reduce) { .ge-ink { animation: none; stroke-dasharray: none; } }
@@ -670,15 +715,7 @@ export default function GCSEEnglishTutorDubaiPage() {
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHead dark eyebrow="Our teaching approach" title={<>How our GCSE English <span style={GOLD_TEXT}>lessons work</span></>}
             intro="Six steps, from the first look at your child’s work to regular checks on how it is changing." />
-          <ol className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-            {STEPS.map((s, i) => (
-              <li key={s.title} className="rounded-2xl bg-white p-4 sm:p-5 shadow-[0_16px_36px_rgba(5,25,60,0.25)]">
-                <span className="inline-flex items-center justify-center w-9 h-9 rounded-full text-[13px] font-extrabold text-white mb-2" style={{ background: GOLD }}>{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="text-[16px] font-extrabold text-[#0a1f3d] mb-1">{s.title}</h3>
-                <p className="text-[13.5px] text-[#4a5a72] leading-relaxed">{s.text}</p>
-              </li>
-            ))}
-          </ol>
+          <BookSteps />
           <p className="mt-5 text-center text-[13.5px] text-blue-100/90 max-w-2xl mx-auto">
             We do not promise a particular grade. We will show you what we are working on and how your child’s answers are changing.
           </p>
