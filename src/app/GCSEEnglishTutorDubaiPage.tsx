@@ -1,5 +1,5 @@
 import { useState, type ReactNode, type KeyboardEvent, type UIEvent } from 'react';
-import { ChevronDown, MessageCircle, CheckCircle2, BookOpen, PenTool, Clock, Users, Target, FileText, Video, CalendarDays, Laptop, ArrowRight } from 'lucide-react';
+import { Plus, Minus, MessageCircle, CheckCircle2, BookOpen, PenTool, Clock, Users, Target, FileText, Video, CalendarDays, Laptop } from 'lucide-react';
 import { Layout, StatsBar } from './shared';
 import SEOHead from './shared/SEOHead';
 import { breadcrumbSchema, faqSchema } from './shared/schemas';
@@ -352,7 +352,7 @@ function BeforeAfter() {
 }
 
 /* Hero backdrop: ruled exercise-book lines with a red margin, large quotation marks,
-   a margin annotation with an arrow, underlined words and faint English terms.
+   a margin annotation, underlined words and faint English terms.
    Decorative only; the busier parts are hidden on small screens. */
 function HeroPaper() {
   return (
@@ -388,8 +388,6 @@ function HeroPaper() {
         <g fill="none" strokeLinecap="round">
           <path className="ge-ink" d="M330 478 q60 -8 120 0" stroke="#f0c96a" strokeOpacity="0.35" strokeWidth="2.5" />
           <path className="ge-ink" d="M930 150 q70 -10 140 0" stroke="#f0c96a" strokeOpacity="0.3" strokeWidth="2.5" />
-          <path d="M1010 228 C 985 262, 950 270, 918 262" stroke="#9ec5ff" strokeOpacity="0.25" strokeWidth="1.6" strokeDasharray="4 5" />
-          <path d="M918 262 l10 -7 M918 262 l9 7" stroke="#9ec5ff" strokeOpacity="0.3" strokeWidth="1.6" />
         </g>
         {/* open book, top left */}
         <g transform="translate(0 70)">
@@ -610,10 +608,7 @@ export default function GCSEEnglishTutorDubaiPage() {
                     <div className="flex-1 px-3 py-2 text-[#0a1f3d]" style={{ background: GOLD }}>Section B · Writing</div>
                   </div>
                   <div className="relative h-8">
-                    <svg className="absolute right-[18%] top-0 w-12 h-8 text-[#f0c96a]" viewBox="0 0 56 40" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                      <path d="M8 36 C 14 22, 26 12, 40 6" /><path d="M32 4 L41 5.5 L37 13" />
-                    </svg>
-                    <span className="absolute right-[32%] sm:right-[28%] top-3 text-[12.5px] sm:text-[14px] italic text-[#f0c96a]" style={SERIF}>
+                    <span className="absolute left-1/2 right-0 top-2 text-center text-[12.5px] sm:text-[14px] italic text-[#f0c96a]" style={SERIF}>
                       where marks slip when time runs out
                     </span>
                   </div>
@@ -751,7 +746,7 @@ export default function GCSEEnglishTutorDubaiPage() {
                       className="w-full flex items-center gap-3 text-left px-3 py-2.5 sm:px-4 min-h-[48px]">
                       <span className="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-extrabold" style={{ background: isOpen ? NAVY : 'rgba(15,74,155,0.08)', color: isOpen ? '#fff' : NAVY }}>{String(i + 1).padStart(2, '0')}</span>
                       <h3 className="flex-1 font-semibold text-[#0a1f3d] text-[14px] leading-snug">{faq.q}</h3>
-                      <ChevronDown className="w-4 h-4 text-[#0f4a9b] transition-transform" style={{ transform: isOpen ? 'rotate(180deg)' : 'none' }} aria-hidden="true" />
+                      {isOpen ? <Minus className="w-4 h-4 text-[#0f4a9b]" aria-hidden="true" /> : <Plus className="w-4 h-4 text-[#0f4a9b]" aria-hidden="true" />}
                     </button>
                     <div id={`gcse-eng-faq-${i}`} hidden={!isOpen} className="px-4 pb-4 pl-14">
                       <p className="text-gray-600 text-[13.5px] leading-relaxed">
@@ -820,7 +815,7 @@ export default function GCSEEnglishTutorDubaiPage() {
               { label: 'GCSE Tutors UAE', href: '/gcse', note: 'AQA, Edexcel and OCR' },
             ].map((l) => (
               <a key={l.href} href={l.href} className="group rounded-xl border border-[#e3e9f2] bg-white px-3 py-2.5 hover:border-[#0f4a9b]/40 transition-colors">
-                <span className="flex items-center justify-between text-[13.5px] font-bold text-[#0a1f3d] group-hover:text-[#0f4a9b] leading-tight">{l.label}<ArrowRight className="w-3.5 h-3.5" aria-hidden="true" /></span>
+                <span className="flex items-center justify-between text-[13.5px] font-bold text-[#0a1f3d] group-hover:text-[#0f4a9b] leading-tight">{l.label}</span>
                 <span className="block text-[12px] text-[#6b7a90] leading-tight mt-0.5">{l.note}</span>
               </a>
             ))}
