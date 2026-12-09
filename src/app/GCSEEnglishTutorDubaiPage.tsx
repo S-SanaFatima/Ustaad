@@ -236,16 +236,67 @@ function NotebookStrip() {
   );
 }
 
-function PaperCard({ p }: { p: Paper }) {
+/** A paper drawn as an exam-paper front cover: candidate boxes, folded corner, time, marks and weighting. */
+function PaperCard({ p, board, code }: { p: Paper; board: string; code: string }) {
+  const [label, title] = p.name.split(': ');
+  const pct = parseInt(p.weight, 10);
+  const C = 2 * Math.PI * 16;
   return (
-    <div className="rounded-xl bg-white border border-[#e3e9f2] p-3.5 sm:p-4">
-      <h4 className="text-[13.5px] sm:text-[14.5px] font-extrabold text-[#0a1f3d] leading-snug mb-2">{p.name}</h4>
-      <div className="flex flex-wrap gap-1.5 mb-2">
-        {[p.time, p.marks, `${p.weight} of the GCSE`].map((t) => (
-          <span key={t} className="text-[11.5px] font-bold text-[#0f4a9b] bg-[#0f4a9b]/[0.07] border border-[#0f4a9b]/15 rounded-full px-2.5 py-0.5">{t}</span>
+    <article className="relative rounded-lg bg-white border border-[#dfe5ee] shadow-[0_8px_22px_rgba(10,31,61,0.07)] overflow-hidden">
+      <span aria-hidden="true" className="absolute top-0 right-0 w-7 h-7" style={{ background: 'linear-gradient(225deg, #f4f7fc 50%, #dfe5ee 50%, #eef2f8 100%)' }} />
+      <div className="flex items-center justify-between gap-3 px-4 pt-3 pb-2 border-b border-dashed border-[#dfe5ee]">
+        <span className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#8a6a1f]">{board} · {code}</span>
+        <span aria-hidden="true" className="flex gap-[3px] mr-6">
+          {Array.from({ length: 4 }).map((_, k) => <span key={k} className="w-3.5 h-4 border border-[#c9d3e1] rounded-[2px]" />)}
+        </span>
+      </div>
+      <div className="px-4 pt-3 pb-4">
+        <p className="text-[22px] leading-none font-bold text-[#0f4a9b] mb-1" style={SERIF}>{label}</p>
+        <h4 className="text-[14px] sm:text-[15px] font-extrabold text-[#0a1f3d] leading-snug mb-1.5">{title}</h4>
+        <p className="text-[12.5px] sm:text-[13px] text-[#4a5a72] leading-relaxed mb-3">{p.what}</p>
+        <div className="flex items-center gap-3 pt-3 border-t border-[#eef2f8]">
+          <dl className="flex-1 grid grid-cols-2 gap-2">
+            <div>
+              <dt className="text-[10px] font-bold uppercase tracking-wider text-[#6b7a90]">Time allowed</dt>
+              <dd className="text-[13.5px] font-extrabold text-[#0a1f3d]">{p.time}</dd>
+            </div>
+            <div>
+              <dt className="text-[10px] font-bold uppercase tracking-wider text-[#6b7a90]">Total</dt>
+              <dd className="text-[13.5px] font-extrabold text-[#0a1f3d]">{p.marks}</dd>
+            </div>
+          </dl>
+          <div className="relative w-12 h-12 shrink-0" role="img" aria-label={`${p.weight} of the GCSE`}>
+            <svg viewBox="0 0 40 40" className="w-12 h-12 -rotate-90" aria-hidden="true">
+              <circle cx="20" cy="20" r="16" fill="none" stroke="#eef2f8" strokeWidth="4" />
+              <circle cx="20" cy="20" r="16" fill="none" stroke="#C7A24A" strokeWidth="4" strokeLinecap="round" strokeDasharray={`${(C * pct) / 100} ${C}`} />
+            </svg>
+            <span className="absolute inset-0 grid place-items-center text-[11px] font-extrabold text-[#0a1f3d]">{p.weight}</span>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+/** Horizontal swipe row on phones with labelled position markers; a 2-column grid from md up. */
+function SwipeRow({ labels, children }: { labels: string[]; children: ReactNode[] }) {
+  const [active, setActive] = useState(0);
+  const onScroll = (e: UIEvent<HTMLDivElement>) => {
+    const el = e.currentTarget;
+    const card = el.firstElementChild as HTMLElement | null;
+    if (card) setActive(Math.min(labels.length - 1, Math.round(el.scrollLeft / (card.offsetWidth + 16))));
+  };
+  return (
+    <div>
+      <div className="md:hidden flex items-center justify-center gap-2 mb-3" aria-hidden="true">
+        {labels.map((l, i) => (
+          <span key={l} className={`text-[11.5px] font-bold rounded-full px-3 py-1 transition ${i === active ? 'text-[#0a1f3d] bg-[#f0c96a]/50' : 'text-[#6b7a90] bg-[#eef2f8]'}`}>{l}</span>
         ))}
       </div>
-      <p className="text-[12.5px] sm:text-[13px] text-[#4a5a72] leading-relaxed">{p.what}</p>
+      <div onScroll={onScroll} className="ge-noscroll -mx-4 px-4 flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-4 pb-2 md:mx-0 md:px-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:pb-0">
+        {children.map((c, i) => <div key={labels[i]} className="snap-start shrink-0 w-[88%] md:w-auto">{c}</div>)}
+      </div>
+      <p className="md:hidden mt-1 text-center text-[12px] italic text-[#8a6a1f]" style={SERIF} aria-hidden="true">swipe for {labels[1]}</p>
     </div>
   );
 }
@@ -267,25 +318,36 @@ function PaperMap() {
         {BOARDS.map((b, i) => (
           <button key={b.key} id={`gcse-eng-tab-${b.key}`} type="button" role="tab" aria-selected={active === i} aria-controls={`gcse-eng-panel-${b.key}`} tabIndex={active === i ? 0 : -1}
             onClick={() => setActive(i)} onKeyDown={onKey}
-            className={`h-11 px-4 sm:px-6 rounded-full text-[13px] sm:text-[14px] font-extrabold border transition ${active === i ? 'text-white border-transparent shadow-md' : 'text-[#0a1f3d] bg-white border-[#d6dfec] hover:border-[#0f4a9b]'}`}
+            className={`min-h-[52px] px-3.5 sm:px-6 rounded-2xl text-[13px] sm:text-[14px] font-extrabold border transition ${active === i ? 'text-white border-transparent shadow-md' : 'text-[#0a1f3d] bg-white border-[#d6dfec] hover:border-[#0f4a9b]'}`}
             style={active === i ? { background: 'linear-gradient(135deg,#1e5bb3,#0f4a9b,#0a3a79)' } : undefined}>
-            {b.label}
+            <span className="block leading-tight">{b.label}</span>
+            <span className={`block text-[10.5px] font-bold tracking-wide ${active === i ? 'text-[#f0c96a]' : 'text-[#8a6a1f]'}`}>{b.lang.code} · {b.lit.code}</span>
           </button>
         ))}
       </div>
       {BOARDS.map((b, i) => (
         <div key={b.key} id={`gcse-eng-panel-${b.key}`} role="tabpanel" aria-labelledby={`gcse-eng-tab-${b.key}`} hidden={active !== i}>
-          <div className="grid md:grid-cols-2 gap-3 sm:gap-4">
-            {[{ label: 'English Language', d: b.lang }, { label: 'English Literature', d: b.lit }].map(({ label, d }) => (
-              <div key={label} className="rounded-2xl bg-[#f4f7fc] border border-[#e3e9f2] p-3 sm:p-4">
-                <h3 className="flex items-baseline justify-between gap-2 text-[15px] sm:text-[16px] font-extrabold text-[#0a1f3d] mb-2.5">
-                  <span>{b.label} GCSE {label}</span>
-                  <span className="text-[12px] font-bold text-[#8a6a1f] whitespace-nowrap">{d.code}</span>
-                </h3>
-                <div className="flex flex-col gap-2.5">{d.papers.map((p) => <PaperCard key={p.name} p={p} />)}</div>
+          <SwipeRow labels={['English Language', 'English Literature']}>
+            {[{ label: 'English Language', d: b.lang, Icon: PenTool }, { label: 'English Literature', d: b.lit, Icon: BookOpen }].map(({ label, d, Icon }) => (
+              <div key={label} className="h-full">
+                <div className="inline-flex items-center gap-2 rounded-t-xl bg-[#0a1f3d] text-white px-4 py-2 text-[13px] font-extrabold">
+                  <Icon className="w-4 h-4 text-[#f0c96a]" aria-hidden="true" /> {label}
+                </div>
+                <div className="rounded-b-2xl rounded-tr-2xl bg-[#f7f3e8] border border-[#eadfc4] p-3 sm:p-4">
+                  <h3 className="text-[14.5px] sm:text-[15.5px] font-extrabold text-[#0a1f3d] mb-1">{b.label} GCSE {label} <span className="text-[#8a6a1f]">({d.code})</span></h3>
+                  <div className="mb-3" aria-hidden="true">
+                    <div className="flex h-2 rounded-full overflow-hidden gap-[2px]">
+                      {d.papers.map((p, k) => <span key={p.name} style={{ width: p.weight, background: k ? GOLD : NAVY }} />)}
+                    </div>
+                    <div className="flex justify-between mt-1 text-[10.5px] font-bold text-[#6b7a90]">
+                      {d.papers.map((p) => <span key={p.name}>{p.name.split(':')[0]} · {p.weight}</span>)}
+                    </div>
+                  </div>
+                  <div className="flex flex-col gap-3">{d.papers.map((p) => <PaperCard key={p.name} p={p} board={b.label} code={d.code} />)}</div>
+                </div>
               </div>
             ))}
-          </div>
+          </SwipeRow>
         </div>
       ))}
       <p className="mt-3 text-center text-[12px] text-[#6b7a90] max-w-3xl mx-auto">
