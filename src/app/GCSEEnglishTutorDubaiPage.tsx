@@ -1,6 +1,6 @@
 import { useState, type ReactNode, type KeyboardEvent } from 'react';
 import { ChevronDown, MessageCircle, CheckCircle2, BookOpen, PenTool, Clock, Users, Target, FileText, Video, CalendarDays, Laptop, ArrowRight } from 'lucide-react';
-import { Layout } from './shared';
+import { Layout, StatsBar } from './shared';
 import SEOHead from './shared/SEOHead';
 import { breadcrumbSchema, faqSchema } from './shared/schemas';
 import QuickEnquiryForm from './shared/QuickEnquiryForm';
@@ -246,6 +246,63 @@ function BeforeAfter() {
   );
 }
 
+/* Hero backdrop: ruled exercise-book lines with a red margin, large quotation marks,
+   a margin annotation with an arrow, underlined words and faint English terms.
+   Decorative only; the busier parts are hidden on small screens. */
+function HeroPaper() {
+  return (
+    <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <div className="absolute inset-0" style={{ backgroundImage: 'repeating-linear-gradient(180deg, transparent 0 35px, rgba(255,255,255,0.05) 35px 36px)' }} />
+      <div className="absolute left-[9%] top-0 bottom-0 w-px bg-[#c0392b]/30 hidden sm:block" />
+      <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse 60% 55% at 50% 45%, rgba(15,74,155,0.28), transparent 70%)' }} />
+      <span className="absolute left-[3%] sm:left-[24%] top-[8%] font-serif text-[110px] sm:text-[180px] leading-none text-white/[0.06] select-none">“</span>
+      <span className="absolute right-[3%] sm:right-[24%] bottom-[-2%] font-serif text-[110px] sm:text-[180px] leading-none text-white/[0.06] select-none">”</span>
+      <svg className="hidden md:block absolute inset-0 w-full h-full" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice">
+        <g fill="none" strokeLinecap="round">
+          <path className="ge-ink" d="M330 478 q60 -8 120 0" stroke="#f0c96a" strokeOpacity="0.35" strokeWidth="2.5" />
+          <path className="ge-ink" d="M930 150 q70 -10 140 0" stroke="#f0c96a" strokeOpacity="0.3" strokeWidth="2.5" />
+          <path d="M1010 228 C 985 262, 950 270, 918 262" stroke="#9ec5ff" strokeOpacity="0.25" strokeWidth="1.6" strokeDasharray="4 5" />
+          <path d="M918 262 l10 -7 M918 262 l9 7" stroke="#9ec5ff" strokeOpacity="0.3" strokeWidth="1.6" />
+        </g>
+        {/* open book, top left */}
+        <g transform="translate(0 70)">
+        <g fill="none" stroke="#ffffff" strokeOpacity="0.16" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round">
+          <path d="M175 128 C 145 112, 105 110, 72 116 V 236 C 105 230, 145 232, 175 248 Z" />
+          <path d="M175 128 C 205 112, 245 110, 278 116 V 236 C 245 230, 205 232, 175 248 Z" />
+          <path d="M175 128 V 248" />
+        </g>
+        <g stroke="#ffffff" strokeOpacity="0.1" strokeWidth="1.4" strokeLinecap="round">
+          <path d="M88 140 H 160 M88 158 H 160 M88 176 H 150 M88 194 H 160 M88 212 H 140" />
+          <path d="M190 140 H 262 M190 158 H 262 M190 194 H 255 M190 212 H 262" />
+        </g>
+        <path d="M190 176 H 248" stroke="#f0c96a" strokeOpacity="0.45" strokeWidth="2.2" strokeLinecap="round" />
+        </g>
+        {/* fountain pen, right */}
+        <g transform="rotate(-38 1080 380)" fill="none" stroke="#ffffff" strokeOpacity="0.16" strokeWidth="1.8" strokeLinejoin="round">
+          <rect x="1056" y="290" width="48" height="128" rx="10" />
+          <path d="M1056 330 H 1104" />
+          <path d="M1062 418 L 1080 470 L 1098 418" />
+          <path d="M1080 448 V 470" strokeOpacity="0.22" />
+          <circle cx="1080" cy="444" r="3" fill="#f0c96a" fillOpacity="0.5" stroke="none" />
+        </g>
+        <g fontFamily="Georgia, serif" fontStyle="italic" fill="#ffffff">
+          <text x="330" y="470" fontSize="22" fillOpacity="0.09">imagery</text>
+          <text x="935" y="142" fontSize="22" fillOpacity="0.08">juxtaposition</text>
+          <text x="1000" y="215" fontSize="15" fillOpacity="0.1" fill="#9ec5ff">effect on reader?</text>
+          <text x="70" y="430" fontSize="18" fillOpacity="0.08">AO2 · language, form, structure</text>
+          <text x="860" y="520" fontSize="18" fillOpacity="0.08">Paper 1 · Section B</text>
+        </g>
+      </svg>
+    </div>
+  );
+}
+
+const PAGE_CSS = `
+@keyframes ge-ink-draw { from { stroke-dashoffset: 160; } to { stroke-dashoffset: 0; } }
+.ge-ink { stroke-dasharray: 160; animation: ge-ink-draw 1.4s cubic-bezier(0.22,1,0.36,1) 0.3s both; }
+@media (prefers-reduced-motion: reduce) { .ge-ink { animation: none; stroke-dasharray: none; } }
+`;
+
 /* ── Page ────────────────────────────────────────────────────────────── */
 
 export default function GCSEEnglishTutorDubaiPage() {
@@ -287,46 +344,42 @@ export default function GCSEEnglishTutorDubaiPage() {
         ]}
       />
 
+      <style>{PAGE_CSS}</style>
+
       {/* ── 01 HERO ── */}
-      <section className="relative -mt-10 overflow-hidden bg-[#060f22] pt-[104px] pb-12 sm:pt-24 sm:pb-16">
-        <div aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{ backgroundImage: 'repeating-linear-gradient(180deg, transparent 0 31px, rgba(255,255,255,0.045) 31px 32px)' }} />
-        <div aria-hidden="true" className="absolute left-[7%] top-0 bottom-0 w-px bg-[#c0392b]/25 hidden sm:block" />
-        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-7 lg:gap-10 items-center">
-          <div className="lg:col-span-6 text-center lg:text-left">
-            <div className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold text-blue-100/90 bg-white/[0.08] border border-white/15 mb-3">
-              GCSE ENGLISH · DUBAI · ONLINE 1-TO-1
-            </div>
-            <h1 className="font-extrabold tracking-tight text-white leading-[1.12] mb-3 text-[clamp(1.9rem,4.4vw,3.1rem)]">
-              GCSE English Tutor in Dubai <span style={GOLD_TEXT}>for Language and Literature</span>
-            </h1>
-            <p className="text-blue-100/85 text-[14px] sm:text-[15.5px] leading-relaxed mb-5 max-w-xl mx-auto lg:mx-0">
-              One-to-one online GCSE English tuition for Year 10 and Year 11 students in Dubai, planned around your child’s exam board, set texts and the feedback on their last essay or mock.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center lg:items-start justify-center lg:justify-start gap-3 mb-4">
-              <a href={ENQUIRE} data-ga-event="orientation_cta_click" data-ga-location="hero" className="inline-flex items-center justify-center gap-2 w-full max-w-[300px] sm:w-auto sm:max-w-none px-7 h-12 rounded-full font-bold text-[14px] text-white transition hover:-translate-y-0.5 shadow-lg"
-                style={{ background: 'linear-gradient(135deg,#1e5bb3,#0f4a9b,#0a3a79)', boxShadow: '0 4px 16px rgba(15,74,155,0.5)' }}>
-                Book a free 15-min orientation
-              </a>
-              <a href={WA_URL} target="_blank" rel="noopener noreferrer" data-ga-event="whatsapp_click" data-ga-location="hero" className="inline-flex items-center justify-center gap-2 w-full max-w-[300px] sm:w-auto sm:max-w-none px-6 h-12 rounded-full font-bold text-[14px] text-white bg-[#25D366] hover:bg-[#20bd5a] transition hover:-translate-y-0.5 shadow-md">
-                <MessageCircle className="w-4 h-4" aria-hidden="true" /> WhatsApp us
-              </a>
-            </div>
-            <ul className="flex flex-wrap items-center justify-center lg:justify-start gap-2 text-[12px] text-blue-100/80">
-              {['AQA · Pearson Edexcel · OCR', 'Live one-to-one, online', 'Every lesson recorded'].map((t) => (
-                <li key={t} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#f0c96a]" aria-hidden="true" /> {t}
-                </li>
-              ))}
-            </ul>
+      <section className="relative -mt-10 overflow-hidden bg-[#060f22] flex flex-col items-center justify-center pt-[104px] pb-24 sm:pt-20 sm:pb-16">
+        <HeroPaper />
+        <div className="relative z-10 flex flex-col items-center text-center px-4 max-w-4xl w-full">
+          <div className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold text-blue-100/90 bg-white/[0.08] border border-white/15 mb-3 shadow-sm">
+            DUBAI | YEAR 10 &amp; 11 · AQA · EDEXCEL · OCR | ONLINE 1-TO-1
           </div>
-          <div className="lg:col-span-6">
-            <img src={HERO_IMG} alt="Online GCSE English tutor in Dubai going through an annotated prose extract with a Year 11 student on a laptop"
-              width={1344} height={752} fetchPriority="high" decoding="async"
-              className="w-full h-auto rounded-2xl border border-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.45)]" />
-            <p className="mt-2 text-center lg:text-left text-[12px] text-blue-100/60">Lessons are online, so it does not matter which part of Dubai you live in.</p>
+          <h1 className="font-extrabold tracking-tight text-white leading-[1.14] mb-3 text-[clamp(1.75rem,4.2vw,3rem)] max-w-3xl">
+            GCSE English Tutor in Dubai{' '}
+            <span style={GOLD_TEXT}>for Language and Literature</span>
+          </h1>
+          <p className="text-blue-100/85 text-xs sm:text-sm lg:text-base leading-relaxed max-w-2xl mb-5 px-4 font-medium">
+            One-to-one online GCSE English tuition for Year 10 and Year 11 students in Dubai, planned around your child’s exam board, set texts and the feedback on their last essay or mock.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full px-4 mb-4">
+            <a href={ENQUIRE} data-ga-event="orientation_cta_click" data-ga-location="hero" className="inline-flex items-center justify-center gap-2 w-full max-w-[290px] sm:w-auto sm:max-w-none sm:min-w-[220px] px-7 h-11 rounded-full font-bold text-xs sm:text-sm text-white transition-all hover:-translate-y-0.5 shadow-lg"
+              style={{ background: 'linear-gradient(135deg,#1e5bb3,#0f4a9b,#0a3a79)', boxShadow: '0 4px 16px rgba(15,74,155,0.5)' }}>
+              Book a free 15-min orientation
+            </a>
+            <a href={WA_URL} target="_blank" rel="noopener noreferrer" data-ga-event="whatsapp_click" data-ga-location="hero" className="inline-flex items-center justify-center gap-2 w-full max-w-[290px] sm:w-auto sm:max-w-none sm:min-w-[220px] px-6 h-11 rounded-full font-bold text-xs sm:text-sm text-white bg-[#25D366] hover:bg-[#20bd5a] transition-all hover:-translate-y-0.5 shadow-md shadow-[#25D366]/20">
+              <MessageCircle className="w-4 h-4" aria-hidden="true" /> WhatsApp Us
+            </a>
           </div>
+          <ul className="flex flex-wrap items-center justify-center gap-2 pt-1 text-xs text-blue-200/75">
+            {['Online, one to one', 'Free 15-min orientation', 'Every lesson recorded'].map((t) => (
+              <li key={t} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#f0c96a]" aria-hidden="true" /> {t}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
+
+      <StatsBar />
 
       {/* ── 02 WHY CHOOSE ── */}
       <section className="py-8 sm:py-12 bg-white">
@@ -336,14 +389,22 @@ export default function GCSEEnglishTutorDubaiPage() {
             title={<>Why choose our <span style={{ color: NAVY }}>GCSE English tutoring</span></>}
             intro="Most GCSE English marks are lost in how an answer is built: plot summary where analysis was needed, a quotation with nothing said about it, a writing task that runs out of time. Lessons work on those habits directly."
           />
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            {REASONS.map(({ Icon, title, text }) => (
-              <div key={title} className="rounded-2xl border border-[#e3e9f2] bg-white p-4 sm:p-5 hover:shadow-[0_14px_34px_rgba(15,74,155,0.10)] transition-shadow">
-                <span className="inline-flex w-11 h-11 rounded-xl items-center justify-center bg-[#f0f5ff] mb-3"><Icon className="w-5 h-5 text-[#0f4a9b]" aria-hidden="true" /></span>
-                <h3 className="text-[16px] font-extrabold text-[#0a1f3d] mb-1">{title}</h3>
-                <p className="text-[13.5px] text-[#4a5a72] leading-relaxed">{text}</p>
-              </div>
-            ))}
+          <div className="grid lg:grid-cols-12 gap-5 lg:gap-8 items-start">
+            <figure className="lg:col-span-5">
+              <img src={HERO_IMG} alt="Online GCSE English tutor in Dubai going through an annotated prose extract with a Year 11 student on a laptop"
+                width={1344} height={752} loading="lazy" decoding="async"
+                className="w-full h-auto rounded-2xl shadow-[0_16px_40px_rgba(10,31,61,0.15)]" />
+              <figcaption className="mt-2 text-center text-[12px] text-[#6b7a90]">Lessons are online, so it does not matter which part of Dubai you live in.</figcaption>
+            </figure>
+            <div className="lg:col-span-7 grid sm:grid-cols-2 gap-3 sm:gap-4">
+              {REASONS.map(({ Icon, title, text }) => (
+                <div key={title} className="rounded-2xl border border-[#e3e9f2] bg-white p-4 sm:p-5 hover:shadow-[0_14px_34px_rgba(15,74,155,0.10)] transition-shadow">
+                  <span className="inline-flex w-11 h-11 rounded-xl items-center justify-center bg-[#f0f5ff] mb-3"><Icon className="w-5 h-5 text-[#0f4a9b]" aria-hidden="true" /></span>
+                  <h3 className="text-[16px] font-extrabold text-[#0a1f3d] mb-1">{title}</h3>
+                  <p className="text-[13.5px] text-[#4a5a72] leading-relaxed">{text}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
