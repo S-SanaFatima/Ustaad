@@ -208,6 +208,31 @@ function NotebookCard({ n, Icon, title, items }: { n: number; Icon: typeof FileT
   );
 }
 
+/** Timing note with the Section A / Section B paper split. */
+function TimingPanel() {
+  return (
+    <div className="relative rounded-2xl bg-[#0a1f3d] text-white p-4 sm:p-6 overflow-hidden">
+      <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#f0c96a] mb-2">
+        <Clock className="w-4 h-4" aria-hidden="true" /> Timing is a skill of its own
+      </span>
+      <p className="text-[14px] sm:text-[15px] text-blue-100/90 leading-relaxed mb-3.5 max-w-2xl">
+        Every board splits English Language between reading and writing, and the writing task at the end is the one most often rushed. Lessons practise the split until it is automatic.
+      </p>
+      <div aria-hidden="true">
+        <div className="flex rounded-lg overflow-hidden text-[12px] sm:text-[13px] font-bold">
+          <div className="flex-1 bg-[#0f4a9b] px-3 py-2">Section A · Reading</div>
+          <div className="flex-1 px-3 py-2 text-[#0a1f3d]" style={{ background: GOLD }}>Section B · Writing</div>
+        </div>
+        <div className="relative h-8">
+          <span className="absolute left-1/2 right-0 top-2 text-center text-[12.5px] sm:text-[14px] italic text-[#f0c96a]" style={SERIF}>
+            where marks slip when time runs out
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /** Three notebook cards: a swipeable row on phones, a 3-column grid from md up. */
 function NotebookStrip() {
   const [active, setActive] = useState(0);
@@ -215,7 +240,7 @@ function NotebookStrip() {
     const el = e.currentTarget;
     const card = el.firstElementChild as HTMLElement | null;
     if (!card) return;
-    setActive(Math.min(LANGUAGE_GROUPS.length - 1, Math.round(el.scrollLeft / (card.offsetWidth + 16))));
+    setActive(Math.min(LANGUAGE_GROUPS.length, Math.round(el.scrollLeft / (card.offsetWidth + 16))));
   };
   return (
     <div>
@@ -225,9 +250,10 @@ function NotebookStrip() {
             <NotebookCard n={i + 1} {...g} />
           </div>
         ))}
+        <div className="md:hidden snap-start shrink-0 w-[84%] pt-3 self-stretch flex"><div className="flex-1 flex flex-col justify-center rounded-2xl bg-[#0a1f3d]"><TimingPanel /></div></div>
       </div>
       <div className="md:hidden flex items-center justify-center gap-2 mt-2" aria-hidden="true">
-        {LANGUAGE_GROUPS.map((g, i) => (
+        {[...LANGUAGE_GROUPS, { title: 'timing' }].map((g, i) => (
           <span key={g.title} className={`h-1.5 rounded-full transition-all duration-300 ${i === active ? 'w-6 bg-[#C7A24A]' : 'w-1.5 bg-[#cfd8e6]'}`} />
         ))}
         <span className="ml-2 text-[12px] italic text-[#8a6a1f]" style={SERIF}>swipe for more</span>
@@ -271,6 +297,27 @@ function BookSteps() {
       <div className="md:hidden flex items-center justify-center gap-1.5 -mt-3" aria-hidden="true">
         {STEPS.map((st, i) => <span key={st.title} className={`h-1.5 rounded-full transition-all duration-300 ${i === active ? 'w-6 bg-[#f0c96a]' : 'w-1.5 bg-white/35'}`} />)}
         <span className="ml-2 text-[12px] italic text-[#f0c96a]" style={SERIF}>swipe through the steps</span>
+      </div>
+    </div>
+  );
+}
+
+/** Generic card row: swipeable with position dots below md, the given grid from md up. */
+function MobileSwipe({ children, grid, width = 'w-[82%]', hint = 'swipe for more', dark = false, gap = 16 }: { children: ReactNode[]; grid: string; width?: string; hint?: string; dark?: boolean; gap?: number }) {
+  const [active, setActive] = useState(0);
+  const onScroll = (e: UIEvent<HTMLDivElement>) => {
+    const el = e.currentTarget;
+    const card = el.firstElementChild as HTMLElement | null;
+    if (card) setActive(Math.min(children.length - 1, Math.round(el.scrollLeft / (card.offsetWidth + gap))));
+  };
+  return (
+    <div>
+      <div onScroll={onScroll} style={{ gap }} className={`ge-noscroll -mx-4 px-4 flex overflow-x-auto snap-x snap-mandatory scroll-px-4 pb-2 md:mx-0 md:px-0 md:overflow-visible md:pb-0 ${grid}`}>
+        {children.map((c, i) => <div key={i} className={`snap-start shrink-0 ${width} md:w-auto`}>{c}</div>)}
+      </div>
+      <div className="md:hidden flex items-center justify-center gap-1.5 mt-2" aria-hidden="true">
+        {children.map((_, i) => <span key={i} className={`h-1.5 rounded-full transition-all duration-300 ${i === active ? (dark ? 'w-6 bg-[#f0c96a]' : 'w-6 bg-[#C7A24A]') : (dark ? 'w-1.5 bg-white/35' : 'w-1.5 bg-[#cfd8e6]')}`} />)}
+        <span className={`ml-2 text-[12px] italic ${dark ? 'text-[#f0c96a]' : 'text-[#8a6a1f]'}`} style={SERIF}>{hint}</span>
       </div>
     </div>
   );
@@ -365,7 +412,7 @@ function PaperMap() {
           </SwipeRow>
         </div>
       ))}
-      <p className="mt-3 text-center text-[12px] text-[#6b7a90] max-w-3xl mx-auto">
+      <p className="mt-3 text-center text-[11px] sm:text-[12px] leading-snug text-[#6b7a90] max-w-3xl mx-auto">
         Paper details from each board’s published specification, checked December 2026. English Language also has a separately reported Spoken Language endorsement. Your child’s exam entry confirms the exact papers they will sit.
       </p>
     </div>
@@ -375,18 +422,18 @@ function PaperMap() {
 /* Literature: the same sentence before and after a lesson, to show what "analysis" means */
 function BeforeAfter() {
   return (
-    <div className="grid md:grid-cols-2 gap-3 sm:gap-4">
-      <figure className="rounded-2xl border border-red-200 bg-red-50/60 p-4">
+    <MobileSwipe grid="md:grid md:grid-cols-2" width="w-[86%]" hint="swipe to see the analysis">{[
+      <figure key="before" className="h-full rounded-2xl border border-red-200 bg-red-50/60 p-4">
         <figcaption className="text-[11px] font-extrabold uppercase tracking-[0.13em] text-red-700 mb-2">Retelling the plot</figcaption>
         <p className="font-serif text-[15px] sm:text-[16px] text-[#3b2a2a] leading-relaxed">“In Act 1, Macbeth meets the witches and they tell him he will be king, so he starts thinking about killing Duncan.”</p>
         <p className="mt-2 text-[12.5px] text-red-800/80">Accurate, but it only says what happens. There is no method and no argument.</p>
-      </figure>
-      <figure className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4">
+      </figure>,
+      <figure key="after" className="h-full rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4">
         <figcaption className="text-[11px] font-extrabold uppercase tracking-[0.13em] text-emerald-700 mb-2">Analysing the method</figcaption>
         <p className="font-serif text-[15px] sm:text-[16px] text-[#1f3329] leading-relaxed">“Shakespeare shows ambition taking hold before Macbeth acts: the aside ‘why do I yield to that suggestion’ presents murder as a temptation he is already obeying.”</p>
         <p className="mt-2 text-[12.5px] text-emerald-800/80">A short quotation, the method named (the aside), and a point that answers the question.</p>
-      </figure>
-    </div>
+      </figure>,
+    ]}</MobileSwipe>
   );
 }
 
@@ -563,20 +610,22 @@ export default function GCSEEnglishTutorDubaiPage() {
             intro="Most GCSE English marks are lost in how an answer is built: plot summary where analysis was needed, a quotation with nothing said about it, a writing task that runs out of time. Lessons work on those habits directly."
           />
           <div className="grid lg:grid-cols-12 gap-5 lg:gap-8 items-start">
-            <figure className="lg:col-span-5">
+            <figure className="hidden md:block lg:col-span-5">
               <img src={HERO_IMG} alt="Online GCSE English tutor in Dubai going through an annotated prose extract with a Year 11 student on a laptop"
                 width={1344} height={752} loading="lazy" decoding="async"
                 className="w-full h-auto rounded-2xl shadow-[0_16px_40px_rgba(10,31,61,0.15)]" />
               <figcaption className="mt-2 text-center text-[12px] text-[#6b7a90]">Lessons are online, so it does not matter which part of Dubai you live in.</figcaption>
             </figure>
-            <div className="lg:col-span-7 grid sm:grid-cols-2 gap-3 sm:gap-4">
+            <div className="lg:col-span-7">
+              <MobileSwipe grid="md:grid md:grid-cols-2">
               {REASONS.map(({ Icon, title, text }) => (
-                <div key={title} className="rounded-2xl border border-[#e3e9f2] bg-white p-4 sm:p-5 hover:shadow-[0_14px_34px_rgba(15,74,155,0.10)] transition-shadow">
+                <div key={title} className="h-full rounded-2xl border border-[#e3e9f2] bg-white p-4 sm:p-5 hover:shadow-[0_14px_34px_rgba(15,74,155,0.10)] transition-shadow">
                   <span className="inline-flex w-11 h-11 rounded-xl items-center justify-center bg-[#f0f5ff] mb-3"><Icon className="w-5 h-5 text-[#0f4a9b]" aria-hidden="true" /></span>
                   <h3 className="text-[16px] font-extrabold text-[#0a1f3d] mb-1">{title}</h3>
                   <p className="text-[13.5px] text-[#4a5a72] leading-relaxed">{text}</p>
                 </div>
               ))}
+              </MobileSwipe>
             </div>
           </div>
         </div>
@@ -629,7 +678,7 @@ export default function GCSEEnglishTutorDubaiPage() {
           />
           <NotebookStrip />
 
-          <div className="mt-5 sm:mt-7 grid lg:grid-cols-12 gap-5 lg:gap-8 items-center">
+          <div className="hidden md:grid mt-5 sm:mt-7 lg:grid-cols-12 gap-5 lg:gap-8 items-center">
             <figure className="hidden lg:block lg:col-span-4 relative mx-auto w-full max-w-[380px] rotate-[-1.5deg]">
               <span aria-hidden="true" className="absolute -top-3 left-1/2 -translate-x-1/2 z-10 w-24 h-6 rotate-[3deg] rounded-[2px] bg-[#f0c96a]/70 shadow-sm" />
               <div className="bg-white p-2.5 pb-8 rounded-md shadow-[0_18px_40px_rgba(10,31,61,0.18)] border border-[#e9edf3]">
@@ -642,25 +691,7 @@ export default function GCSEEnglishTutorDubaiPage() {
             </figure>
 
             <div className="lg:col-span-8">
-              <div className="relative rounded-2xl bg-[#0a1f3d] text-white p-4 sm:p-6 overflow-hidden">
-                <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#f0c96a] mb-2">
-                  <Clock className="w-4 h-4" aria-hidden="true" /> Timing is a skill of its own
-                </span>
-                <p className="text-[14px] sm:text-[15px] text-blue-100/90 leading-relaxed mb-3.5 max-w-2xl">
-                  Every board splits English Language between reading and writing, and the writing task at the end is the one most often rushed. Lessons practise the split until it is automatic.
-                </p>
-                <div aria-hidden="true">
-                  <div className="flex rounded-lg overflow-hidden text-[12px] sm:text-[13px] font-bold">
-                    <div className="flex-1 bg-[#0f4a9b] px-3 py-2">Section A · Reading</div>
-                    <div className="flex-1 px-3 py-2 text-[#0a1f3d]" style={{ background: GOLD }}>Section B · Writing</div>
-                  </div>
-                  <div className="relative h-8">
-                    <span className="absolute left-1/2 right-0 top-2 text-center text-[12.5px] sm:text-[14px] italic text-[#f0c96a]" style={SERIF}>
-                      where marks slip when time runs out
-                    </span>
-                  </div>
-                </div>
-              </div>
+              <TimingPanel />
             </div>
           </div>
         </div>
@@ -674,25 +705,25 @@ export default function GCSEEnglishTutorDubaiPage() {
             title={<>GCSE English Literature <span style={{ color: NAVY }}>tuition</span></>}
             intro="GCSE English Literature exams are closed book on every board, so your child quotes from memory. Lessons cover the texts their school has chosen and the essay skills that turn knowing a text into marks."
           />
-          <div className="grid lg:grid-cols-12 gap-5 lg:gap-8 items-start mb-6">
-            <div className="lg:col-span-5">
+          <div className="grid lg:grid-cols-12 gap-5 lg:gap-8 items-start mb-5 sm:mb-6">
+            <div className="hidden md:block lg:col-span-5">
               <img src="/UpdatedImages/gcse-english-literature-quotation-cards-poetry.webp" alt="Annotated GCSE English Literature poetry anthology with colour-coded quotation revision cards"
                 width={1344} height={752} loading="lazy" decoding="async" className="w-full h-auto rounded-2xl shadow-[0_16px_40px_rgba(10,31,61,0.15)]" />
             </div>
             <div className="lg:col-span-7">
-              <h3 className="text-[17px] sm:text-[19px] font-extrabold text-[#0a1f3d] mb-3">What Literature lessons cover</h3>
-              <ul className="grid sm:grid-cols-2 gap-2.5">
+              <h3 className="text-[16px] sm:text-[19px] font-extrabold text-[#0a1f3d] mb-2 sm:mb-3">What Literature lessons cover</h3>
+              <MobileSwipe grid="md:grid md:grid-cols-2" width="w-[70%]" gap={10}>
                 {LITERATURE_ITEMS.map(([k, v]) => (
-                  <li key={k} className="rounded-xl bg-white border border-[#e3e9f2] p-3">
+                  <div key={k} className="h-full rounded-xl bg-white border border-[#e3e9f2] p-3">
                     <span className="block text-[14px] font-extrabold text-[#0a1f3d] mb-0.5">{k}</span>
                     <span className="block text-[13px] text-[#4a5a72] leading-relaxed">{v.charAt(0).toUpperCase() + v.slice(1)}.</span>
-                  </li>
+                  </div>
                 ))}
-              </ul>
+              </MobileSwipe>
             </div>
           </div>
-          <h3 className="text-[17px] sm:text-[19px] font-extrabold text-[#0a1f3d] mb-1 text-center">The same point, before and after</h3>
-          <p className="text-[13.5px] text-[#4a5a72] text-center mb-4 max-w-2xl mx-auto">The most common Literature problem is retelling the story. Here is what changes when a sentence starts analysing instead.</p>
+          <h3 className="text-[16px] sm:text-[19px] font-extrabold text-[#0a1f3d] mb-2 sm:mb-1 text-center">The same point, before and after</h3>
+          <p className="hidden sm:block text-[13.5px] text-[#4a5a72] text-center mb-4 max-w-2xl mx-auto">The most common Literature problem is retelling the story. Here is what changes when a sentence starts analysing instead.</p>
           <BeforeAfter />
         </div>
       </section>
@@ -703,7 +734,7 @@ export default function GCSEEnglishTutorDubaiPage() {
           <SectionHead
             eyebrow="Exam board support"
             title={<>GCSE English for <span style={{ color: NAVY }}>AQA, Pearson Edexcel and OCR</span></>}
-            intro="GCSE English specifications are not interchangeable. Paper titles, text choices, question styles, timings and mark schemes all differ by board. At the first lesson the tutor confirms your child’s board and works from that board’s own past papers. Choose a board to see its papers."
+            intro="Paper titles, set texts, timings and mark schemes all differ by board, so the tutor confirms your child’s board at the first lesson and works from its own past papers. Choose a board to see its papers."
           />
           <PaperMap />
         </div>
@@ -726,14 +757,14 @@ export default function GCSEEnglishTutorDubaiPage() {
       <section className="py-8 sm:py-12 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHead eyebrow="Who it is for" title={<>Who GCSE English tutoring <span style={{ color: NAVY }}>is for</span></>} />
-          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <MobileSwipe grid="md:grid md:grid-cols-3 lg:grid-cols-5" width="w-[72%]" gap={12}>
             {AUDIENCE.map((a) => (
-              <div key={a.title} className="rounded-2xl border border-[#e3e9f2] bg-[#fbfcfe] p-4">
+              <div key={a.title} className="h-full rounded-2xl border border-[#e3e9f2] bg-[#fbfcfe] p-4">
                 <h3 className="text-[15px] font-extrabold text-[#0a1f3d] mb-1">{a.title}</h3>
                 <p className="text-[13px] text-[#4a5a72] leading-relaxed">{a.text}</p>
               </div>
             ))}
-          </div>
+          </MobileSwipe>
         </div>
       </section>
 
@@ -751,16 +782,16 @@ export default function GCSEEnglishTutorDubaiPage() {
           <div>
             <SectionHead eyebrow="Location and delivery" title={<>Online GCSE English lessons <span style={{ color: NAVY }}>across Dubai</span></>} />
             <img src="/UpdatedImages/gcse-english-creative-writing-feedback-tablet.webp" alt="English tutor marking a GCSE creative writing answer on a tablet during an online lesson"
-              width={1344} height={752} loading="lazy" decoding="async" className="w-full h-auto rounded-2xl shadow-[0_16px_40px_rgba(10,31,61,0.15)] mb-3" />
-            <ul className="grid gap-2 text-[13.5px] text-[#4a5a72]">
+              width={1344} height={752} loading="lazy" decoding="async" className="hidden md:block w-full h-auto rounded-2xl shadow-[0_16px_40px_rgba(10,31,61,0.15)] mb-3" />
+            <MobileSwipe grid="md:grid md:grid-cols-1" width="w-[80%]" gap={10}>
               {[
                 { Icon: Laptop, t: <><strong className="text-[#0a1f3d]">Online only.</strong> Ustaad has no tutoring centre in Dubai and does not offer home visits, so families anywhere in Dubai use the same service.</> },
                 { Icon: CalendarDays, t: <><strong className="text-[#0a1f3d]">Scheduling.</strong> Lessons are booked at times that fit around school, on UAE time (GMT+4).</> },
                 { Icon: Video, t: <><strong className="text-[#0a1f3d]">Recorded.</strong> Every lesson is recorded, and essays are shared and marked on screen.</> },
               ].map(({ Icon, t }, i) => (
-                <li key={i} className="flex gap-2.5 rounded-xl bg-white border border-[#e3e9f2] p-3"><Icon className="w-5 h-5 text-[#0f4a9b] shrink-0 mt-0.5" aria-hidden="true" /><span>{t}</span></li>
+                <div key={i} className="h-full flex gap-2.5 rounded-xl bg-white border border-[#e3e9f2] p-3 text-[13.5px] text-[#4a5a72]"><Icon className="w-5 h-5 text-[#0f4a9b] shrink-0 mt-0.5" aria-hidden="true" /><span>{t}</span></div>
               ))}
-            </ul>
+            </MobileSwipe>
           </div>
         </div>
       </section>
