@@ -45,13 +45,6 @@ const linkCls = 'text-[#0f4a9b] font-semibold underline decoration-[#0f4a9b]/30 
 
 /* ── Content ─────────────────────────────────────────────────────────── */
 
-const REASONS = [
-  { Icon: BookOpen, title: 'An English specialist', text: 'Your child is matched with a tutor who teaches English, not someone covering several subjects at once.' },
-  { Icon: Target, title: 'Your board, your texts', text: 'Lessons follow the AQA, Pearson Edexcel or OCR papers your child will sit and the texts their school has chosen, not a generic GCSE course.' },
-  { Icon: Users, title: 'One to one, live', text: 'Every minute is spent on your child’s own reading and writing, with the tutor correcting habits as they appear.' },
-  { Icon: Video, title: 'Recorded lessons', text: 'Each lesson is recorded, so a model paragraph or an essay plan can be replayed before the next piece of homework.' },
-];
-
 const QUAL_ROWS = [
   { sits: 'UK GCSE English (graded 9 to 1)', boards: 'AQA 8700 / 8702 · Pearson Edexcel 1EN0 / 1ET0 · OCR J351 / J352', where: <>This page</> },
   { sits: 'Cambridge IGCSE English', boards: 'Language 0500 / 0990 · Literature 0475 / 0992', where: <><a href="/english" className={linkCls}>English tutoring</a></> },
@@ -172,60 +165,6 @@ function SectionHead({ eyebrow, title, intro, dark, id }: { eyebrow: string; tit
 const SERIF = { fontFamily: "Georgia, 'Times New Roman', serif" } as const;
 const RULED = { backgroundImage: 'repeating-linear-gradient(to bottom, transparent 0, transparent 21px, #dfe7f3 21px, #dfe7f3 22px)', backgroundPosition: '0 1px' } as const;
 
-const HABITS = [
-  { lost: 'Retells what happens in the extract', fix: 'Analyses how the writer creates the effect' },
-  { lost: 'Drops in a quotation and moves on', fix: 'Explains what the chosen words do to the reader' },
-  { lost: 'Runs out of time on the writing task', fix: 'Plans in five minutes and finishes the answer' },
-];
-
-/** The three habits that lose marks, as one slim marked strip: red strike-through, green correction. */
-function HabitStrip() {
-  return (
-    <div className="mt-4 sm:mt-5 rounded-xl bg-white shadow-[0_14px_30px_rgba(0,0,0,0.25)] overflow-hidden lg:flex">
-      <div className="flex items-center gap-2 px-4 py-2 lg:py-0 lg:w-[165px] shrink-0 bg-[#0a1f3d] lg:bg-[#fbf6e9] border-b lg:border-b-0 lg:border-r border-[#efe6cf]">
-        <PenTool className="w-4 h-4 text-[#f0c96a] lg:text-[#b3261e]" aria-hidden="true" />
-        <span className="text-[11px] font-extrabold uppercase tracking-[0.12em] leading-tight whitespace-nowrap text-[#f0c96a] lg:text-[#b3261e]">Habits we fix</span>
-      </div>
-      <ol className="flex-1 grid sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#e8eef7]">
-        {HABITS.map((h) => (
-          <li key={h.lost} className="px-4 py-2 sm:py-2.5">
-            <p className="text-[12px] text-[#9a4a44] italic line-through decoration-[#d93025] leading-snug" style={SERIF}><span className="sr-only">Habit that loses marks: </span>{h.lost}</p>
-            <p className="mt-0.5 flex items-start gap-1.5 text-[13px] font-bold text-[#17663a] leading-snug" style={SERIF}>
-              <CheckCircle2 className="w-3.5 h-3.5 mt-[2px] shrink-0 text-[#1f8a4c]" aria-hidden="true" /><span><span className="sr-only">After lessons: </span>{h.fix}</span>
-            </p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  );
-}
-
-/** A reason as a slim glass card on navy with a gold coin icon. */
-function ReasonTile({ Icon, title, text }: { Icon: typeof BookOpen; title: string; text: string }) {
-  return (
-    <article className="relative h-full rounded-xl border border-white/12 bg-white/[0.06] px-4 py-3.5 transition-colors duration-300 hover:border-[#f0c96a]/50 hover:bg-white/[0.09]">
-      <span aria-hidden="true" className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-[#f0c96a]/60 to-transparent" />
-      <div className="flex items-center gap-2.5 mb-1.5">
-        <span className="ge-coin inline-flex w-9 h-9 shrink-0 rounded-full items-center justify-center"><Icon className="w-4 h-4 text-[#4a3505]" aria-hidden="true" /></span>
-        <h3 className="text-[15px] font-extrabold text-white leading-tight">{title}</h3>
-      </div>
-      <p className="text-[12.5px] sm:text-[13px] text-blue-100/80 leading-relaxed">{text}</p>
-    </article>
-  );
-}
-
-/** Light background for the why-choose section: brand glow, dot grid, two faint quotation marks. */
-function WhyBg() {
-  return (
-    <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-      <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse 50% 70% at 85% 20%, rgba(59,130,246,0.22), transparent 70%), radial-gradient(ellipse 40% 60% at 10% 90%, rgba(240,201,106,0.10), transparent 70%)' }} />
-      <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px)', backgroundSize: '22px 22px' }} />
-      <span className="absolute left-[3%] top-[-4%] font-serif text-[110px] sm:text-[160px] leading-none text-white/[0.06] select-none">“</span>
-      <span className="absolute right-[3%] bottom-[-14%] font-serif text-[110px] sm:text-[160px] leading-none text-white/[0.06] select-none">”</span>
-    </div>
-  );
-}
-
 /** A skill group drawn as an exercise-book page: spiral rings, red margin, ruled lines. */
 function NotebookCard({ n, Icon, title, items }: { n: number; Icon: typeof FileText; title: string; items: string[][] }) {
   return (
@@ -342,9 +281,9 @@ function LessonWindow() {
         <span className="text-[10.5px] sm:text-[11px] font-semibold text-blue-100/85">Online lesson · GCSE English Literature</span>
         <span className="flex items-center gap-1 text-[10px] font-extrabold tracking-wider text-[#ff8a80]"><span className="ge-rec w-2 h-2 rounded-full bg-[#e2463b]" />REC</span>
       </div>
-      <div className="grid grid-cols-[1fr_30%] gap-2">
+      <div className="grid grid-cols-[1fr_28%] gap-2 items-stretch">
         {/* shared essay */}
-        <div className="relative rounded-xl bg-white p-3 sm:p-3.5">
+        <div className="relative flex flex-col rounded-xl bg-white p-3 sm:p-3.5">
           <div className="flex items-center justify-between mb-1.5">
             <p className="text-[9.5px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#8a6a1f]">Shared essay</p>
             <span className="text-[9.5px] font-semibold text-[#6b7a90]">Macbeth · Act 1</span>
@@ -356,18 +295,21 @@ function LessonWindow() {
             <CheckCircle2 className="w-3.5 h-3.5 mt-[1px] shrink-0 text-[#1f8a4c]" />
             <p className="text-[10.5px] sm:text-[11px] leading-snug text-[#17663a]"><span className="font-bold">Tutor:</span> Good choice. Now say what “yield” suggests about his will.</p>
           </div>
+          <div className="mt-auto pt-2.5 flex flex-wrap gap-1.5">
+            {['Quotation', 'Language analysis', 'Writer’s method'].map((c) => <span key={c} className="rounded-full bg-[#eef4ff] border border-[#dbe6f7] px-2 py-0.5 text-[9.5px] font-semibold text-[#0f4a9b]">{c}</span>)}
+          </div>
         </div>
         {/* video tiles */}
-        <div className="flex flex-col gap-2">
-          <div className="relative flex-1 overflow-hidden rounded-xl bg-[#1e5bb3]">
-            <img src="/UpdatedImages/gcse-english-lesson-tutor-avatar.webp" alt="" width={240} height={240} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
+        <div className="flex flex-col justify-between gap-2">
+          <div className="relative aspect-square overflow-hidden rounded-xl bg-[#1e5bb3]">
+            <img src="/UpdatedImages/gcse-english-lesson-tutor-avatar.webp" alt="" width={240} height={240} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover object-center" />
             <span className="ge-speak absolute inset-0 rounded-xl ring-2 ring-[#f0c96a]" />
             <span className="absolute left-1.5 bottom-1.5 flex items-center gap-1 rounded-md bg-[#0a1f3d]/75 px-1.5 py-0.5 text-[9px] font-semibold text-white">
               <span className="flex items-end gap-[2px] h-2">{[0, 1, 2].map((b) => <span key={b} className="ge-wave w-[2px] h-full rounded-full bg-[#f0c96a]" style={{ animationDelay: `${b * 0.15}s` }} />)}</span>Tutor
             </span>
           </div>
-          <div className="relative flex-1 overflow-hidden rounded-xl bg-[#f3e2b3]">
-            <img src="/UpdatedImages/gcse-english-lesson-student-avatar.webp" alt="" width={240} height={240} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
+          <div className="relative aspect-square overflow-hidden rounded-xl bg-[#f3e2b3]">
+            <img src="/UpdatedImages/gcse-english-lesson-student-avatar.webp" alt="" width={240} height={240} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover object-center" />
             <span className="absolute left-1.5 bottom-1.5 flex items-center gap-1 rounded-md bg-[#0a1f3d]/75 px-1.5 py-0.5 text-[9px] font-semibold text-white"><Mic className="w-2.5 h-2.5" />Student</span>
           </div>
         </div>
@@ -756,23 +698,6 @@ export default function GCSEEnglishTutorDubaiPage() {
       </section>
 
       <StatsBar />
-
-      {/* ── 02 WHY CHOOSE ── */}
-      <section className="relative overflow-hidden py-8 sm:py-10" style={{ background: 'linear-gradient(160deg,#0a1f3d 0%,#0f2f63 60%,#0f4a9b 100%)' }}>
-        <WhyBg />
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHead
-            dark
-            eyebrow="Why families choose Ustaad"
-            title={<>Why choose our <span style={GOLD_TEXT}>GCSE English tutoring</span></>}
-            intro="Most GCSE English marks are lost in how an answer is built, not in what a student knows."
-          />
-          <MobileSwipe grid="md:grid md:grid-cols-2 lg:grid-cols-4" gap={12} dark>
-            {REASONS.map((r) => <ReasonTile key={r.title} {...r} />)}
-          </MobileSwipe>
-          <HabitStrip />
-        </div>
-      </section>
 
       {/* ── 03 GCSE OR IGCSE ── */}
       <section className="py-7 sm:py-10 bg-[#f4f7fc]">
