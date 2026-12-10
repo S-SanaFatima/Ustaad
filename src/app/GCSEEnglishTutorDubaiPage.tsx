@@ -333,41 +333,50 @@ function NotebookStrip() {
 /** A paper drawn as a compact exam-paper cover: folded corner, time, marks and a weighting ring. */
 /** Teaching steps drawn as six closed books: gold spine with the step number, page edges, ribbon bookmark.
     A swipe row on phones, a grid from md up. */
-/** Animated online-lesson window: REC light, tutor speaking, an essay line being highlighted and ticked. Decorative. */
+/** Animated online-lesson window: a shared Macbeth paragraph, the word "yield" highlighted, a tutor comment, live video tiles. Decorative. */
 function LessonWindow() {
   return (
-    <div aria-hidden="true" className="relative mx-auto max-w-[480px] rounded-2xl bg-[#0a1f3d] p-2 sm:p-2.5 shadow-[0_24px_50px_rgba(10,31,61,0.28)]">
+    <div aria-hidden="true" className="relative mx-auto max-w-[500px] rounded-2xl bg-[#0a1f3d] p-2 sm:p-2.5 shadow-[0_24px_50px_rgba(10,31,61,0.28)]">
       <div className="flex items-center justify-between px-2 pb-2">
         <div className="flex gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-[#e2463b]/80" /><span className="w-2.5 h-2.5 rounded-full bg-[#f0c96a]/80" /><span className="w-2.5 h-2.5 rounded-full bg-[#4ade80]/70" /></div>
-        <span className="text-[10.5px] sm:text-[11px] font-semibold text-blue-100/80">Online lesson · GCSE English</span>
+        <span className="text-[10.5px] sm:text-[11px] font-semibold text-blue-100/85">Online lesson · GCSE English Literature</span>
         <span className="flex items-center gap-1 text-[10px] font-extrabold tracking-wider text-[#ff8a80]"><span className="ge-rec w-2 h-2 rounded-full bg-[#e2463b]" />REC</span>
       </div>
-      <div className="grid grid-cols-[1fr_32%] gap-2">
-        <div className="rounded-xl bg-white p-3 sm:p-3.5">
-          <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#8a6a1f] mb-2">Shared essay</p>
-          {[92, 78, 86, 64, 88, 70].map((w, i) => (
-            <div key={i} className="relative h-[7px] mb-[9px] rounded-full bg-[#e8eef7]" style={{ width: `${w}%` }}>
-              {i === 2 && <span className="ge-hl absolute inset-y-[-3px] left-0 rounded-sm bg-[#f0c96a]/90" />}
-              {i === 2 && <CheckCircle2 className="ge-tick absolute -right-5 -top-[5px] w-4 h-4 text-[#1f8a4c]" />}
-            </div>
-          ))}
-          <p className="ge-note mt-2 text-[11px] italic text-[#17663a]" style={SERIF}>explain the effect of this word</p>
-        </div>
-        <div className="flex flex-col gap-2">
-          <div className="flex-1 rounded-xl bg-gradient-to-br from-[#1e5bb3] to-[#0f2f63] flex flex-col items-center justify-center gap-1.5 py-2">
-            <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-full ge-coin flex items-center justify-center text-[13px] font-extrabold text-[#4a3505]">T</span>
-            <span className="flex items-end gap-[3px] h-3">{[0, 1, 2, 3].map((b) => <span key={b} className="ge-wave w-[3px] h-full rounded-full bg-[#f0c96a]" style={{ animationDelay: `${b * 0.15}s` }} />)}</span>
-            <span className="text-[9.5px] text-blue-100/80">Tutor</span>
+      <div className="grid grid-cols-[1fr_30%] gap-2">
+        {/* shared essay */}
+        <div className="relative rounded-xl bg-white p-3 sm:p-3.5">
+          <div className="flex items-center justify-between mb-1.5">
+            <p className="text-[9.5px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#8a6a1f]">Shared essay</p>
+            <span className="text-[9.5px] font-semibold text-[#6b7a90]">Macbeth · Act 1</span>
           </div>
-          <div className="flex-1 rounded-xl bg-gradient-to-br from-[#163a6e] to-[#0a1f3d] flex flex-col items-center justify-center gap-1.5 py-2">
-            <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/15 flex items-center justify-center text-[13px] font-extrabold text-white">S</span>
-            <span className="text-[9.5px] text-blue-100/80">Student</span>
+          <p className="text-[11.5px] sm:text-[12.5px] leading-[1.6] text-[#2a3a52]" style={SERIF}>
+            Macbeth asks “why do I <span className="relative inline-block"><span className="ge-hl absolute inset-x-[-2px] inset-y-[1px] rounded-sm bg-[#f0c96a]/70" /><span className="relative font-bold text-[#0a1f3d]">yield</span></span> to that suggestion”, which shows the murder already tempts him before he has decided anything.
+          </p>
+          <div className="ge-note mt-2 flex items-start gap-1.5 rounded-lg bg-[#effaf3] border border-[#cdebd8] px-2 py-1.5">
+            <CheckCircle2 className="w-3.5 h-3.5 mt-[1px] shrink-0 text-[#1f8a4c]" />
+            <p className="text-[10.5px] sm:text-[11px] leading-snug text-[#17663a]"><span className="font-bold">Tutor:</span> Good choice. Now say what “yield” suggests about his will.</p>
+          </div>
+        </div>
+        {/* video tiles */}
+        <div className="flex flex-col gap-2">
+          <div className="relative flex-1 overflow-hidden rounded-xl bg-[#1e5bb3]">
+            <img src="/UpdatedImages/gcse-english-lesson-tutor-avatar.webp" alt="" width={240} height={240} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
+            <span className="ge-speak absolute inset-0 rounded-xl ring-2 ring-[#f0c96a]" />
+            <span className="absolute left-1.5 bottom-1.5 flex items-center gap-1 rounded-md bg-[#0a1f3d]/75 px-1.5 py-0.5 text-[9px] font-semibold text-white">
+              <span className="flex items-end gap-[2px] h-2">{[0, 1, 2].map((b) => <span key={b} className="ge-wave w-[2px] h-full rounded-full bg-[#f0c96a]" style={{ animationDelay: `${b * 0.15}s` }} />)}</span>Tutor
+            </span>
+          </div>
+          <div className="relative flex-1 overflow-hidden rounded-xl bg-[#f3e2b3]">
+            <img src="/UpdatedImages/gcse-english-lesson-student-avatar.webp" alt="" width={240} height={240} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
+            <span className="absolute left-1.5 bottom-1.5 flex items-center gap-1 rounded-md bg-[#0a1f3d]/75 px-1.5 py-0.5 text-[9px] font-semibold text-white"><Mic className="w-2.5 h-2.5" />Student</span>
           </div>
         </div>
       </div>
-      <div className="flex items-center justify-center gap-2.5 pt-2.5 pb-0.5">
-        {[Mic, Video, MonitorUp].map((I, i) => <span key={i} className="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center"><I className="w-3.5 h-3.5 text-white/85" /></span>)}
-        <span className="ml-2 text-[10px] font-semibold text-blue-100/70">UAE time · GMT+4</span>
+      <div className="flex items-center justify-between gap-2 px-1 pt-2.5 pb-0.5">
+        <div className="flex items-center gap-2">
+          {[Mic, Video, MonitorUp].map((I, i) => <span key={i} className="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center"><I className="w-3.5 h-3.5 text-white/85" /></span>)}
+        </div>
+        <span className="text-[10px] font-semibold text-blue-100/75">UAE time · GMT+4</span>
       </div>
     </div>
   );
@@ -656,13 +665,15 @@ const PAGE_CSS = `
 .ge-rec { animation: ge-rec-blink 1.4s ease-in-out infinite; }
 @keyframes ge-wave-bar { 0%,100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
 .ge-wave { transform-origin: bottom; animation: ge-wave-bar 0.9s ease-in-out infinite; }
-@keyframes ge-hl-draw { 0% { width: 0; } 35%,85% { width: 100%; } 100% { width: 100%; opacity: 0; } }
-.ge-hl { animation: ge-hl-draw 4s ease-in-out infinite; }
+@keyframes ge-hl-draw { 0% { transform: scaleX(0); } 30%,88% { transform: scaleX(1); } 100% { transform: scaleX(1); opacity: 0; } }
+.ge-hl { transform-origin: left; animation: ge-hl-draw 5s ease-in-out infinite; }
 @keyframes ge-tick-pop { 0%,35% { opacity: 0; transform: scale(0.4); } 45%,85% { opacity: 1; transform: scale(1); } 100% { opacity: 0; } }
 .ge-tick { animation: ge-tick-pop 4s ease-in-out infinite; }
 @keyframes ge-note-in { 0%,45% { opacity: 0; transform: translateY(4px); } 55%,85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
-.ge-note { animation: ge-note-in 4s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .ge-rec, .ge-wave, .ge-hl, .ge-tick, .ge-note { animation: none; } .ge-hl { width: 100%; } }
+.ge-note { animation: ge-note-in 5s ease-in-out infinite; }
+@keyframes ge-speak-ring { 0%,100% { opacity: 0.25; } 50% { opacity: 1; } }
+.ge-speak { animation: ge-speak-ring 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .ge-rec, .ge-wave, .ge-hl, .ge-tick, .ge-note, .ge-speak { animation: none; } .ge-hl { width: auto; } }
 .ge-noscroll { scrollbar-width: none; }
 .ge-noscroll::-webkit-scrollbar { display: none; }
 @media (prefers-reduced-motion: reduce) { .ge-ink { animation: none; stroke-dasharray: none; } }
