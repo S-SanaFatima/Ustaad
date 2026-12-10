@@ -1,5 +1,5 @@
 import { useState, type ReactNode, type KeyboardEvent, type UIEvent } from 'react';
-import { Plus, Minus, Mic, MonitorUp, MessageCircle, CheckCircle2, Drama, Feather, Quote, Library, AlignLeft, BookOpen, PenTool, Clock, Users, Target, FileText, Video, CalendarDays, Laptop } from 'lucide-react';
+import { Plus, Minus, LifeBuoy, Sparkles, GraduationCap, Mic, MonitorUp, MessageCircle, CheckCircle2, Drama, Feather, Quote, Library, AlignLeft, BookOpen, PenTool, Clock, Users, Target, FileText, Video, CalendarDays, Laptop } from 'lucide-react';
 import { Layout, StatsBar } from './shared';
 import SEOHead from './shared/SEOHead';
 import { breadcrumbSchema, faqSchema } from './shared/schemas';
@@ -868,27 +868,36 @@ export default function GCSEEnglishTutorDubaiPage() {
       </section>
 
       {/* ── 08 WHO CAN BENEFIT ── */}
-      <section className="relative py-8 sm:py-11 bg-white">
+      <section className="relative py-8 sm:py-10 bg-white">
         <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#C7A24A]/50 to-transparent" />
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-5 lg:gap-12">
-          <div className="lg:col-span-4 text-center lg:text-left lg:pt-3">
-            <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] mb-2 text-[#8a6a1f]">
-              <span className="w-5 h-[2px] rounded-full" style={{ background: GOLD }} />Who it is for
-            </span>
-            <h2 className="text-[22px] sm:text-[28px] font-extrabold leading-tight text-[#0a1f3d]">Who GCSE English tutoring <span style={{ color: NAVY }}>is for</span></h2>
-            <p className="hidden lg:block mt-3 text-[14px] text-[#4a5a72] leading-relaxed">Lessons are shaped around where your child is now, whichever group they fall into.</p>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHead eyebrow="Who it is for" title={<>Who GCSE English tutoring <span style={{ color: NAVY }}>is for</span></>} />
+          <div className="grid grid-cols-2 md:grid-cols-6 gap-3 sm:gap-4">
+            {AUDIENCE.slice(0, 2).map((a, i) => {
+              const dark = i === 0;
+              return (
+                <article key={a.title} className={`relative overflow-hidden rounded-2xl p-4 sm:p-6 md:col-span-3 min-h-[150px] sm:min-h-[170px] flex flex-col justify-end ${dark ? 'text-white' : 'text-[#0a1f3d]'}`}
+                  style={{ background: dark ? 'linear-gradient(150deg,#0a1f3d 0%,#0f4a9b 100%)' : 'linear-gradient(150deg,#fdf6e3 0%,#f3e2b3 100%)', boxShadow: dark ? '0 18px 36px rgba(10,31,61,0.22)' : '0 18px 36px rgba(199,162,74,0.22)' }}>
+                  <span aria-hidden="true" className="absolute -right-1 -top-3 sm:-right-2 sm:-top-8 text-[80px] sm:text-[150px] font-bold leading-none select-none" style={{ ...SERIF, color: dark ? 'rgba(240,201,106,0.16)' : 'rgba(138,106,31,0.14)' }}>{i === 0 ? '10' : '11'}</span>
+                  <GraduationCap aria-hidden="true" className={`relative w-6 h-6 mb-auto ${dark ? 'text-[#f0c96a]' : 'text-[#8a6a1f]'}`} />
+                  <h3 className="relative mt-6 text-[16px] sm:text-[20px] font-extrabold leading-tight">{a.title}</h3>
+                  <p className={`relative mt-1 text-[12.5px] sm:text-[14px] leading-relaxed ${dark ? 'text-blue-100/85' : 'text-[#5a4a1f]'}`}>{a.text}</p>
+                </article>
+              );
+            })}
+            {AUDIENCE.slice(2).map((a, i) => {
+              const Icon = [LifeBuoy, Clock, Sparkles][i];
+              return (
+                <article key={a.title} className="col-span-2 md:col-span-2 flex md:flex-col gap-3 rounded-2xl bg-[#f6f9fe] border border-[#e3e9f2] p-4 transition-all duration-300 hover:bg-white hover:shadow-[0_12px_28px_rgba(15,74,155,0.10)]">
+                  <span className="inline-flex w-10 h-10 shrink-0 rounded-xl items-center justify-center bg-white border border-[#e3e9f2] shadow-sm"><Icon className="w-5 h-5 text-[#0f4a9b]" aria-hidden="true" /></span>
+                  <div>
+                    <h3 className="text-[15px] font-extrabold text-[#0a1f3d] leading-snug">{a.title}</h3>
+                    <p className="mt-0.5 text-[13px] text-[#4a5a72] leading-relaxed">{a.text}</p>
+                  </div>
+                </article>
+              );
+            })}
           </div>
-          <ul className="lg:col-span-8 divide-y divide-[#e8eef7] border-y border-[#e8eef7]">
-            {AUDIENCE.map((a, i) => (
-              <li key={a.title} className="group flex gap-4 py-3 sm:py-3.5">
-                <span aria-hidden="true" className="w-7 shrink-0 pt-0.5 text-[15px] font-bold text-[#C7A24A]" style={SERIF}>{String(i + 1).padStart(2, '0')}</span>
-                <div className="flex-1 sm:flex sm:gap-6">
-                  <h3 className="sm:w-[220px] shrink-0 text-[15px] font-extrabold text-[#0a1f3d] leading-snug transition-colors group-hover:text-[#0f4a9b]">{a.title}</h3>
-                  <p className="mt-0.5 sm:mt-0 text-[13px] sm:text-[13.5px] text-[#4a5a72] leading-relaxed">{a.text}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
