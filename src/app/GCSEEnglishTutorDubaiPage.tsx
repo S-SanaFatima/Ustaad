@@ -765,7 +765,7 @@ export default function GCSEEnglishTutorDubaiPage() {
               style={{ background: 'linear-gradient(135deg,#1e5bb3,#0f4a9b,#0a3a79)', boxShadow: '0 4px 16px rgba(15,74,155,0.5)' }}>
               Book a free 15-min orientation
             </a>
-            <a href={WA_URL} target="_blank" rel="noopener noreferrer" data-ga-event="whatsapp_click" data-ga-location="hero" className="inline-flex items-center justify-center gap-2 w-full max-w-[290px] sm:w-auto sm:max-w-none sm:min-w-[220px] px-6 h-11 rounded-full font-bold text-xs sm:text-sm text-white bg-[#1a7f4b] hover:bg-[#15803d] transition-all hover:-translate-y-0.5 shadow-md shadow-[#25D366]/20">
+            <a href={WA_URL} target="_blank" rel="noopener noreferrer" data-ga-event="whatsapp_click" data-ga-location="hero" className="inline-flex items-center justify-center gap-2 w-full max-w-[290px] sm:w-auto sm:max-w-none sm:min-w-[220px] px-6 h-11 rounded-full font-bold text-xs sm:text-sm text-white bg-[#25D366] hover:bg-[#20bd5a] transition-all hover:-translate-y-0.5 shadow-md shadow-[#25D366]/20">
               <MessageCircle className="w-4 h-4" aria-hidden="true" /> WhatsApp Us
             </a>
           </div>

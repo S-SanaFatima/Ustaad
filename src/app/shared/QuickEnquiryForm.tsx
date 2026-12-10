@@ -121,7 +121,7 @@ Message: ${requirements}`,
 
   const contactRow = (
     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('whatsapp_click', { location: status === 'sent' ? 'form_success' : 'form_block', lead_source: leadSource })} className="inline-flex items-center justify-center gap-2 h-11 rounded-full font-bold text-[13px] text-white bg-[#1a7f4b] hover:bg-[#15803d] transition">
+      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('whatsapp_click', { location: status === 'sent' ? 'form_success' : 'form_block', lead_source: leadSource })} className="inline-flex items-center justify-center gap-2 h-11 rounded-full font-bold text-[13px] text-white bg-[#25D366] hover:bg-[#20bd5a] transition">
         <MessageCircle className="w-4 h-4" aria-hidden="true" /> WhatsApp
       </a>
       <a href={PHONE_HREF} onClick={() => trackEvent('phone_click', { location: status === 'sent' ? 'form_success' : 'form_block', lead_source: leadSource })} className="inline-flex items-center justify-center gap-2 h-11 rounded-full font-bold text-[13px] text-[#0a1f3d] bg-white border border-[#d6dfec] hover:border-[#0f4a9b] transition">
