@@ -51,4 +51,6 @@ The PDF does not mark any item as critical or mandatory, so no item was wrongly 
 | 9 | Same blog, section 06: line of best fit definition repeated | True | Minor | Paragraph rewritten |
 | 10 | Physics support link strip misses Al Ain | True | Minor | /physics-tutor-al-ain added to the strip, also on the line of best fit blog |
 
+Commit 9849871, deployed 10 Dec (run 48489933402, success). IndexNow resubmitted for the 4 changed URLs.
+
 lastmod set to 2026-12-10 for /gcse-english-tutor-dubai, /gcse and both blogs. The footer change applies to every page.
