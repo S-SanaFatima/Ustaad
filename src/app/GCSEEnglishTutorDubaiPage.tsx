@@ -172,6 +172,54 @@ function SectionHead({ eyebrow, title, intro, dark, id }: { eyebrow: string; tit
 const SERIF = { fontFamily: "Georgia, 'Times New Roman', serif" } as const;
 const RULED = { backgroundImage: 'repeating-linear-gradient(to bottom, transparent 0, transparent 21px, #dfe7f3 21px, #dfe7f3 22px)', backgroundPosition: '0 1px' } as const;
 
+const HABITS = [
+  { lost: 'Retells what happens in the extract', fix: 'Analyses how the writer creates the effect' },
+  { lost: 'Drops in a quotation and moves on', fix: 'Explains what the chosen words do to the reader' },
+  { lost: 'Runs out of time on the writing task', fix: 'Plans in five minutes and finishes the answer' },
+];
+
+/** A marked practice answer: the three habits that lose marks, crossed out in red, with the corrected habit in green. */
+function MarkedAnswer() {
+  return (
+    <div className="relative rounded-2xl bg-[#fffdf7] border border-[#e8dfc9] shadow-[0_18px_40px_rgba(10,31,61,0.12)] overflow-hidden">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 px-4 sm:px-5 py-2.5 border-b border-[#efe6cf] bg-[#fbf6e9]">
+        <span className="text-[12px] sm:text-[13px] font-bold text-[#0a1f3d]" style={SERIF}>Practice answer · marked</span>
+        <span className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#b3261e]">Habits that lose marks</span>
+      </div>
+      <ol className="relative pl-11 sm:pl-12 pr-4 sm:pr-5 py-2 sm:py-3">
+        <span aria-hidden="true" className="absolute top-0 bottom-0 left-8 sm:left-9 w-px bg-[#f2a7a0]" />
+        {HABITS.map((h, i) => (
+          <li key={h.lost} className={`relative py-1.5 sm:py-2 ${i ? 'border-t border-dashed border-[#e8dfc9]' : ''}`}>
+            <span aria-hidden="true" className="absolute -left-9 sm:-left-10 top-2 sm:top-2.5 w-6 h-6 rounded-full border-2 border-[#b3261e] text-[#b3261e] text-[12px] font-bold flex items-center justify-center -rotate-6" style={SERIF}>{i + 1}</span>
+            <p className="text-[13px] sm:text-[14px] text-[#9a4a44] italic line-through decoration-[#d93025] decoration-2" style={SERIF}>
+              <span className="sr-only">Habit that loses marks: </span>{h.lost}
+            </p>
+            <p className="mt-0.5 flex items-start gap-1.5 text-[13.5px] sm:text-[14.5px] font-bold text-[#17663a]" style={SERIF}>
+              <CheckCircle2 className="w-4 h-4 mt-[3px] shrink-0 text-[#1f8a4c]" aria-hidden="true" /><span><span className="sr-only">After lessons: </span>{h.fix}</span>
+            </p>
+          </li>
+        ))}
+      </ol>
+      <p className="px-4 sm:px-5 pb-3 text-[11.5px] sm:text-[12px] text-[#6b7a90] italic" style={SERIF}>Lessons work on these habits directly, on your child’s own answers.</p>
+    </div>
+  );
+}
+
+/** A reason drawn as a library catalogue card: cream stock, catalogue number, punched hole. */
+function CatalogueCard({ Icon, title, text, n }: { Icon: typeof BookOpen; title: string; text: string; n: number }) {
+  return (
+    <article className="relative h-full rounded-lg bg-[#fffdf8] border border-[#e6dcc3] shadow-[0_8px_22px_rgba(10,31,61,0.08)] px-4 pt-3 pb-6 transition-transform duration-300 hover:-translate-y-1">
+      <div className="flex items-center justify-between border-b-2 border-[#b3261e]/70 pb-1.5 mb-2.5">
+        <span className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#8a6a1f]" style={{ fontFamily: "'Courier New', monospace" }}>GCSE Eng. · No. 0{n}</span>
+        <span className="ge-coin inline-flex w-8 h-8 rounded-full items-center justify-center"><Icon className="w-4 h-4 text-[#4a3505]" aria-hidden="true" /></span>
+      </div>
+      <h3 className="text-[16.5px] font-bold text-[#0a1f3d] leading-snug mb-1" style={SERIF}>{title}</h3>
+      <p className="text-[13px] text-[#4a5a72] leading-relaxed">{text}</p>
+      <span aria-hidden="true" className="absolute bottom-2 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-[#eef1f6] border border-[#d9d0b9] shadow-[inset_0_1px_2px_rgba(0,0,0,0.15)]" />
+    </article>
+  );
+}
+
 /** A skill group drawn as an exercise-book page: spiral rings, red margin, ruled lines. */
 function NotebookCard({ n, Icon, title, items }: { n: number; Icon: typeof FileText; title: string; items: string[][] }) {
   return (
@@ -621,24 +669,15 @@ export default function GCSEEnglishTutorDubaiPage() {
           <SectionHead
             eyebrow="Why families choose Ustaad"
             title={<>Why choose our <span style={{ color: NAVY }}>GCSE English tutoring</span></>}
-            intro="Most GCSE English marks are lost in how an answer is built: plot summary where analysis was needed, a quotation with nothing said about it, a writing task that runs out of time. Lessons work on those habits directly."
+            intro="Most GCSE English marks are lost in how an answer is built, not in what a student knows."
           />
-          <div className="grid lg:grid-cols-12 gap-5 lg:gap-8 items-start">
-            <figure className="hidden md:block lg:col-span-5">
-              <img src={HERO_IMG} alt="Online GCSE English tutor in Dubai going through an annotated prose extract with a Year 11 student on a laptop"
-                width={1344} height={752} loading="lazy" decoding="async"
-                className="w-full h-auto rounded-2xl shadow-[0_16px_40px_rgba(10,31,61,0.15)]" />
-              <figcaption className="mt-2 text-center text-[12px] text-[#6b7a90]">Lessons are online, so it does not matter which part of Dubai you live in.</figcaption>
-            </figure>
-            <div className="lg:col-span-7">
-              <MobileSwipe grid="md:grid md:grid-cols-2">
-              {REASONS.map(({ Icon, title, text }) => (
-                <div key={title} className="h-full rounded-2xl border border-[#e3e9f2] bg-white p-4 sm:p-5 hover:shadow-[0_14px_34px_rgba(15,74,155,0.10)] transition-shadow">
-                  <span className="inline-flex w-11 h-11 rounded-xl items-center justify-center bg-[#f0f5ff] mb-3"><Icon className="w-5 h-5 text-[#0f4a9b]" aria-hidden="true" /></span>
-                  <h3 className="text-[16px] font-extrabold text-[#0a1f3d] mb-1">{title}</h3>
-                  <p className="text-[13.5px] text-[#4a5a72] leading-relaxed">{text}</p>
-                </div>
-              ))}
+          <div className="grid lg:grid-cols-12 gap-5 lg:gap-8 items-center">
+            <div className="min-w-0 lg:col-span-5">
+              <MarkedAnswer />
+            </div>
+            <div className="min-w-0 lg:col-span-7">
+              <MobileSwipe grid="md:grid md:grid-cols-2" gap={14}>
+                {REASONS.map((r, i) => <CatalogueCard key={r.title} {...r} n={i + 1} />)}
               </MobileSwipe>
             </div>
           </div>
