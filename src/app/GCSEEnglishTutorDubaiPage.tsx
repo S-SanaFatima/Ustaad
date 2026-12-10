@@ -333,40 +333,44 @@ function NotebookStrip() {
 /** A paper drawn as a compact exam-paper cover: folded corner, time, marks and a weighting ring. */
 /** Teaching steps drawn as six closed books: gold spine with the step number, page edges, ribbon bookmark.
     A swipe row on phones, a grid from md up. */
-function BookSteps() {
-  const [active, setActive] = useState(0);
-  const onScroll = (e: UIEvent<HTMLOListElement>) => {
-    const el = e.currentTarget;
-    const card = el.firstElementChild as HTMLElement | null;
-    if (card) setActive(Math.min(STEPS.length - 1, Math.round(el.scrollLeft / (card.offsetWidth + 20))));
-  };
+/** A small pencil drawn in brand colours: red eraser, navy ferrule, gold body, sharpened tip. */
+function Pencil() {
   return (
-    <div>
-      <ol onScroll={onScroll} className="ge-noscroll -mx-4 px-4 flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-px-4 pt-2 pb-7 md:mx-0 md:px-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-x-7 md:gap-y-8 md:overflow-visible md:pb-4">
-        {STEPS.map(({ Icon, title, text }, i) => (
-          <li key={title} className="snap-start shrink-0 w-[80%] md:w-auto">
-            <div className="ge-book relative h-full rounded-r-xl rounded-l-[4px] bg-white pl-12 pr-4 py-4 sm:py-5">
-              <span aria-hidden="true" className="absolute left-0 top-0 bottom-0 w-9 rounded-l-[4px] flex flex-col items-center justify-between py-3"
-                style={{ background: 'linear-gradient(90deg,#7A5E10 0%,#C7A24A 35%,#f0c96a 55%,#A8892A 80%,#7A5E10 100%)', boxShadow: 'inset -3px 0 4px rgba(0,0,0,0.25)' }}>
-                <span className="w-5 h-[2px] bg-[#0a1f3d]/40 rounded-full" />
-                <span className="text-[15px] font-bold text-[#0a1f3d]" style={SERIF}>{String(i + 1).padStart(2, '0')}</span>
-                <span className="w-5 h-[2px] bg-[#0a1f3d]/40 rounded-full" />
-              </span>
-              <span aria-hidden="true" className="absolute right-5 -top-1.5 w-3.5 h-10" style={{ background: 'linear-gradient(180deg,#b3261e,#8f1d17)', clipPath: 'polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)' }} />
-              <span aria-hidden="true" className="ge-coin w-10 h-10 rounded-full grid place-items-center mb-2.5">
-                <Icon className="w-5 h-5 text-[#0a1f3d]" aria-hidden="true" />
-              </span>
-              <h3 className="text-[15.5px] sm:text-[16px] font-extrabold text-[#0a1f3d] mb-1"><span className="sr-only">Step {i + 1}: </span>{title}</h3>
-              <p className="text-[13px] sm:text-[13.5px] text-[#4a5a72] leading-relaxed">{text}</p>
+    <svg width="78" height="20" viewBox="0 0 56 14" aria-hidden="true" className="drop-shadow-[0_2px_3px_rgba(10,31,61,0.25)]">
+      <defs><linearGradient id="gePencilBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f6d77e" /><stop offset="0.5" stopColor="#C7A24A" /><stop offset="1" stopColor="#8a6a1f" /></linearGradient></defs>
+      <rect x="0" y="2" width="7" height="10" rx="2" fill="#d9574d" />
+      <rect x="6" y="2" width="6" height="10" fill="#0a1f3d" />
+      <rect x="12" y="2" width="30" height="10" fill="url(#gePencilBody)" />
+      <path d="M42 2 L53 7 L42 12 Z" fill="#ecd3a6" />
+      <path d="M49.5 5.4 L53 7 L49.5 8.6 Z" fill="#0a1f3d" />
+    </svg>
+  );
+}
+
+/** Teaching steps as lesson cards: a pencil draws a navy-to-gold line across the top, longer at each step. */
+function PencilSteps() {
+  return (
+    <MobileSwipe grid="md:grid md:grid-cols-2 lg:grid-cols-3" gap={16} hint="swipe through the steps">
+      {STEPS.map(({ Icon, title, text }, i) => {
+        const pct = Math.round(((i + 1) / STEPS.length) * 100);
+        return (
+          <article key={title} className="group relative h-full rounded-2xl bg-white border border-[#e3e9f2] shadow-[0_10px_28px_rgba(10,31,61,0.07)] px-4 sm:px-5 pt-4 pb-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_34px_rgba(15,74,155,0.13)]">
+            <div className="relative h-5 mb-3 mr-14" aria-hidden="true">
+              <span className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-[3px] rounded-full bg-[#eef2f8]" />
+              <span className="absolute left-0 top-1/2 -translate-y-1/2 h-[3px] rounded-full" style={{ width: `${pct}%`, background: 'linear-gradient(90deg,#0f4a9b,#C7A24A)' }} />
+              <span className="absolute top-1/2 -translate-y-1/2" style={{ left: `max(0px, calc(${pct}% - 70px))` }}><Pencil /></span>
             </div>
-          </li>
-        ))}
-      </ol>
-      <div className="md:hidden flex items-center justify-center gap-1.5 -mt-3" aria-hidden="true">
-        {STEPS.map((st, i) => <span key={st.title} className={`h-1.5 rounded-full transition-all duration-300 ${i === active ? 'w-6 bg-[#f0c96a]' : 'w-1.5 bg-white/35'}`} />)}
-        <span className="ml-2 text-[12px] italic text-[#f0c96a]" style={SERIF}>swipe through the steps</span>
-      </div>
-    </div>
+            <div className="flex items-center gap-3 mb-2">
+              <span className="text-[30px] font-bold leading-none text-[#0f4a9b]" style={SERIF}>{String(i + 1).padStart(2, '0')}</span>
+              <span className="w-px h-8 bg-[#e3e9f2]" />
+              <span className="inline-flex w-9 h-9 rounded-lg items-center justify-center bg-[#fbf6e9] border border-[#efe1bd]"><Icon className="w-[18px] h-[18px] text-[#8a6a1f]" aria-hidden="true" /></span>
+              <h3 className="text-[15.5px] sm:text-[16px] font-extrabold text-[#0a1f3d] leading-tight"><span className="sr-only">Step {i + 1}: </span>{title}</h3>
+            </div>
+            <p className="text-[13px] sm:text-[13.5px] text-[#4a5a72] leading-relaxed">{text}</p>
+          </article>
+        );
+      })}
+    </MobileSwipe>
   );
 }
 
@@ -798,20 +802,22 @@ export default function GCSEEnglishTutorDubaiPage() {
       </section>
 
       {/* ── 07 TEACHING APPROACH ── */}
-      <section className="relative overflow-hidden py-8 sm:py-12" style={{ background: 'linear-gradient(135deg,#1e5bb3 0%,#0f4a9b 55%,#0a3a79 100%)' }}>
-        <div aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{ backgroundImage: 'repeating-linear-gradient(180deg, transparent 0 31px, rgba(255,255,255,0.06) 31px 32px)' }} />
+      <section className="relative overflow-hidden py-7 sm:py-8 bg-white">
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#C7A24A]/60 to-transparent" />
+        <div aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse 45% 55% at 12% 20%, rgba(15,74,155,0.06), transparent 70%), radial-gradient(ellipse 40% 50% at 90% 85%, rgba(199,162,74,0.09), transparent 70%)' }} />
+        <PenTool aria-hidden="true" className="hidden sm:block absolute right-[4%] top-[8%] w-20 h-20 text-[#0f4a9b]/[0.06] pointer-events-none" strokeWidth={1.2} />
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHead dark eyebrow="Our teaching approach" title={<>How our GCSE English <span style={GOLD_TEXT}>lessons work</span></>}
+          <SectionHead eyebrow="Our teaching approach" title={<>How our GCSE English <span style={{ color: NAVY }}>lessons work</span></>}
             intro="Six steps, from the first look at your child’s work to regular checks on how it is changing." />
-          <BookSteps />
-          <p className="mt-5 text-center text-[13.5px] text-blue-100/90 max-w-2xl mx-auto">
+          <PencilSteps />
+          <p className="mt-4 sm:mt-5 text-center text-[12.5px] sm:text-[13.5px] text-[#4a5a72] max-w-2xl mx-auto">
             We do not promise a particular grade. We will show you what we are working on and how your child’s answers are changing.
           </p>
         </div>
       </section>
 
       {/* ── 08 WHO CAN BENEFIT ── */}
-      <section className="py-8 sm:py-12 bg-white">
+      <section className="py-8 sm:py-12 bg-[#f4f7fc]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHead eyebrow="Who it is for" title={<>Who GCSE English tutoring <span style={{ color: NAVY }}>is for</span></>} />
           <MobileSwipe grid="md:grid md:grid-cols-3 lg:grid-cols-5" width="w-[72%]" gap={12}>
