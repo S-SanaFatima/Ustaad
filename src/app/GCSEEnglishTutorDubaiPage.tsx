@@ -817,17 +817,27 @@ export default function GCSEEnglishTutorDubaiPage() {
       </section>
 
       {/* ── 08 WHO CAN BENEFIT ── */}
-      <section className="py-8 sm:py-12 bg-[#f4f7fc]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHead eyebrow="Who it is for" title={<>Who GCSE English tutoring <span style={{ color: NAVY }}>is for</span></>} />
-          <MobileSwipe grid="md:grid md:grid-cols-3 lg:grid-cols-5" width="w-[72%]" gap={12}>
-            {AUDIENCE.map((a) => (
-              <div key={a.title} className="h-full rounded-2xl border border-[#e3e9f2] bg-[#fbfcfe] p-4">
-                <h3 className="text-[15px] font-extrabold text-[#0a1f3d] mb-1">{a.title}</h3>
-                <p className="text-[13px] text-[#4a5a72] leading-relaxed">{a.text}</p>
-              </div>
+      <section className="relative py-8 sm:py-11 bg-white">
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#C7A24A]/50 to-transparent" />
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-5 lg:gap-12">
+          <div className="lg:col-span-4 text-center lg:text-left lg:pt-3">
+            <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] mb-2 text-[#8a6a1f]">
+              <span className="w-5 h-[2px] rounded-full" style={{ background: GOLD }} />Who it is for
+            </span>
+            <h2 className="text-[22px] sm:text-[28px] font-extrabold leading-tight text-[#0a1f3d]">Who GCSE English tutoring <span style={{ color: NAVY }}>is for</span></h2>
+            <p className="hidden lg:block mt-3 text-[14px] text-[#4a5a72] leading-relaxed">Lessons are shaped around where your child is now, whichever group they fall into.</p>
+          </div>
+          <ul className="lg:col-span-8 divide-y divide-[#e8eef7] border-y border-[#e8eef7]">
+            {AUDIENCE.map((a, i) => (
+              <li key={a.title} className="group flex gap-4 py-3 sm:py-3.5">
+                <span aria-hidden="true" className="w-7 shrink-0 pt-0.5 text-[15px] font-bold text-[#C7A24A]" style={SERIF}>{String(i + 1).padStart(2, '0')}</span>
+                <div className="flex-1 sm:flex sm:gap-6">
+                  <h3 className="sm:w-[220px] shrink-0 text-[15px] font-extrabold text-[#0a1f3d] leading-snug transition-colors group-hover:text-[#0f4a9b]">{a.title}</h3>
+                  <p className="mt-0.5 sm:mt-0 text-[13px] sm:text-[13.5px] text-[#4a5a72] leading-relaxed">{a.text}</p>
+                </div>
+              </li>
             ))}
-          </MobileSwipe>
+          </ul>
         </div>
       </section>
 
