@@ -386,29 +386,22 @@ function MobileSwipe({ children, grid, width = 'w-[82%]', hint = 'swipe for more
   );
 }
 
-function PaperCard({ p }: { p: Paper }) {
+/** One paper as a clean row: label and title, a one-line summary, then time, marks and share of the GCSE. */
+function PaperRow({ p }: { p: Paper }) {
   const [label, title] = p.name.split(': ');
-  const pct = parseInt(p.weight, 10);
-  const C = 2 * Math.PI * 16;
   return (
-    <article className="relative flex gap-3 rounded-lg bg-white border border-[#dfe5ee] shadow-[0_6px_16px_rgba(10,31,61,0.06)] px-3.5 py-3 overflow-hidden">
-      <span aria-hidden="true" className="absolute top-0 right-0 w-5 h-5" style={{ background: 'linear-gradient(225deg, #f7f3e8 50%, #dfe5ee 50%, #eef2f8 100%)' }} />
-      <div className="flex-1 min-w-0">
-        <h4 className="text-[13.5px] sm:text-[14px] font-extrabold text-[#0a1f3d] leading-snug">
-          <span className="block text-[15px] font-bold text-[#0f4a9b]" style={SERIF}>{label}</span>{title}
+    <article className="py-3 sm:py-3.5 first:pt-0 last:pb-0">
+      <div className="flex items-baseline justify-between gap-3">
+        <h4 className="text-[13.5px] sm:text-[14px] font-bold text-[#0a1f3d] leading-snug">
+          <span className="block text-[10.5px] font-extrabold uppercase tracking-[0.12em] text-[#8a6a1f] mb-0.5">{label}</span>{title}
         </h4>
-        <p className="text-[12.5px] text-[#4a5a72] leading-snug mt-1">{p.what}</p>
-        <p className="mt-1.5 flex flex-wrap gap-x-3 text-[12px] font-bold text-[#0a1f3d]">
-          <span className="inline-flex items-center gap-1"><Clock className="w-3.5 h-3.5 text-[#8a6a1f]" aria-hidden="true" />{p.time}</span>
-          <span className="inline-flex items-center gap-1"><FileText className="w-3.5 h-3.5 text-[#8a6a1f]" aria-hidden="true" />{p.marks}</span>
-        </p>
+        <span className="shrink-0 text-[20px] sm:text-[22px] font-extrabold leading-none text-[#0f4a9b] tabular-nums">{p.weight}<span className="sr-only"> of the GCSE</span></span>
       </div>
-      <div className="relative w-11 h-11 shrink-0 self-center" role="img" aria-label={`${p.weight} of the GCSE`}>
-        <svg viewBox="0 0 40 40" className="w-11 h-11 -rotate-90" aria-hidden="true">
-          <circle cx="20" cy="20" r="16" fill="none" stroke="#eef2f8" strokeWidth="4" />
-          <circle cx="20" cy="20" r="16" fill="none" stroke="#C7A24A" strokeWidth="4" strokeLinecap="round" strokeDasharray={`${(C * pct) / 100} ${C}`} />
-        </svg>
-        <span className="absolute inset-0 grid place-items-center text-[10.5px] font-extrabold text-[#0a1f3d]">{p.weight}</span>
+      <p className="mt-1 text-[12.5px] text-[#4a5a72] leading-snug">{p.what}</p>
+      <div className="mt-2 flex items-center gap-3">
+        <span className="flex-1 h-1 rounded-full bg-[#eef2f8] overflow-hidden" aria-hidden="true"><span className="block h-full rounded-full bg-[#0f4a9b]" style={{ width: p.weight }} /></span>
+        <span className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#4a5a72]"><Clock className="w-3.5 h-3.5 text-[#9aa8bd]" aria-hidden="true" />{p.time}</span>
+        <span className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#4a5a72]"><FileText className="w-3.5 h-3.5 text-[#9aa8bd]" aria-hidden="true" />{p.marks}</span>
       </div>
     </article>
   );
@@ -448,28 +441,28 @@ function PaperMap() {
   };
   return (
     <div>
-      <div role="tablist" aria-label="GCSE English exam boards" className="flex justify-center gap-1.5 sm:gap-2 mb-4">
-        {BOARDS.map((b, i) => (
-          <button key={b.key} id={`gcse-eng-tab-${b.key}`} type="button" role="tab" aria-selected={active === i} aria-controls={`gcse-eng-panel-${b.key}`} tabIndex={active === i ? 0 : -1}
-            onClick={() => setActive(i)} onKeyDown={onKey}
-            className={`min-h-[46px] px-3.5 sm:px-6 rounded-2xl text-[13px] sm:text-[14px] font-extrabold border transition ${active === i ? 'text-white border-transparent shadow-md' : 'text-[#0a1f3d] bg-white border-[#d6dfec] hover:border-[#0f4a9b]'}`}
-            style={active === i ? { background: 'linear-gradient(135deg,#1e5bb3,#0f4a9b,#0a3a79)' } : undefined}>
-            <span className="block leading-tight">{b.label}</span>
-            <span className={`block text-[10.5px] font-bold tracking-wide ${active === i ? 'text-[#f0c96a]' : 'text-[#8a6a1f]'}`}>{b.lang.code} · {b.lit.code}</span>
-          </button>
-        ))}
+      <div className="flex justify-center mb-5">
+        <div role="tablist" aria-label="GCSE English exam boards" className="inline-flex p-1 rounded-full bg-[#f1f4f9] border border-[#e3e9f2]">
+          {BOARDS.map((b, i) => (
+            <button key={b.key} id={`gcse-eng-tab-${b.key}`} type="button" role="tab" aria-selected={active === i} aria-controls={`gcse-eng-panel-${b.key}`} tabIndex={active === i ? 0 : -1}
+              onClick={() => setActive(i)} onKeyDown={onKey}
+              className={`min-h-[40px] px-4 sm:px-6 rounded-full text-[13px] sm:text-[14px] font-bold transition ${active === i ? 'bg-[#0a1f3d] text-white shadow-sm' : 'text-[#4a5a72] hover:text-[#0a1f3d]'}`}>
+              {b.label}
+            </button>
+          ))}
+        </div>
       </div>
       {BOARDS.map((b, i) => (
         <div key={b.key} id={`gcse-eng-panel-${b.key}`} role="tabpanel" aria-labelledby={`gcse-eng-tab-${b.key}`} hidden={active !== i}>
           <SwipeRow labels={['English Language', 'English Literature']}>
             {[{ label: 'English Language', d: b.lang, Icon: PenTool }, { label: 'English Literature', d: b.lit, Icon: BookOpen }].map(({ label, d, Icon }) => (
-              <div key={label} className="h-full">
-                <h3 className="inline-flex items-center gap-2 rounded-t-xl bg-[#0a1f3d] text-white px-3.5 py-1.5 text-[13px] font-extrabold">
-                  <Icon className="w-4 h-4 text-[#f0c96a]" aria-hidden="true" /><span className="sr-only">{b.label} GCSE </span>{label} <span className="text-[#f0c96a]">{d.code}</span>
+              <div key={label} className="h-full rounded-2xl bg-white border border-[#e3e9f2] shadow-[0_4px_18px_rgba(10,31,61,0.05)] overflow-hidden">
+                <h3 className="flex items-center gap-2.5 px-4 sm:px-5 py-3 border-b border-[#eef2f8] text-[14.5px] sm:text-[15px] font-extrabold text-[#0a1f3d]">
+                  <span className="w-8 h-8 shrink-0 rounded-lg grid place-items-center bg-[#eef4ff]"><Icon className="w-4 h-4 text-[#0f4a9b]" aria-hidden="true" /></span>
+                  <span><span className="sr-only">{b.label} GCSE </span>{label}</span>
+                  <span className="ml-auto text-[11.5px] font-bold text-[#8a6a1f] bg-[#C7A24A]/[0.1] border border-[#C7A24A]/30 rounded-md px-2 py-0.5">{d.code}</span>
                 </h3>
-                <div className="rounded-b-2xl rounded-tr-2xl bg-[#f7f3e8] border border-[#eadfc4] p-2.5 sm:p-3">
-                  <div className="flex flex-col gap-2.5">{d.papers.map((p) => <PaperCard key={p.name} p={p} />)}</div>
-                </div>
+                <div className="px-4 sm:px-5 py-3.5 divide-y divide-[#eef2f8]">{d.papers.map((p) => <PaperRow key={p.name} p={p} />)}</div>
               </div>
             ))}
           </SwipeRow>
