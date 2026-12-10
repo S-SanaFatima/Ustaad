@@ -1,5 +1,5 @@
 import { useState, type ReactNode, type KeyboardEvent, type UIEvent } from 'react';
-import { Plus, Minus, MessageCircle, CheckCircle2, Drama, Feather, Quote, Library, AlignLeft, BookOpen, PenTool, Clock, Users, Target, FileText, Video, CalendarDays, Laptop } from 'lucide-react';
+import { Plus, Minus, Mic, MonitorUp, MessageCircle, CheckCircle2, Drama, Feather, Quote, Library, AlignLeft, BookOpen, PenTool, Clock, Users, Target, FileText, Video, CalendarDays, Laptop } from 'lucide-react';
 import { Layout, StatsBar } from './shared';
 import SEOHead from './shared/SEOHead';
 import { breadcrumbSchema, faqSchema } from './shared/schemas';
@@ -333,6 +333,46 @@ function NotebookStrip() {
 /** A paper drawn as a compact exam-paper cover: folded corner, time, marks and a weighting ring. */
 /** Teaching steps drawn as six closed books: gold spine with the step number, page edges, ribbon bookmark.
     A swipe row on phones, a grid from md up. */
+/** Animated online-lesson window: REC light, tutor speaking, an essay line being highlighted and ticked. Decorative. */
+function LessonWindow() {
+  return (
+    <div aria-hidden="true" className="relative mx-auto max-w-[480px] rounded-2xl bg-[#0a1f3d] p-2 sm:p-2.5 shadow-[0_24px_50px_rgba(10,31,61,0.28)]">
+      <div className="flex items-center justify-between px-2 pb-2">
+        <div className="flex gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-[#e2463b]/80" /><span className="w-2.5 h-2.5 rounded-full bg-[#f0c96a]/80" /><span className="w-2.5 h-2.5 rounded-full bg-[#4ade80]/70" /></div>
+        <span className="text-[10.5px] sm:text-[11px] font-semibold text-blue-100/80">Online lesson · GCSE English</span>
+        <span className="flex items-center gap-1 text-[10px] font-extrabold tracking-wider text-[#ff8a80]"><span className="ge-rec w-2 h-2 rounded-full bg-[#e2463b]" />REC</span>
+      </div>
+      <div className="grid grid-cols-[1fr_32%] gap-2">
+        <div className="rounded-xl bg-white p-3 sm:p-3.5">
+          <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#8a6a1f] mb-2">Shared essay</p>
+          {[92, 78, 86, 64, 88, 70].map((w, i) => (
+            <div key={i} className="relative h-[7px] mb-[9px] rounded-full bg-[#e8eef7]" style={{ width: `${w}%` }}>
+              {i === 2 && <span className="ge-hl absolute inset-y-[-3px] left-0 rounded-sm bg-[#f0c96a]/90" />}
+              {i === 2 && <CheckCircle2 className="ge-tick absolute -right-5 -top-[5px] w-4 h-4 text-[#1f8a4c]" />}
+            </div>
+          ))}
+          <p className="ge-note mt-2 text-[11px] italic text-[#17663a]" style={SERIF}>explain the effect of this word</p>
+        </div>
+        <div className="flex flex-col gap-2">
+          <div className="flex-1 rounded-xl bg-gradient-to-br from-[#1e5bb3] to-[#0f2f63] flex flex-col items-center justify-center gap-1.5 py-2">
+            <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-full ge-coin flex items-center justify-center text-[13px] font-extrabold text-[#4a3505]">T</span>
+            <span className="flex items-end gap-[3px] h-3">{[0, 1, 2, 3].map((b) => <span key={b} className="ge-wave w-[3px] h-full rounded-full bg-[#f0c96a]" style={{ animationDelay: `${b * 0.15}s` }} />)}</span>
+            <span className="text-[9.5px] text-blue-100/80">Tutor</span>
+          </div>
+          <div className="flex-1 rounded-xl bg-gradient-to-br from-[#163a6e] to-[#0a1f3d] flex flex-col items-center justify-center gap-1.5 py-2">
+            <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/15 flex items-center justify-center text-[13px] font-extrabold text-white">S</span>
+            <span className="text-[9.5px] text-blue-100/80">Student</span>
+          </div>
+        </div>
+      </div>
+      <div className="flex items-center justify-center gap-2.5 pt-2.5 pb-0.5">
+        {[Mic, Video, MonitorUp].map((I, i) => <span key={i} className="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center"><I className="w-3.5 h-3.5 text-white/85" /></span>)}
+        <span className="ml-2 text-[10px] font-semibold text-blue-100/70">UAE time · GMT+4</span>
+      </div>
+    </div>
+  );
+}
+
 /** A small pencil drawn in brand colours: red eraser, navy ferrule, gold body, sharpened tip. */
 function Pencil() {
   return (
@@ -612,6 +652,17 @@ const PAGE_CSS = `
 .ge-coin { background: radial-gradient(circle at 32% 28%, #fff7d6 0%, #f0c96a 35%, #C7A24A 65%, #8a6a1f 100%);
   box-shadow: inset 0 -3px 5px rgba(90,60,0,0.45), inset 0 2px 3px rgba(255,255,255,0.7), 0 4px 10px rgba(122,94,16,0.35); }
 @media (prefers-reduced-motion: reduce) { .ge-book { transition: none; } }
+@keyframes ge-rec-blink { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
+.ge-rec { animation: ge-rec-blink 1.4s ease-in-out infinite; }
+@keyframes ge-wave-bar { 0%,100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
+.ge-wave { transform-origin: bottom; animation: ge-wave-bar 0.9s ease-in-out infinite; }
+@keyframes ge-hl-draw { 0% { width: 0; } 35%,85% { width: 100%; } 100% { width: 100%; opacity: 0; } }
+.ge-hl { animation: ge-hl-draw 4s ease-in-out infinite; }
+@keyframes ge-tick-pop { 0%,35% { opacity: 0; transform: scale(0.4); } 45%,85% { opacity: 1; transform: scale(1); } 100% { opacity: 0; } }
+.ge-tick { animation: ge-tick-pop 4s ease-in-out infinite; }
+@keyframes ge-note-in { 0%,45% { opacity: 0; transform: translateY(4px); } 55%,85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.ge-note { animation: ge-note-in 4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .ge-rec, .ge-wave, .ge-hl, .ge-tick, .ge-note { animation: none; } .ge-hl { width: 100%; } }
 .ge-noscroll { scrollbar-width: none; }
 .ge-noscroll::-webkit-scrollbar { display: none; }
 @media (prefers-reduced-motion: reduce) { .ge-ink { animation: none; stroke-dasharray: none; } }
@@ -841,38 +892,57 @@ export default function GCSEEnglishTutorDubaiPage() {
         </div>
       </section>
 
-      {/* ── 09 TUTORS AND DELIVERY ── */}
+      {/* ── 09 TUTOR ── */}
       <section className="py-8 sm:py-11 bg-[#f4f7fc]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 divide-y divide-[#dfe6f1]">
-          {[
-            { eyebrow: 'Your tutor', title: <>Who teaches <span style={{ color: NAVY }}>your child</span></>, rows: [
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-4 lg:gap-12">
+          <div className="lg:col-span-4 text-center lg:text-left lg:pt-2">
+            <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] mb-2 text-[#8a6a1f]">
+              <span className="w-5 h-[2px] rounded-full" style={{ background: GOLD }} />Your tutor
+            </span>
+            <h2 className="text-[22px] sm:text-[26px] font-extrabold leading-tight text-[#0a1f3d]">Who teaches <span style={{ color: NAVY }}>your child</span></h2>
+          </div>
+          <ul className="lg:col-span-8 divide-y divide-[#dfe6f1]">
+            {[
               { Icon: Users, lead: 'One specialist', t: <>Your child is matched with an English specialist whose experience fits their exam board and year group, and the same tutor teaches them each week.</> },
               { Icon: MessageCircle, lead: 'Ask first', t: <>At the free 15-minute orientation you can ask about the tutor’s background and teaching experience before you book anything.</> },
               { Icon: CheckCircle2, lead: 'How we check', t: <>See <a href="/tutors" className={linkCls}>how Ustaad checks and matches tutors</a> before the first lesson.</> },
-            ] },
-            { eyebrow: 'Location and delivery', title: <>Online GCSE English lessons <span style={{ color: NAVY }}>across Dubai</span></>, rows: [
-              { Icon: Laptop, lead: 'Online only', t: <>Ustaad has no tutoring centre in Dubai and does not offer home visits, so families anywhere in Dubai use the same service.</> },
-              { Icon: CalendarDays, lead: 'Scheduling', t: <>Lessons are booked at times that fit around school, on UAE time (GMT+4).</> },
-              { Icon: Video, lead: 'Recorded', t: <>Every lesson is recorded, and essays are shared and marked on screen.</> },
-            ] },
-          ].map((blk, bi) => (
-            <div key={blk.eyebrow} className={`grid lg:grid-cols-12 gap-4 lg:gap-12 ${bi ? 'pt-7 sm:pt-9' : 'pb-7 sm:pb-9'}`}>
-              <div className="lg:col-span-4 text-center lg:text-left lg:pt-2">
-                <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] mb-2 text-[#8a6a1f]">
-                  <span className="w-5 h-[2px] rounded-full" style={{ background: GOLD }} />{blk.eyebrow}
-                </span>
-                <h2 className="text-[22px] sm:text-[26px] font-extrabold leading-tight text-[#0a1f3d]">{blk.title}</h2>
-              </div>
-              <ul className="lg:col-span-8 divide-y divide-[#dfe6f1]">
-                {blk.rows.map(({ Icon, lead, t }) => (
-                  <li key={lead} className="flex gap-3.5 py-3 first:pt-0 last:pb-0 lg:first:pt-1">
-                    <span className="inline-flex w-8 h-8 shrink-0 rounded-lg items-center justify-center bg-white border border-[#dfe6f1]"><Icon className="w-4 h-4 text-[#0f4a9b]" aria-hidden="true" /></span>
-                    <p className="text-[13.5px] sm:text-[14px] text-[#4a5a72] leading-relaxed"><strong className="text-[#0a1f3d] font-extrabold">{lead}.</strong> {t}</p>
-                  </li>
-                ))}
-              </ul>
+            ].map(({ Icon, lead, t }) => (
+              <li key={lead} className="flex gap-3.5 py-3 first:pt-0 last:pb-0 lg:first:pt-1">
+                <span className="inline-flex w-8 h-8 shrink-0 rounded-lg items-center justify-center bg-white border border-[#dfe6f1]"><Icon className="w-4 h-4 text-[#0f4a9b]" aria-hidden="true" /></span>
+                <p className="text-[13.5px] sm:text-[14px] text-[#4a5a72] leading-relaxed"><strong className="text-[#0a1f3d] font-extrabold">{lead}.</strong> {t}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ── 09b LOCATION AND DELIVERY ── */}
+      <section className="relative overflow-hidden py-8 sm:py-11 bg-white border-b border-[#e8eef7]">
+        <div aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse 45% 60% at 20% 50%, rgba(15,74,155,0.07), transparent 70%)' }} />
+        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-6 lg:gap-12 items-center">
+          <div className="lg:col-span-6 order-2 lg:order-1">
+            <LessonWindow />
+          </div>
+          <div className="lg:col-span-6 order-1 lg:order-2">
+            <div className="text-center lg:text-left mb-4">
+              <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] mb-2 text-[#8a6a1f]">
+                <span className="w-5 h-[2px] rounded-full" style={{ background: GOLD }} />Location and delivery
+              </span>
+              <h2 className="text-[22px] sm:text-[26px] font-extrabold leading-tight text-[#0a1f3d]">Online GCSE English lessons <span style={{ color: NAVY }}>across Dubai</span></h2>
             </div>
-          ))}
+            <ul className="divide-y divide-[#e8eef7]">
+              {[
+                { Icon: Laptop, lead: 'Online only', t: 'Ustaad has no tutoring centre in Dubai and does not offer home visits, so families anywhere in Dubai use the same service.' },
+                { Icon: CalendarDays, lead: 'Scheduling', t: 'Lessons are booked at times that fit around school, on UAE time (GMT+4).' },
+                { Icon: Video, lead: 'Recorded', t: 'Every lesson is recorded, and essays are shared and marked on screen.' },
+              ].map(({ Icon, lead, t }) => (
+                <li key={lead} className="flex gap-3.5 py-3 first:pt-0 last:pb-0">
+                  <span className="inline-flex w-8 h-8 shrink-0 rounded-lg items-center justify-center bg-[#eef4ff]"><Icon className="w-4 h-4 text-[#0f4a9b]" aria-hidden="true" /></span>
+                  <p className="text-[13.5px] sm:text-[14px] text-[#4a5a72] leading-relaxed"><strong className="text-[#0a1f3d] font-extrabold">{lead}.</strong> {t}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
