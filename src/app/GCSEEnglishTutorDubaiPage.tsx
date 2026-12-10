@@ -146,11 +146,11 @@ const AUDIENCE = [
 
 const FAQS = [
   { q: 'What does GCSE English tutoring include?', a: 'One-to-one online lessons covering the reading and writing skills for GCSE English Language, and the set texts, poetry and essay skills for GCSE English Literature, practised on your child’s own exam board’s papers. Every lesson is recorded.' },
-  { q: 'Do you teach GCSE English Language?', a: 'Yes. Lessons cover both English Language papers: reading unseen fiction and non-fiction, language and structure analysis, evaluation and comparison, creative writing and transactional writing, with technical accuracy and timing throughout.' },
+  { q: 'My child reads well but still loses marks in English. Why?', a: 'Marks go on what is written about the text, not on understanding it. The usual losses are retelling the story instead of analysing it, quoting without explaining the effect, and running out of time on the writing task. The first lesson looks at a recent answer to see which of these is costing the most.' },
   { q: 'Do you teach GCSE English Literature?', a: 'Yes. Lessons cover Shakespeare, the 19th-century novel, modern texts and poetry, including the anthology and unseen poems, with a focus on essay structure and short, well-chosen quotations for a closed-book exam.' },
   { q: 'Which exam boards do you support?', a: 'AQA (English Language 8700 and English Literature 8702), Pearson Edexcel (1EN0 and 1ET0) and OCR (J351 and J352). The boards set different papers, texts and mark schemes, so the tutor works from your child’s own board. For Cambridge or Edexcel IGCSE English, see our English tutoring page.' },
-  { q: 'Do you provide one-to-one tutoring?', a: 'Yes. Every lesson is one tutor and one student, so the whole lesson is spent on your child’s own work.' },
-  { q: 'Are online lessons available?', a: 'All Ustaad lessons are live and online, so your child can join from anywhere in Dubai. We do not offer home visits or in-person lessons.' },
+  { q: 'Will the tutor know my child’s set texts?', a: 'Yes. Schools in Dubai choose different texts from the same board list, so we ask which play, novel, poetry cluster and modern text your child is studying before the first lesson, and the tutor plans around those.' },
+  { q: 'How many lessons a week does GCSE English need?', a: 'One a week suits most students through Year 10 and early Year 11. Two a week is usual when both Language and Literature need work, or in the weeks before mocks. We suggest a number after the orientation rather than before it.' },
   { q: 'Do you teach Year 10 and Year 11 students?', a: 'Yes. Year 10 lessons build analysis and essay habits and cover the set texts. Year 11 lessons focus on mock follow-up, timed practice and revision before the summer exams.' },
   { q: 'How can parents arrange a consultation?', a: 'Request a free 15-minute orientation with the form on this page, message us on WhatsApp at +971 56 124 9005, or call 800 9005. It helps to have your child’s exam board and a recent piece of English work to hand.' },
 ];
@@ -244,13 +244,27 @@ function NotebookStrip() {
   };
   return (
     <div>
-      <div onScroll={onScroll} className="ge-noscroll -mx-4 px-4 flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-4 pb-2 md:mx-0 md:px-0 md:grid md:grid-cols-3 md:gap-5 lg:gap-6 md:overflow-visible md:pb-0">
+      {/* One copy of every block. Phones: a swipe row whose last card is the timing panel.
+          md: three notebooks, timing panel full width below. lg: photo and timing panel share the second row. */}
+      <div onScroll={onScroll} className="ge-noscroll -mx-4 px-4 flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-4 pb-2 md:mx-0 md:px-0 md:grid md:grid-cols-3 lg:grid-cols-12 md:gap-5 lg:gap-6 md:overflow-visible md:pb-0">
         {LANGUAGE_GROUPS.map((g, i) => (
-          <div key={g.title} className="snap-start shrink-0 w-[84%] md:w-auto">
+          <div key={g.title} className="snap-start shrink-0 w-[84%] md:w-auto lg:col-span-4">
             <NotebookCard n={i + 1} {...g} />
           </div>
         ))}
-        <div className="md:hidden snap-start shrink-0 w-[84%] pt-3 self-stretch flex"><div className="flex-1 flex flex-col justify-center rounded-2xl bg-[#0a1f3d]"><TimingPanel /></div></div>
+        <figure className="hidden lg:block lg:col-span-4 lg:mt-3 self-center relative mx-auto w-full max-w-[380px] rotate-[-1.5deg]">
+          <span aria-hidden="true" className="absolute -top-3 left-1/2 -translate-x-1/2 z-10 w-24 h-6 rotate-[3deg] rounded-[2px] bg-[#f0c96a]/70 shadow-sm" />
+          <div className="bg-white p-2.5 pb-8 rounded-md shadow-[0_18px_40px_rgba(10,31,61,0.18)] border border-[#e9edf3]">
+            <img src="/UpdatedImages/gcse-english-timed-exam-practice-dubai.webp" alt="GCSE English student in Dubai writing a timed practice answer with a countdown timer on the desk"
+              width={1344} height={752} loading="lazy" decoding="async" className="w-full h-auto rounded-[3px]" />
+            <figcaption className="absolute bottom-2.5 sm:bottom-3 left-0 right-0 text-center text-[13px] italic text-[#4a5a72]" style={SERIF}>
+              timed practice on past papers
+            </figcaption>
+          </div>
+        </figure>
+        <div className="snap-start shrink-0 w-[84%] pt-3 md:pt-0 md:mt-2 self-stretch md:self-center flex md:block md:w-auto md:col-span-3 lg:col-span-8">
+          <div className="flex-1 flex flex-col justify-center rounded-2xl bg-[#0a1f3d]"><TimingPanel /></div>
+        </div>
       </div>
       <div className="md:hidden flex items-center justify-center gap-2 mt-2" aria-hidden="true">
         {[...LANGUAGE_GROUPS, { title: 'timing' }].map((g, i) => (
@@ -678,22 +692,6 @@ export default function GCSEEnglishTutorDubaiPage() {
           />
           <NotebookStrip />
 
-          <div className="hidden md:grid mt-5 sm:mt-7 lg:grid-cols-12 gap-5 lg:gap-8 items-center">
-            <figure className="hidden lg:block lg:col-span-4 relative mx-auto w-full max-w-[380px] rotate-[-1.5deg]">
-              <span aria-hidden="true" className="absolute -top-3 left-1/2 -translate-x-1/2 z-10 w-24 h-6 rotate-[3deg] rounded-[2px] bg-[#f0c96a]/70 shadow-sm" />
-              <div className="bg-white p-2.5 pb-8 rounded-md shadow-[0_18px_40px_rgba(10,31,61,0.18)] border border-[#e9edf3]">
-                <img src="/UpdatedImages/gcse-english-timed-exam-practice-dubai.webp" alt="GCSE English student in Dubai writing a timed practice answer with a countdown timer on the desk"
-                  width={1344} height={752} loading="lazy" decoding="async" className="w-full h-auto rounded-[3px]" />
-                <figcaption className="absolute bottom-2.5 sm:bottom-3 left-0 right-0 text-center text-[13px] italic text-[#4a5a72]" style={SERIF}>
-                  timed practice on past papers
-                </figcaption>
-              </div>
-            </figure>
-
-            <div className="lg:col-span-8">
-              <TimingPanel />
-            </div>
-          </div>
         </div>
       </section>
 
@@ -770,19 +768,21 @@ export default function GCSEEnglishTutorDubaiPage() {
 
       {/* ── 09 TUTORS AND DELIVERY ── */}
       <section className="py-8 sm:py-12 bg-[#f4f7fc]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-6 lg:gap-10 items-start">
-          <div>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mx-auto">
             <SectionHead eyebrow="Your tutor" title={<>Who teaches <span style={{ color: NAVY }}>your child</span></>} />
             <div className="rounded-2xl bg-white border border-[#e3e9f2] p-4 sm:p-5 text-[14px] text-[#4a5a72] leading-relaxed">
               <p className="mb-3">Your child is matched with an English specialist whose experience fits their exam board and year group, and the same tutor teaches them each week.</p>
               <p className="mb-3">At the free 15-minute orientation you can ask about the tutor’s background and teaching experience before you book anything.</p>
-              <p>You can read more about how we choose tutors on <a href="/tutors" className={linkCls}>our tutors page</a>.</p>
+              <p>See <a href="/tutors" className={linkCls}>how Ustaad checks and matches tutors</a> before the first lesson.</p>
             </div>
           </div>
-          <div>
+          <div className="mt-8 sm:mt-10">
             <SectionHead eyebrow="Location and delivery" title={<>Online GCSE English lessons <span style={{ color: NAVY }}>across Dubai</span></>} />
+            <div className="grid lg:grid-cols-2 gap-5 lg:gap-8 items-center">
             <img src="/UpdatedImages/gcse-english-creative-writing-feedback-tablet.webp" alt="English tutor marking a GCSE creative writing answer on a tablet during an online lesson"
-              width={1344} height={752} loading="lazy" decoding="async" className="hidden md:block w-full h-auto rounded-2xl shadow-[0_16px_40px_rgba(10,31,61,0.15)] mb-3" />
+              width={1344} height={752} loading="lazy" decoding="async" className="hidden md:block w-full h-auto rounded-2xl shadow-[0_16px_40px_rgba(10,31,61,0.15)]" />
+            <div>
             <MobileSwipe grid="md:grid md:grid-cols-1" width="w-[80%]" gap={10}>
               {[
                 { Icon: Laptop, t: <><strong className="text-[#0a1f3d]">Online only.</strong> Ustaad has no tutoring centre in Dubai and does not offer home visits, so families anywhere in Dubai use the same service.</> },
@@ -792,6 +792,8 @@ export default function GCSEEnglishTutorDubaiPage() {
                 <div key={i} className="h-full flex gap-2.5 rounded-xl bg-white border border-[#e3e9f2] p-3 text-[13.5px] text-[#4a5a72]"><Icon className="w-5 h-5 text-[#0f4a9b] shrink-0 mt-0.5" aria-hidden="true" /><span>{t}</span></div>
               ))}
             </MobileSwipe>
+            </div>
+            </div>
           </div>
         </div>
       </section>

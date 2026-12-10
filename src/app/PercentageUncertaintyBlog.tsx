@@ -510,7 +510,7 @@ export default function PercentageUncertaintyBlog() {
           </div>
           <BlogFigure
             src="/images/blogs/pendulum-timing-20-oscillations-repeated-readings.webp"
-            alt="Student timing a pendulum on a clamp stand with a stopwatch, beside a handwritten table of five repeated timings for 20 oscillations"
+            alt="Student holding a stopwatch beside a pendulum on a clamp stand, with an empty notebook table headed Time for 20 oscillations ready for repeated readings"
             caption="Timing 20 oscillations and repeating the reading five times gives a value and an honest uncertainty."
           />
 
@@ -604,7 +604,7 @@ export default function PercentageUncertaintyBlog() {
           />
           <div className={proseCls}>
             <p>
-              Once every error bar is in place, draw the line of best fit through them. Then look for the steepest line, or the shallowest, that still touches every bar. That second line is the worst acceptable line.
+              Once every error bar is in place, draw the line of best fit through them. Draw a worst acceptable line next: the steepest or shallowest line that still touches every bar.
             </p>
           </div>
           <WorstLineGraph />
@@ -736,7 +736,7 @@ export default function PercentageUncertaintyBlog() {
               </a>
             </div>
             <p className="mt-4 text-[11px] text-white/70">
-              Physics support: <a href="/physics" className="underline hover:text-white">Physics tutoring</a> · <a href="/physics-tutor-dubai" className="underline hover:text-white">Physics tutor Dubai</a> · <a href="/physics-tutor-abu-dhabi" className="underline hover:text-white">Physics tutor Abu Dhabi</a> · <a href="/a-level" className="underline hover:text-white">A-Level tutoring</a> · <a href="/ib-curriculum" className="underline hover:text-white">IB tutoring</a> · <a href="/how-it-works" className="underline hover:text-white">How Ustaad works</a>
+              Physics support: <a href="/physics" className="underline hover:text-white">Physics tutoring</a> · <a href="/physics-tutor-dubai" className="underline hover:text-white">Physics tutor Dubai</a> · <a href="/physics-tutor-abu-dhabi" className="underline hover:text-white">Physics tutor Abu Dhabi</a> · <a href="/physics-tutor-al-ain" className="underline hover:text-white">Physics tutor Al Ain</a> · <a href="/a-level" className="underline hover:text-white">A-Level tutoring</a> · <a href="/ib-curriculum" className="underline hover:text-white">IB tutoring</a> · <a href="/how-it-works" className="underline hover:text-white">How Ustaad works</a>
             </p>
           </div>
 

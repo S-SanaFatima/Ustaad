@@ -762,7 +762,7 @@ export default function LineOfBestFitBlog() {
               </a>
             </div>
             <p className="mt-4 text-[11px] text-white/70">
-              Science support by city: <a href="/physics-tutor-dubai" className="underline hover:text-white">Physics tutors in Dubai</a> · <a href="/physics-tutor-abu-dhabi" className="underline hover:text-white">Physics tutors in Abu Dhabi</a> · <a href="/chemistry-tutor-dubai" className="underline hover:text-white">Chemistry tutors in Dubai</a> · <a href="/biology-tutor-dubai" className="underline hover:text-white">Biology tutors in Dubai</a>
+              Science support by city: <a href="/physics-tutor-dubai" className="underline hover:text-white">Physics tutors in Dubai</a> · <a href="/physics-tutor-abu-dhabi" className="underline hover:text-white">Physics tutors in Abu Dhabi</a> · <a href="/physics-tutor-al-ain" className="underline hover:text-white">Physics tutors in Al Ain</a> · <a href="/chemistry-tutor-dubai" className="underline hover:text-white">Chemistry tutors in Dubai</a> · <a href="/biology-tutor-dubai" className="underline hover:text-white">Biology tutors in Dubai</a>
             </p>
           </div>
 

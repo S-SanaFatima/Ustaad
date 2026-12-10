@@ -29,3 +29,26 @@ Checked on 7 December against the code, the live build and Search Console. All s
 Commits: 2f00515 (revisions), a935090 (lastmod). Deployed 7 Dec.
 
 Still open: GCSE Dubai third outcome card and Chemistry Abu Dhabi review (waiting on verified examples from Ustaad).
+
+## PDF of 10 December 2026: revision plan provided by Miss Nimra
+Checked on 10 December against the code, the built HTML and a browser render. All 10 statements were true. None were false.
+
+The PDF does not mark any item as critical or mandatory, so no item was wrongly highlighted. Our own severity rating:
+- Critical (wrong facts in teaching content): items 7 and 8.
+- Important: items 1, 3, 4 and 6.
+- Minor: items 2, 5, 9 and 10.
+
+| Item | Statement | Verdict | Severity | Action |
+|---|---|---|---|---|
+| 1 | /gcse-english-tutor-dubai shows the "Timing is a skill of its own" block twice | True (2 copies in the HTML) | Important | One copy now; it sits inside the Language section (4th swipe card on mobile) |
+| 2 | "Who teaches your child" columns are badly unbalanced on desktop (about 281 / 665 px) | True (measured 304 / 666 px) | Minor | Tutor text and Location block now full-width rows |
+| 3 | Footer opens on the Abu Dhabi tab on Dubai pages | True (tab state was fixed at the first tab) | Important | Footer now opens on the emirate in the URL (Dubai, Abu Dhabi, Al Ain); other pages keep Abu Dhabi |
+| 4 | FAQs 02, 05 and 06 on the GCSE English page repeat page content | True | Important | Replaced word for word with the PDF's questions and answers; schema matches |
+| 5 | Tutor sentence needs a clearer link to the tutors page | True | Minor | Now "See how Ustaad checks and matches tutors before the first lesson" |
+| 6 | /gcse has no link to the new GCSE English Dubai page | True | Important | Link added in the /gcse hero line |
+| 7 | Percentage uncertainty blog: pendulum image shows timings of about 32.5 s while the text uses 15.4 to 15.8 s, and table rows are misaligned | True | Critical | New image: stopwatch face not visible, empty results table; alt text updated |
+| 8 | Same blog: resistivity image shows a misnumbered metre rule and meter readings that do not fit the worked example | True | Critical | New image: rule numbered 0 to 90 in even steps, no readable meter values |
+| 9 | Same blog, section 06: line of best fit definition repeated | True | Minor | Paragraph rewritten |
+| 10 | Physics support link strip misses Al Ain | True | Minor | /physics-tutor-al-ain added to the strip, also on the line of best fit blog |
+
+lastmod set to 2026-12-10 for /gcse-english-tutor-dubai, /gcse and both blogs. The footer change applies to every page.

@@ -82,7 +82,7 @@ export default function GCSEPage() {
             <p className="text-gray-500 text-xs sm:text-sm mb-4 sm:mb-5 leading-relaxed max-w-2xl">
               Studying IGCSE instead?{' '}
               <a href="/igcse" className="text-[#0f4a9b] font-semibold underline">Read about Ustaad's IGCSE tutoring across Cambridge and Edexcel.</a>{' '}
-              Based in Dubai? <a href="/gcse-tutor-dubai" className="text-[#0f4a9b] font-semibold underline">GCSE tutors in Dubai</a> hub available.{' '}
+              Based in Dubai? <a href="/gcse-tutor-dubai" className="text-[#0f4a9b] font-semibold underline">GCSE tutors in Dubai</a> hub available, plus a dedicated <a href="/gcse-english-tutor-dubai" className="text-[#0f4a9b] font-semibold underline">GCSE English tutor in Dubai</a> page.{' '}
               Based in Abu Dhabi? <a href="/gcse-tutor-abu-dhabi" className="text-[#0f4a9b] font-semibold underline">GCSE tutors in Abu Dhabi</a> hub available.{' '}
               In Al Ain? See <a href="/gcse-tutor-al-ain" className="text-[#0f4a9b] font-semibold underline">GCSE tutors in Al Ain</a>.
             </p>

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
+import { useLocation } from 'react-router-dom';
 import LanguageSwitcher from './LanguageSwitcher';
 import './footer.css';
 
@@ -146,8 +147,17 @@ function NoteCard({ kind, index }: { kind: 'alain' | 'other'; index: number }) {
   );
 }
 
+/** The emirate tab a page opens on: the city in its URL, else Abu Dhabi (the first tab). */
+function emirateIndexFor(path: string): number {
+  const p = path.toLowerCase();
+  const id = p.includes('al-ain') ? 'aa' : p.includes('abu-dhabi') ? 'ad' : p.includes('dubai') ? 'du' : 'ad';
+  return Math.max(0, EMIRATES.findIndex((e) => e.id === id));
+}
+
 export default function Footer({ logoAlt = 'Ustaad logo' }: { logoAlt?: string } = {}) {
-  const [active, setActive] = useState(0);
+  const { pathname } = useLocation();
+  const [active, setActive] = useState(() => emirateIndexFor(pathname));
+  useEffect(() => { setActive(emirateIndexFor(pathname)); }, [pathname]);
   const [jsReady, setJsReady] = useState(false);
   const [motion, setMotion] = useState(false);
   const [visible, setVisible] = useState(false);
