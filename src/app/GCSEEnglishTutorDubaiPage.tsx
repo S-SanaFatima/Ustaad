@@ -1,4 +1,4 @@
-import { useState, type ReactNode, type KeyboardEvent, type UIEvent } from 'react';
+import { useState, type ReactNode, type KeyboardEvent, type UIEvent, type PointerEvent } from 'react';
 import { Plus, Minus, LifeBuoy, Sparkles, GraduationCap, Mic, MonitorUp, MessageCircle, CheckCircle2, Drama, Feather, Quote, Library, AlignLeft, BookOpen, PenTool, Clock, Users, Target, FileText, Video, CalendarDays, Laptop } from 'lucide-react';
 import { Layout, StatsBar } from './shared';
 import SEOHead from './shared/SEOHead';
@@ -494,23 +494,109 @@ function LitCard({ k, v, i }: { k: string; v: string; i: number }) {
 }
 
 /* Literature: the same sentence before and after a lesson, to show what "analysis" means */
-function BeforeAfter() {
+/** A paper page of the Macbeth booklet: spine shading on the left, a page number at the foot. */
+function BookPage({ n, children }: { n: number; children: ReactNode }) {
   return (
-    <div className="relative h-full overflow-hidden rounded-2xl p-4 sm:p-5 shadow-[0_18px_40px_rgba(10,31,61,0.22)]" style={{ background: 'linear-gradient(160deg,#0a1f3d 0%,#0f2f63 60%,#0f4a9b 100%)' }}>
-      <span aria-hidden="true" className="absolute -right-2 -top-8 font-serif text-[140px] leading-none text-white/[0.07] select-none">”</span>
-      <span aria-hidden="true" className="absolute inset-x-6 top-0 h-[2px]" style={{ background: GOLD }} />
-      <h3 className="relative mb-2.5 sm:mb-0 text-[16px] sm:text-[18px] font-extrabold text-white">The same point, before and after</h3>
-      <p className="hidden sm:block relative text-[12px] text-blue-100/70 mb-3">Retelling the story is the most common Literature problem.</p>
-      <figure className="relative rounded-xl bg-white/[0.06] border border-white/10 border-l-[3px] border-l-[#e2463b] px-3.5 py-2.5">
-        <figcaption className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#ff9a90] mb-1">Before · retelling the plot</figcaption>
-        <p className="text-[13.5px] sm:text-[14px] text-blue-100/75 leading-relaxed" style={SERIF}>“In Act 1, Macbeth meets the witches and they tell him he will be king, so he starts thinking about killing Duncan.”</p>
-        <p className="mt-1 text-[11.5px] text-[#ffb3ab]/80">Accurate, but it only says what happens.</p>
-      </figure>
-      <figure className="relative mt-2.5 rounded-xl bg-white/[0.1] border border-[#f0c96a]/40 border-l-[3px] border-l-[#f0c96a] px-3.5 py-2.5">
-        <figcaption className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#f0c96a] mb-1">After · analysing the method</figcaption>
-        <p className="text-[13.5px] sm:text-[14px] text-white leading-relaxed" style={SERIF}>“Shakespeare shows ambition taking hold before Macbeth acts: the aside <mark className="bg-[#f0c96a]/25 text-[#fde68a] rounded px-0.5">‘why do I yield to that suggestion’</mark> presents murder as a temptation he is already obeying.”</p>
-        <p className="mt-1 text-[11.5px] text-[#fde68a]/80">A short quotation, the method named, and a point that answers the question.</p>
-      </figure>
+    <div className="relative h-full rounded-r-lg bg-[#fffdf8] px-5 sm:px-6 pt-5 pb-8 overflow-hidden">
+      <span aria-hidden="true" className="absolute inset-y-0 left-0 w-6" style={{ background: 'linear-gradient(90deg, rgba(10,31,61,0.13), rgba(10,31,61,0))' }} />
+      <div className="relative h-full flex flex-col">{children}</div>
+      <span aria-hidden="true" className="absolute bottom-2.5 inset-x-0 text-center text-[11px] text-[#9aa8bd]" style={SERIF}>{n}</span>
+    </div>
+  );
+}
+
+const BOOK_LEAVES: ReactNode[] = [
+  <div key="cover" className="relative h-full rounded-r-lg overflow-hidden p-3" style={{ background: 'linear-gradient(150deg,#0f2f63 0%,#0a1f3d 55%,#071629 100%)' }}>
+    <span aria-hidden="true" className="absolute inset-y-0 left-0 w-4 bg-black/25" />
+    <div className="relative h-full rounded-md border border-[#C7A24A]/70 p-1">
+      <div className="h-full rounded-[4px] border border-[#C7A24A]/35 flex flex-col items-center justify-center text-center px-4">
+        <p className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-[#f0c96a]/80">GCSE English Literature</p>
+        <Drama className="mt-5 w-10 h-10 text-[#f0c96a]" strokeWidth={1.3} aria-hidden="true" />
+        <h3 className="mt-3 text-[40px] sm:text-[44px] leading-none text-[#f0c96a]" style={SERIF}>Macbeth</h3>
+        <p className="mt-2 text-[12px] uppercase tracking-[0.3em] text-white/75">William Shakespeare</p>
+        <span aria-hidden="true" className="my-4 w-16 h-px bg-[#C7A24A]/60" />
+        <p className="text-[15px] italic text-white/90" style={SERIF}>The same point, before and after</p>
+        <p className="mt-6 text-[11px] font-semibold text-[#f0c96a]/80">Tap or swipe to open</p>
+      </div>
+    </div>
+  </div>,
+  <BookPage key="p1" n={1}>
+    <p className="text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-[#8a6a1f]">Act 1, Scene 3</p>
+    <h4 className="mt-1 text-[19px] text-[#0a1f3d]" style={SERIF}>The moment</h4>
+    <blockquote className="mt-3 border-l-2 border-[#C7A24A] pl-3 text-[14px] italic leading-relaxed text-[#0a1f3d]" style={SERIF}>
+      If good, why do I yield to that suggestion<br />Whose horrid image doth unfix my hair<br />And make my seated heart knock at my ribs…
+    </blockquote>
+    <p className="mt-1.5 pl-3 text-[11.5px] text-[#6b7a90]">Macbeth, in an aside, after the witches’ prophecy</p>
+    <p className="mt-auto text-[13px] leading-relaxed text-[#4a5a72]">Retelling the story is the most common Literature problem. Turn the page to see one point about this moment written two ways.</p>
+  </BookPage>,
+  <BookPage key="p2" n={2}>
+    <p className="text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-[#b3473e]">Before · retelling the plot</p>
+    <p className="mt-3 text-[15.5px] leading-relaxed text-[#4a5a72]" style={SERIF}>“In Act 1, Macbeth meets the witches and they tell him he will be king, so he starts thinking about killing Duncan.”</p>
+    <p className="mt-auto rounded-lg bg-[#f6f9fe] border border-[#e3e9f2] px-3 py-2 text-[12.5px] text-[#4a5a72]"><span className="font-bold text-[#0a1f3d]">Tutor’s note: </span>Accurate, but it only says what happens.</p>
+  </BookPage>,
+  <BookPage key="p3" n={3}>
+    <p className="text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-[#8a6a1f]">After · analysing the method</p>
+    <p className="mt-3 text-[15.5px] leading-relaxed text-[#0a1f3d]" style={SERIF}>“Shakespeare shows ambition taking hold before Macbeth acts: the aside <mark className="bg-[#f0c96a]/45 text-[#0a1f3d] rounded px-0.5">‘why do I yield to that suggestion’</mark> presents murder as a temptation he is already obeying.”</p>
+    <p className="mt-auto rounded-lg bg-[#f6f9fe] border border-[#e3e9f2] px-3 py-2 text-[12.5px] text-[#4a5a72]"><span className="font-bold text-[#0a1f3d]">Tutor’s note: </span>A short quotation, the method named, and a point that answers the question.</p>
+  </BookPage>,
+  <BookPage key="p4" n={4}>
+    <p className="text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-[#8a6a1f]">What changed</p>
+    <ul className="mt-3 space-y-2.5">
+      {['It starts from Shakespeare’s choices, not the plot.', 'It quotes seven words instead of retelling the scene.', 'It names the method: the aside.', 'It ties the point to ambition, the theme being asked about.'].map((t) => (
+        <li key={t} className="flex gap-2 text-[13.5px] leading-snug text-[#0a1f3d]"><CheckCircle2 className="w-4 h-4 mt-[1px] shrink-0 text-[#1f8a4c]" aria-hidden="true" />{t}</li>
+      ))}
+    </ul>
+    <p className="mt-auto text-[13px] italic leading-relaxed text-[#4a5a72]" style={SERIF}>In lessons, students redraft their own paragraphs the same way, with the tutor’s notes on each draft.</p>
+  </BookPage>,
+];
+
+/** The Before and After example as a Macbeth booklet. Tap, swipe or use the buttons to turn pages.
+    Every page is in the server-rendered HTML; turned pages rotate away on their left edge. */
+function ShakespeareBook() {
+  const last = BOOK_LEAVES.length - 1;
+  const [page, setPage] = useState(0);
+  const [startX, setStartX] = useState<number | null>(null);
+  const go = (n: number) => setPage(Math.max(0, Math.min(last, n)));
+  const onDown = (e: PointerEvent<HTMLDivElement>) => setStartX(e.clientX);
+  const onUp = (e: PointerEvent<HTMLDivElement>) => {
+    if (startX === null) return;
+    const dx = e.clientX - startX;
+    setStartX(null);
+    if (dx < -35) go(page + 1);
+    else if (dx > 35) go(page - 1);
+    else go(page === last ? 0 : page + 1);
+  };
+  const btn = 'min-h-[36px] px-3.5 rounded-full text-[12.5px] font-bold border transition disabled:opacity-35 disabled:cursor-default';
+  return (
+    <div className="flex flex-col items-center">
+      <h3 className="sr-only">The same point, before and after</h3>
+      <div className="relative w-full max-w-[340px] h-[365px] sm:h-[400px]">
+        {/* page edges and shadow under the book */}
+        <span aria-hidden="true" className="absolute inset-0 translate-x-[6px] translate-y-[6px] rounded-r-lg bg-[#e9e2d0] shadow-[0_18px_36px_rgba(10,31,61,0.22)]" />
+        <span aria-hidden="true" className="absolute inset-0 translate-x-[3px] translate-y-[3px] rounded-r-lg bg-[#f4efe2] border border-[#e3dccb]" />
+        <span aria-hidden="true" className="absolute -left-2.5 -top-1 -bottom-1 w-3.5 rounded-l-md z-20" style={{ background: 'linear-gradient(90deg,#071629,#0f2f63 60%,#0a1f3d)' }}>
+          <span className="absolute inset-x-0 top-6 h-px bg-[#C7A24A]/60" /><span className="absolute inset-x-0 bottom-6 h-px bg-[#C7A24A]/60" />
+        </span>
+        <div role="group" aria-roledescription="booklet" aria-label={`Macbeth booklet, page ${page + 1} of ${last + 1}`}
+          className="relative h-full cursor-pointer select-none" style={{ perspective: '1600px', touchAction: 'pan-y' }}
+          onPointerDown={onDown} onPointerUp={onUp} onPointerCancel={() => setStartX(null)}>
+          {BOOK_LEAVES.map((leaf, i) => (
+            <div key={i} className="ge-leaf absolute inset-0 rounded-r-lg shadow-[2px_0_10px_rgba(10,31,61,0.12)]"
+              style={{ zIndex: BOOK_LEAVES.length - i, transform: i < page ? 'rotateY(-180deg)' : 'rotateY(0deg)' }}>
+              {leaf}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="mt-4 flex items-center gap-2.5">
+        <button type="button" className={`${btn} bg-white text-[#0a1f3d] border-[#d6dfec] hover:border-[#0f4a9b]`} disabled={page === 0} onClick={() => go(page - 1)}>Back</button>
+        <span className="flex gap-1.5" aria-hidden="true">
+          {BOOK_LEAVES.map((_, i) => <span key={i} className={`h-1.5 rounded-full transition-all duration-300 ${i === page ? 'w-5 bg-[#C7A24A]' : 'w-1.5 bg-[#cfd8e6]'}`} />)}
+        </span>
+        <button type="button" className={`${btn} text-white border-transparent bg-[#0a1f3d] hover:bg-[#0f4a9b]`} onClick={() => go(page === last ? 0 : page + 1)}>
+          {page === 0 ? 'Open the book' : page === last ? 'Close the book' : 'Turn the page'}
+        </button>
+      </div>
     </div>
   );
 }
@@ -609,6 +695,8 @@ const PAGE_CSS = `
 @keyframes ge-speak-ring { 0%,100% { opacity: 0.25; } 50% { opacity: 1; } }
 .ge-speak { animation: ge-speak-ring 1.6s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .ge-rec, .ge-wave, .ge-hl, .ge-tick, .ge-note, .ge-speak { animation: none; } .ge-hl { width: auto; } }
+.ge-leaf { transform-origin: left center; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .9s cubic-bezier(0.645,0.045,0.355,1); }
+@media (prefers-reduced-motion: reduce) { .ge-leaf { transition: none; } }
 .ge-noscroll { scrollbar-width: none; }
 .ge-noscroll::-webkit-scrollbar { display: none; }
 @media (prefers-reduced-motion: reduce) { .ge-ink { animation: none; stroke-dasharray: none; } }
@@ -763,7 +851,7 @@ export default function GCSEEnglishTutorDubaiPage() {
               </MobileSwipe>
             </div>
             <div className="min-w-0 lg:col-span-5">
-              <BeforeAfter />
+              <ShakespeareBook />
             </div>
           </div>
         </div>
