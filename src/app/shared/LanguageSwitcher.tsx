@@ -58,7 +58,7 @@ function LangSegment({
         active ? 'text-white' : 'text-slate-500 hover:text-[#0f4a9b]'
       }`}
       aria-pressed={active}
-      aria-label={code === 'en' ? 'English' : 'Arabic'}
+      aria-label={`${label} (${code === 'en' ? 'English' : 'Arabic'})`}
     >
       {active && (
         <motion.span

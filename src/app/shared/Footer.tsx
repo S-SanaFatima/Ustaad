@@ -370,18 +370,18 @@ export default function Footer({ logoAlt = 'Ustaad logo' }: { logoAlt?: string }
           <div className="uf-cols">
             <div className="uf-brand">
               <a className="uf-logo" href="/" aria-label="Ustaad home">
-                <img src="/ustaad-private-tutors-uae-logo.png" alt={logoAlt} width={140} height={46} loading="lazy" />
+                <img src="/ustaad-logo-320.webp" alt={logoAlt} width={140} height={46} loading="lazy" decoding="async" />
               </a>
               <p className="uf-brand__desc">Premium private tutoring across the UAE since 2015. Expert 1-to-1 tutoring for British, American, and IB curriculum students in Dubai, Abu Dhabi, Sharjah and every Emirate.</p>
               <div className="uf-contact">
                 <h2 className="uf-mob-title">Contact</h2>
-                <a href="tel:8009005" aria-label="Call Ustaad student support on 800 9005">
+                <a href="tel:8009005">
                   <span className="uf-contact__icon">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" /></svg>
                   </span>
                   <span><strong className="notranslate" translate="no">800 9005 (USTAAD)</strong><small>Student Support</small></span>
                 </a>
-                <a href={WA_URL} target="_blank" rel="noopener noreferrer" data-ga-event="footer_whatsapp_click" aria-label="Book your first session with Ustaad on WhatsApp, +971 56 124 9005">
+                <a href={WA_URL} target="_blank" rel="noopener noreferrer" data-ga-event="footer_whatsapp_click">
                   <span className="uf-contact__icon"><WaIcon size={16} /></span>
                   <span><strong className="notranslate" translate="no">+971 56 124 9005</strong><small>Book Your First Session</small></span>
                 </a>

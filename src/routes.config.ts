@@ -909,7 +909,7 @@ export const ROUTES: RouteConfig[] = [
     component: 'GCSEEnglishTutorDubaiPage',
     seo: {
       title: "GCSE English Tutor in Dubai | AQA, Edexcel & OCR Online",
-      description: "GCSE English tutor in Dubai for Language and Literature: online 1-to-1 lessons on AQA, Edexcel or OCR papers, set texts and timed essays. Free 15-min orientation.",
+      description: "GCSE English tutor in Dubai: online 1-to-1 Language and Literature lessons on AQA, Edexcel or OCR papers, set texts and timed essays. Free 15-min orientation.",
       keywords: 'GCSE English tutor Dubai, GCSE English tutor, online GCSE English tutor, GCSE English Language tutor, GCSE English Literature tutor, GCSE English tuition Dubai, AQA GCSE English, Edexcel GCSE English, OCR GCSE English',
       priority: 0.90,
       changefreq: 'monthly',

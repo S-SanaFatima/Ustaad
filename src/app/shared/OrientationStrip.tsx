@@ -434,16 +434,19 @@ export default function OrientationStrip() {
         .us-dots {
           display: flex;
           align-items: center;
-          gap: 5px;
+          gap: 0;
           flex: none;
         }
 
+        /* 6px dot drawn inside a 24px tap target (transparent border) */
         .us-dot {
+          box-sizing: content-box;
           width: 6px;
           height: 6px;
           border-radius: 9999px;
           background: #cbd5e1;
-          border: none;
+          background-clip: padding-box;
+          border: 9px solid transparent;
           padding: 0;
           cursor: pointer;
           transition: all 0.25s ease;

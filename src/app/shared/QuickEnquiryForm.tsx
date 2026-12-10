@@ -121,7 +121,7 @@ Message: ${requirements}`,
 
   const contactRow = (
     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('whatsapp_click', { location: status === 'sent' ? 'form_success' : 'form_block', lead_source: leadSource })} className="inline-flex items-center justify-center gap-2 h-11 rounded-full font-bold text-[13px] text-white bg-[#25D366] hover:bg-[#20bd5a] transition">
+      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('whatsapp_click', { location: status === 'sent' ? 'form_success' : 'form_block', lead_source: leadSource })} className="inline-flex items-center justify-center gap-2 h-11 rounded-full font-bold text-[13px] text-white bg-[#1a7f4b] hover:bg-[#15803d] transition">
         <MessageCircle className="w-4 h-4" aria-hidden="true" /> WhatsApp
       </a>
       <a href={PHONE_HREF} onClick={() => trackEvent('phone_click', { location: status === 'sent' ? 'form_success' : 'form_block', lead_source: leadSource })} className="inline-flex items-center justify-center gap-2 h-11 rounded-full font-bold text-[13px] text-[#0a1f3d] bg-white border border-[#d6dfec] hover:border-[#0f4a9b] transition">
@@ -178,7 +178,7 @@ Message: ${requirements}`,
           </select>
         </div>
         <div className="sm:col-span-2">
-          <label htmlFor={`${idPrefix}-msg`} className={labelCls}>What would you like help with? <span className="font-normal text-[#6b7a90]">(optional)</span></label>
+          <label htmlFor={`${idPrefix}-msg`} className={labelCls}>What would you like help with? <span className="font-normal text-[#56657a]">(optional)</span></label>
           <textarea id={`${idPrefix}-msg`} name="message" rows={3} value={form.message} onChange={set('message')} placeholder="For example: last mock grade, set texts, or the paper your child finds hardest" className="w-full px-3.5 py-2.5 rounded-xl border border-[#d6dfec] text-[14px] text-[#0a1f3d] placeholder:text-gray-400 focus:outline-none focus:border-[#0f4a9b] focus:ring-2 focus:ring-[#0f4a9b]/15 transition" />
         </div>
       </div>
@@ -193,7 +193,7 @@ Message: ${requirements}`,
         style={{ background: 'linear-gradient(135deg,#1e5bb3,#0f4a9b,#0a3a79)' }}>
         {status === 'sending' ? <><Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> Sending…</> : 'Request my free orientation'}
       </button>
-      <p id={`${idPrefix}-note`} className="mt-2 mb-4 text-center text-[11.5px] text-[#6b7a90]">We use your details only to reply to this enquiry.</p>
+      <p id={`${idPrefix}-note`} className="mt-2 mb-4 text-center text-[11.5px] text-[#56657a]">We use your details only to reply to this enquiry.</p>
       {contactRow}
     </form>
   );

@@ -35,7 +35,7 @@ const WA_URL = 'https://wa.me/971561249005?text=Hi%20Ustaad%2C%20I%27m%20in%20Du
 const HERO_IMG = '/UpdatedImages/gcse-english-tutor-dubai-online-lesson.webp';
 
 const TITLE = 'GCSE English Tutor in Dubai | AQA, Edexcel & OCR Online';
-const DESCRIPTION = 'GCSE English tutor in Dubai for Language and Literature: online 1-to-1 lessons on AQA, Edexcel or OCR papers, set texts and timed essays. Free 15-min orientation.';
+const DESCRIPTION = 'GCSE English tutor in Dubai: online 1-to-1 Language and Literature lessons on AQA, Edexcel or OCR papers, set texts and timed essays. Free 15-min orientation.';
 
 const NAVY = '#0f4a9b';
 const INK = '#0a1f3d';
@@ -184,7 +184,7 @@ function NotebookCard({ n, Icon, title, items }: { n: number; Icon: typeof FileT
             <h3 className="flex-1 text-[16px] font-extrabold text-[#0a1f3d]">
               <span style={{ background: 'linear-gradient(transparent 58%, rgba(240,201,106,0.55) 58%)' }}>{title}</span>
             </h3>
-            <span className="text-[22px] leading-none font-bold text-[#C7A24A]/80" style={SERIF} aria-hidden="true">{String(n).padStart(2, '0')}</span>
+            <span className="text-[22px] leading-none font-bold text-[#9a7a2c]" style={SERIF} aria-hidden="true">{String(n).padStart(2, '0')}</span>
           </div>
           <ul style={RULED}>
             {items.map(([k, v]) => (
@@ -241,21 +241,21 @@ function NotebookStrip() {
           md: three notebooks, timing panel full width below. lg: photo and timing panel share the second row. */}
       <div onScroll={onScroll} className="ge-noscroll -mx-4 px-4 flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-4 pb-2 md:mx-0 md:px-0 md:grid md:grid-cols-3 lg:grid-cols-12 md:gap-5 lg:gap-6 md:overflow-visible md:pb-0">
         {LANGUAGE_GROUPS.map((g, i) => (
-          <div key={g.title} className="snap-start shrink-0 w-[84%] md:w-auto lg:col-span-4">
+          <div key={g.title} className="relative snap-start shrink-0 w-[84%] md:w-auto lg:col-span-4">
             <NotebookCard n={i + 1} {...g} />
           </div>
         ))}
         <figure className="hidden lg:block lg:col-span-4 lg:mt-3 self-center relative mx-auto w-full max-w-[380px] rotate-[-1.5deg]">
           <span aria-hidden="true" className="absolute -top-3 left-1/2 -translate-x-1/2 z-10 w-24 h-6 rotate-[3deg] rounded-[2px] bg-[#f0c96a]/70 shadow-sm" />
           <div className="bg-white p-2.5 pb-8 rounded-md shadow-[0_18px_40px_rgba(10,31,61,0.18)] border border-[#e9edf3]">
-            <img src="/UpdatedImages/gcse-english-timed-exam-practice-dubai.webp" alt="GCSE English student in Dubai writing a timed practice answer with a countdown timer on the desk"
+            <img src="/UpdatedImages/gcse-english-timed-exam-practice-dubai.webp" srcSet="/UpdatedImages/gcse-english-timed-exam-practice-dubai-720.webp 720w, /UpdatedImages/gcse-english-timed-exam-practice-dubai.webp 1344w" sizes="380px" alt="GCSE English student in Dubai writing a timed practice answer with a countdown timer on the desk"
               width={1344} height={752} loading="lazy" decoding="async" className="w-full h-auto rounded-[3px]" />
             <figcaption className="absolute bottom-2.5 sm:bottom-3 left-0 right-0 text-center text-[13px] italic text-[#4a5a72]" style={SERIF}>
               timed practice on past papers
             </figcaption>
           </div>
         </figure>
-        <div className="snap-start shrink-0 w-[84%] pt-3 md:pt-0 md:mt-2 self-stretch md:self-center flex md:block md:w-auto md:col-span-3 lg:col-span-8">
+        <div className="relative snap-start shrink-0 w-[84%] pt-3 md:pt-0 md:mt-2 self-stretch md:self-center flex md:block md:w-auto md:col-span-3 lg:col-span-8">
           <div className="flex-1 flex flex-col justify-center rounded-2xl bg-[#0a1f3d]"><TimingPanel /></div>
         </div>
       </div>
@@ -286,7 +286,7 @@ function LessonWindow() {
         <div className="relative flex flex-col rounded-xl bg-white p-3 sm:p-3.5">
           <div className="flex items-center justify-between mb-1.5">
             <p className="text-[9.5px] sm:text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#8a6a1f]">Shared essay</p>
-            <span className="text-[9.5px] font-semibold text-[#6b7a90]">Macbeth · Act 1</span>
+            <span className="text-[9.5px] font-semibold text-[#56657a]">Macbeth · Act 1</span>
           </div>
           <p className="text-[11.5px] sm:text-[12.5px] leading-[1.6] text-[#2a3a52]" style={SERIF}>
             Macbeth asks “why do I <span className="relative inline-block"><span className="ge-hl absolute inset-x-[-2px] inset-y-[1px] rounded-sm bg-[#f0c96a]/70" /><span className="relative font-bold text-[#0a1f3d]">yield</span></span> to that suggestion”, which shows the murder already tempts him before he has decided anything.
@@ -376,7 +376,7 @@ function MobileSwipe({ children, grid, width = 'w-[82%]', hint = 'swipe for more
   return (
     <div>
       <div onScroll={onScroll} style={{ gap }} className={`ge-noscroll -mx-4 px-4 flex overflow-x-auto snap-x snap-mandatory scroll-px-4 pb-2 md:mx-0 md:px-0 md:overflow-visible md:pb-0 ${grid}`}>
-        {children.map((c, i) => <div key={i} className={`snap-start shrink-0 ${width} md:w-auto`}>{c}</div>)}
+        {children.map((c, i) => <div key={i} className={`relative snap-start shrink-0 ${width} md:w-auto`}>{c}</div>)}
       </div>
       <div className="md:hidden flex items-center justify-center gap-1.5 mt-2" aria-hidden="true">
         {children.map((_, i) => <span key={i} className={`h-1.5 rounded-full transition-all duration-300 ${i === active ? (dark ? 'w-6 bg-[#f0c96a]' : 'w-6 bg-[#C7A24A]') : (dark ? 'w-1.5 bg-white/35' : 'w-1.5 bg-[#cfd8e6]')}`} />)}
@@ -418,7 +418,7 @@ function SwipeRow({ labels, children }: { labels: string[]; children: ReactNode[
   return (
     <div>
       <div onScroll={onScroll} className="ge-noscroll -mx-4 px-4 flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-4 pb-2 md:mx-0 md:px-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:pb-0">
-        {children.map((c, i) => <div key={labels[i]} className="snap-start shrink-0 w-[88%] md:w-auto">{c}</div>)}
+        {children.map((c, i) => <div key={labels[i]} className="relative snap-start shrink-0 w-[88%] md:w-auto">{c}</div>)}
       </div>
       <div className="md:hidden flex items-center justify-center gap-2 mt-1.5" aria-hidden="true">
         {labels.map((l, i) => <span key={l} className={`h-1.5 rounded-full transition-all duration-300 ${i === active ? 'w-6 bg-[#C7A24A]' : 'w-1.5 bg-[#cfd8e6]'}`} />)}
@@ -468,7 +468,7 @@ function PaperMap() {
           </SwipeRow>
         </div>
       ))}
-      <p className="mt-3 text-center text-[11px] sm:text-[12px] leading-snug text-[#6b7a90] max-w-3xl mx-auto">
+      <p className="mt-3 text-center text-[11px] sm:text-[12px] leading-snug text-[#56657a] max-w-3xl mx-auto">
         Paper details from each board’s published specification, checked December 2026. English Language also has a separately reported Spoken Language endorsement. Your child’s exam entry confirms the exact papers they will sit.
       </p>
     </div>
@@ -526,7 +526,7 @@ const BOOK_LEAVES: ReactNode[] = [
     <blockquote className="mt-3 border-l-2 border-[#C7A24A] pl-3 text-[14px] italic leading-relaxed text-[#0a1f3d]" style={SERIF}>
       If good, why do I yield to that suggestion<br />Whose horrid image doth unfix my hair<br />And make my seated heart knock at my ribs…
     </blockquote>
-    <p className="mt-1.5 pl-3 text-[11.5px] text-[#6b7a90]">Macbeth, in an aside, after the witches’ prophecy</p>
+    <p className="mt-1.5 pl-3 text-[11.5px] text-[#56657a]">Macbeth, in an aside, after the witches’ prophecy</p>
     <p className="mt-auto text-[13px] leading-relaxed text-[#4a5a72]">Retelling the story is the most common Literature problem. Turn the page to see one point about this moment written two ways.</p>
   </BookPage>,
   <BookPage key="p2" n={2}>
@@ -697,6 +697,7 @@ const PAGE_CSS = `
 @media (prefers-reduced-motion: reduce) { .ge-rec, .ge-wave, .ge-hl, .ge-tick, .ge-note, .ge-speak { animation: none; } .ge-hl { width: auto; } }
 .ge-leaf { transform-origin: left center; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .9s cubic-bezier(0.645,0.045,0.355,1); }
 @media (prefers-reduced-motion: reduce) { .ge-leaf { transition: none; } }
+.ge-cv { content-visibility: auto; contain-intrinsic-size: auto 760px; }
 .ge-noscroll { scrollbar-width: none; }
 .ge-noscroll::-webkit-scrollbar { display: none; }
 @media (prefers-reduced-motion: reduce) { .ge-ink { animation: none; stroke-dasharray: none; } }
@@ -764,7 +765,7 @@ export default function GCSEEnglishTutorDubaiPage() {
               style={{ background: 'linear-gradient(135deg,#1e5bb3,#0f4a9b,#0a3a79)', boxShadow: '0 4px 16px rgba(15,74,155,0.5)' }}>
               Book a free 15-min orientation
             </a>
-            <a href={WA_URL} target="_blank" rel="noopener noreferrer" data-ga-event="whatsapp_click" data-ga-location="hero" className="inline-flex items-center justify-center gap-2 w-full max-w-[290px] sm:w-auto sm:max-w-none sm:min-w-[220px] px-6 h-11 rounded-full font-bold text-xs sm:text-sm text-white bg-[#25D366] hover:bg-[#20bd5a] transition-all hover:-translate-y-0.5 shadow-md shadow-[#25D366]/20">
+            <a href={WA_URL} target="_blank" rel="noopener noreferrer" data-ga-event="whatsapp_click" data-ga-location="hero" className="inline-flex items-center justify-center gap-2 w-full max-w-[290px] sm:w-auto sm:max-w-none sm:min-w-[220px] px-6 h-11 rounded-full font-bold text-xs sm:text-sm text-white bg-[#1a7f4b] hover:bg-[#15803d] transition-all hover:-translate-y-0.5 shadow-md shadow-[#25D366]/20">
               <MessageCircle className="w-4 h-4" aria-hidden="true" /> WhatsApp Us
             </a>
           </div>
@@ -818,7 +819,7 @@ export default function GCSEEnglishTutorDubaiPage() {
       </section>
 
       {/* ── 04 LANGUAGE ── */}
-      <section className="py-8 sm:py-12 bg-white">
+      <section className="ge-cv py-8 sm:py-12 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHead
             eyebrow="English Language"
@@ -831,7 +832,7 @@ export default function GCSEEnglishTutorDubaiPage() {
       </section>
 
       {/* ── 05 LITERATURE ── */}
-      <section className="relative overflow-hidden py-7 sm:py-8 bg-[#f4f7fc]">
+      <section className="ge-cv relative overflow-hidden py-7 sm:py-8 bg-[#f4f7fc]">
         <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
           <span className="absolute left-[2%] top-[-3%] font-serif text-[110px] sm:text-[170px] leading-none text-[#0f4a9b]/[0.06] select-none">“</span>
           <BookOpen className="hidden sm:block absolute right-[3%] top-[6%] w-16 h-16 sm:w-24 sm:h-24 text-[#0f4a9b]/[0.06]" strokeWidth={1.2} />
@@ -858,7 +859,7 @@ export default function GCSEEnglishTutorDubaiPage() {
       </section>
 
       {/* ── 06 EXAM BOARDS ── */}
-      <section className="py-8 sm:py-12 bg-white">
+      <section className="ge-cv py-8 sm:py-12 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHead
             eyebrow="Exam board support"
@@ -870,7 +871,7 @@ export default function GCSEEnglishTutorDubaiPage() {
       </section>
 
       {/* ── 07 TEACHING APPROACH ── */}
-      <section className="relative overflow-hidden py-7 sm:py-8 bg-white">
+      <section className="ge-cv relative overflow-hidden py-7 sm:py-8 bg-white">
         <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#C7A24A]/60 to-transparent" />
         <div aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse 45% 55% at 12% 20%, rgba(15,74,155,0.06), transparent 70%), radial-gradient(ellipse 40% 50% at 90% 85%, rgba(199,162,74,0.09), transparent 70%)' }} />
         <PenTool aria-hidden="true" className="hidden sm:block absolute right-[4%] top-[8%] w-20 h-20 text-[#0f4a9b]/[0.06] pointer-events-none" strokeWidth={1.2} />
@@ -885,7 +886,7 @@ export default function GCSEEnglishTutorDubaiPage() {
       </section>
 
       {/* ── 08 WHO CAN BENEFIT ── */}
-      <section className="relative py-8 sm:py-10 bg-white">
+      <section className="ge-cv relative py-8 sm:py-10 bg-white">
         <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#C7A24A]/50 to-transparent" />
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHead eyebrow="Who it is for" title={<>Who GCSE English tutoring <span style={{ color: NAVY }}>is for</span></>} />
@@ -919,7 +920,7 @@ export default function GCSEEnglishTutorDubaiPage() {
       </section>
 
       {/* ── 09 TUTOR ── */}
-      <section className="py-8 sm:py-11 bg-[#f4f7fc]">
+      <section className="ge-cv py-8 sm:py-11 bg-[#f4f7fc]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-4 lg:gap-12">
           <div className="lg:col-span-4 text-center lg:text-left lg:pt-2">
             <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] mb-2 text-[#8a6a1f]">
@@ -943,7 +944,7 @@ export default function GCSEEnglishTutorDubaiPage() {
       </section>
 
       {/* ── 09b LOCATION AND DELIVERY ── */}
-      <section className="relative overflow-hidden py-8 sm:py-11 bg-white border-b border-[#e8eef7]">
+      <section className="ge-cv relative overflow-hidden py-8 sm:py-11 bg-white border-b border-[#e8eef7]">
         <div aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse 45% 60% at 20% 50%, rgba(15,74,155,0.07), transparent 70%)' }} />
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-6 lg:gap-12 items-center">
           <div className="lg:col-span-6 order-2 lg:order-1">
@@ -1049,7 +1050,7 @@ export default function GCSEEnglishTutorDubaiPage() {
       </section>
 
       {/* ── RELATED ── */}
-      <section className="py-8 sm:py-10 bg-[#f4f7fc] border-t border-slate-200/80">
+      <section className="ge-cv py-8 sm:py-10 bg-[#f4f7fc] border-t border-slate-200/80">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-lg sm:text-2xl font-extrabold text-[#0a1f3d] mb-1">More English and GCSE support</h2>
           <p className="text-[13px] sm:text-sm text-[#4a5a72] mb-4">Other Ustaad pages for English students and GCSE families in Dubai.</p>
@@ -1062,7 +1063,7 @@ export default function GCSEEnglishTutorDubaiPage() {
             ].map((l) => (
               <a key={l.href} href={l.href} className="group rounded-xl border border-[#e3e9f2] bg-white px-3 py-2.5 hover:border-[#0f4a9b]/40 transition-colors">
                 <span className="flex items-center justify-between text-[13.5px] font-bold text-[#0a1f3d] group-hover:text-[#0f4a9b] leading-tight">{l.label}</span>
-                <span className="block text-[12px] text-[#6b7a90] leading-tight mt-0.5">{l.note}</span>
+                <span className="block text-[12px] text-[#56657a] leading-tight mt-0.5">{l.note}</span>
               </a>
             ))}
           </div>
