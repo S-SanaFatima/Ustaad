@@ -1,5 +1,5 @@
 import { useState, type ReactNode, type KeyboardEvent, type UIEvent } from 'react';
-import { Plus, Minus, MessageCircle, CheckCircle2, BookOpen, PenTool, Clock, Users, Target, FileText, Video, CalendarDays, Laptop } from 'lucide-react';
+import { Plus, Minus, MessageCircle, CheckCircle2, Drama, Feather, Quote, Library, AlignLeft, BookOpen, PenTool, Clock, Users, Target, FileText, Video, CalendarDays, Laptop } from 'lucide-react';
 import { Layout, StatsBar } from './shared';
 import SEOHead from './shared/SEOHead';
 import { breadcrumbSchema, faqSchema } from './shared/schemas';
@@ -487,21 +487,43 @@ function PaperMap() {
   );
 }
 
+const LIT_ICONS = [Drama, BookOpen, Library, Feather, AlignLeft, Quote];
+
+/** A Literature topic as a revision card: navy spine with a gold dot, icon, serif title. */
+function LitCard({ k, v, i }: { k: string; v: string; i: number }) {
+  const Icon = LIT_ICONS[i];
+  return (
+    <div className="relative h-full flex gap-3 rounded-xl bg-white border border-[#e3e9f2] shadow-[0_6px_18px_rgba(10,31,61,0.06)] pl-5 pr-3 py-3 overflow-hidden transition-transform duration-300 hover:-translate-y-0.5">
+      <span aria-hidden="true" className="absolute left-0 top-0 bottom-0 w-[6px]" style={{ background: 'linear-gradient(180deg,#0f4a9b,#0a1f3d)' }} />
+      <span aria-hidden="true" className="absolute left-[1px] top-3 w-1 h-1 rounded-full bg-[#f0c96a]" />
+      <span className="inline-flex w-9 h-9 shrink-0 rounded-lg items-center justify-center bg-[#eef4ff] border border-[#dbe6f7]"><Icon className="w-[18px] h-[18px] text-[#0f4a9b]" aria-hidden="true" /></span>
+      <div className="min-w-0">
+        <h4 className="text-[14.5px] font-bold text-[#0a1f3d] leading-snug" style={SERIF}>{k}</h4>
+        <p className="text-[12.5px] text-[#4a5a72] leading-snug mt-0.5">{v.charAt(0).toUpperCase() + v.slice(1)}.</p>
+      </div>
+    </div>
+  );
+}
+
 /* Literature: the same sentence before and after a lesson, to show what "analysis" means */
 function BeforeAfter() {
   return (
-    <MobileSwipe grid="md:grid md:grid-cols-2" width="w-[86%]" hint="swipe to see the analysis">{[
-      <figure key="before" className="h-full rounded-2xl border border-red-200 bg-red-50/60 p-4">
-        <figcaption className="text-[11px] font-extrabold uppercase tracking-[0.13em] text-red-700 mb-2">Retelling the plot</figcaption>
-        <p className="font-serif text-[15px] sm:text-[16px] text-[#3b2a2a] leading-relaxed">“In Act 1, Macbeth meets the witches and they tell him he will be king, so he starts thinking about killing Duncan.”</p>
-        <p className="mt-2 text-[12.5px] text-red-800/80">Accurate, but it only says what happens. There is no method and no argument.</p>
-      </figure>,
-      <figure key="after" className="h-full rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4">
-        <figcaption className="text-[11px] font-extrabold uppercase tracking-[0.13em] text-emerald-700 mb-2">Analysing the method</figcaption>
-        <p className="font-serif text-[15px] sm:text-[16px] text-[#1f3329] leading-relaxed">“Shakespeare shows ambition taking hold before Macbeth acts: the aside ‘why do I yield to that suggestion’ presents murder as a temptation he is already obeying.”</p>
-        <p className="mt-2 text-[12.5px] text-emerald-800/80">A short quotation, the method named (the aside), and a point that answers the question.</p>
-      </figure>,
-    ]}</MobileSwipe>
+    <div className="relative h-full overflow-hidden rounded-2xl p-4 sm:p-5 shadow-[0_18px_40px_rgba(10,31,61,0.22)]" style={{ background: 'linear-gradient(160deg,#0a1f3d 0%,#0f2f63 60%,#0f4a9b 100%)' }}>
+      <span aria-hidden="true" className="absolute -right-2 -top-8 font-serif text-[140px] leading-none text-white/[0.07] select-none">”</span>
+      <span aria-hidden="true" className="absolute inset-x-6 top-0 h-[2px]" style={{ background: GOLD }} />
+      <h3 className="relative mb-2.5 sm:mb-0 text-[16px] sm:text-[18px] font-extrabold text-white">The same point, before and after</h3>
+      <p className="hidden sm:block relative text-[12px] text-blue-100/70 mb-3">Retelling the story is the most common Literature problem.</p>
+      <figure className="relative rounded-xl bg-white/[0.06] border border-white/10 border-l-[3px] border-l-[#e2463b] px-3.5 py-2.5">
+        <figcaption className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#ff9a90] mb-1">Before · retelling the plot</figcaption>
+        <p className="text-[13.5px] sm:text-[14px] text-blue-100/75 leading-relaxed" style={SERIF}>“In Act 1, Macbeth meets the witches and they tell him he will be king, so he starts thinking about killing Duncan.”</p>
+        <p className="mt-1 text-[11.5px] text-[#ffb3ab]/80">Accurate, but it only says what happens.</p>
+      </figure>
+      <figure className="relative mt-2.5 rounded-xl bg-white/[0.1] border border-[#f0c96a]/40 border-l-[3px] border-l-[#f0c96a] px-3.5 py-2.5">
+        <figcaption className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#f0c96a] mb-1">After · analysing the method</figcaption>
+        <p className="text-[13.5px] sm:text-[14px] text-white leading-relaxed" style={SERIF}>“Shakespeare shows ambition taking hold before Macbeth acts: the aside <mark className="bg-[#f0c96a]/25 text-[#fde68a] rounded px-0.5">‘why do I yield to that suggestion’</mark> presents murder as a temptation he is already obeying.”</p>
+        <p className="mt-1 text-[11.5px] text-[#fde68a]/80">A short quotation, the method named, and a point that answers the question.</p>
+      </figure>
+    </div>
   );
 }
 
@@ -737,33 +759,29 @@ export default function GCSEEnglishTutorDubaiPage() {
       </section>
 
       {/* ── 05 LITERATURE ── */}
-      <section className="py-8 sm:py-12 bg-[#f4f7fc]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden py-7 sm:py-8 bg-[#f4f7fc]">
+        <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
+          <span className="absolute left-[2%] top-[-3%] font-serif text-[110px] sm:text-[170px] leading-none text-[#0f4a9b]/[0.06] select-none">“</span>
+          <BookOpen className="hidden sm:block absolute right-[3%] top-[6%] w-16 h-16 sm:w-24 sm:h-24 text-[#0f4a9b]/[0.06]" strokeWidth={1.2} />
+          <Feather className="hidden sm:block absolute left-[4%] bottom-[6%] w-20 h-20 text-[#C7A24A]/[0.14]" strokeWidth={1.2} />
+        </div>
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHead
             eyebrow="English Literature"
             title={<>GCSE English Literature <span style={{ color: NAVY }}>tuition</span></>}
-            intro="GCSE English Literature exams are closed book on every board, so your child quotes from memory. Lessons cover the texts their school has chosen and the essay skills that turn knowing a text into marks."
+            intro="Literature exams are closed book on every board, so your child quotes from memory. Lessons cover their school’s set texts and the essay skills that earn the marks."
           />
-          <div className="grid lg:grid-cols-12 gap-5 lg:gap-8 items-start mb-5 sm:mb-6">
-            <div className="hidden md:block lg:col-span-5">
-              <img src="/UpdatedImages/gcse-english-literature-quotation-cards-poetry.webp" alt="Annotated GCSE English Literature poetry anthology with colour-coded quotation revision cards"
-                width={1344} height={752} loading="lazy" decoding="async" className="w-full h-auto rounded-2xl shadow-[0_16px_40px_rgba(10,31,61,0.15)]" />
-            </div>
-            <div className="lg:col-span-7">
-              <h3 className="text-[16px] sm:text-[19px] font-extrabold text-[#0a1f3d] mb-2 sm:mb-3">What Literature lessons cover</h3>
-              <MobileSwipe grid="md:grid md:grid-cols-2" width="w-[70%]" gap={10}>
-                {LITERATURE_ITEMS.map(([k, v]) => (
-                  <div key={k} className="h-full rounded-xl bg-white border border-[#e3e9f2] p-3">
-                    <span className="block text-[14px] font-extrabold text-[#0a1f3d] mb-0.5">{k}</span>
-                    <span className="block text-[13px] text-[#4a5a72] leading-relaxed">{v.charAt(0).toUpperCase() + v.slice(1)}.</span>
-                  </div>
-                ))}
+          <div className="grid lg:grid-cols-12 gap-4 lg:gap-6 items-stretch">
+            <div className="min-w-0 lg:col-span-7">
+              <h3 className="sr-only">What Literature lessons cover</h3>
+              <MobileSwipe grid="md:grid md:grid-cols-2" width="w-[80%]" gap={10}>
+                {LITERATURE_ITEMS.map(([k, v], i) => <LitCard key={k} k={k} v={v} i={i} />)}
               </MobileSwipe>
             </div>
+            <div className="min-w-0 lg:col-span-5">
+              <BeforeAfter />
+            </div>
           </div>
-          <h3 className="text-[16px] sm:text-[19px] font-extrabold text-[#0a1f3d] mb-2 sm:mb-1 text-center">The same point, before and after</h3>
-          <p className="hidden sm:block text-[13.5px] text-[#4a5a72] text-center mb-4 max-w-2xl mx-auto">The most common Literature problem is retelling the story. Here is what changes when a sentence starts analysing instead.</p>
-          <BeforeAfter />
         </div>
       </section>
 
