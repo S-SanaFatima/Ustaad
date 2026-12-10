@@ -178,45 +178,104 @@ const HABITS = [
   { lost: 'Runs out of time on the writing task', fix: 'Plans in five minutes and finishes the answer' },
 ];
 
-/** A marked practice answer: the three habits that lose marks, crossed out in red, with the corrected habit in green. */
+/** A marked practice answer clipped to the page: the three habits that lose marks, crossed out in red, with the corrected habit in green. */
 function MarkedAnswer() {
   return (
-    <div className="relative rounded-2xl bg-[#fffdf7] border border-[#e8dfc9] shadow-[0_18px_40px_rgba(10,31,61,0.12)] overflow-hidden">
-      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 px-4 sm:px-5 py-2.5 border-b border-[#efe6cf] bg-[#fbf6e9]">
-        <span className="text-[12px] sm:text-[13px] font-bold text-[#0a1f3d]" style={SERIF}>Practice answer · marked</span>
-        <span className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#b3261e]">Habits that lose marks</span>
+    <div className="relative pt-5 pb-3 sm:pb-4 px-1">
+      {/* gold binder clip */}
+      <div aria-hidden="true" className="absolute top-0 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center">
+        <svg width="74" height="26" viewBox="0 0 74 26" className="-mb-1"><path d="M22 24 V8 a6 6 0 0 1 6 -6 h18 a6 6 0 0 1 6 6 v16" fill="none" stroke="#d9dee8" strokeWidth="3" strokeLinecap="round" /></svg>
+        <span className="block w-[86px] h-[22px] rounded-[5px]" style={{ background: 'linear-gradient(180deg,#fde9a8 0%,#e3bd5c 35%,#C7A24A 60%,#8a6a1f 100%)', boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.8), 0 6px 12px rgba(0,0,0,0.35)' }} />
       </div>
-      <ol className="relative pl-11 sm:pl-12 pr-4 sm:pr-5 py-2 sm:py-3">
-        <span aria-hidden="true" className="absolute top-0 bottom-0 left-8 sm:left-9 w-px bg-[#f2a7a0]" />
-        {HABITS.map((h, i) => (
-          <li key={h.lost} className={`relative py-1.5 sm:py-2 ${i ? 'border-t border-dashed border-[#e8dfc9]' : ''}`}>
-            <span aria-hidden="true" className="absolute -left-9 sm:-left-10 top-2 sm:top-2.5 w-6 h-6 rounded-full border-2 border-[#b3261e] text-[#b3261e] text-[12px] font-bold flex items-center justify-center -rotate-6" style={SERIF}>{i + 1}</span>
-            <p className="text-[13px] sm:text-[14px] text-[#9a4a44] italic line-through decoration-[#d93025] decoration-2" style={SERIF}>
-              <span className="sr-only">Habit that loses marks: </span>{h.lost}
-            </p>
-            <p className="mt-0.5 flex items-start gap-1.5 text-[13.5px] sm:text-[14.5px] font-bold text-[#17663a]" style={SERIF}>
-              <CheckCircle2 className="w-4 h-4 mt-[3px] shrink-0 text-[#1f8a4c]" aria-hidden="true" /><span><span className="sr-only">After lessons: </span>{h.fix}</span>
-            </p>
-          </li>
-        ))}
-      </ol>
-      <p className="px-4 sm:px-5 pb-3 text-[11.5px] sm:text-[12px] text-[#6b7a90] italic" style={SERIF}>Lessons work on these habits directly, on your child’s own answers.</p>
+      <div className="relative -rotate-[1.2deg] rounded-2xl bg-white shadow-[0_24px_50px_rgba(0,0,0,0.35)] overflow-hidden">
+        <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px]" style={{ background: GOLD }} />
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 px-4 sm:px-5 pt-7 sm:pt-8 pb-2 border-b border-[#e8eef7]">
+          <span className="text-[13px] sm:text-[14px] font-bold text-[#0a1f3d]" style={SERIF}>Practice answer · marked</span>
+          <span className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#b3261e]">Habits that lose marks</span>
+        </div>
+        <ol className="relative pl-11 sm:pl-12 pr-4 sm:pr-5 pt-2 pb-6 sm:py-3">
+          <span aria-hidden="true" className="absolute top-0 bottom-0 left-8 sm:left-9 w-px bg-[#f2a7a0]" />
+          {HABITS.map((h, i) => (
+            <li key={h.lost} className={`relative py-1.5 sm:py-2 ${i ? 'border-t border-dashed border-[#e3e9f2]' : ''}`}>
+              <span aria-hidden="true" className="absolute -left-9 sm:-left-10 top-2 sm:top-2.5 w-6 h-6 rounded-full border-2 border-[#b3261e] text-[#b3261e] text-[12px] font-bold flex items-center justify-center -rotate-6" style={SERIF}>{i + 1}</span>
+              <p className="text-[13px] sm:text-[14px] text-[#9a4a44] italic line-through decoration-[#d93025] decoration-2" style={SERIF}>
+                <span className="sr-only">Habit that loses marks: </span>{h.lost}
+              </p>
+              <p className="mt-0.5 flex items-start gap-1.5 text-[13.5px] sm:text-[14.5px] font-bold text-[#17663a]" style={SERIF}>
+                <CheckCircle2 className="w-4 h-4 mt-[3px] shrink-0 text-[#1f8a4c]" aria-hidden="true" /><span><span className="sr-only">After lessons: </span>{h.fix}</span>
+              </p>
+            </li>
+          ))}
+        </ol>
+        <p className="hidden sm:block px-4 sm:px-5 pb-3 pr-20 text-[11.5px] sm:text-[12px] text-[#6b7a90] italic" style={SERIF}>Lessons work on these habits directly, on your child’s own answers.</p>
+      </div>
+      {/* red marking pen lying across the corner */}
+      <svg aria-hidden="true" className="absolute -right-2 sm:-right-5 bottom-0 w-[120px] sm:w-[150px] h-auto z-20 drop-shadow-[0_8px_10px_rgba(0,0,0,0.35)]" viewBox="0 0 150 44">
+        <g transform="rotate(-18 75 22)">
+          <rect x="22" y="14" width="104" height="16" rx="8" fill="url(#gePenBody)" />
+          <rect x="96" y="14" width="30" height="16" rx="8" fill="#0a1f3d" />
+          <rect x="100" y="11" width="22" height="4" rx="2" fill="#C7A24A" />
+          <path d="M22 16 L8 22 L22 28 Z" fill="#e8e2d2" />
+          <path d="M8 22 L2 22" stroke="#b3261e" strokeWidth="3" strokeLinecap="round" />
+          <rect x="30" y="16" width="60" height="3" rx="1.5" fill="#ffffff" fillOpacity="0.35" />
+        </g>
+        <defs><linearGradient id="gePenBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#e2463b" /><stop offset="1" stopColor="#8f1d17" /></linearGradient></defs>
+      </svg>
     </div>
   );
 }
 
-/** A reason drawn as a library catalogue card: cream stock, catalogue number, punched hole. */
-function CatalogueCard({ Icon, title, text, n }: { Icon: typeof BookOpen; title: string; text: string; n: number }) {
+/** A reason as a glass tile on navy: gold coin icon, outlined gold number, a large faint icon behind. */
+function ReasonTile({ Icon, title, text, n }: { Icon: typeof BookOpen; title: string; text: string; n: number }) {
   return (
-    <article className="relative h-full rounded-lg bg-[#fffdf8] border border-[#e6dcc3] shadow-[0_8px_22px_rgba(10,31,61,0.08)] px-4 pt-3 pb-6 transition-transform duration-300 hover:-translate-y-1">
-      <div className="flex items-center justify-between border-b-2 border-[#b3261e]/70 pb-1.5 mb-2.5">
-        <span className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#8a6a1f]" style={{ fontFamily: "'Courier New', monospace" }}>GCSE Eng. · No. 0{n}</span>
-        <span className="ge-coin inline-flex w-8 h-8 rounded-full items-center justify-center"><Icon className="w-4 h-4 text-[#4a3505]" aria-hidden="true" /></span>
+    <article className="group relative h-full overflow-hidden rounded-2xl border border-white/15 bg-white/[0.07] backdrop-blur-sm p-4 sm:p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#f0c96a]/60 hover:bg-white/[0.1]">
+      <Icon aria-hidden="true" className="absolute -right-4 -bottom-4 w-24 h-24 text-white/[0.06] transition-transform duration-500 group-hover:scale-110" strokeWidth={1.3} />
+      <span aria-hidden="true" className="absolute inset-x-5 top-0 h-px bg-gradient-to-r from-transparent via-[#f0c96a]/70 to-transparent" />
+      <div className="relative flex items-center justify-between mb-3">
+        <span className="ge-coin inline-flex w-11 h-11 rounded-full items-center justify-center"><Icon className="w-5 h-5 text-[#4a3505]" aria-hidden="true" /></span>
+        <span aria-hidden="true" className="text-[34px] font-extrabold leading-none" style={{ ...SERIF, color: 'transparent', WebkitTextStroke: '1.2px rgba(240,201,106,0.75)' }}>0{n}</span>
       </div>
-      <h3 className="text-[16.5px] font-bold text-[#0a1f3d] leading-snug mb-1" style={SERIF}>{title}</h3>
-      <p className="text-[13px] text-[#4a5a72] leading-relaxed">{text}</p>
-      <span aria-hidden="true" className="absolute bottom-2 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-[#eef1f6] border border-[#d9d0b9] shadow-[inset_0_1px_2px_rgba(0,0,0,0.15)]" />
+      <h3 className="relative text-[16.5px] font-extrabold text-white mb-1">{title}</h3>
+      <p className="relative text-[13px] sm:text-[13.5px] text-blue-100/80 leading-relaxed">{text}</p>
     </article>
+  );
+}
+
+/** Background objects for the why-choose section: quote marks, open book, magnifier, quill, scattered literary terms. */
+function WhyBg() {
+  return (
+    <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse 45% 50% at 22% 55%, rgba(240,201,106,0.12), transparent 70%), radial-gradient(ellipse 50% 60% at 80% 40%, rgba(59,130,246,0.22), transparent 70%)' }} />
+      <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px)', backgroundSize: '22px 22px' }} />
+      <span className="absolute left-[2%] top-[2%] font-serif text-[120px] sm:text-[200px] leading-none text-white/[0.06] select-none">“</span>
+      <span className="absolute right-[2%] bottom-[-6%] font-serif text-[120px] sm:text-[200px] leading-none text-white/[0.06] select-none">”</span>
+      <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
+        {/* open book, top right */}
+        <g transform="translate(1010 40) scale(0.8)" fill="none" stroke="#ffffff" strokeOpacity="0.14" strokeWidth="2" strokeLinejoin="round">
+          <path d="M100 18 C 70 2, 30 0, -3 6 V 126 C 30 120, 70 122, 100 138 Z" />
+          <path d="M100 18 C 130 2, 170 0, 203 6 V 126 C 170 120, 130 122, 100 138 Z" />
+          <path d="M100 18 V 138" />
+          <path d="M115 66 H 173" stroke="#f0c96a" strokeOpacity="0.5" />
+        </g>
+        {/* magnifier, bottom left */}
+        <g transform="translate(40 560) rotate(-20)" fill="none" stroke="#ffffff" strokeOpacity="0.13" strokeWidth="2.4">
+          <circle cx="40" cy="40" r="32" />
+          <path d="M63 63 L 100 100" strokeWidth="7" strokeLinecap="round" />
+        </g>
+        {/* quill, top left */}
+        <g transform="translate(150 70) rotate(28)" fill="none" stroke="#f0c96a" strokeOpacity="0.28" strokeWidth="1.8" strokeLinecap="round">
+          <path d="M0 0 C 30 30, 40 80, 20 140" />
+          <path d="M0 0 C 40 10, 60 60, 20 140" />
+          <path d="M8 30 L 32 28 M12 55 L 40 50 M14 80 L 40 76 M16 105 L 34 102" strokeOpacity="0.2" />
+        </g>
+        <g fontFamily="Georgia, serif" fontStyle="italic" fill="#ffffff">
+          <text x="900" y="640" fontSize="20" fillOpacity="0.08">metaphor</text>
+          <text x="60" y="330" fontSize="18" fillOpacity="0.07">tone</text>
+          <text x="1060" y="330" fontSize="17" fillOpacity="0.08">structure</text>
+          <text x="440" y="680" fontSize="17" fillOpacity="0.07">writer’s intention</text>
+        </g>
+      </svg>
+    </div>
   );
 }
 
@@ -664,20 +723,22 @@ export default function GCSEEnglishTutorDubaiPage() {
       <StatsBar />
 
       {/* ── 02 WHY CHOOSE ── */}
-      <section className="py-8 sm:py-12 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden py-9 sm:py-12" style={{ background: 'linear-gradient(160deg,#0a1f3d 0%,#0f2f63 55%,#0f4a9b 100%)' }}>
+        <WhyBg />
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHead
+            dark
             eyebrow="Why families choose Ustaad"
-            title={<>Why choose our <span style={{ color: NAVY }}>GCSE English tutoring</span></>}
+            title={<>Why choose our <span style={GOLD_TEXT}>GCSE English tutoring</span></>}
             intro="Most GCSE English marks are lost in how an answer is built, not in what a student knows."
           />
-          <div className="grid lg:grid-cols-12 gap-5 lg:gap-8 items-center">
+          <div className="grid lg:grid-cols-12 gap-5 lg:gap-10 items-center">
             <div className="min-w-0 lg:col-span-5">
               <MarkedAnswer />
             </div>
             <div className="min-w-0 lg:col-span-7">
-              <MobileSwipe grid="md:grid md:grid-cols-2" gap={14}>
-                {REASONS.map((r, i) => <CatalogueCard key={r.title} {...r} n={i + 1} />)}
+              <MobileSwipe grid="md:grid md:grid-cols-2" gap={14} dark>
+                {REASONS.map((r, i) => <ReasonTile key={r.title} {...r} n={i + 1} />)}
               </MobileSwipe>
             </div>
           </div>
