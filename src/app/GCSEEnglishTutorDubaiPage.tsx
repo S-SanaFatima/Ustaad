@@ -842,34 +842,37 @@ export default function GCSEEnglishTutorDubaiPage() {
       </section>
 
       {/* ── 09 TUTORS AND DELIVERY ── */}
-      <section className="py-8 sm:py-12 bg-[#f4f7fc]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto">
-            <SectionHead eyebrow="Your tutor" title={<>Who teaches <span style={{ color: NAVY }}>your child</span></>} />
-            <div className="rounded-2xl bg-white border border-[#e3e9f2] p-4 sm:p-5 text-[14px] text-[#4a5a72] leading-relaxed">
-              <p className="mb-3">Your child is matched with an English specialist whose experience fits their exam board and year group, and the same tutor teaches them each week.</p>
-              <p className="mb-3">At the free 15-minute orientation you can ask about the tutor’s background and teaching experience before you book anything.</p>
-              <p>See <a href="/tutors" className={linkCls}>how Ustaad checks and matches tutors</a> before the first lesson.</p>
+      <section className="py-8 sm:py-11 bg-[#f4f7fc]">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 divide-y divide-[#dfe6f1]">
+          {[
+            { eyebrow: 'Your tutor', title: <>Who teaches <span style={{ color: NAVY }}>your child</span></>, rows: [
+              { Icon: Users, lead: 'One specialist', t: <>Your child is matched with an English specialist whose experience fits their exam board and year group, and the same tutor teaches them each week.</> },
+              { Icon: MessageCircle, lead: 'Ask first', t: <>At the free 15-minute orientation you can ask about the tutor’s background and teaching experience before you book anything.</> },
+              { Icon: CheckCircle2, lead: 'How we check', t: <>See <a href="/tutors" className={linkCls}>how Ustaad checks and matches tutors</a> before the first lesson.</> },
+            ] },
+            { eyebrow: 'Location and delivery', title: <>Online GCSE English lessons <span style={{ color: NAVY }}>across Dubai</span></>, rows: [
+              { Icon: Laptop, lead: 'Online only', t: <>Ustaad has no tutoring centre in Dubai and does not offer home visits, so families anywhere in Dubai use the same service.</> },
+              { Icon: CalendarDays, lead: 'Scheduling', t: <>Lessons are booked at times that fit around school, on UAE time (GMT+4).</> },
+              { Icon: Video, lead: 'Recorded', t: <>Every lesson is recorded, and essays are shared and marked on screen.</> },
+            ] },
+          ].map((blk, bi) => (
+            <div key={blk.eyebrow} className={`grid lg:grid-cols-12 gap-4 lg:gap-12 ${bi ? 'pt-7 sm:pt-9' : 'pb-7 sm:pb-9'}`}>
+              <div className="lg:col-span-4 text-center lg:text-left lg:pt-2">
+                <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] mb-2 text-[#8a6a1f]">
+                  <span className="w-5 h-[2px] rounded-full" style={{ background: GOLD }} />{blk.eyebrow}
+                </span>
+                <h2 className="text-[22px] sm:text-[26px] font-extrabold leading-tight text-[#0a1f3d]">{blk.title}</h2>
+              </div>
+              <ul className="lg:col-span-8 divide-y divide-[#dfe6f1]">
+                {blk.rows.map(({ Icon, lead, t }) => (
+                  <li key={lead} className="flex gap-3.5 py-3 first:pt-0 last:pb-0 lg:first:pt-1">
+                    <span className="inline-flex w-8 h-8 shrink-0 rounded-lg items-center justify-center bg-white border border-[#dfe6f1]"><Icon className="w-4 h-4 text-[#0f4a9b]" aria-hidden="true" /></span>
+                    <p className="text-[13.5px] sm:text-[14px] text-[#4a5a72] leading-relaxed"><strong className="text-[#0a1f3d] font-extrabold">{lead}.</strong> {t}</p>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
-          <div className="mt-8 sm:mt-10">
-            <SectionHead eyebrow="Location and delivery" title={<>Online GCSE English lessons <span style={{ color: NAVY }}>across Dubai</span></>} />
-            <div className="grid lg:grid-cols-2 gap-5 lg:gap-8 items-center">
-            <img src="/UpdatedImages/gcse-english-creative-writing-feedback-tablet.webp" alt="English tutor marking a GCSE creative writing answer on a tablet during an online lesson"
-              width={1344} height={752} loading="lazy" decoding="async" className="hidden md:block w-full h-auto rounded-2xl shadow-[0_16px_40px_rgba(10,31,61,0.15)]" />
-            <div>
-            <MobileSwipe grid="md:grid md:grid-cols-1" width="w-[80%]" gap={10}>
-              {[
-                { Icon: Laptop, t: <><strong className="text-[#0a1f3d]">Online only.</strong> Ustaad has no tutoring centre in Dubai and does not offer home visits, so families anywhere in Dubai use the same service.</> },
-                { Icon: CalendarDays, t: <><strong className="text-[#0a1f3d]">Scheduling.</strong> Lessons are booked at times that fit around school, on UAE time (GMT+4).</> },
-                { Icon: Video, t: <><strong className="text-[#0a1f3d]">Recorded.</strong> Every lesson is recorded, and essays are shared and marked on screen.</> },
-              ].map(({ Icon, t }, i) => (
-                <div key={i} className="h-full flex gap-2.5 rounded-xl bg-white border border-[#e3e9f2] p-3 text-[13.5px] text-[#4a5a72]"><Icon className="w-5 h-5 text-[#0f4a9b] shrink-0 mt-0.5" aria-hidden="true" /><span>{t}</span></div>
-              ))}
-            </MobileSwipe>
-            </div>
-            </div>
-          </div>
+          ))}
         </div>
       </section>
 
