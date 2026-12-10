@@ -712,7 +712,7 @@ export default function GCSEEnglishTutorDubaiPage() {
               const here = i === 0;
               return (
                 <div key={r.sits} role="listitem" className={`relative rounded-xl bg-white border overflow-hidden ${here ? 'border-[#C7A24A] shadow-[0_10px_28px_rgba(199,162,74,0.18)]' : 'border-[#e3e9f2]'}`}>
-                  <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px]" style={{ background: here ? GOLD : '#f2a7a7' }} />
+                  <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px]" style={{ background: here ? GOLD : NAVY }} />
                   <div className="p-3 sm:p-4 pt-3.5 sm:pt-5">
                     <h3 className={`text-[14.5px] sm:text-[15.5px] font-extrabold text-[#0a1f3d] leading-snug ${here ? 'pr-24' : ''}`}><span className="sr-only">If your child sits </span>{r.sits}</h3>
                     <p className="mt-1.5 sm:mt-2 flex flex-wrap gap-1">
