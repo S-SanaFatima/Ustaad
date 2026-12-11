@@ -242,6 +242,18 @@ function ResponsiveTable({ headers, rows, widths }: { headers: string[]; rows: R
 
 
 
+/* In-article photo: lazy-loaded, fixed dimensions to avoid layout shift */
+function BlogFigure({ src, alt, caption }: { src: string; alt: string; caption: string }) {
+  return (
+    <figure className="my-7">
+      <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-sm aspect-[16/9] bg-slate-100">
+        <img src={src} alt={alt} width={1344} height={752} loading="lazy" decoding="async" className="w-full h-full object-cover block" />
+      </div>
+      <figcaption className="mt-2 text-center text-xs text-gray-400 italic">{caption}</figcaption>
+    </figure>
+  );
+}
+
 /* Coded graphic: the fixed stanine distribution */
 function StanineChart() {
   const bands = [4, 7, 12, 17, 20, 17, 12, 7, 4];
@@ -462,6 +474,11 @@ export default function Cat4ResultsExplainedBlog() {
               Because it looks at reasoning rather than knowledge, a child who joined from a different curriculum, or who is still building their English, can still show what they are capable of, especially in the non-verbal and spatial parts.
             </p>
           </div>
+          <BlogFigure
+            src="/images/blogs/cat4-test-students-computer-room-uae.webp"
+            alt="Students in a UAE school computer room wearing headphones and taking an on-screen CAT4-style reasoning test with a shape puzzle"
+            caption="Many UAE schools run the CAT4 on screen, in school, during the autumn term."
+          />
 
           {/* 02 */}
           <SectionHeading num="02" id="why-uae-schools">Why do UAE schools use the CAT4?</SectionHeading>
@@ -614,6 +631,11 @@ export default function Cat4ResultsExplainedBlog() {
               ]}
             />
           </div>
+          <BlogFigure
+            src="/images/blogs/cat4-spatial-learner-mind-map-online-lesson.webp"
+            alt="Student in an online lesson drawing a colour-coded mind map and timeline to plan an essay, a visual approach that suits a spatial learning profile"
+            caption="A student with a spatial bias often plans an essay better as a mind map or timeline."
+          />
           <h3 className="mt-6 mb-2 text-base sm:text-lg font-extrabold text-[#0a1f3d]">When extra support can help</h3>
           <div className={proseCls}>
             <p>
