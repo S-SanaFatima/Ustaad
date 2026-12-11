@@ -1237,6 +1237,19 @@ export const ROUTES: RouteConfig[] = [
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs' }, { name: 'Academic & Exam Skills', url: '/blogs/academic-exam-skills' }, { name: 'How to Draw a Line of Best Fit', url: '/blogs/how-to-draw-line-of-best-fit' }]
   },
   {
+    path: '/blogs/cat4-test-results-explained-uae',
+    component: 'Cat4ResultsExplainedBlog',
+    seo: {
+      title: 'CAT4 Test Results Explained: SAS, Stanines & Bias | UAE',
+      description: 'What do CAT4 scores mean? A plain-English guide for UAE parents to SAS, stanines, percentiles, learning bias and indicators, and what to do with the results.',
+      keywords: 'CAT4 test results explained, CAT4 scores, CAT4 stanine, CAT4 SAS score, CAT4 test Dubai, CAT4 learning bias, CAT4 test UAE, what is a good CAT4 score',
+      priority: 0.9,
+      changefreq: 'monthly',
+      lastmod: '2026-12-11'
+    },
+    breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs' }, { name: 'Parent Guidance', url: '/blogs/parent-guidance' }, { name: 'CAT4 Results Explained', url: '/blogs/cat4-test-results-explained-uae' }]
+  },
+  {
     path: '/blogs/american-to-british-curriculum-uae',
     component: 'AmericanToBritishCurriculumBlog',
     seo: {

@@ -718,7 +718,7 @@ Kind regards,
                   </tr>
                   <tr className="hover:bg-slate-50/80">
                     <td className="p-3 font-bold text-[#0f4a9b]">Target grade</td>
-                    <td className="p-3 text-slate-600">A statistical benchmark often derived from baseline CAT4 or baseline tests.</td>
+                    <td className="p-3 text-slate-600">A statistical benchmark often derived from baseline <a href="/blogs/cat4-test-results-explained-uae" className="text-[#0f4a9b] font-semibold underline">CAT4</a> or baseline tests.</td>
                     <td className="p-3 text-slate-800 font-medium">&ldquo;Is this an aspiration or an expectation?&rdquo;</td>
                   </tr>
                   <tr className="hover:bg-slate-50/80">

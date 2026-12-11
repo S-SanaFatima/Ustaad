@@ -86,6 +86,18 @@ export const BLOGS: BlogPost[] = [
     featured: true,
   },
   {
+    slug: 'cat4-test-results-explained-uae',
+    image: '/images/blogs/cat4-test-results-explained-uae-parents.webp',
+    alt: 'Parent and child in Dubai reading a CAT4 test report showing four reasoning scores',
+    category: 'Parent Guidance',
+    title: 'CAT4 Test Results Explained: A Plain-English Guide for UAE Parents',
+    description: 'What SAS scores, stanines, percentiles and learning bias mean on a CAT4 report, and what to do with the results.',
+    date: '11 Dec 2026',
+    readTime: '8 min read',
+    author: 'Nimra Shahzada',
+    featured: true,
+  },
+  {
     slug: 'american-to-british-curriculum-uae',
     image: '/images/blogs/american-to-british-curriculum-uae-parent-hero.webp',
     alt: 'Mother and teenage son seen from behind at a dining table in Dubai, reading an American high school schedule beside a British school Year 10 timetable and IGCSE subject list',

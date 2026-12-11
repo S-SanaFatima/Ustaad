@@ -112,6 +112,7 @@ const loadPhoneDistractionStudyingBlog = () => import('./app/PhoneDistractionStu
 const loadHowToStudyDuringRamadanBlog = () => import('./app/HowToStudyDuringRamadanBlog');
 const loadChooseALevelSubjectsBlog = () => import('./app/ChooseALevelSubjectsBlog');
 const loadAmericanToBritishCurriculumBlog = () => import('./app/AmericanToBritishCurriculumBlog');
+const loadCat4ResultsExplainedBlog = () => import('./app/Cat4ResultsExplainedBlog');
 const loadLineOfBestFitBlog = () => import('./app/LineOfBestFitBlog');
 const loadPercentageUncertaintyBlog = () => import('./app/PercentageUncertaintyBlog');
 
@@ -124,6 +125,7 @@ const PAGE_LOADERS: Record<string, PageLoader> = {
   '/blogs/how-to-study-during-ramadan-uae': loadHowToStudyDuringRamadanBlog,
   '/blogs/how-to-choose-a-level-subjects-uae': loadChooseALevelSubjectsBlog,
   '/blogs/american-to-british-curriculum-uae': loadAmericanToBritishCurriculumBlog,
+  '/blogs/cat4-test-results-explained-uae': loadCat4ResultsExplainedBlog,
   '/blogs/how-to-draw-line-of-best-fit': loadLineOfBestFitBlog,
   '/blogs/how-to-calculate-percentage-uncertainty-physics': loadPercentageUncertaintyBlog,
   '/blog/how-to-choose-igcse-subjects-uae': loadChooseIGCSESubjectsBlog,
@@ -321,6 +323,7 @@ const PhoneDistractionStudyingBlog = lazy(loadPhoneDistractionStudyingBlog);
 const HowToStudyDuringRamadanBlog = lazy(loadHowToStudyDuringRamadanBlog);
 const ChooseALevelSubjectsBlog = lazy(loadChooseALevelSubjectsBlog);
 const AmericanToBritishCurriculumBlog = lazy(loadAmericanToBritishCurriculumBlog);
+const Cat4ResultsExplainedBlog = lazy(loadCat4ResultsExplainedBlog);
 const LineOfBestFitBlog = lazy(loadLineOfBestFitBlog);
 const PercentageUncertaintyBlog = lazy(loadPercentageUncertaintyBlog);
 const BiologyLanding = lazy(loadBiologyLanding);
@@ -475,6 +478,7 @@ function AppRoutes() {
           <Route path="/blogs/how-to-study-during-ramadan-uae" element={<HowToStudyDuringRamadanBlog />} />
           <Route path="/blogs/how-to-choose-a-level-subjects-uae" element={<ChooseALevelSubjectsBlog />} />
           <Route path="/blogs/american-to-british-curriculum-uae" element={<AmericanToBritishCurriculumBlog />} />
+          <Route path="/blogs/cat4-test-results-explained-uae" element={<Cat4ResultsExplainedBlog />} />
           <Route path="/blogs/how-to-draw-line-of-best-fit" element={<LineOfBestFitBlog />} />
           <Route path="/blogs/how-to-calculate-percentage-uncertainty-physics" element={<PercentageUncertaintyBlog />} />
           <Route path="/blogs/how-to-choose-igcse-subjects-uae" element={<ChooseIGCSESubjectsBlog />} />

@@ -66,6 +66,7 @@ export const AUTHORS: Author[] = [
       { title: '"My Child Only Panics Right Before Exams": What UAE Parents Often Notice Too Late', href: '/blogs/exam-panic-before-exams-uae', role: 'authored' },
       { title: 'Your Child Understands Physics. So Why Are the Marks Still Low?', href: '/blogs/physics-understanding-vs-marks', role: 'authored' },
       { title: 'How to Read a UAE School Report Card Like an Education Counsellor', href: '/blogs/read-uae-school-report-card', role: 'authored' },
+      { title: 'CAT4 Test Results Explained: A Plain-English Guide for UAE Parents', href: '/blogs/cat4-test-results-explained-uae', role: 'authored' },
       { title: '10 Honest Questions to Ask Before You Hire a Private Tutor in Abu Dhabi', href: '/blogs/10-questions-hiring-private-tutor-abu-dhabi', role: 'authored' },
       { title: "How Much Should Parents Help With Homework? A UAE Parent's Guide to Getting the Balance Right", href: '/blogs/how-much-should-parents-help-with-homework', role: 'authored' },
     ],
