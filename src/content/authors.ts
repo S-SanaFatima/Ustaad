@@ -34,7 +34,6 @@ export const AUTHORS: Author[] = [
     photoAlt: 'Saira S, Content Writer & Exam Specialist at Ustaad UAE',
     linkedIn: 'https://www.linkedin.com/company/ustaaduae',
     articles: [
-      { title: 'IB Biology IA Research Question: How to Choose a Strong, Testable One', href: '/blogs/ib-biology-ia-research-question', role: 'authored' },
       { title: 'Why Students Forget Chemistry So Quickly (And How Parents Can Help)', href: '/blogs/why-chemistry-fades-from-memory', role: 'authored' },
     ],
   },
@@ -53,6 +52,7 @@ export const AUTHORS: Author[] = [
     photoAlt: 'Nimra Shahzada, Writer on learning and the psychology of studying at Ustaad UAE',
     linkedIn: 'https://www.linkedin.com/company/ustaaduae',
     articles: [
+      { title: 'IB Biology IA Research Question: How to Choose a Strong, Testable One', href: '/blogs/ib-biology-ia-research-question', role: 'authored' },
       { title: 'ChatGPT for Studying: Does AI Hurt Memory? How UAE Students Can Use It the Smart Way', href: '/blogs/chatgpt-for-studying-does-ai-hurt-memory', role: 'authored' },
       { title: 'Winter Break Revision Plan for UAE Students: How to Rest, Reset and Be Ready for the New Term', href: '/blogs/winter-break-revision-plan-uae-students', role: 'authored' },
       { title: 'The Scaffolding Trap: Why Students Freeze on Exam Questions', href: '/blogs/why-students-freeze-exam-questions-scaffolding-trap', role: 'authored' },

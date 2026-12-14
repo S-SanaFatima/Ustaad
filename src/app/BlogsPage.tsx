@@ -58,7 +58,7 @@ export const BLOGS: BlogPost[] = [
     description: 'Variables, feasibility, a pilot test and weak vs improved examples from enzymes, osmosis, photosynthesis and ecology, for IB Biology SL and HL.',
     date: '14 Dec 2026',
     readTime: '9 min read',
-    author: 'Saira S',
+    author: 'Nimra Shahzada',
     featured: true,
   },
   {

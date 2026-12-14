@@ -52,7 +52,7 @@ No existing article covers IB Biology IA, choosing a research question, variable
 
 # IB Biology IA Research Question: How to Choose a Strong, Testable One
 
-*By Saira S · Reviewed by the Ustaad Editorial Team · 14 December 2026*
+*By Nimra Shahzada · Reviewed by the Ustaad Editorial Team · 14 December 2026*
 
 Most IB Biology students do not lose marks on their Internal Assessment because they cannot do the practical. They lose them because the investigation was aimed at a question that was too broad, too vague or impossible to measure in a school lab. A strong IB Biology IA research question fixes most of those problems before you touch a pipette. This guide shows you how to build one, step by step, with weak and improved examples.
 
@@ -252,6 +252,6 @@ Note: ibo.org pages could not be opened from this sandbox. The IA facts (20%, 3,
 - [x] Internal links verified against routes.config.mjs
 - [ ] Confirm the 6 marks per criterion and group collaboration wording in the IB Biology guide
 - [ ] Register route in routes.config.mjs, src/routes.config.ts, entry-server.tsx, main.tsx
-- [ ] Add card to BlogsPage, update Saira S article list, lastmod
+- [ ] Add card to BlogsPage, update Nimra Shahzada article list, lastmod
 - [ ] Featured image generated and compressed to WebP
 - [ ] Build, screenshots, deploy, IndexNow, request indexing

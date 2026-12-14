@@ -49,9 +49,9 @@ const BLOG = {
   datePublished: '2026-12-14',
   dateModified: '2026-12-14',
   publishedText: '14 December 2026',
-  author: 'Saira S',
-  authorRole: 'Content Writer, Exam Strategies for Science subjects',
-  authorUrl: '/authors/saira-s',
+  author: 'Nimra Shahzada',
+  authorRole: 'Writer on learning and the psychology of studying',
+  authorUrl: '/authors/nimra-shahzada',
   reviewer: 'Ustaad Editorial Team',
   reviewerRole: 'Every guide is checked for accuracy and clarity',
   reviewerUrl: '/editorial',
@@ -742,7 +742,7 @@ export default function IBBiologyIAResearchQuestionBlog() {
               </div>
               <a href={BLOG.authorUrl} className="font-bold text-xs text-[#0a1f3d] hover:text-[#0f4a9b] block mb-1">{BLOG.author}</a>
               <p className="text-xs text-gray-500 leading-relaxed">
-                Saira writes Ustaad&apos;s guides on study habits and exam strategy for science subjects, helping students understand and apply what they learn.
+                Nimra writes Ustaad&apos;s guides for UAE students and families on study skills, exams and coursework, turning school and exam-board requirements into clear next steps.
               </p>
             </div>
             <div className="p-4 rounded-xl border border-slate-200 bg-[#f8fafd]">
