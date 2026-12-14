@@ -20,8 +20,8 @@ const WA_URL = 'https://wa.me/971561249005?text=Hi%20Ustaad%2C%20I%27m%20in%20Al
 const GOLD = 'linear-gradient(90deg, #C7A24A 0%, #A8892A 50%, #7A5E10 100%)';
 const GOLD_TEXT = { background: 'linear-gradient(92deg,#f0c96a 0%,#fde68a 50%,#C7A24A 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' } as const;
 
-const TITLE = 'Maths Tutor Al Ain | Online IGCSE, A-Level & IB Maths | Ustaad';
-const DESCRIPTION = 'Maths tutor in Al Ain: online 1-to-1 maths tuition for IGCSE, GCSE, A-Level, IB and American maths, matched to your exam board. Free 15-min orientation.';
+const TITLE = 'Maths Tutor Al Ain | Online 1-to-1 IGCSE, A-Level & IB Maths';
+const DESCRIPTION = 'Book an online maths tutor in Al Ain for IGCSE, GCSE, A-Level, IB or American maths. 1-to-1 lessons matched to your exam board. Free 15-min orientation.';
 
 const NAVY = '#0f4a9b';
 const INK = '#0a1f3d';

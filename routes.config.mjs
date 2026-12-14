@@ -35,7 +35,7 @@ export const ROUTES = [
   { path: '/high-school', component: 'HighSchoolPage', priority: 0.8, changefreq: 'monthly', lastmod: '2026-12-07' },
 
   // Subjects
-  { path: '/maths', component: 'MathsPage', priority: 0.95, changefreq: 'monthly', lastmod: '2026-11-30' },
+  { path: '/maths', component: 'MathsPage', priority: 0.95, changefreq: 'monthly', lastmod: '2026-12-14' },
   { path: '/physics', component: 'PhysicsPage', priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-30' },
   { path: '/chemistry', component: 'ChemistryPage', priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-30' },
   { path: '/biology', component: 'BiologyPage', priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-30' },
@@ -98,8 +98,8 @@ export const ROUTES = [
   { path: '/blogs/how-to-choose-igcse-subjects-uae', component: 'ChooseIGCSESubjectsBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-30' },
 
   // City × subject landings
-  { path: '/maths-tutor-abu-dhabi', component: 'MathematicsLanding', priority: 0.90, changefreq: 'monthly', lastmod: '2026-11-30' },
-  { path: '/maths-tutor-dubai', component: 'MathsTutorDubaiLanding', priority: 0.90, changefreq: 'monthly', lastmod: '2026-12-03' },
+  { path: '/maths-tutor-abu-dhabi', component: 'MathematicsLanding', priority: 0.90, changefreq: 'monthly', lastmod: '2026-12-14' },
+  { path: '/maths-tutor-dubai', component: 'MathsTutorDubaiLanding', priority: 0.90, changefreq: 'monthly', lastmod: '2026-12-14' },
   { path: '/physics-tutor-abu-dhabi', component: 'PhysicsLanding', priority: 0.90, changefreq: 'monthly', lastmod: '2026-12-07' },
   { path: '/physics-tutor-dubai', component: 'PhysicsTutorDubaiPage', priority: 0.90, changefreq: 'monthly', lastmod: '2026-12-03' },
   { path: '/chemistry-tutor-abu-dhabi', component: 'ChemistryLandingPage', priority: 0.90, changefreq: 'monthly', lastmod: '2026-12-07' },
@@ -116,7 +116,7 @@ export const ROUTES = [
   { path: '/a-level-tutor-al-ain', component: 'ALevelTutorAlAinPage', priority: 0.90, changefreq: 'monthly', lastmod: '2026-12-03' },
   { path: '/igcse-tutor-al-ain', component: 'IGCSETutorAlAinPage', priority: 0.90, changefreq: 'monthly', lastmod: '2026-11-30' },
   { path: '/gcse-tutor-al-ain', component: 'GCSETutorAlAinPage', priority: 0.90, changefreq: 'monthly', lastmod: '2026-12-03' },
-  { path: '/maths-tutor-al-ain', component: 'MathsTutorAlAinPage', priority: 0.90, changefreq: 'monthly', lastmod: '2026-12-02' },
+  { path: '/maths-tutor-al-ain', component: 'MathsTutorAlAinPage', priority: 0.90, changefreq: 'monthly', lastmod: '2026-12-14' },
   { path: '/physics-tutor-al-ain', component: 'PhysicsTutorAlAinPage', priority: 0.90, changefreq: 'monthly', lastmod: '2026-12-03' },
   { path: '/gcse-english-tutor-dubai', component: 'GCSEEnglishTutorDubaiPage', priority: 0.90, changefreq: 'monthly', lastmod: '2026-12-10' },
   { path: '/ib-tutor-al-ain', component: 'IBTutorAlAinPage', priority: 0.90, changefreq: 'monthly', lastmod: '2026-11-30' },

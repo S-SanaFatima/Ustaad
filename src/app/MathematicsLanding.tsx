@@ -747,8 +747,8 @@ export default function MathematicsLanding() {
   return (
     <Layout>
       <SEOHead
-        title="Maths Tutor Abu Dhabi | Online IGCSE, A-Level & IB Maths"
-        description="Maths tutor in Abu Dhabi for IGCSE, A-Level, IB AA/AI and AP: online 1-to-1 math tuition that follows your child's exam board. Free 15-min orientation."
+        title="Maths Tutor Abu Dhabi | Online 1-to-1 IGCSE, A-Level & IB"
+        description="Hire an online maths tutor in Abu Dhabi for IGCSE, A-Level, IB AA/AI or AP. 1-to-1 lessons that follow your child's exam board. Free 15-min orientation."
         canonical="/maths-tutor-abu-dhabi"
         placename="Abu Dhabi, UAE"
         schema={[
@@ -756,7 +756,7 @@ export default function MathematicsLanding() {
             city: 'Abu Dhabi',
             url: '/maths-tutor-abu-dhabi',
             name: 'Ustaad — Maths Tutor Abu Dhabi',
-            description: 'Maths tutor in Abu Dhabi for IGCSE, A-Level, IB AA/AI and AP: online 1-to-1 math tuition that follows your child\'s exam board. Free 15-min orientation.',
+            description: 'Hire an online maths tutor in Abu Dhabi for IGCSE, A-Level, IB AA/AI or AP. 1-to-1 lessons that follow your child\'s exam board. Free 15-min orientation.',
           }),
           breadcrumbSchema([
             { name: 'Home', url: '/' },

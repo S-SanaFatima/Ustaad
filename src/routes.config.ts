@@ -266,8 +266,8 @@ export const ROUTES: RouteConfig[] = [
     path: '/maths',
     component: 'MathsPage',
     seo: {
-      title: 'Maths Tutor UAE | Online IGCSE, A-Level, IB & AP | Ustaad',
-      description: 'From IGCSE algebra to IB Analysis and AP Calculus, maths tutors who rebuild the method first and exam speed second. One-to-one lessons, UAE-wide.',
+      title: 'Online Math Tutor UAE | 1-to-1 IGCSE, A-Level, IB & AP Maths',
+      description: 'Hire an online maths tutor for IGCSE, GCSE, A-Level, IB or AP. 1-to-1 lessons matched to your exam board. Book a free 15-min orientation today.',
       priority: 0.95,
       changefreq: 'monthly'
     },
@@ -658,8 +658,8 @@ export const ROUTES: RouteConfig[] = [
     path: '/maths-tutor-abu-dhabi',
     component: 'MathematicsLanding',
     seo: {
-      title: "Maths Tutor Abu Dhabi | Online IGCSE, A-Level & IB Maths",
-      description: "Maths tutor in Abu Dhabi for IGCSE, A-Level, IB AA/AI and AP: online 1-to-1 math tuition that follows your child's exam board. Free 15-min orientation.",
+      title: "Maths Tutor Abu Dhabi | Online 1-to-1 IGCSE, A-Level & IB",
+      description: "Hire an online maths tutor in Abu Dhabi for IGCSE, A-Level, IB AA/AI or AP. 1-to-1 lessons that follow your child's exam board. Free 15-min orientation.",
       priority: 0.90,
       changefreq: 'monthly'
     },
@@ -757,8 +757,8 @@ export const ROUTES: RouteConfig[] = [
     path: '/maths-tutor-dubai',
     component: 'MathsTutorDubaiLanding',
     seo: {
-      title: "Maths Tutor Dubai | Online GCSE, IGCSE & A-Level Maths",
-      description: "Maths tutor in Dubai for GCSE, IGCSE, A-Level and IB: online 1-to-1 maths tuition on AQA, Edexcel, OCR or Cambridge papers. Free 15-min orientation.",
+      title: "Math Tutor Dubai | Online 1-to-1 GCSE, IGCSE & A-Level Maths",
+      description: "Book an online math tutor in Dubai for GCSE, IGCSE, A-Level or IB. 1-to-1 lessons on AQA, Edexcel, OCR or Cambridge papers. Free 15-min orientation.",
       priority: 0.90,
       changefreq: 'monthly',
       lastmod: '2026-11-30'
@@ -882,8 +882,8 @@ export const ROUTES: RouteConfig[] = [
     path: '/maths-tutor-al-ain',
     component: 'MathsTutorAlAinPage',
     seo: {
-      title: "Maths Tutor Al Ain | Online IGCSE, A-Level & IB Maths | Ustaad",
-      description: "Maths tutor in Al Ain: online 1-to-1 maths tuition for IGCSE, GCSE, A-Level, IB and American maths, matched to your exam board. Free 15-min orientation.",
+      title: "Maths Tutor Al Ain | Online 1-to-1 IGCSE, A-Level & IB Maths",
+      description: "Book an online maths tutor in Al Ain for IGCSE, GCSE, A-Level, IB or American maths. 1-to-1 lessons matched to your exam board. Free 15-min orientation.",
       keywords: 'maths tutor Al Ain, math tutor Al Ain, maths tuition Al Ain, online maths tutor Al Ain, private maths tutor Al Ain, IGCSE maths tutor, GCSE maths tutor, A-Level maths tutor, Further Maths tutor, IB Maths AA tutor, IB Maths AI tutor, AP Calculus tutor, SAT Math tutor, non-calculator paper',
       priority: 0.90,
       changefreq: 'monthly',

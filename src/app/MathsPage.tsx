@@ -124,8 +124,8 @@ const data: SubjectPageProps = {
   ],
   floatingIcon: <Calculator className="h-4 w-4" />,
   seo: {
-    title: "Maths Tutor UAE | Online IGCSE, A-Level, IB & AP | Ustaad",
-    description: "From IGCSE algebra to IB Analysis and AP Calculus, maths tutors who rebuild the method first and exam speed second. One-to-one lessons, UAE-wide.",
+    title: "Online Math Tutor UAE | 1-to-1 IGCSE, A-Level, IB & AP Maths",
+    description: "Hire an online maths tutor for IGCSE, GCSE, A-Level, IB or AP. 1-to-1 lessons matched to your exam board. Book a free 15-min orientation today.",
     canonical: "/maths",
     schema: [
       localBusinessSchema,

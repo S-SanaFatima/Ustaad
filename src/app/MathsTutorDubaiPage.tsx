@@ -378,7 +378,7 @@ export default function MathsTutorDubaiPage() {
   const serviceNode = {
     ...serviceSchema(
       'Maths Tutor Dubai',
-      'Maths tutor in Dubai for GCSE, IGCSE, A-Level and IB: online 1-to-1 maths tuition on AQA, Edexcel, OCR or Cambridge papers. Free 15-min orientation.',
+      'Book an online math tutor in Dubai for GCSE, IGCSE, A-Level or IB. 1-to-1 lessons on AQA, Edexcel, OCR or Cambridge papers. Free 15-min orientation.',
       '/maths-tutor-dubai'
     ),
     areaServed: { '@type': 'City', name: 'Dubai' },
@@ -387,8 +387,8 @@ export default function MathsTutorDubaiPage() {
   return (
     <Layout>
       <SEOHead
-        title="Maths Tutor Dubai | Online GCSE, IGCSE & A-Level Maths"
-        description="Maths tutor in Dubai for GCSE, IGCSE, A-Level and IB: online 1-to-1 maths tuition on AQA, Edexcel, OCR or Cambridge papers. Free 15-min orientation."
+        title="Math Tutor Dubai | Online 1-to-1 GCSE, IGCSE & A-Level Maths"
+        description="Book an online math tutor in Dubai for GCSE, IGCSE, A-Level or IB. 1-to-1 lessons on AQA, Edexcel, OCR or Cambridge papers. Free 15-min orientation."
         canonical="/maths-tutor-dubai"
         ogImage="/UpdatedImages/gcse-tutor-abu-dhabi-online-year-11-session.webp"
         placename="Dubai, UAE"
@@ -397,7 +397,7 @@ export default function MathsTutorDubaiPage() {
             city: 'Dubai',
             url: '/maths-tutor-dubai',
             name: 'Ustaad, Maths Tutor Dubai',
-            description: 'Maths tutor in Dubai for GCSE, IGCSE, A-Level and IB: online 1-to-1 maths tuition on AQA, Edexcel, OCR or Cambridge papers. Free 15-min orientation.',
+            description: 'Book an online math tutor in Dubai for GCSE, IGCSE, A-Level or IB. 1-to-1 lessons on AQA, Edexcel, OCR or Cambridge papers. Free 15-min orientation.',
           }),
           breadcrumbSchema([
             { name: 'Home', url: '/' },
