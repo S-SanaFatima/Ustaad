@@ -1237,6 +1237,19 @@ export const ROUTES: RouteConfig[] = [
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs' }, { name: 'Academic & Exam Skills', url: '/blogs/academic-exam-skills' }, { name: 'How to Draw a Line of Best Fit', url: '/blogs/how-to-draw-line-of-best-fit' }]
   },
   {
+    path: '/blogs/ib-biology-ia-research-question',
+    component: 'IBBiologyIAResearchQuestionBlog',
+    seo: {
+      title: 'IB Biology IA Research Question: How to Write a Strong One',
+      description: 'How to choose a strong IB Biology IA research question: variables, feasibility, weak vs improved examples and common mistakes, for SL and HL students.',
+      keywords: 'IB Biology IA research question, IB Biology Internal Assessment, IB Biology IA ideas, Biology IA research question examples, IB Biology IA variables, IB Biology IA methodology, IB Diploma Biology investigation',
+      priority: 0.9,
+      changefreq: 'monthly',
+      lastmod: '2026-12-14'
+    },
+    breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs' }, { name: 'Academic & Exam Skills', url: '/blogs/academic-exam-skills' }, { name: 'IB Biology IA Research Question', url: '/blogs/ib-biology-ia-research-question' }]
+  },
+  {
     path: '/blogs/cat4-test-results-explained-uae',
     component: 'Cat4ResultsExplainedBlog',
     seo: {

@@ -50,8 +50,8 @@ export const ROUTES = [
 
   // Other
   { path: '/exam-preparation', component: 'ExamPreparationPage', priority: 0.85, changefreq: 'monthly', lastmod: '2026-11-30' },
-  { path: '/blogs', component: 'BlogsPage', priority: 0.9, changefreq: 'weekly', lastmod: '2026-12-11' },
-  { path: '/blogs/academic-exam-skills', component: 'AcademicBlogsPage', priority: 0.9, changefreq: 'weekly', lastmod: '2026-12-07' },
+  { path: '/blogs', component: 'BlogsPage', priority: 0.9, changefreq: 'weekly', lastmod: '2026-12-14' },
+  { path: '/blogs/academic-exam-skills', component: 'AcademicBlogsPage', priority: 0.9, changefreq: 'weekly', lastmod: '2026-12-14' },
   { path: '/blogs/psychology-of-learning', component: 'PsychologyBlogsPage', priority: 0.9, changefreq: 'weekly', lastmod: '2026-12-04' },
   { path: '/blogs/parent-guidance', component: 'ParentGuidanceBlogsPage', priority: 0.9, changefreq: 'weekly', lastmod: '2026-12-11' },
   { path: '/blogs/exam-panic-before-exams-uae', component: 'ExamPanicBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-30' },
@@ -91,6 +91,7 @@ export const ROUTES = [
   { path: '/blogs/phone-distraction-while-studying-uae', component: 'PhoneDistractionStudyingBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-20' },
   { path: '/blogs/how-to-calculate-percentage-uncertainty-physics', component: 'PercentageUncertaintyBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-10' },
   { path: '/blogs/how-to-draw-line-of-best-fit', component: 'LineOfBestFitBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-10' },
+  { path: '/blogs/ib-biology-ia-research-question', component: 'IBBiologyIAResearchQuestionBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-14' },
   { path: '/blogs/cat4-test-results-explained-uae', component: 'Cat4ResultsExplainedBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-11' },
   { path: '/blogs/american-to-british-curriculum-uae', component: 'AmericanToBritishCurriculumBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-30' },
   { path: '/blogs/how-to-choose-a-level-subjects-uae', component: 'ChooseALevelSubjectsBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-23' },

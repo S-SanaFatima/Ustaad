@@ -34,6 +34,7 @@ export const AUTHORS: Author[] = [
     photoAlt: 'Saira S, Content Writer & Exam Specialist at Ustaad UAE',
     linkedIn: 'https://www.linkedin.com/company/ustaaduae',
     articles: [
+      { title: 'IB Biology IA Research Question: How to Choose a Strong, Testable One', href: '/blogs/ib-biology-ia-research-question', role: 'authored' },
       { title: 'Why Students Forget Chemistry So Quickly (And How Parents Can Help)', href: '/blogs/why-chemistry-fades-from-memory', role: 'authored' },
     ],
   },

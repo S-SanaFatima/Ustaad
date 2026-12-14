@@ -50,6 +50,18 @@ export const CATEGORY_META = {
 
 export const BLOGS: BlogPost[] = [
   {
+    slug: 'ib-biology-ia-research-question',
+    image: '/images/blogs/ib-biology-ia-research-question-student-lab.webp',
+    alt: 'IB Biology student planning an Internal Assessment research question beside test tubes in a water bath',
+    category: 'Academic',
+    title: 'IB Biology IA Research Question: How to Choose a Strong, Testable One',
+    description: 'Variables, feasibility, a pilot test and weak vs improved examples from enzymes, osmosis, photosynthesis and ecology, for IB Biology SL and HL.',
+    date: '14 Dec 2026',
+    readTime: '9 min read',
+    author: 'Saira S',
+    featured: true,
+  },
+  {
     slug: 'how-to-calculate-percentage-uncertainty-physics',
     image: '/images/blogs/how-to-calculate-percentage-uncertainty-physics-hero.webp',
     alt: 'Student in a Dubai school physics lab measuring the diameter of a thin copper wire with a micrometer screw gauge, with a results table, calculator and metre rule on the bench',
