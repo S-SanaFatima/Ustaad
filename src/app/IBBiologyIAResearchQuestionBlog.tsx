@@ -532,6 +532,11 @@ export default function IBBiologyIAResearchQuestionBlog() {
               In the amylase example, the controlled variables include enzyme concentration, starch concentration, pH (held with a buffer), volumes and the source of the enzyme. &ldquo;Room temperature&rdquo; is not a controlled variable here, because temperature is the independent variable and is set by a water bath.
             </p>
           </div>
+          <BlogFigure
+            src="/images/blogs/enzyme-activity-temperature-graph-optimum.webp"
+            alt="Graph of enzyme rate of reaction against temperature, rising to an optimum near 40 °C and falling steeply as the enzyme denatures"
+            caption="A typical enzyme–temperature curve. A range of 20–60 °C covers both sides of the optimum, so the trend is clear."
+          />
 
           {/* 05 */}
           <SectionHeading num="05" id="measurable">Choosing an investigation that is scientifically measurable</SectionHeading>
@@ -647,6 +652,13 @@ export default function IBBiologyIAResearchQuestionBlog() {
                 'practise scientific reasoning, so you can write your own conclusion and evaluation with confidence.',
               ]}
             />
+          </div>
+          <BlogFigure
+            src="/images/blogs/ib-biology-online-one-to-one-lesson-uae.webp"
+            alt="IB student in Dubai taking an online one-to-one biology lesson, making notes while the tutor shares a plant cell diagram on screen"
+            caption="In a one-to-one lesson, the student does the thinking and the tutor asks the questions."
+          />
+          <div className={proseCls}>
             <p>
               If your child is studying IB Biology and would value that kind of guidance, our <a href="/biology" className={linkCls}>online IB Biology tutors</a> work one-to-one, alongside your school&apos;s IA process.
             </p>
