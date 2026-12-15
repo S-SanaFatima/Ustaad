@@ -670,6 +670,10 @@ export default function ReadSchoolReportCardBlog() {
               <ul className="space-y-2 text-xs lg:text-sm">
                 <li className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#0f4a9b]" />
+                  <a href="/blogs/cat4-test-results-explained-uae" className="text-[#0f4a9b] font-semibold hover:underline">CAT4 test results explained</a>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#0f4a9b]" />
                   <a href="/blogs/igcse-maths-revision-low-marks" className="text-[#0f4a9b] font-semibold hover:underline">Why IGCSE students forget maths in exams</a>
                 </li>
                 <li className="flex items-center gap-2">

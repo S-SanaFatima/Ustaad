@@ -67,7 +67,7 @@ export const ROUTES: RouteConfig[] = [
     component: 'TutorProfilePage',
     seo: {
       title: 'Tabraiz Khan · Maths, Physics & Statistics Tutor Dubai | Ustaad',
-      description: 'Meet the Ustaad tutors: board specialists for British, IB and American programmes, each chosen for one exam board rather than listed in a directory.',
+      description: 'Tabraiz Khan teaches Maths, Physics and Statistics at Ustaad: Cambridge certified, 9 years across IGCSE, GCSE, A-Level and IB. Book a first session.',
       priority: 0.8,
       changefreq: 'monthly'
     },
@@ -89,7 +89,7 @@ export const ROUTES: RouteConfig[] = [
     component: 'SubjectsPage',
     seo: {
       title: 'Subjects | Private Tutoring for All Subjects UAE — Ustaad',
-      description: 'Private tutoring for all major subjects in UAE. Maths, Physics, Chemistry, Biology, English, Business & Economics. IGCSE, A-Level, IB, AP.',
+      description: 'Private 1-to-1 subject tutors in the UAE for IGCSE, A-Level, IB and AP: Maths, Sciences, English and Commerce. Free 15-min orientation.',
       priority: 0.8,
       changefreq: 'monthly'
     },
@@ -957,7 +957,7 @@ export const ROUTES: RouteConfig[] = [
     component: 'AuthorPage',
     seo: {
       title: 'Nimra Shahzada | Education Counsellor | Ustaad',
-      description: 'Author profile for Nimra Shahzada, Education Counsellor & Student Support Specialist at Ustaad UAE.',
+      description: 'Nimra writes about the study problems UAE parents see at home: hours of revision that do not show in marks, unfinished homework and exam stress.',
       priority: 0.7,
       changefreq: 'monthly'
     },
@@ -1150,7 +1150,7 @@ export const ROUTES: RouteConfig[] = [
     path: '/blogs/why-students-freeze-exam-questions-scaffolding-trap',
     component: 'WhyStudentsFreezeExamQuestionsBlog',
     seo: {
-      title: 'The Scaffolding Trap: Why Students Freeze on Exam Questions | Ustaad',
+      title: 'The Scaffolding Trap: Why Students Freeze in Exams | Ustaad',
       description: 'Your child follows every lesson but freezes on exam questions? Learn how the scaffolding trap works and how UAE parents can build exam independence.',
       priority: 0.9,
       changefreq: 'monthly',
@@ -1385,7 +1385,7 @@ export const ROUTES: RouteConfig[] = [
     component: 'TermsPage',
     seo: {
       title: 'Terms of Use | Ustaad UAE · Tutoring Agreement & Service Terms',
-      description: 'Official Terms of Use for Ustaad UAE private tutoring services. Transparent policies on tutoring sessions and orientations, 24-hour rescheduling, tutor replacement guarantee, and UAE governing law.',
+      description: 'Ustaad UAE Terms of Use: tutoring sessions and orientations, 24-hour rescheduling, tutor replacement, and the UAE law that governs them.',
       priority: 0.3,
       changefreq: 'monthly',
       lastmod: '2026-09-11'

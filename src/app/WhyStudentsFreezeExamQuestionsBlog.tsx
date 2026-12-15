@@ -11,7 +11,7 @@ import { breadcrumbSchema, articleSchema, faqSchema } from './shared/schemas';
 import { WhatsAppIcon } from './shared/WhatsAppIcon';
 
 const BLOG = {
-  title: 'The Scaffolding Trap: Why Students Freeze on Exam Questions | Ustaad',
+  title: 'The Scaffolding Trap: Why Students Freeze in Exams | Ustaad',
   titleLine1: 'The Scaffolding Trap:',
   titleLine2: 'Why Students Freeze on Exam Questions',
   heading: 'The Scaffolding Trap: Why Students Freeze on Exam Questions',

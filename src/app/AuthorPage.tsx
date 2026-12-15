@@ -54,7 +54,7 @@ export default function AuthorPage() {
     name: author.name,
     url: profileUrl,
     jobTitle: author.jobTitle,
-    description: author.credentials,
+    description: author.metaDescription ?? author.credentials,
     image: author.photo,
     sameAs: author.linkedIn ? [author.linkedIn] : undefined,
   };
@@ -63,7 +63,7 @@ export default function AuthorPage() {
     <Layout>
       <SEOHead
         title={`${author.name} | ${author.role} | Ustaad`.length <= 60 ? `${author.name} | ${author.role} | Ustaad` : `${author.name} | Author at Ustaad UAE`}
-        description={author.credentials}
+        description={author.metaDescription ?? author.credentials}
         canonical={profileUrl}
         ogImage={author.photo}
         author={author.name}

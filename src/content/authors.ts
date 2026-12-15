@@ -10,6 +10,7 @@ export type Author = {
   role: string;
   jobTitle: string;
   credentials: string;
+  metaDescription?: string;
   subjects: string[];
   bio: string[];
   photo: string;
@@ -42,6 +43,7 @@ export const AUTHORS: Author[] = [
     name: 'Nimra Shahzada',
     role: 'Writer on learning and the psychology of studying',
     jobTitle: 'Writer on learning and the psychology of studying',
+    metaDescription: 'Nimra writes about the study problems UAE parents see at home: hours of revision that do not show in marks, unfinished homework and exam stress.',
     credentials: 'Nimra writes about the study problems UAE parents see at home: children who revise for hours but still lose marks, homework that never gets finished, and exam stress that builds before mocks.',
     subjects: ['Exam wellbeing', 'Study routines', 'Parent guidance', 'IGCSE & A-Level support'],
     bio: [

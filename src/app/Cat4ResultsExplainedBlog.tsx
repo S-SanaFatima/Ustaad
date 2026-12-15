@@ -45,7 +45,7 @@ const BLOG = {
     'Four bars, numbers near 100, a stanine and a line about “spatial bias”, but no grade and no teacher comment. Here is what each part of a CAT4 report means, and what is worth doing next.',
   heroImage: '/images/blogs/cat4-test-results-explained-uae-parents.webp',
   heroAlt: 'Parent and child in Dubai reading a CAT4 test report showing four reasoning scores',
-  heroCaption: 'A CAT4 report compares reasoning with children of the same age. It is not a mark out of 100.',
+  heroCaption: 'The four bars are reasoning scores, not subject grades, and they arrive without a teacher comment.',
   datePublished: '2026-12-11',
   dateModified: '2026-12-11',
   publishedText: '11 December 2026',
@@ -312,7 +312,7 @@ function ExampleProfile() {
               <span className="text-[12px] font-bold text-[#0a1f3d]">{r.name}</span>
               <span className="relative h-3 rounded-full bg-slate-100">
                 <span className="absolute top-0 bottom-0 w-px bg-[#0a1f3d]/40" style={{ left: `${pos(100)}%` }} />
-                <span className={`absolute top-0 bottom-0 rounded-full ${r.sas >= 100 ? 'bg-[#0f4a9b]' : 'bg-[#C7A24A]'}`} style={{ left: `${left}%`, width: `${Math.max(width, 1.5)}%` }} />
+                <span className={`absolute top-0 bottom-0 rounded-full bg-[#0f4a9b]`} style={{ left: `${left}%`, width: `${Math.max(width, 1.5)}%` }} />
               </span>
               <span className="text-[12px] font-extrabold text-[#0a1f3d] text-right">{r.sas}</span>
             </div>

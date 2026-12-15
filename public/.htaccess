@@ -111,6 +111,7 @@ RewriteRule ^blogs/early-signs-chemistry-struggles/?$ /blogs/early-signs-chemist
 RewriteRule ^ib-ap-as/?$ /curriculum [R=301,L]
 RewriteRule ^american/?$ /american-curriculum [R=301,L]
 RewriteRule ^apply-now/?$ /contact [R=301,L]
+RewriteRule ^private-tutoring-uae-guide/?$ /blogs/private-tutoring-uae-parent-guide [R=301,L]
 RewriteRule ^[0-9]{4}/[0-9]{2}/[0-9]{2}/lazy-students-effective-strategies.*$ /blogs/why-teenagers-procrastinate-on-revision [R=301,L]
 
 # --- 1. Real Existing Files (Images, WebP, JS, CSS, fonts, direct .html) → Serve as-is immediately ---

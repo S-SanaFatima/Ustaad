@@ -72,7 +72,7 @@ export default function TermsPage() {
     <Layout>
       <SEOHead
         title="Terms of Use | Ustaad UAE · Tutoring Agreement & Service Terms"
-        description="Official Terms of Use for Ustaad UAE private tutoring services. Transparent policies on tutoring sessions and orientations, 24-hour rescheduling, tutor replacement guarantee, and UAE governing law."
+        description="Ustaad UAE Terms of Use: tutoring sessions and orientations, 24-hour rescheduling, tutor replacement, and the UAE law that governs them."
         canonical="/terms"
         placename="United Arab Emirates"
         ogType="website"

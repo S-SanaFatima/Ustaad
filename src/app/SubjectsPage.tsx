@@ -154,7 +154,7 @@ export default function SubjectsPage() {
     <Layout>
       <SEOHead
         title="Private Subject Tutors UAE | IGCSE, A-Level, IB, AP | Ustaad"
-        description="Private 1-to-1 subject tutors in the UAE for IGCSE, A-Level, IB and AP. Maths, Sciences, English, Commerce. Free 15-min orientation with the first lesson. Since 2015."
+        description="Private 1-to-1 subject tutors in the UAE for IGCSE, A-Level, IB and AP: Maths, Sciences, English and Commerce. Free 15-min orientation."
         canonical="/subjects"
         ogImage="/UpdatedImages/private-subject-tutoring-igcse-ib-a-level-uae.webp"
         schema={[localBusinessSchema, breadcrumbSchema([{ name: "Home", url: "/" }, { name: "Subjects", url: "/subjects" }])]}

@@ -7,15 +7,15 @@ export const ROUTES = [
   { path: '/about', component: 'AboutPage', priority: 0.8, changefreq: 'monthly', lastmod: '2026-07-28' },
   { path: '/contact', component: 'ContactPage', priority: 0.8, changefreq: 'monthly', lastmod: '2026-06-22' },
   { path: '/tutors', component: 'TutorsPage', priority: 0.8, changefreq: 'monthly', lastmod: '2026-11-17' },
-  { path: '/tutors/tabraiz-khan', component: 'TutorProfilePage', priority: 0.8, changefreq: 'monthly', lastmod: '2026-09-10' },
+  { path: '/tutors/tabraiz-khan', component: 'TutorProfilePage', priority: 0.8, changefreq: 'monthly', lastmod: '2026-12-15' },
   { path: '/tutors/fahad-khan', component: 'TutorProfilePage', priority: 0.8, changefreq: 'monthly', lastmod: '2026-12-03' },
-  { path: '/subjects', component: 'SubjectsPage', priority: 0.8, changefreq: 'monthly', lastmod: '2026-06-22' },
+  { path: '/subjects', component: 'SubjectsPage', priority: 0.8, changefreq: 'monthly', lastmod: '2026-12-15' },
   { path: '/how-it-works', component: 'HowItWorksPage', priority: 0.7, changefreq: 'monthly', lastmod: '2026-11-30' },
   { path: '/editorial', component: 'EditorialPage', priority: 0.85, changefreq: 'monthly', lastmod: '2026-07-28' },
 
   // Authors (E-E-A-T)
   { path: '/authors/saira-s', component: 'AuthorPage', priority: 0.7, changefreq: 'monthly', lastmod: '2026-07-28' },
-  { path: '/authors/nimra-shahzada', component: 'AuthorPage', priority: 0.7, changefreq: 'monthly', lastmod: '2026-07-28' },
+  { path: '/authors/nimra-shahzada', component: 'AuthorPage', priority: 0.7, changefreq: 'monthly', lastmod: '2026-12-15' },
   { path: '/authors/nida-iqbal', component: 'AuthorPage', priority: 0.7, changefreq: 'monthly', lastmod: '2026-07-28' },
   { path: '/authors/ustaad-subject-specialists', component: 'AuthorPage', priority: 0.7, changefreq: 'monthly', lastmod: '2026-07-28' },
 
@@ -63,7 +63,7 @@ export const ROUTES = [
   { path: '/blogs/igcse-physics-formulas-exam', component: 'IGCSEPhysicsFormulasBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-30' },
   { path: '/blogs/why-chemistry-fades-from-memory', component: 'ChemistryFadesBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-30' },
   { path: '/blogs/early-signs-chemistry-help-uae', component: 'EarlySignsChemistryBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-30' },
-  { path: '/blogs/read-uae-school-report-card', component: 'ReadSchoolReportCardBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-30' },
+  { path: '/blogs/read-uae-school-report-card', component: 'ReadSchoolReportCardBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-15' },
   { path: '/blogs/10-questions-hiring-private-tutor-abu-dhabi', component: 'HirePrivateTutorAbuDhabiBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-30' },
   { path: '/blogs/private-tutoring-uae-parent-guide', component: 'PrivateTutoringParentGuideBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-30' },
   { path: '/blogs/igcse-vs-gcse-curriculum-differences-uae', component: 'IGCSEvsGCSEBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-09' },
@@ -81,7 +81,7 @@ export const ROUTES = [
   { path: '/blogs/silly-mistakes-maths-exams', component: 'SillyMistakesMathsExamsBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-30' },
   { path: '/blogs/parent-teacher-meeting-questions-uae', component: 'ParentTeacherMeetingBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-11' },
   { path: '/blogs/maths-anxiety-teenagers-signs-causes-help', component: 'MathsAnxietyTeenagersBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-30' },
-  { path: '/blogs/why-students-freeze-exam-questions-scaffolding-trap', component: 'WhyStudentsFreezeExamQuestionsBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-30' },
+  { path: '/blogs/why-students-freeze-exam-questions-scaffolding-trap', component: 'WhyStudentsFreezeExamQuestionsBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-15' },
   { path: '/blogs/how-to-read-examiner-reports-igcse-a-level', component: 'HowToReadExaminerReportsBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-30' },
   { path: '/blogs/winter-break-revision-plan-uae-students', component: 'WinterBreakRevisionPlanBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-07' },
   { path: '/blogs/chatgpt-for-studying-does-ai-hurt-memory', component: 'ChatGPTForStudyingBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-30' },
@@ -92,7 +92,7 @@ export const ROUTES = [
   { path: '/blogs/how-to-calculate-percentage-uncertainty-physics', component: 'PercentageUncertaintyBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-10' },
   { path: '/blogs/how-to-draw-line-of-best-fit', component: 'LineOfBestFitBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-10' },
   { path: '/blogs/ib-biology-ia-research-question', component: 'IBBiologyIAResearchQuestionBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-14' },
-  { path: '/blogs/cat4-test-results-explained-uae', component: 'Cat4ResultsExplainedBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-11' },
+  { path: '/blogs/cat4-test-results-explained-uae', component: 'Cat4ResultsExplainedBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-15' },
   { path: '/blogs/american-to-british-curriculum-uae', component: 'AmericanToBritishCurriculumBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-30' },
   { path: '/blogs/how-to-choose-a-level-subjects-uae', component: 'ChooseALevelSubjectsBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-23' },
   { path: '/blogs/what-is-igcse-full-form-meaning-uae', component: 'WhatIsIGCSEBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-16' },
@@ -124,7 +124,7 @@ export const ROUTES = [
   { path: '/ib-tutor-dubai', component: 'IBTutorDubaiPage', priority: 0.95, changefreq: 'weekly', lastmod: '2026-12-07' },
 
   { path: '/privacy', component: 'PrivacyPage', priority: 0.3, changefreq: 'monthly', lastmod: '2026-09-11' },
-  { path: '/terms', component: 'TermsPage', priority: 0.3, changefreq: 'monthly', lastmod: '2026-09-11' },
+  { path: '/terms', component: 'TermsPage', priority: 0.3, changefreq: 'monthly', lastmod: '2026-12-15' },
 ];
 
 // Generate sitemap XML from routes — noindex / redirected duplicates excluded

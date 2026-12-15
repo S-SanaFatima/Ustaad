@@ -135,7 +135,7 @@ export const TUTORS: Record<string, TutorProfile> = {
     seo: {
       title: 'Tabraiz Khan · Maths, Physics & Statistics Tutor Dubai | Ustaad',
       description:
-        'Tabraiz Khan is a Cambridge Certified Maths, Physics and Statistics tutor at Ustaad with 9 years teaching across IGCSE, GCSE, A-Level, IB and American curricula. Book your first session today.',
+        'Tabraiz Khan teaches Maths, Physics and Statistics at Ustaad: Cambridge certified, 9 years across IGCSE, GCSE, A-Level and IB. Book a first session.',
     },
   },
 
