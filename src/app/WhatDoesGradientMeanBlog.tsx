@@ -6,11 +6,11 @@ import SEOHead from './shared/SEOHead';
 import { localBusinessSchema, breadcrumbSchema, articleSchema, faqSchema } from './shared/schemas';
 
 const BLOG = {
-  title: "What Is Gradient? Definition, Formula & Units | Ustaad",
+  title: "Gradient Meaning in Maths & Physics: Formula, Units, Graphs",
   titleLine1: 'What Does the Gradient Actually Mean?',
   titleLine2: 'A Teacher Explains It from Maths to Physics',
   slug: 'what-does-gradient-mean-maths-physics',
-  description: "Gradient definition: change in y ÷ change in x, or rise over run. What it means on straight lines and distance-time and velocity-time graphs, and its units.",
+  description: "Gradient = change in y ÷ change in x. See what it means on distance-time (speed) and velocity-time (acceleration) graphs, plus the mistake that costs marks.",
   heroImage: '/images/blogs/what-does-gradient-mean-hero.jpg',
   heroAlt: 'Secondary student in Dubai attending an online one-to-one tutoring session with a specialist teacher explaining motion formulas on a digital board',
   heroCaption: 'One-to-one online coaching breaks down the physical meaning behind kinematics formulas and graph gradients.',

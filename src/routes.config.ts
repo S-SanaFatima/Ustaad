@@ -595,8 +595,8 @@ export const ROUTES: RouteConfig[] = [
     path: '/blogs/what-does-gradient-mean-maths-physics',
     component: 'WhatDoesGradientMeanBlog',
     seo: {
-      title: "What Is Gradient? Definition, Formula & Units | Ustaad",
-      description: "Gradient definition: change in y ÷ change in x, or rise over run. What it means on straight lines and distance-time and velocity-time graphs, and its units.",
+      title: "Gradient Meaning in Maths & Physics: Formula, Units, Graphs",
+      description: "Gradient = change in y ÷ change in x. See what it means on distance-time (speed) and velocity-time (acceleration) graphs, plus the mistake that costs marks.",
       priority: 0.9,
       changefreq: 'monthly',
       lastmod: '2026-12-03'
@@ -1343,8 +1343,8 @@ export const ROUTES: RouteConfig[] = [
     path: '/blogs/area-under-graph-meaning-physics-maths',
     component: 'AreaUnderGraphBlog',
     seo: {
-      title: "Area Under a Graph: What It Gives (v-t, a-t, F-x, F-t)",
-      description: "What the area under a graph gives: v-t is distance, a-t is change in velocity, F-x is work done, F-t is impulse, I-t is charge. With units and a table.",
+      title: "Area Under a Graph: v-t = Distance, F-t = Impulse & More",
+      description: "Area under a v-t graph = distance travelled. See what the area gives on a-t, F-x, F-t and I-t graphs, how to count squares on curves, and where marks are lost.",
       priority: 0.9,
       changefreq: 'monthly',
       lastmod: '2026-12-03'

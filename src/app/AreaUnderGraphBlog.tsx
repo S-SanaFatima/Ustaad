@@ -6,11 +6,11 @@ import SEOHead from './shared/SEOHead';
 import { localBusinessSchema, breadcrumbSchema, articleSchema, faqSchema } from './shared/schemas';
 
 const BLOG = {
-  title: "Area Under a Graph: What It Gives (v-t, a-t, F-x, F-t)",
+  title: "Area Under a Graph: v-t = Distance, F-t = Impulse & More",
   titleLine1: 'What Does the Area Under a Graph Mean?',
   titleLine2: 'Velocity-Time, Force-Extension and More, Explained',
   slug: 'area-under-graph-meaning-physics-maths',
-  description: "What the area under a graph gives: v-t is distance, a-t is change in velocity, F-x is work done, F-t is impulse, I-t is charge. With units and a table.",
+  description: "Area under a v-t graph = distance travelled. See what the area gives on a-t, F-x, F-t and I-t graphs, how to count squares on curves, and where marks are lost.",
   heroImage: '/images/blogs/area-under-graph-three-graphs-hero.webp',
   heroAlt: 'Three graphs with the area under each line shaded: velocity-time gives distance in metres, force-extension gives energy in joules, and current-time gives charge in coulombs',
   heroCaption: 'Same method, three graphs: the units of the shaded area tell you what it means.',
