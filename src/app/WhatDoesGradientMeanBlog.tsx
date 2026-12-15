@@ -663,7 +663,15 @@ export default function WhatDoesGradientMeanBlog() {
               <a href="/maths" className="text-[#0f4a9b] font-semibold hover:underline">
                 maths tutoring
               </a>{' '}
-              works through exactly this kind of graph-reading gap one-to-one.
+              works through exactly this kind of graph-reading gap one-to-one. For IGCSE students, an{' '}
+              <a href="/igcse-tutor-dubai" className="text-[#0f4a9b] font-semibold hover:underline">
+                IGCSE tutor in Dubai
+              </a>{' '}
+              or a{' '}
+              <a href="/physics-tutor-dubai" className="text-[#0f4a9b] font-semibold hover:underline">
+                physics tutor in Dubai
+              </a>{' '}
+              can set graph questions from your child&apos;s own exam board.
             </p>
 
             {/* 05 */}

@@ -693,7 +693,7 @@ export default function LineOfBestFitBlog() {
               At A-Level and IB, the graph often carries error bars, and you are asked for the uncertainty in the gradient as well. Our guide to <a href="/blogs/how-to-calculate-percentage-uncertainty-physics" className={linkCls}>calculating percentage uncertainty</a> shows how to draw the worst acceptable line and turn it into an uncertainty.
             </p>
             <p>
-              Graph skills improve fastest with marked practice on real past papers. A <a href="/physics" className={linkCls}>physics tutor</a>, or a <a href="/chemistry" className={linkCls}>chemistry</a> or <a href="/biology" className={linkCls}>biology</a> specialist, can mark your child’s graphs the way an examiner would and show exactly which of the four marks went missing.
+              Graph skills improve fastest with marked practice on real past papers. A <a href="/physics" className={linkCls}>physics tutor</a>, or a <a href="/chemistry" className={linkCls}>chemistry</a> or <a href="/biology" className={linkCls}>biology</a> specialist, can mark your child’s graphs the way an examiner would and show exactly which of the four marks went missing. Families in Dubai can book a <a href="/chemistry-tutor-dubai" className={linkCls}>chemistry tutor in Dubai</a> or a <a href="/biology-tutor-dubai" className={linkCls}>biology tutor in Dubai</a> for this kind of practical-skills work.
             </p>
           </div>
 

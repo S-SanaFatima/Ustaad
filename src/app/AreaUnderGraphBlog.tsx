@@ -773,8 +773,9 @@ export default function AreaUnderGraphBlog() {
             <p>Ustaad supports students across the UAE with one-to-one, concept-led tutoring aligned to IGCSE, GCSE, A-Level and IB. Families can work with a{' '}
               <a href="/physics-tutor-dubai" className={linkCls}>physics tutor in Dubai</a>, a{' '}
               <a href="/physics-tutor-abu-dhabi" className={linkCls}>physics tutor in Abu Dhabi</a>{' '}
-              or a{' '}
-              <a href="/maths-tutor-dubai" className={linkCls}>maths tutor in Dubai</a>. To find out exactly where the gaps are,{' '}
+              a{' '}
+              <a href="/maths-tutor-dubai" className={linkCls}>maths tutor in Dubai</a>, or an{' '}
+              <a href="/a-level" className={linkCls}>A-Level tutor</a> for area questions that need integration. To find out exactly where the gaps are,{' '}
               <a href="/contact#form" className={linkCls}>book your first session with Tabraiz Khan</a>.
             </p>
 

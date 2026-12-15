@@ -3,7 +3,7 @@
 
 export const ROUTES = [
   // Core Pages
-  { path: '/', component: 'App', priority: 1.0, changefreq: 'weekly', lastmod: '2026-11-16' },
+  { path: '/', component: 'App', priority: 1.0, changefreq: 'weekly', lastmod: '2026-12-15' },
   { path: '/about', component: 'AboutPage', priority: 0.8, changefreq: 'monthly', lastmod: '2026-07-28' },
   { path: '/contact', component: 'ContactPage', priority: 0.8, changefreq: 'monthly', lastmod: '2026-06-22' },
   { path: '/tutors', component: 'TutorsPage', priority: 0.8, changefreq: 'monthly', lastmod: '2026-11-17' },
@@ -82,21 +82,21 @@ export const ROUTES = [
   { path: '/blogs/parent-teacher-meeting-questions-uae', component: 'ParentTeacherMeetingBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-11' },
   { path: '/blogs/maths-anxiety-teenagers-signs-causes-help', component: 'MathsAnxietyTeenagersBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-30' },
   { path: '/blogs/why-students-freeze-exam-questions-scaffolding-trap', component: 'WhyStudentsFreezeExamQuestionsBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-15' },
-  { path: '/blogs/how-to-read-examiner-reports-igcse-a-level', component: 'HowToReadExaminerReportsBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-30' },
-  { path: '/blogs/winter-break-revision-plan-uae-students', component: 'WinterBreakRevisionPlanBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-07' },
+  { path: '/blogs/how-to-read-examiner-reports-igcse-a-level', component: 'HowToReadExaminerReportsBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-15' },
+  { path: '/blogs/winter-break-revision-plan-uae-students', component: 'WinterBreakRevisionPlanBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-15' },
   { path: '/blogs/chatgpt-for-studying-does-ai-hurt-memory', component: 'ChatGPTForStudyingBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-30' },
   { path: '/blogs/area-under-graph-meaning-physics-maths', component: 'AreaUnderGraphBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-15' },
   { path: '/blogs/ib-exams-grade-boundaries-uae', component: 'IBExamsGradeBoundariesBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-23' },
   { path: '/blogs/how-to-study-during-ramadan-uae', component: 'HowToStudyDuringRamadanBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-07' },
   { path: '/blogs/phone-distraction-while-studying-uae', component: 'PhoneDistractionStudyingBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-20' },
   { path: '/blogs/how-to-calculate-percentage-uncertainty-physics', component: 'PercentageUncertaintyBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-10' },
-  { path: '/blogs/how-to-draw-line-of-best-fit', component: 'LineOfBestFitBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-10' },
-  { path: '/blogs/ib-biology-ia-research-question', component: 'IBBiologyIAResearchQuestionBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-14' },
+  { path: '/blogs/how-to-draw-line-of-best-fit', component: 'LineOfBestFitBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-15' },
+  { path: '/blogs/ib-biology-ia-research-question', component: 'IBBiologyIAResearchQuestionBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-15' },
   { path: '/blogs/cat4-test-results-explained-uae', component: 'Cat4ResultsExplainedBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-15' },
   { path: '/blogs/american-to-british-curriculum-uae', component: 'AmericanToBritishCurriculumBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-30' },
   { path: '/blogs/how-to-choose-a-level-subjects-uae', component: 'ChooseALevelSubjectsBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-23' },
   { path: '/blogs/what-is-igcse-full-form-meaning-uae', component: 'WhatIsIGCSEBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-16' },
-  { path: '/blogs/how-to-choose-igcse-subjects-uae', component: 'ChooseIGCSESubjectsBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-30' },
+  { path: '/blogs/how-to-choose-igcse-subjects-uae', component: 'ChooseIGCSESubjectsBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-15' },
 
   // City × subject landings
   { path: '/maths-tutor-abu-dhabi', component: 'MathematicsLanding', priority: 0.90, changefreq: 'monthly', lastmod: '2026-12-14' },

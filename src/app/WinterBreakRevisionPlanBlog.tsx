@@ -1382,7 +1382,15 @@ export default function WinterBreakRevisionPlanBlog() {
               <a href="/blogs/10-questions-hiring-private-tutor-abu-dhabi" className="text-[#0f4a9b] font-semibold underline hover:text-[#0a3a79]">
                 10 honest questions to ask before hiring a tutor
               </a>{' '}
-              shows how to choose.
+              shows how to choose. If you already know the subject, an{' '}
+              <a href="/igcse-tutor-dubai" className="text-[#0f4a9b] font-semibold underline hover:text-[#0a3a79]">
+                IGCSE tutor in Dubai
+              </a>{' '}
+              or a{' '}
+              <a href="/maths-tutor-dubai" className="text-[#0f4a9b] font-semibold underline hover:text-[#0a3a79]">
+                maths tutor in Dubai
+              </a>{' '}
+              can plan that block with your child.
             </p>
           </div>
 

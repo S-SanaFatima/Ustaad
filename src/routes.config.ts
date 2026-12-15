@@ -22,8 +22,8 @@ export const ROUTES: RouteConfig[] = [
     path: '/',
     component: 'App',
     seo: {
-      title: 'Private Tutors in UAE | IGCSE, A-Level, IB & AP | Ustaad',
-      description: 'Online tutoring for UAE families: private tutors for IGCSE, GCSE, A-Level, IB and AP, live 1-to-1 in every emirate. Free 15-min orientation.',
+      title: 'Private Online Tutors in UAE | IGCSE, A-Level, IB & AP',
+      description: 'Online tuition in the UAE with private 1-to-1 tutors for IGCSE, GCSE, A-Level, IB and AP, matched to your exam board. Free 15-min orientation.',
       priority: 1.0,
       changefreq: 'weekly'
     },

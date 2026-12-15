@@ -698,7 +698,10 @@ export default function ChooseIGCSESubjectsBlog() {
               <a href="/igcse-tutor-al-ain" className={linkCls}>IGCSE tutors in Al Ain</a>. You can also read more about{' '}
               <a href="/igcse" className={linkCls}>IGCSE tutoring</a>, or our{' '}
               <a href="/blogs/private-tutoring-uae-parent-guide" className={linkCls}>private tutoring guide for UAE parents</a>{' '}
-              if you are deciding whether a tutor is the right step.
+              if you are deciding whether a tutor is the right step. For the science choice in particular, a{' '}
+              <a href="/biology-tutor-dubai" className={linkCls}>biology tutor in Dubai</a> or a{' '}
+              <a href="/chemistry-tutor-dubai" className={linkCls}>chemistry tutor in Dubai</a>{' '}
+              can show your child what the separate sciences involve before they commit.
             </p>
           </div>
 

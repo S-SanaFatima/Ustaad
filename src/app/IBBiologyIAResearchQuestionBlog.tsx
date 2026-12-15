@@ -660,7 +660,7 @@ export default function IBBiologyIAResearchQuestionBlog() {
           />
           <div className={proseCls}>
             <p>
-              If your child is studying IB Biology and would value that kind of guidance, our <a href="/biology" className={linkCls}>online IB Biology tutors</a> work one-to-one, alongside your school&apos;s IA process.
+              If your child is studying IB Biology and would value that kind of guidance, our <a href="/biology" className={linkCls}>online IB Biology tutors</a> work one-to-one, alongside your school&apos;s IA process. Families in Dubai can also work with an <a href="/ib-tutor-dubai" className={linkCls}>IB tutor in Dubai</a> or a <a href="/biology-tutor-dubai" className={linkCls}>biology tutor in Dubai</a>.
             </p>
           </div>
 
