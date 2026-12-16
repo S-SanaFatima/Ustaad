@@ -53,11 +53,12 @@ const EMIRATES: Emirate[] = [
     ],
   },
   {
-    id: 'aa', name: 'Al Ain', count: 6,
+    id: 'aa', name: 'Al Ain', count: 7, cols: 9,
     groups: [
-      { label: 'By subject', span: 2, tiles: [
+      { label: 'By subject', span: 3, tiles: [
         { href: '/maths-tutor-al-ain', icon: 'maths', title: 'Maths tutor', city: 'Al Ain', ga: true },
         { href: '/physics-tutor-al-ain', icon: 'physics', title: 'Physics tutor', city: 'Al Ain', ga: true },
+        { href: '/chemistry-tutor-al-ain', icon: 'chemistry', title: 'Chemistry tutor', city: 'Al Ain', ga: true },
       ] },
       { label: 'By curriculum', span: 4, tiles: [
         { href: '/igcse-tutor-al-ain', icon: 'igcse', title: 'IGCSE tutor', city: 'Al Ain', ga: true },
@@ -130,7 +131,7 @@ function NoteCard({ kind, index }: { kind: 'alain' | 'other'; index: number }) {
   if (kind === 'alain') {
     return (
       <div className="uf-note uf-note--stack" style={{ ['--i' as string]: index }}>
-        <p className="uf-note__text"><strong style={{ color: '#fff' }}>Need Chemistry, Biology or English in Al Ain?</strong> Our online specialists work with Al Ain families too. Tell us the subject and year group.</p>
+        <p className="uf-note__text"><strong style={{ color: '#fff' }}>Need Biology or English in Al Ain?</strong> Our online specialists work with Al Ain families too. Tell us the subject and year group.</p>
         <a className="uf-btn-wa" href={WA_URL} target="_blank" rel="noopener noreferrer" data-ga-event="footer_whatsapp_click">
           <WaIcon size={16} /> WhatsApp Us
         </a>
@@ -309,7 +310,7 @@ export default function Footer({ logoAlt = 'Ustaad logo' }: { logoAlt?: string }
               return (
                 <div
                   key={em.id}
-                  className="uf-panel"
+                  className={em.cols === 9 ? 'uf-panel uf-panel--9' : 'uf-panel'}
                   style={em.cols ? { ['--cols' as string]: em.cols } : undefined}
                   role="tabpanel"
                   id={`uf-panel-${em.id}`}
