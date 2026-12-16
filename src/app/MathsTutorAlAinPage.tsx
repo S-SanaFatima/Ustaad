@@ -787,6 +787,7 @@ export default function MathsTutorAlAinPage() {
           { label: 'Maths Tutoring UAE', href: '/maths', note: 'Our main maths page, for every emirate and curriculum.' },
           { label: 'Maths Tutor Abu Dhabi', href: '/maths-tutor-abu-dhabi', note: 'For families who move between Al Ain and Abu Dhabi schools.' },
           { label: 'Physics Tutor Al Ain', href: '/physics-tutor-al-ain', note: 'Physics alongside maths, for the same courses and year groups.' },
+          { label: 'Chemistry Tutor Al Ain', href: '/chemistry-tutor-al-ain', note: 'Mole calculations and chemistry for the same courses.' },
           { label: 'Statistics Tutoring', href: '/statistics', note: 'A-Level Statistics, IB Maths AI and AP Statistics support.' },
           { label: 'IGCSE Maths Revision', href: '/blogs/igcse-maths-revision-low-marks', note: 'Why revision is not lifting the marks, and what to change.' },
         ]}

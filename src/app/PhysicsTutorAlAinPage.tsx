@@ -923,6 +923,7 @@ export default function PhysicsTutorAlAinPage() {
                 { label: 'Physics Tutor Abu Dhabi', href: '/physics-tutor-abu-dhabi', note: 'Cambridge and Edexcel physics' },
                 { label: 'Physics Tutor Dubai', href: '/physics-tutor-dubai', note: 'IB physics and the IA' },
                 { label: 'Maths Tutor Al Ain', href: '/maths-tutor-al-ain', note: 'Same courses, Year 7 to 13' },
+                { label: 'Chemistry Tutor Al Ain', href: '/chemistry-tutor-al-ain', note: 'The other science, same boards' },
               ] },
               { head: 'Al Ain by curriculum', links: [
                 { label: 'IGCSE Tutor Al Ain', href: '/igcse-tutor-al-ain', note: 'Years 9 to 11' },

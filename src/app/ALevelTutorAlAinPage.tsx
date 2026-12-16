@@ -829,7 +829,7 @@ const RELATED_PATHWAYS = [
   {
     title: 'A-Level Chemistry Tutor',
     sub: 'Organic & Physical Prep',
-    href: '/chemistry-tutor-abu-dhabi',
+    href: '/chemistry-tutor-al-ain',
     icon: FlaskConical,
     bg: 'bg-emerald-50 border border-emerald-100',
     color: 'text-emerald-700',

@@ -165,7 +165,7 @@ const IGCSE_RELATED_PATHWAYS = [
   {
     title: 'IGCSE Chemistry Tutor',
     sub: 'Organic & Mole Calculations',
-    href: '/chemistry',
+    href: '/chemistry-tutor-al-ain',
     icon: FlaskConical,
     bg: 'bg-emerald-50 border border-emerald-100',
     color: 'text-emerald-700',

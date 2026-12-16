@@ -905,6 +905,19 @@ export const ROUTES: RouteConfig[] = [
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Physics', url: '/physics' }, { name: 'Physics Tutor Al Ain', url: '/physics-tutor-al-ain' }]
   },
   {
+    path: '/chemistry-tutor-al-ain',
+    component: 'ChemistryTutorAlAinPage',
+    seo: {
+      title: "Chemistry Tutor Al Ain | Personalised Chemistry Tuition",
+      description: "Chemistry tutor in Al Ain for IGCSE, GCSE, A-Level, IB and AP: personalised online 1-to-1 lessons on moles, bonding and organic. Free 15-min orientation.",
+      keywords: 'chemistry tutor Al Ain, chemistry tuition Al Ain, private chemistry tutor Al Ain, online chemistry tutor Al Ain, chemistry home tuition Al Ain, chemistry classes Al Ain, IGCSE chemistry tutor Al Ain, A-Level chemistry tutor Al Ain, GCSE chemistry tutor Al Ain, IB chemistry tutor Al Ain',
+      priority: 0.90,
+      changefreq: 'monthly',
+      lastmod: '2026-12-16'
+    },
+    breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Chemistry', url: '/chemistry' }, { name: 'Chemistry Tutor Al Ain', url: '/chemistry-tutor-al-ain' }]
+  },
+  {
     path: '/gcse-english-tutor-dubai',
     component: 'GCSEEnglishTutorDubaiPage',
     seo: {

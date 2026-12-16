@@ -82,6 +82,7 @@ const loadGCSETutorAlAinPage = () => import('./app/GCSETutorAlAinPage');
 const loadIBTutorAlAinPage = () => import('./app/IBTutorAlAinPage');
 const loadMathsTutorAlAinPage = () => import('./app/MathsTutorAlAinPage');
 const loadPhysicsTutorAlAinPage = () => import('./app/PhysicsTutorAlAinPage');
+const loadChemistryTutorAlAinPage = () => import('./app/ChemistryTutorAlAinPage');
 const loadGCSEEnglishTutorDubaiPage = () => import('./app/GCSEEnglishTutorDubaiPage');
 const loadALevelTutorDubaiPage = () => import('./app/ALevelTutorDubaiPage');
 const loadIBTutorLanding = () => import('./app/IBTutorAbuDhabiPage');
@@ -229,6 +230,7 @@ const PAGE_LOADERS: Record<string, PageLoader> = {
   '/ib-tutor-al-ain': loadIBTutorAlAinPage,
   '/maths-tutor-al-ain': loadMathsTutorAlAinPage,
   '/physics-tutor-al-ain': loadPhysicsTutorAlAinPage,
+  '/chemistry-tutor-al-ain': loadChemistryTutorAlAinPage,
   '/gcse-english-tutor-dubai': loadGCSEEnglishTutorDubaiPage,
   '/ib-tutor-abu-dhabi': loadIBTutorLanding,
   '/curriculum/ib-tutor-dubai': loadIBTutorDubaiLanding,
@@ -347,6 +349,7 @@ const GCSETutorAlAinPage = lazy(loadGCSETutorAlAinPage);
 const IBTutorAlAinPage = lazy(loadIBTutorAlAinPage);
 const MathsTutorAlAinPage = lazy(loadMathsTutorAlAinPage);
 const PhysicsTutorAlAinPage = lazy(loadPhysicsTutorAlAinPage);
+const ChemistryTutorAlAinPage = lazy(loadChemistryTutorAlAinPage);
 const GCSEEnglishTutorDubaiPage = lazy(loadGCSEEnglishTutorDubaiPage);
 const IBTutorLanding = lazy(loadIBTutorLanding);
 const IBTutorDubaiLanding = lazy(loadIBTutorDubaiLanding);
@@ -514,6 +517,7 @@ function AppRoutes() {
           <Route path="/ib-tutor-al-ain"                       element={<IBTutorAlAinPage />} />
           <Route path="/maths-tutor-al-ain"                    element={<MathsTutorAlAinPage />} />
           <Route path="/physics-tutor-al-ain"                  element={<PhysicsTutorAlAinPage />} />
+          <Route path="/chemistry-tutor-al-ain"                element={<ChemistryTutorAlAinPage />} />
           <Route path="/gcse-english-tutor-dubai"              element={<GCSEEnglishTutorDubaiPage />} />
           <Route path="/ib-tutor-abu-dhabi"                  element={<IBTutorLanding />} />
           <Route path="/curriculum/ib-tutor-dubai"           element={<Navigate to="/ib-tutor-dubai" replace />} />
