@@ -36,6 +36,7 @@ const DESCRIPTION = 'Chemistry tutor in Al Ain for IGCSE, GCSE, A-Level, IB and 
 const NAVY = '#0f4a9b';
 const INK = '#0a1f3d';
 const GOLD = 'linear-gradient(90deg, #C7A24A 0%, #A8892A 50%, #7A5E10 100%)';
+const GOLD_TEXT = { background: 'linear-gradient(92deg,#f0c96a 0%,#fde68a 50%,#C7A24A 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' } as const;
 const linkCls = 'text-[#0f4a9b] font-semibold underline decoration-[#0f4a9b]/30 underline-offset-2 hover:decoration-[#0f4a9b]';
 
 /* ── Content ─────────────────────────────────────────────────────────── */
@@ -123,6 +124,8 @@ const LEVELS = [
   { band: 'Grade 9–12', title: 'American curriculum and AP Chemistry', boards: 'High school chemistry and AP Chemistry (nine units)', focus: 'Unit tests, lab write-ups and the free-response section, including the calculations it builds on.', link: { href: '/ap', text: 'AP course support' } },
 ];
 
+const LEVEL_CHIPS = ['Year 7–9', 'IGCSE / GCSE', 'A-Level', 'IB DP', 'AP'];
+
 const NOTEBOOK = [
   { n: '01', title: 'Find the gap', text: 'The tutor sets a short mix of questions from your child’s course and watches how each one is answered. A wrong answer at the particle level needs a different fix from a wrong answer in the maths.' },
   { n: '02', title: 'Set the target', text: 'One clear aim for the next few weeks, tied to the next school test or exam: for example, every mole question answered with the ratio written out.' },
@@ -149,24 +152,81 @@ const FAQS = [
 
 /* ── Small components ────────────────────────────────────────────────── */
 
-function SectionHead({ eyebrow, title, intro }: { eyebrow: string; title: ReactNode; intro?: ReactNode }) {
+function SectionHead({ eyebrow, title, intro, short }: { eyebrow: string; title: ReactNode; intro?: ReactNode; short?: ReactNode }) {
   return (
-    <div className="text-center max-w-3xl mx-auto mb-5 sm:mb-6">
+    <div className="text-center max-w-3xl mx-auto mb-3 sm:mb-5">
       <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] mb-2 text-[#8a6a1f]">
         <span className="w-5 h-[2px] rounded-full" style={{ background: GOLD }} />{eyebrow}<span className="w-5 h-[2px] rounded-full" style={{ background: GOLD }} />
       </span>
-      <h2 className="text-[22px] sm:text-[28px] lg:text-[32px] font-extrabold leading-tight mb-2 text-[#0a1f3d]">{title}</h2>
-      {intro && <p className="text-[13px] sm:text-[14.5px] leading-relaxed text-[#4a5a72]">{intro}</p>}
+      <h2 className="text-[20px] sm:text-[28px] lg:text-[30px] font-extrabold leading-tight mb-1.5 sm:mb-2 text-[#0a1f3d]">{title}</h2>
+      {short && <p className="sm:hidden text-[12.5px] leading-snug text-[#4a5a72]">{short}</p>}
+      {intro && <p className={`${short ? 'hidden sm:block' : ''} text-[12.5px] sm:text-[14px] leading-relaxed text-[#4a5a72]`}>{intro}</p>}
     </div>
   );
 }
 
-/* Small periodic-table tile used in the hero art */
-function MiniTile({ sym, num, color, className = '' }: { sym: string; num: number; color: string; className?: string }) {
+/* Hero backdrop: lab-grid, faint periodic-table tiles, a benzene ring, a ball-and-stick molecule,
+   a conical flask and faint equations written with "=" (no arrows) */
+function HeroLab() {
+  const tiles = [
+    { x: 70, y: 70, s: 'H', n: 1 }, { x: 140, y: 70, s: 'He', n: 2 }, { x: 70, y: 145, s: 'Li', n: 3 }, { x: 140, y: 145, s: 'C', n: 6 },
+    { x: 990, y: 380, s: 'N', n: 7 }, { x: 1060, y: 380, s: 'O', n: 8 }, { x: 1060, y: 455, s: 'Na', n: 11 }, { x: 990, y: 455, s: 'Cl', n: 17 },
+  ];
   return (
-    <div className={`w-[58px] h-[64px] sm:w-[66px] sm:h-[72px] rounded-xl bg-white border-2 shadow-[0_10px_24px_rgba(10,31,61,0.12)] flex flex-col px-1.5 pt-1 ${className}`} style={{ borderColor: color }} aria-hidden="true">
-      <span className="text-[9px] font-bold text-[#6b7a90] leading-none">{num}</span>
-      <span className="flex-1 flex items-center justify-center text-[22px] sm:text-[25px] font-extrabold leading-none" style={{ color }}>{sym}</span>
+    <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <pattern id="cal-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M40 0H0V40" fill="none" stroke="rgba(120,170,255,0.07)" strokeWidth="1" />
+          </pattern>
+          <radialGradient id="cal-glow" cx="0.5" cy="0.45" r="0.55">
+            <stop offset="0" stopColor="#1e4fa0" stopOpacity="0.35" />
+            <stop offset="1" stopColor="#060f22" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="1200" height="560" fill="url(#cal-grid)" />
+        <rect width="1200" height="560" fill="url(#cal-glow)" />
+
+        {/* periodic-table tiles, top left and bottom right */}
+        <g fontFamily="Inter, system-ui" className="hidden sm:inline">
+          {tiles.map((t) => (
+            <g key={t.s} transform={`translate(${t.x} ${t.y})`} opacity="0.5">
+              <rect width="62" height="66" rx="8" fill="rgba(15,74,155,0.18)" stroke="rgba(147,197,253,0.4)" />
+              <text x="7" y="15" fontSize="10" fontWeight="700" fill="rgba(191,219,254,0.7)">{t.n}</text>
+              <text x="31" y="47" fontSize="24" fontWeight="800" fill={t.s === 'C' || t.s === 'O' ? '#f0c96a' : 'rgba(191,219,254,0.85)'} textAnchor="middle">{t.s}</text>
+            </g>
+          ))}
+        </g>
+
+        {/* benzene ring, top right */}
+        <g transform="translate(1030 140)" opacity="0.5" className="hidden sm:inline">
+          <polygon points="0,-58 50,-29 50,29 0,58 -50,29 -50,-29" fill="none" stroke="rgba(147,197,253,0.55)" strokeWidth="2" />
+          <circle r="31" fill="none" stroke="#f0c96a" strokeWidth="1.6" strokeOpacity="0.7" />
+        </g>
+
+        {/* ball-and-stick water molecule, bottom left */}
+        <g transform="translate(1110 300)" opacity="0.55">
+          <line x1="0" y1="0" x2="-48" y2="34" stroke="rgba(147,197,253,0.55)" strokeWidth="4" />
+          <line x1="0" y1="0" x2="48" y2="34" stroke="rgba(147,197,253,0.55)" strokeWidth="4" />
+          <circle r="20" fill="#dc2626" fillOpacity="0.55" />
+          <circle cx="-48" cy="34" r="12" fill="rgba(226,232,240,0.6)" />
+          <circle cx="48" cy="34" r="12" fill="rgba(226,232,240,0.6)" />
+        </g>
+
+        {/* conical flask, bottom right */}
+        <g transform="translate(240 330)" opacity="0.45" className="hidden sm:inline">
+          <path d="M-14 -70 V-22 L-56 50 Q-60 60 -48 60 H48 Q60 60 56 50 L14 -22 V-70" fill="none" stroke="rgba(147,197,253,0.6)" strokeWidth="2" />
+          <path d="M-40 26 L40 26 L52 50 Q55 56 46 56 H-46 Q-55 56 -52 50 Z" fill="rgba(240,201,106,0.25)" />
+          <circle cx="-8" cy="40" r="4" fill="rgba(240,201,106,0.5)" /><circle cx="10" cy="34" r="3" fill="rgba(240,201,106,0.5)" />
+        </g>
+
+        {/* faint equations */}
+        <g fontFamily="Georgia, serif" fontStyle="italic" fill="rgba(191,219,254,0.18)" fontSize="20" className="hidden sm:inline">
+          <text x="150" y="500">n = m ÷ Mr</text>
+          <text x="760" y="528">2H₂ + O₂ = 2H₂O</text>
+          <text x="300" y="90">pH = −log[H⁺]</text>
+        </g>
+      </svg>
     </div>
   );
 }
@@ -198,11 +258,11 @@ function ThreeLevels() {
   const [lvl, setLvl] = useState(0);
   const e = EXAMPLES[ex];
   return (
-    <div className="rounded-[22px] bg-white border border-[#e3e9f2] shadow-[0_16px_36px_rgba(10,31,61,0.07)] p-3 sm:p-5">
-      <div className="flex flex-wrap justify-center gap-2 mb-3 sm:mb-4" role="tablist" aria-label="Choose an example">
+    <div className="rounded-[22px] bg-white border border-[#e3e9f2] shadow-[0_16px_36px_rgba(10,31,61,0.07)] p-2.5 sm:p-4">
+      <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2 mb-2.5 sm:mb-3" role="tablist" aria-label="Choose an example">
         {EXAMPLES.map((x, i) => (
           <button key={x.key} type="button" role="tab" aria-selected={i === ex} onClick={() => { setEx(i); setLvl(0); }}
-            className={`px-3.5 py-1.5 rounded-full text-[12.5px] sm:text-[13px] font-bold border transition-colors ${i === ex ? 'bg-[#0f4a9b] text-white border-[#0f4a9b]' : 'bg-[#f7f9fc] text-[#0a1f3d] border-[#e3e9f2] hover:border-[#0f4a9b]/40'}`}>
+            className={`px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[12px] sm:text-[13px] font-bold border transition-colors ${i === ex ? 'bg-[#0f4a9b] text-white border-[#0f4a9b]' : 'bg-[#f7f9fc] text-[#0a1f3d] border-[#e3e9f2] hover:border-[#0f4a9b]/40'}`}>
             {x.name}
           </button>
         ))}
@@ -210,26 +270,26 @@ function ThreeLevels() {
       <div className="grid md:grid-cols-12 gap-4 items-center">
         <div className="md:col-span-4 hidden md:block"><Triangle active={lvl} onPick={setLvl} /></div>
         <div className="md:col-span-8">
-          <div className="grid gap-2">
+          <div className="grid gap-1.5 sm:gap-2">
             {LEVEL_META.map((m, i) => {
               const on = i === lvl;
               return (
                 <button key={m.key} type="button" onClick={() => setLvl(i)} aria-pressed={on}
-                  className={`text-left rounded-2xl border px-3 py-2.5 sm:px-4 transition-all ${on ? 'bg-[#0f4a9b]/[0.06] border-[#0f4a9b]/50' : 'bg-white border-[#eef2f7] hover:border-[#0f4a9b]/30'}`}>
+                  className={`text-left rounded-2xl border px-3 py-2 sm:px-4 transition-all ${on ? 'bg-[#0f4a9b]/[0.06] border-[#0f4a9b]/50' : 'bg-white border-[#eef2f7] hover:border-[#0f4a9b]/30'}`}>
                   <span className="flex items-center gap-2">
                     <span className={`w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-extrabold ${on ? 'bg-[#0f4a9b] text-white' : 'bg-[#0f4a9b]/10 text-[#0f4a9b]'}`}>{i + 1}</span>
                     <m.Icon className="w-4 h-4 text-[#8a6a1f]" aria-hidden="true" />
                     <h3 className="text-[13.5px] sm:text-[14.5px] font-extrabold text-[#0a1f3d]">{m.label}</h3>
                     <span className="hidden sm:inline text-[11.5px] text-[#6b7a90]">· {m.sub}</span>
                   </span>
-                  <p className={`mt-1 text-[12.5px] sm:text-[13.5px] leading-relaxed text-[#4a5a72] ${on ? '' : 'line-clamp-1 sm:line-clamp-none sm:opacity-70'}`}>
+                  <p className={`mt-0.5 sm:mt-1 text-[12.5px] sm:text-[13.5px] leading-snug sm:leading-relaxed text-[#4a5a72] ${on ? '' : 'line-clamp-1 sm:line-clamp-none sm:opacity-70'}`}>
                     {i === 2 ? <><span className="block text-[12.5px] sm:text-[13.5px] text-[#0a1f3d] font-bold mb-0.5">{e.eq}</span>{e.levels[m.key]}</> : e.levels[m.key]}
                   </p>
                 </button>
               );
             })}
           </div>
-          <p className="mt-2.5 rounded-xl bg-[#fbf6ea] border border-[#C7A24A]/30 px-3 py-2 text-[12.5px] sm:text-[13px] text-[#5b4a1c] leading-relaxed">
+          <p className="mt-2 rounded-xl bg-[#fbf6ea] border border-[#C7A24A]/30 px-3 py-1.5 sm:py-2 text-[12px] sm:text-[13px] leading-snug sm:leading-relaxed text-[#5b4a1c]">
             <b>Where students get stuck:</b> {e.stuck}
           </p>
         </div>
@@ -242,33 +302,33 @@ function ElementTiles() {
   const [on, setOn] = useState(0);
   const t = TILES[on];
   return (
-    <div className="grid lg:grid-cols-12 gap-4 items-start">
-      <div className="lg:col-span-5 grid grid-cols-3 gap-2 sm:gap-2.5">
+    <div className="grid lg:grid-cols-12 gap-2.5 sm:gap-4 items-start">
+      <div className="lg:col-span-5 grid grid-cols-6 sm:grid-cols-3 gap-1.5 sm:gap-2.5">
         {TILES.map((x, i) => {
           const a = i === on;
           return (
             <button key={x.sym} type="button" onClick={() => setOn(i)} aria-pressed={a}
-              className={`aspect-[5/6] rounded-2xl border-2 flex flex-col p-2 sm:p-2.5 text-left transition-all ${a ? 'shadow-[0_14px_28px_rgba(10,31,61,0.16)] -translate-y-0.5' : 'hover:-translate-y-0.5'}`}
+              className={`aspect-[5/6] rounded-xl sm:rounded-2xl border-2 flex flex-col p-1 sm:p-2.5 text-left transition-all ${a ? 'shadow-[0_14px_28px_rgba(10,31,61,0.16)] -translate-y-0.5' : 'hover:-translate-y-0.5'}`}
               style={{ borderColor: a ? x.color : '#e3e9f2', background: a ? x.color : '#fff' }}>
-              <span className={`text-[10px] font-bold leading-none ${a ? 'text-white/80' : 'text-[#6b7a90]'}`}>{x.num}</span>
-              <span className="flex-1 flex items-center justify-center text-[28px] sm:text-[34px] font-extrabold leading-none" style={{ color: a ? '#fff' : x.color }}>{x.sym}</span>
-              <span className={`text-[10px] sm:text-[11px] font-bold leading-tight text-center ${a ? 'text-white' : 'text-[#0a1f3d]'}`}>{x.name.split(' and ')[0]}</span>
+              <span className={`text-[8px] sm:text-[10px] font-bold leading-none ${a ? 'text-white/80' : 'text-[#6b7a90]'}`}>{x.num}</span>
+              <span className="flex-1 flex items-center justify-center text-[18px] sm:text-[34px] font-extrabold leading-none" style={{ color: a ? '#fff' : x.color }}>{x.sym}</span>
+              <span className={`hidden sm:block text-[11px] font-bold leading-tight text-center ${a ? 'text-white' : 'text-[#0a1f3d]'}`}>{x.name.split(' and ')[0]}</span>
             </button>
           );
         })}
       </div>
       <div className="lg:col-span-7 rounded-[22px] bg-white border border-[#e3e9f2] shadow-[0_16px_36px_rgba(10,31,61,0.07)] overflow-hidden">
         <div className="h-1.5" style={{ background: t.color }} />
-        <div className="p-4 sm:p-5">
-          <h3 className="text-[17px] sm:text-[20px] font-extrabold text-[#0a1f3d] mb-1.5">{t.name}</h3>
-          <p className="text-[13px] sm:text-[14px] text-[#4a5a72] leading-relaxed mb-3">{t.learn}</p>
-          <div className="rounded-xl bg-[#f4f7fc] border border-[#e3e9f2] px-3 py-2.5 mb-2.5">
+        <div className="p-3 sm:p-5">
+          <h3 className="text-[16px] sm:text-[20px] font-extrabold text-[#0a1f3d] mb-1 sm:mb-1.5">{t.name}</h3>
+          <p className="text-[12.5px] sm:text-[14px] text-[#4a5a72] leading-snug sm:leading-relaxed mb-2 sm:mb-3">{t.learn}</p>
+          <div className="rounded-xl bg-[#f4f7fc] border border-[#e3e9f2] px-3 py-2 sm:py-2.5 mb-2 sm:mb-2.5">
             <span className="block text-[10.5px] font-extrabold uppercase tracking-[0.13em] text-[#0f4a9b] mb-0.5">Worked idea</span>
-            <p className="text-[13px] sm:text-[13.5px] text-[#0a1f3d] leading-relaxed">{t.example}</p>
+            <p className="text-[12.5px] sm:text-[13.5px] text-[#0a1f3d] leading-snug sm:leading-relaxed">{t.example}</p>
           </div>
-          <div className="rounded-xl bg-[#fdf3f2] border border-[#f3d3cf] px-3 py-2.5">
+          <div className="rounded-xl bg-[#fdf3f2] border border-[#f3d3cf] px-3 py-2 sm:py-2.5">
             <span className="block text-[10.5px] font-extrabold uppercase tracking-[0.13em] text-[#b4372b] mb-0.5">Where marks slip</span>
-            <p className="text-[13px] sm:text-[13.5px] text-[#5a2a24] leading-relaxed">{t.slip}</p>
+            <p className="text-[12.5px] sm:text-[13.5px] text-[#5a2a24] leading-snug sm:leading-relaxed">{t.slip}</p>
           </div>
         </div>
       </div>
@@ -276,20 +336,54 @@ function ElementTiles() {
   );
 }
 
+/* Courses: all rows on desktop; on phones a chip row shows one course at a time (all stay in the HTML) */
+function LevelPicker() {
+  const [sel, setSel] = useState(1);
+  return (
+    <>
+      <div className="sm:hidden flex flex-wrap justify-center gap-1.5 mb-2.5">
+        {LEVELS.map((l, i) => (
+          <button key={l.title} type="button" onClick={() => setSel(i)} aria-pressed={i === sel}
+            className={`px-2.5 py-1 rounded-full text-[11.5px] font-bold border ${i === sel ? 'bg-[#0f4a9b] text-white border-[#0f4a9b]' : 'bg-white text-[#0a1f3d] border-[#e3e9f2]'}`}>
+            {LEVEL_CHIPS[i]}
+          </button>
+        ))}
+      </div>
+      <div className="grid gap-2">
+        {LEVELS.map((l, i) => (
+          <div key={l.title} className={`${i === sel ? 'grid' : 'hidden sm:grid'} sm:grid-cols-12 gap-1 sm:gap-4 items-start rounded-2xl bg-white border border-[#e3e9f2] px-4 py-3 sm:py-2.5`}>
+            <div className="sm:col-span-4">
+              <span className="text-[10.5px] font-extrabold uppercase tracking-[0.13em] text-[#8a6a1f]">{l.band}</span>
+              <h3 className="text-[15px] sm:text-[16px] font-extrabold text-[#0a1f3d] leading-tight">{l.title}</h3>
+            </div>
+            <div className="sm:col-span-8 text-[12.5px] sm:text-[13px] text-[#4a5a72] leading-relaxed sm:leading-snug grid gap-1 sm:gap-0.5">
+              <p><b className="text-[#0a1f3d]">Courses:</b> {l.boards}.</p>
+              <p><b className="text-[#0a1f3d]">Focus:</b> {l.focus}{' '}
+                <a href={l.link.href} className={linkCls}>{l.link.text}</a>
+                {'link2' in l && l.link2 ? <>{' · '}<a href={l.link2.href} className={linkCls}>{l.link2.text}</a></> : null}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
+
 function MoleLadder() {
   const ref = useRef<HTMLOListElement>(null);
   const inView = useInView(ref, { once: true, margin: '-80px' });
   return (
-    <ol ref={ref} className="relative grid gap-2.5">
-      <span className="absolute left-[19px] top-3 bottom-3 w-[3px] rounded-full bg-[#e3e9f2]" aria-hidden="true" />
+    <ol ref={ref} className="relative grid gap-1.5 sm:gap-2.5">
+      <span className="absolute left-[15px] sm:left-[19px] top-3 bottom-3 w-[3px] rounded-full bg-[#e3e9f2]" aria-hidden="true" />
       {LADDER.map((r, i) => (
         <motion.li key={r.step} initial={{ opacity: 0, x: -10 }} animate={inView ? { opacity: 1, x: 0 } : {}} transition={{ delay: 0.15 * i, duration: 0.35 }}
-          className="relative pl-12">
-          <span className="absolute left-0 top-1.5 w-10 h-10 rounded-full flex items-center justify-center text-[13px] font-extrabold text-white shadow-md" style={{ background: i === LADDER.length - 1 ? GOLD : NAVY }}>{i + 1}</span>
-          <div className="rounded-2xl bg-white border border-[#e3e9f2] px-3.5 py-2.5">
-            <h3 className="text-[13.5px] sm:text-[14.5px] font-extrabold text-[#0a1f3d]">{r.step}</h3>
+          className="relative pl-10 sm:pl-12">
+          <span className="absolute left-0 top-1.5 w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-[13px] font-extrabold text-white shadow-md" style={{ background: i === LADDER.length - 1 ? GOLD : NAVY }}>{i + 1}</span>
+          <div className="rounded-2xl bg-white border border-[#e3e9f2] px-3 py-1.5 sm:px-3.5 sm:py-2.5">
+            <h3 className="text-[13px] sm:text-[14.5px] font-extrabold text-[#0a1f3d]">{r.step}</h3>
             <p className="font-semibold tabular-nums text-[12.5px] sm:text-[13.5px] text-[#0a1f3d] my-0.5">{r.work}</p>
-            <p className="text-[12px] sm:text-[12.5px] text-[#8a6a1f]"><b>Watch for:</b> <span dangerouslySetInnerHTML={{ __html: r.watch }} /></p>
+            <p className="text-[11.5px] sm:text-[12.5px] leading-snug text-[#8a6a1f]"><b>Watch for:</b> <span dangerouslySetInnerHTML={{ __html: r.watch }} /></p>
           </div>
         </motion.li>
       ))}
@@ -337,91 +431,81 @@ export default function ChemistryTutorAlAinPage() {
       />
 
       {/* ── 01 HERO ── */}
-      <section className="relative -mt-10 overflow-hidden bg-gradient-to-b from-[#f3f6fb] to-white pt-[92px] pb-8 sm:pt-20 sm:pb-10">
-        <div className="absolute inset-0 pointer-events-none opacity-[0.5]" aria-hidden="true"
-          style={{ backgroundImage: 'linear-gradient(rgba(15,74,155,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(15,74,155,0.06) 1px, transparent 1px)', backgroundSize: '44px 48px' }} />
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-6 lg:gap-10 items-center">
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: 'easeOut' }} className="lg:col-span-6 text-center lg:text-left">
-            <nav aria-label="Breadcrumb" className="text-[11.5px] text-[#6b7a90] mb-2">
-              <a href="/" className="hover:text-[#0f4a9b]">Home</a> <span aria-hidden="true">/</span> <a href="/chemistry" className="hover:text-[#0f4a9b]">Chemistry</a> <span aria-hidden="true">/</span> <span className="text-[#0a1f3d] font-semibold">Chemistry Tutor Al Ain</span>
-            </nav>
-            <div className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold text-[#0f4a9b] bg-[#0f4a9b]/[0.07] border border-[#0f4a9b]/15 mb-3">
-              ONLINE 1-TO-1 · YEAR 7 TO 13 · GRADE 6 TO 12
-            </div>
-            <h1 className="font-extrabold tracking-tight text-[#0a1f3d] leading-[1.1] mb-3 text-[clamp(2rem,4.6vw,3.3rem)]">
-              Chemistry Tutor in <span className="whitespace-nowrap text-transparent bg-clip-text" style={{ backgroundImage: 'linear-gradient(92deg,#0f4a9b,#1e5ba8 55%,#C7A24A)' }}>Al Ain</span>
-            </h1>
-            <p className="text-[#4a5a72] text-[14px] sm:text-[15.5px] leading-relaxed max-w-xl mx-auto lg:mx-0 mb-5">
-              Personalised chemistry tuition for students in Al Ain, taught live and one to one by a tutor who knows your child’s course: IGCSE, GCSE, A-Level, IB or AP. Lessons connect what happens in the test tube with the particles and the equations, so answers make sense instead of being memorised.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 mb-4">
-              <a href={BOOKING} className="inline-flex items-center justify-center w-full max-w-[290px] sm:w-auto sm:min-w-[210px] px-7 h-11 rounded-full font-bold text-sm text-white transition-all hover:-translate-y-0.5"
-                style={{ background: 'linear-gradient(135deg,#1e5bb3,#0f4a9b,#0a3a79)', boxShadow: '0 6px 18px rgba(15,74,155,0.35)' }}>
-                Book a Chemistry Lesson
-              </a>
-              <a href={WA_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 w-full max-w-[290px] sm:w-auto sm:min-w-[190px] px-6 h-11 rounded-full font-bold text-sm text-white bg-[#25D366] hover:bg-[#20bd5a] transition-all hover:-translate-y-0.5 shadow-md shadow-[#25D366]/20">
-                <MessageCircle className="w-4 h-4" /> WhatsApp Us
-              </a>
-            </div>
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 text-[12px] text-[#4a5a72]">
-              {['Matched to your board', 'Free 15-min orientation', 'Every lesson recorded'].map((t) => (
-                <span key={t} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#e3e9f2]">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#C7A24A]" /> {t}
-                </span>
-              ))}
-            </div>
-          </motion.div>
-          <motion.div initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6, ease: 'easeOut' }} className="lg:col-span-6 relative">
-            <img src={HERO_IMG} width={1280} height={964} fetchPriority="high" loading="eager" decoding="async"
-              alt="Student in Al Ain taking an online chemistry lesson at home, with the methane combustion equation on a laptop, a periodic table and mole calculations in a notebook"
-              className="w-full h-auto rounded-[26px] border-4 border-white shadow-[0_24px_50px_rgba(10,31,61,0.18)]" />
-            <MiniTile sym="C" num={6} color={INK} className="absolute -top-4 -left-2 sm:-left-5 rotate-[-6deg]" />
-            <MiniTile sym="O" num={8} color="#dc2626" className="absolute -bottom-5 left-8 sm:left-14 rotate-[4deg]" />
-            <MiniTile sym="Na" num={11} color={NAVY} className="absolute -top-3 -right-2 sm:-right-4 rotate-[5deg]" />
-          </motion.div>
-        </div>
+      <section className="relative -mt-10 overflow-hidden bg-[#060f22] flex flex-col items-center justify-center pt-16 pb-10 sm:pt-20 sm:pb-16">
+        <HeroLab />
+        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: 'easeOut' }}
+          className="relative z-10 flex flex-col items-center text-center px-4 max-w-4xl w-full">
+          <div className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold text-blue-100/90 bg-white/[0.08] border border-white/15 mb-3 shadow-sm">
+            AL AIN | YEAR 7 TO 13 · GRADE 6 TO 12 | ONLINE 1-TO-1
+          </div>
+          <h1 className="font-extrabold tracking-tight text-white leading-[1.14] mb-3 text-[clamp(1.75rem,4.2vw,3rem)] max-w-3xl">
+            Chemistry Tutor in Al Ain{' '}
+            <span style={GOLD_TEXT}>for IGCSE, GCSE, A-Level, IB and AP Chemistry</span>
+          </h1>
+          <p className="text-blue-100/85 text-xs sm:text-sm lg:text-base leading-relaxed max-w-2xl mb-5 px-4 font-medium">
+            Personalised one-to-one chemistry tuition, taught live online by a tutor who knows your child’s course. Lessons connect what happens in the test tube with the particles and the equations, so answers make sense instead of being memorised.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full px-4 mb-4">
+            <a href={BOOKING} className="inline-flex items-center justify-center gap-2 w-full max-w-[290px] sm:w-auto sm:max-w-none sm:min-w-[220px] px-7 h-11 rounded-full font-bold text-xs sm:text-sm text-white transition-all hover:-translate-y-0.5 shadow-lg"
+              style={{ background: 'linear-gradient(135deg,#1e5bb3,#0f4a9b,#0a3a79)', boxShadow: '0 4px 16px rgba(15,74,155,0.5)' }}>
+              Book Your First Session
+            </a>
+            <a href={WA_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 w-full max-w-[290px] sm:w-auto sm:max-w-none sm:min-w-[220px] px-6 h-11 rounded-full font-bold text-xs sm:text-sm text-white bg-[#25D366] hover:bg-[#20bd5a] transition-all hover:-translate-y-0.5 shadow-md shadow-[#25D366]/20">
+              <MessageCircle className="w-4 h-4" /> WhatsApp Us
+            </a>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-2 pt-1 text-xs text-blue-200/75">
+            {['Matched to your board', 'Free 15-min orientation', 'Every lesson recorded'].map((t) => (
+              <span key={t} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#f0c96a]" /> {t}
+              </span>
+            ))}
+          </div>
+        </motion.div>
       </section>
 
       <StatsBar />
 
       {/* ── 02 THREE LEVELS ── */}
-      <section className="py-6 sm:py-8 bg-white">
+      <section className="py-5 sm:py-7 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHead
             eyebrow="Why chemistry feels hard"
             title="One reaction, three ways to understand it"
-            intro={<>Chemistry is learned at three levels at once: what you can see, what the particles are doing, and how it is written down. Educators call this the chemistry triangle. Most students are comfortable at one corner, and marks are lost when a question asks them to move to another. Pick an example to see all three.</>}
+            intro={<>Chemistry is learned at three levels at once: what you can see, what the particles are doing, and how it is written down. Educators call this the chemistry triangle. Most students are comfortable at one corner, and marks are lost when a question asks them to move to another.</>}
+            short="Chemistry is learned at three levels at once. Marks are lost when a question asks a student to move between them."
           />
           <ThreeLevels />
         </div>
       </section>
 
       {/* ── 03 TOPICS AS ELEMENTS ── */}
-      <section className="py-6 sm:py-8 bg-[#f4f7fc]">
+      <section className="py-5 sm:py-7 bg-[#f4f7fc]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHead
             eyebrow="What students learn"
             title="What a chemistry tutor works on with your child"
             intro="Six areas make up almost every school chemistry course. Tap a tile to see what is taught, an example the tutor uses, and the slip that costs marks most often."
+            short="Six areas make up almost every chemistry course. Tap a tile."
           />
           <ElementTiles />
         </div>
       </section>
 
       {/* ── 04 MOLE LADDER ── */}
-      <section className="py-6 sm:py-8 bg-white">
+      <section className="py-5 sm:py-8 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-5 lg:gap-8 items-center">
           <div className="lg:col-span-7">
             <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] mb-2 text-[#8a6a1f]">
               <span className="w-5 h-[2px] rounded-full" style={{ background: GOLD }} />Stoichiometry, step by step
             </span>
-            <h2 className="text-[22px] sm:text-[28px] lg:text-[30px] font-extrabold leading-tight mb-2 text-[#0a1f3d]">One mole question, solved rung by rung</h2>
-            <p className="text-[13px] sm:text-[14.5px] leading-relaxed text-[#4a5a72] mb-4">
-              <i>What mass of carbon dioxide forms when 8.0 g of methane burns completely?</i> Mole questions reward a fixed routine more than cleverness. Your child learns to write one step per line, so a method mark is still earned if one number goes wrong.
+            <h2 className="text-[20px] sm:text-[28px] lg:text-[30px] font-extrabold leading-tight mb-1.5 sm:mb-2 text-[#0a1f3d]">One mole question, solved rung by rung</h2>
+            <p className="text-[12.5px] sm:text-[14.5px] leading-snug sm:leading-relaxed text-[#4a5a72] mb-2.5 sm:mb-4">
+              <i>What mass of carbon dioxide forms when 8.0 g of methane burns completely?</i><span className="hidden sm:inline"> Mole questions reward a fixed routine more than cleverness. Your child learns to write one step per line, so a method mark is still earned if one number goes wrong.</span>
             </p>
             <MoleLadder />
           </div>
-          <figure className="lg:col-span-5">
+          <figure className="hidden lg:block lg:col-span-5">
             <img src={PRACTICE_IMG} width={1280} height={964} loading="lazy" decoding="async"
               alt="Chemistry practice sheet with a mole calculation for ethanol and the balanced combustion equation, beside a molecular model kit, calculator and periodic table"
               className="w-full h-auto rounded-[22px] border border-[#e3e9f2] shadow-[0_16px_36px_rgba(10,31,61,0.1)]" />
@@ -431,50 +515,36 @@ export default function ChemistryTutorAlAinPage() {
       </section>
 
       {/* ── 05 LEVELS ── */}
-      <section className="py-6 sm:py-8 bg-[#f4f7fc]">
+      <section className="py-5 sm:py-7 bg-[#f4f7fc]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHead
             eyebrow="Courses and levels"
             title="Chemistry courses we teach, Year 7 to Year 13"
             intro="Al Ain private schools follow British, IB and American programmes, and each chemistry course is examined differently. Your child’s tutor teaches that course every week."
+            short="Tap a level. Your child’s tutor teaches that course every week."
           />
-          <div className="grid gap-2.5">
-            {LEVELS.map((l) => (
-              <div key={l.title} className="grid sm:grid-cols-12 gap-1 sm:gap-4 items-start rounded-2xl bg-white border border-[#e3e9f2] px-4 py-3">
-                <div className="sm:col-span-4">
-                  <span className="text-[10.5px] font-extrabold uppercase tracking-[0.13em] text-[#8a6a1f]">{l.band}</span>
-                  <h3 className="text-[15px] sm:text-[16px] font-extrabold text-[#0a1f3d] leading-tight">{l.title}</h3>
-                </div>
-                <div className="sm:col-span-8 text-[12.5px] sm:text-[13.5px] text-[#4a5a72] leading-relaxed">
-                  <p><b className="text-[#0a1f3d]">Courses:</b> {l.boards}.</p>
-                  <p><b className="text-[#0a1f3d]">Focus:</b> {l.focus}{' '}
-                    <a href={l.link.href} className={linkCls}>{l.link.text}</a>
-                    {'link2' in l && l.link2 ? <>{' · '}<a href={l.link2.href} className={linkCls}>{l.link2.text}</a></> : null}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
+          <LevelPicker />
         </div>
       </section>
 
       {/* ── 06 LAB NOTEBOOK ── */}
-      <section className="py-6 sm:py-8 bg-white">
+      <section className="py-5 sm:py-7 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHead
             eyebrow="How tuition works"
             title="How each chemistry lesson plan is built"
             intro="Written the way a chemist writes up an experiment: aim, method, results and next steps."
+            short="Written like a lab write-up: aim, method, results, next steps."
           />
           <div className="relative rounded-[20px] border border-[#e3e9f2] shadow-[0_16px_36px_rgba(10,31,61,0.07)] overflow-hidden"
             style={{ background: 'repeating-linear-gradient(#fff 0 31px, #e8eef8 31px 32px)' }}>
-            <span className="absolute top-0 bottom-0 left-[54px] sm:left-[70px] w-[2px] bg-[#f3b4ad]" aria-hidden="true" />
-            <ol className="py-3 sm:py-4">
+            <span className="absolute top-0 bottom-0 left-[42px] sm:left-[70px] w-[2px] bg-[#f3b4ad]" aria-hidden="true" />
+            <ol className="py-1.5 sm:py-3">
               {NOTEBOOK.map((s) => (
-                <li key={s.n} className="relative pl-[66px] sm:pl-[86px] pr-4 sm:pr-6 py-2">
-                  <span className="absolute left-3 sm:left-5 top-2.5 text-[15px] sm:text-[17px] font-extrabold text-[#C7A24A]" style={{ fontFamily: 'Georgia, serif' }}>{s.n}</span>
+                <li key={s.n} className="relative pl-[52px] sm:pl-[86px] pr-3 sm:pr-6 py-1.5 sm:py-2">
+                  <span className="absolute left-2.5 sm:left-5 top-2 text-[14px] sm:text-[17px] font-extrabold text-[#C7A24A]" style={{ fontFamily: 'Georgia, serif' }}>{s.n}</span>
                   <h3 className="text-[14.5px] sm:text-[16px] font-extrabold text-[#0a1f3d]" style={{ fontFamily: 'Georgia, serif' }}>{s.title}</h3>
-                  <p className="text-[12.5px] sm:text-[13.5px] text-[#4a5a72] leading-relaxed">{s.text}</p>
+                  <p className="text-[12px] sm:text-[13.5px] text-[#4a5a72] leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none">{s.text}</p>
                 </li>
               ))}
             </ol>
@@ -483,32 +553,35 @@ export default function ChemistryTutorAlAinPage() {
       </section>
 
       {/* ── 07 ONLINE AT HOME ── */}
-      <section className="py-6 sm:py-8 bg-[#f4f7fc]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-12 gap-5 items-center">
+      <section className="py-5 sm:py-7 bg-[#f4f7fc]">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-12 gap-3 md:gap-5 items-center">
           <div className="md:col-span-7">
             <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] mb-2 text-[#8a6a1f]">
               <span className="w-5 h-[2px] rounded-full" style={{ background: GOLD }} />Online and home tuition
             </span>
-            <h2 className="text-[22px] sm:text-[28px] font-extrabold leading-tight mb-2 text-[#0a1f3d]">Chemistry lessons at home, taught online</h2>
-            <p className="text-[13px] sm:text-[14.5px] text-[#4a5a72] leading-relaxed mb-2">
+            <h2 className="text-[20px] sm:text-[28px] font-extrabold leading-tight mb-1.5 sm:mb-2 text-[#0a1f3d]">Chemistry lessons at home, taught online</h2>
+            <p className="text-[12.5px] sm:text-[14.5px] text-[#4a5a72] leading-snug sm:leading-relaxed mb-2">
               Families searching for chemistry home tuition in Al Ain should know how Ustaad works: your child learns from home, but the tutor joins online. We do not send tutors to homes in Al Ain. Teaching online lets us match a chemistry specialist for your child’s exact board, wherever that teacher is based.
             </p>
-            <p className="text-[13px] sm:text-[14.5px] text-[#4a5a72] leading-relaxed">
-              Particle diagrams, dot-and-cross bonding and organic structures are drawn together on a shared whiteboard, and your child gets the lesson recording afterwards. For practical work, the tutor uses real results tables and method questions, which is how practical skills are tested on paper.
+            <p className="text-[12.5px] sm:text-[14.5px] text-[#4a5a72] leading-snug sm:leading-relaxed">
+              Particle diagrams, dot-and-cross bonding and organic structures are drawn together on a shared whiteboard, and your child gets the lesson recording afterwards.<span className="hidden sm:inline"> For practical work, the tutor uses real results tables and method questions, which is how practical skills are tested on paper.</span>
             </p>
           </div>
-          <div className="md:col-span-5 rounded-[20px] bg-white border border-[#e3e9f2] p-4 sm:p-5 shadow-[0_16px_36px_rgba(10,31,61,0.07)]">
-            <h3 className="text-[14px] sm:text-[15px] font-extrabold text-[#0a1f3d] mb-2.5">What your child needs at home</h3>
-            <ul className="grid gap-2">
+          <div className="md:col-span-5 rounded-[20px] bg-white border border-[#e3e9f2] p-3 sm:p-4 shadow-[0_16px_36px_rgba(10,31,61,0.07)]">
+            <img src={HERO_IMG} width={1280} height={964} loading="lazy" decoding="async"
+              alt="Student in Al Ain taking an online chemistry lesson at home, with the methane combustion equation on a laptop, a periodic table and mole calculations in a notebook"
+              className="hidden md:block w-full h-auto rounded-xl mb-3" />
+            <h3 className="text-[13.5px] sm:text-[15px] font-extrabold text-[#0a1f3d] mb-2">What your child needs at home</h3>
+            <ul className="grid grid-cols-2 md:grid-cols-1 gap-2">
               {[
                 { Icon: Laptop, t: 'A laptop or tablet with a camera and a quiet desk' },
                 { Icon: Calculator, t: 'The calculator they will use in the exam' },
                 { Icon: BookOpen, t: 'The board’s periodic table or data booklet' },
                 { Icon: Video, t: 'Nothing to install: the lesson link opens in a browser' },
               ].map(({ Icon, t }) => (
-                <li key={t} className="flex items-start gap-2.5 text-[12.5px] sm:text-[13.5px] text-[#4a5a72]">
-                  <span className="w-7 h-7 rounded-lg bg-[#0f4a9b]/[0.08] flex items-center justify-center flex-shrink-0"><Icon className="w-4 h-4 text-[#0f4a9b]" aria-hidden="true" /></span>
-                  <span className="pt-1">{t}</span>
+                <li key={t} className="flex items-start gap-2 text-[11.5px] sm:text-[13.5px] leading-snug text-[#4a5a72]">
+                  <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-[#0f4a9b]/[0.08] flex items-center justify-center flex-shrink-0"><Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#0f4a9b]" aria-hidden="true" /></span>
+                  <span className="sm:pt-1">{t}</span>
                 </li>
               ))}
             </ul>
@@ -517,19 +590,20 @@ export default function ChemistryTutorAlAinPage() {
       </section>
 
       {/* ── 08 CHOOSING A TUTOR ── */}
-      <section className="py-6 sm:py-8 bg-white">
+      <section className="py-5 sm:py-7 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHead
             eyebrow="Choosing a tutor"
             title="How to find the right chemistry tutor"
             intro={<>The best chemistry teacher for your child is the one who knows their course and explains it in a way they follow. Ask any tutor these four questions. Here is how Ustaad answers them. For a longer checklist, read <a href="/blogs/10-questions-hiring-private-tutor-abu-dhabi" className={linkCls}>10 questions to ask before hiring a private tutor</a>.</>}
+            short={<>Ask any tutor these four questions. Longer list: <a href="/blogs/10-questions-hiring-private-tutor-abu-dhabi" className={linkCls}>10 questions before hiring a tutor</a>.</>}
           />
-          <div className="grid sm:grid-cols-2 gap-2.5 sm:gap-3">
+          <div className="grid sm:grid-cols-2 gap-1.5 sm:gap-3">
             {ASK.map((x, i) => (
-              <div key={x.q} className="rounded-2xl border border-[#e3e9f2] bg-[#f7f9fc] p-3.5 sm:p-4">
-                <span className="text-[10.5px] font-extrabold uppercase tracking-[0.13em] text-[#8a6a1f]">Ask {i + 1}</span>
-                <h3 className="text-[14px] sm:text-[15px] font-extrabold text-[#0a1f3d] leading-snug mb-1">{x.q}</h3>
-                <p className="text-[12.5px] sm:text-[13.5px] text-[#4a5a72] leading-relaxed"><b className="text-[#0f4a9b]">Ustaad:</b> {x.a}</p>
+              <div key={x.q} className="rounded-2xl border border-[#e3e9f2] bg-[#f7f9fc] px-3 py-2 sm:p-4">
+                <span className="hidden sm:inline text-[10.5px] font-extrabold uppercase tracking-[0.13em] text-[#8a6a1f]">Ask {i + 1}</span>
+                <h3 className="text-[13px] sm:text-[15px] font-extrabold text-[#0a1f3d] leading-snug mb-0.5 sm:mb-1">{x.q}</h3>
+                <p className="text-[12px] sm:text-[13.5px] text-[#4a5a72] leading-snug sm:leading-relaxed"><b className="text-[#0f4a9b]">Ustaad:</b> {x.a}</p>
               </div>
             ))}
           </div>
@@ -537,7 +611,7 @@ export default function ChemistryTutorAlAinPage() {
       </section>
 
       {/* ── 09 FAQ ── */}
-      <section className="py-6 sm:py-8 bg-[#f4f7fc]">
+      <section className="py-5 sm:py-7 bg-[#f4f7fc]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-4 lg:gap-8 items-start">
             <div className="lg:col-span-4 lg:sticky lg:top-20">
@@ -571,7 +645,7 @@ export default function ChemistryTutorAlAinPage() {
       </section>
 
       {/* ── 10 CTA ── */}
-      <section className="py-6 sm:py-8 bg-white">
+      <section className="py-5 sm:py-7 bg-white">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="relative overflow-hidden rounded-2xl p-6 sm:p-8 text-center text-white shadow-lg" style={{ background: `linear-gradient(135deg, ${INK} 0%, #0f3a7a 60%, #1e5ba8 100%)` }}>
             <div className="absolute -right-3 -bottom-4 flex gap-2 opacity-20" aria-hidden="true">
@@ -592,11 +666,11 @@ export default function ChemistryTutorAlAinPage() {
       </section>
 
       {/* ── 11 RELATED ── */}
-      <section className="py-6 sm:py-8 bg-[#f4f7fc] border-t border-slate-200/80">
+      <section className="py-5 sm:py-7 bg-[#f4f7fc] border-t border-slate-200/80">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-lg sm:text-2xl font-extrabold text-[#0a1f3d] mb-1">More chemistry help and Al Ain pages</h2>
-          <p className="text-[12.5px] sm:text-sm text-[#4a5a72] mb-4">Chemistry guides, other cities and the Al Ain curriculum pages.</p>
-          <div className="grid md:grid-cols-3 gap-3 sm:gap-4">
+          <p className="text-[12.5px] sm:text-sm text-[#4a5a72] mb-2.5 sm:mb-4">Chemistry guides, other cities and the Al Ain curriculum pages.</p>
+          <div className="grid md:grid-cols-3 gap-2 sm:gap-4">
             {[
               { head: 'Chemistry', links: [
                 { label: 'Chemistry Tutoring UAE', href: '/chemistry', note: 'Every emirate and board' },
@@ -619,13 +693,13 @@ export default function ChemistryTutorAlAinPage() {
                 { label: 'Contact Ustaad', href: '/contact#form', note: 'Ask about a chemistry tutor' },
               ] },
             ].map((g) => (
-              <div key={g.head} className="rounded-2xl bg-white border border-[#e3e9f2] p-3 sm:p-4">
+              <div key={g.head} className="rounded-2xl bg-white border border-[#e3e9f2] p-2.5 sm:p-4">
                 <h3 className="text-[11px] font-extrabold uppercase tracking-[0.13em] text-[#8a6a1f] mb-2">{g.head}</h3>
-                <div className="grid grid-cols-2 md:grid-cols-1 gap-2">
+                <div className="grid grid-cols-2 md:grid-cols-1 gap-1.5 sm:gap-2">
                   {g.links.map((l) => (
-                    <a key={l.href} href={l.href} className="group rounded-xl border border-[#eef2f7] bg-[#f7f9fc] px-3 py-2 hover:border-[#0f4a9b]/40 hover:bg-white transition-colors">
+                    <a key={l.href} href={l.href} className="group rounded-xl border border-[#eef2f7] bg-[#f7f9fc] px-2.5 py-1.5 sm:px-3 sm:py-2 hover:border-[#0f4a9b]/40 hover:bg-white transition-colors">
                       <span className="block text-[12.5px] sm:text-[13.5px] font-bold text-[#0a1f3d] group-hover:text-[#0f4a9b] leading-tight">{l.label}</span>
-                      <span className="block text-[11px] sm:text-[12px] text-[#6b7a90] leading-tight mt-0.5">{l.note}</span>
+                      <span className="hidden sm:block text-[12px] text-[#6b7a90] leading-tight mt-0.5">{l.note}</span>
                     </a>
                   ))}
                 </div>
