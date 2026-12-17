@@ -11,6 +11,7 @@ import Footer from './Footer';
 import FloatingWidget from './FloatingWidget';
 import OrientationStrip from './OrientationStrip';
 import { scrollToHashWhenReady } from '../../lib/scrollToHash';
+import { observeGoogleTranslateFields, patchGoogleTranslateFields } from '../../lib/googleTranslate';
 
 interface LayoutProps {
   children: ReactNode;
@@ -48,8 +49,36 @@ export default function Layout({ children, floatingCTAs, headerLogoAlt, footerLo
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
 
+    // Google Translate is loaded only for visitors who chose Arabic (googtrans cookie),
+    // so English visitors never download it. Deferred until after hydration.
+    let translateTimer: ReturnType<typeof setTimeout> | undefined;
+    let stopObservingTranslate: (() => void) | undefined;
+    const wantsArabic = document.cookie.includes('googtrans=/en/ar');
+
+    if (wantsArabic) {
+      const loadGoogleTranslate = () => {
+        if (document.getElementById('gt-script')) return;
+        (window as any).googleTranslateElementInit = () => {
+          new (window as any).google.translate.TranslateElement(
+            { pageLanguage: 'en', includedLanguages: 'ar', autoDisplay: false },
+            'google_translate_element'
+          );
+          patchGoogleTranslateFields(document);
+        };
+        const s = document.createElement('script');
+        s.id = 'gt-script';
+        s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+        s.async = true;
+        document.body.appendChild(s);
+        stopObservingTranslate = observeGoogleTranslateFields();
+      };
+      translateTimer = setTimeout(loadGoogleTranslate, 300);
+    }
+
     return () => {
       window.removeEventListener('scroll', handleScroll);
+      stopObservingTranslate?.();
+      if (translateTimer) clearTimeout(translateTimer);
     };
   }, []);
 
@@ -70,8 +99,12 @@ export default function Layout({ children, floatingCTAs, headerLogoAlt, footerLo
       <Footer logoAlt={footerLogoAlt} />
       {floatingCTAs ?? <FloatingWidget />}
       <OrientationStrip />
+      <div id="google_translate_element" style={{ display: 'none' }} />
       <style>{`
         html { scroll-behavior: smooth; }
+        .goog-te-banner-frame, #goog-gt-tt, .goog-te-balloon-frame { display: none !important; }
+        body { top: 0 !important; }
+        .skiptranslate { display: none !important; }
       `}</style>
     </div>
   );
