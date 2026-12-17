@@ -120,6 +120,10 @@ const TOC_ITEMS = [
 
 const RELATED_GUIDES = [
   {
+    slug: 'how-to-study-during-ramadan-uae',
+    title: 'How to Study During Ramadan: A Revision Routine That Works With Fasting, for UAE Students',
+  },
+  {
     slug: 'why-teenagers-procrastinate-on-revision',
     title: "Why Teenagers Procrastinate on Revision (And Why It Isn't Laziness)",
   },

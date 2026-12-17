@@ -1,3 +1,12 @@
 @import './fonts.css';
 @import './tailwind.css';
 @import './theme.css';
+
+/* Hero text is painted from the server HTML. Entrance fades must never keep the
+   H1 (or the block that holds it) invisible until JavaScript runs, because the
+   H1 is the largest element on most pages and Google measures LCP on it. */
+main h1,
+main :has(h1),
+main section:has(h1) [style*="opacity"]:is(h2, p, a, :has(h2, h3, p, a, li, img, figcaption, button)) {
+  opacity: 1 !important;
+}

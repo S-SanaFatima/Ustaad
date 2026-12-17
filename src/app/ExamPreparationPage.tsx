@@ -397,7 +397,7 @@ const examFAQs = [
   { q: "Which exams do you help prepare for?",             a: "GCSE and IGCSE with AQA, Edexcel, OCR, and Cambridge. A-Level and AS with the same boards. IB Diploma SL and HL, and AP exams across all main subjects." },
   { q: "When should we start exam preparation?",           a: "Ideally six months before the first paper. Even three months can lift grades clearly if the plan is built right. We tailor the start date to your child's exact paper schedule." },
   { q: "Do you help with mock exams as well as final exams?", a: "Yes. Mocks count just as much because they reveal real gaps before the final paper. We sit and review each mock with your child the same week it ends." },
-  { q: "Do you support stress and anxiety around exams?",  a: "Yes. Many strong students lose marks to nerves rather than knowledge. We share simple breathing, sleep, and morning routines that work in the lead-up to exam day." },
+  { q: "Do you support stress and anxiety around exams?",  a: "Yes. Many strong students lose marks to nerves rather than knowledge. We share simple breathing, sleep, and morning routines that work in the lead-up to exam day.", link: { href: "/blogs/how-to-study-during-ramadan-uae", text: "If mocks fall in Ramadan, read how to study while fasting" } },
   { q: "Are sessions one-to-one or in groups?",            a: "Every session is one-to-one with a specialist matched to your child's exam board. Group sessions are not offered for exam prep because each child's gaps differ." },
   { q: "Are exam preparation sessions online?",            a: "Yes. All exam preparation is live, online and 1-to-1, with the same paper-by-paper format for families in every emirate." },
   { q: "How quickly can my child be matched with a tutor?",a: "Inside 24 to 48 hours. The first session opens with a quick paper audit, so your child has a clear plan from day one." },
@@ -444,7 +444,7 @@ function ExamFAQs() {
                   <div hidden={!isOpen}>
                     <div className="ml-[56px] flex items-start gap-3 rounded-2xl border p-4"
                       style={{ background:'#f8fafc', borderColor:'rgba(15,74,155,0.15)', boxShadow:'0 4px 16px rgba(15,74,155,0.06)' }}>
-                      <p className="flex-1 text-gray-600 text-[13px] leading-relaxed">{faq.a}</p>
+                      <p className="flex-1 text-gray-600 text-[13px] leading-relaxed">{faq.a}{faq.link && <>{' '}<a href={faq.link.href} className="text-[#0f4a9b] font-semibold underline">{faq.link.text}</a>.</>}</p>
                       <span className="flex-shrink-0 flex items-center justify-center rounded-full"
                         style={{ width:32, height:32, minWidth:32, minHeight:32, background:'#0f4a9b', color:'#fff' }}>
                         <MessageCircle className="h-4 w-4" />
@@ -502,7 +502,7 @@ const data: SubjectPageProps = {
     title: "Exam Preparation Tutors UAE | IGCSE, A-Level, IB | Ustaad",
     description: "Intensive exam preparation tutoring in Dubai & Abu Dhabi. IGCSE, A-Level, IB & AP exam revision. Past papers, mark schemes & technique.",
     canonical: "/exam-preparation",
-    schema: [localBusinessSchema, serviceSchema("Exam Preparation Tutoring UAE", "Expert 1-to-1 exam prep tutoring for IGCSE, A-Level, IB, and AP students across UAE.", "/exam-preparation"), breadcrumbSchema([{ name: "Home", url: "/" }, { name: "Exam Preparation", url: "/exam-preparation" }]), faqSchema(examFAQs)],
+    schema: [localBusinessSchema, serviceSchema("Exam Preparation Tutoring UAE", "Expert 1-to-1 exam prep tutoring for IGCSE, A-Level, IB, and AP students across UAE.", "/exam-preparation"), breadcrumbSchema([{ name: "Home", url: "/" }, { name: "Exam Preparation", url: "/exam-preparation" }]), faqSchema(examFAQs.map((f) => ({ q: f.q, a: f.a })))],
   },
 };
 

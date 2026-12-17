@@ -297,6 +297,7 @@ const bioFAQs = [
   { q: "How do you help students who struggle with diagrams and labels?",     a: "Diagrams need clear scale, neat labels, and the right anatomical names. Tutors work through past-paper diagrams session by session so labelling feels familiar by exam day." },
   { q: "Can tutors support extended six-mark biology answers?",               a: "Yes. Six-mark answers need a clear structure and biology-specific words. Tutors give your child a step-by-step format that examiners reward and practise it across topics." },
   { q: "What signs at home will show my child is improving in biology?",      a: "Better diagram labelling, faster recall of process steps, and longer, more structured six-mark answers usually appear first. Parents notice the shift before the next school test." },
+  { q: "Do you help with the IB Biology Internal Assessment?",             a: "Yes. Tutors help IB students plan the investigation, choose a method that gives usable data, and structure the analysis and evaluation against the criteria. It starts with the research question:", link: { href: "/blogs/ib-biology-ia-research-question", text: "how to write a strong IB Biology IA research question" } },
   { q: "Will the same biology tutor stay with my child throughout?",          a: "Yes. Your child works with the same biology specialist throughout, so trust and pace build session after session." },
 ];
 
@@ -341,7 +342,7 @@ function BiologyFAQs() {
                   <div hidden={!isOpen}>
                     <div className="ml-[56px] flex items-start gap-3 rounded-2xl border p-4"
                       style={{ background:'#f8fafc', borderColor:'rgba(15,74,155,0.15)', boxShadow:'0 4px 16px rgba(15,74,155,0.06)' }}>
-                      <p className="flex-1 text-gray-600 text-[13px] leading-relaxed">{faq.a}</p>
+                      <p className="flex-1 text-gray-600 text-[13px] leading-relaxed">{faq.a}{faq.link && <>{' '}<a href={faq.link.href} className="text-[#0f4a9b] font-semibold underline">{faq.link.text}</a>.</>}</p>
                       <span className="flex-shrink-0 flex items-center justify-center rounded-full"
                         style={{ width:32, height:32, minWidth:32, minHeight:32, background:'#0f4a9b', color:'#fff' }}>
                         <MessageCircle className="h-4 w-4" />
@@ -403,7 +404,7 @@ const data: SubjectPageProps = {
       localBusinessSchema,
       serviceSchema("Private Biology Tutoring UAE", "1-to-1 Biology tutoring for IGCSE, A-Level, and IB students across UAE.", "/biology"),
       breadcrumbSchema([{ name: "Home", url: "/" }, { name: "Subjects", url: "/subjects" }, { name: "Biology", url: "/biology" }]),
-      faqSchema(bioFAQs),
+      faqSchema(bioFAQs.map((f) => ({ q: f.q, a: f.link ? `${f.a} ${f.link.text}.` : f.a }))),
     ],
   },
 };

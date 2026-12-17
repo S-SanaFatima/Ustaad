@@ -54,3 +54,21 @@ The PDF does not mark any item as critical or mandatory, so no item was wrongly 
 Commit 9849871, deployed 10 Dec (run 48489933402, success). IndexNow resubmitted for the 4 changed URLs.
 
 lastmod set to 2026-12-10 for /gcse-english-tutor-dubai, /gcse and both blogs. The footer change applies to every page.
+
+## PDF of 16 December 2026: "Ustaad revisions: Chemistry Tutor Al Ain and site health" (v3)
+Checked on 17 December against the code, the built HTML and a browser render. 8 statements true, 1 partly true, 1 true but in conflict with a standing rule.
+
+| Item | Statement | Verdict | Action |
+|---|---|---|---|
+| 1 | Only the Reactions panel is in the server HTML; covalent, isotope, alkane, enthalpy missing | True (0 matches for all four) | All six topic panels and all three "one reaction" examples now in the HTML, shown or hidden by class |
+| 2 | Equations use "=" instead of a reaction arrow | True, but "=" was used on purpose: the standing rule is no arrows anywhere on the site | Held for the site owner's decision |
+| 3 | IGCSE practicals line is wrong for Cambridge 0620 | True (0620 has a separate practical paper, Paper 5 or 6) | Rewritten as the PDF suggests, with OCR added beside Edexcel and AQA |
+| 4 | Chip and bottom bar state the orientation offer differently | True | Chip "15 min free with a paid lesson"; bar "Enjoy a free 15-minute orientation with a paid lesson."; rotating headline removed (bar is sitewide) |
+| 5 | No parent review on the page | True | Waiting for the review text from Miss Nimra |
+| 6 | Hero text hidden (opacity 0) until JavaScript runs, so LCP is slow | True, and wider than stated: 94 of 113 pages | One CSS rule in the global stylesheet keeps the H1, its block and the hero text visible from first paint. Local mobile test (4x CPU, slow 4G): Chemistry Al Ain 3.0-4.3 s to 1.4 s, Physics Al Ain 3.4 s to 1.4 s, Maths Abu Dhabi 4.4 s to 1.5 s, homepage 6.8 s to 2.7 s |
+| 7 | IB Biology IA and Ramadan posts are each linked from only 2 pages | True | IB IA post linked from /biology (new FAQ), /dp-hl, /dp-sl; Ramadan post from /exam-preparation (FAQ), exam stamina and phone distraction posts |
+| 8 | 48 of 67 school logos on /physics-tutor-dubai have alt="" | Partly true: every school's logo already has "[School] logo" alt text once; the empty ones are the repeated copies that make the strip loop, hidden from screen readers on purpose | No change: giving the copies alt text would make screen readers read each school four times |
+| 9 | 404 and redirect-error URLs now redirect | True (all have 301 rules in .htaccess) | Ustaad team: press Validate fix |
+| 10 | /chemistry-tutor-al-ain crawled, not indexed | Not checkable here; page is in the sitemap | Ustaad team: request indexing |
+
+lastmod set to 2026-12-17 for /chemistry-tutor-al-ain, /biology, /dp-hl, /dp-sl, /exam-preparation and both blog posts.

@@ -118,7 +118,7 @@ const LADDER = [
 
 const LEVELS = [
   { band: 'Year 7–9 · Grade 6–8', title: 'Lower secondary science', boards: 'KS3 science, MYP Sciences and middle-school science', focus: 'Particles, elements and compounds, simple reactions and a first look at the periodic table.', link: { href: '/ib-tutor-al-ain', text: 'MYP support in Al Ain' } },
-  { band: 'Year 10–11', title: 'IGCSE and GCSE Chemistry', boards: 'Cambridge IGCSE 0620, Edexcel International GCSE 4CH1, and GCSE with AQA, Edexcel or OCR (Combined and Triple)', focus: 'Quantitative chemistry, electrolysis, organic basics and the practical questions written into the theory papers.', link: { href: '/igcse-tutor-al-ain', text: 'IGCSE tutor in Al Ain' }, link2: { href: '/gcse-tutor-al-ain', text: 'GCSE tutor in Al Ain' } },
+  { band: 'Year 10–11', title: 'IGCSE and GCSE Chemistry', boards: 'Cambridge IGCSE 0620, Edexcel International GCSE 4CH1, and GCSE with AQA, Edexcel or OCR (Combined and Triple)', focus: 'Quantitative chemistry, electrolysis and organic basics, plus practical skills. Cambridge 0620 tests these in a separate practical paper (Paper 5 or Paper 6), while Edexcel, AQA and OCR test them inside the written papers.', link: { href: '/igcse-tutor-al-ain', text: 'IGCSE tutor in Al Ain' }, link2: { href: '/gcse-tutor-al-ain', text: 'GCSE tutor in Al Ain' } },
   { band: 'Year 12–13', title: 'A-Level Chemistry', boards: 'Cambridge 9701, Edexcel International A Level, AQA 7405 and OCR A', focus: 'Energetics, equilibria, organic mechanisms and synthesis routes, and the multi-step calculations behind them.', link: { href: '/a-level-tutor-al-ain', text: 'A-Level tutor in Al Ain' } },
   { band: 'Diploma', title: 'IB DP Chemistry, SL and HL', boards: 'The current DP course, organised around Structure and Reactivity', focus: 'Linking the two themes, data-based questions, HL extension content and advice on the Internal Assessment.', link: { href: '/ib-tutor-al-ain', text: 'IB tutor in Al Ain' } },
   { band: 'Grade 9–12', title: 'American curriculum and AP Chemistry', boards: 'High school chemistry and AP Chemistry (nine units)', focus: 'Unit tests, lab write-ups and the free-response section, including the calculations it builds on.', link: { href: '/ap', text: 'AP course support' } },
@@ -256,7 +256,6 @@ function Triangle({ active, onPick }: { active: number; onPick: (i: number) => v
 function ThreeLevels() {
   const [ex, setEx] = useState(0);
   const [lvl, setLvl] = useState(0);
-  const e = EXAMPLES[ex];
   return (
     <div className="rounded-[22px] bg-white border border-[#e3e9f2] shadow-[0_16px_36px_rgba(10,31,61,0.07)] p-2.5 sm:p-4">
       <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2 mb-2.5 sm:mb-3" role="tablist" aria-label="Choose an example">
@@ -267,7 +266,8 @@ function ThreeLevels() {
           </button>
         ))}
       </div>
-      <div className="grid md:grid-cols-12 gap-4 items-center">
+      {EXAMPLES.map((e, ei) => (
+      <div key={e.key} className={`${ei === ex ? 'grid' : 'hidden'} md:grid-cols-12 gap-4 items-center`}>
         <div className="md:col-span-4 hidden md:block"><Triangle active={lvl} onPick={setLvl} /></div>
         <div className="md:col-span-8">
           <div className="grid gap-1.5 sm:gap-2">
@@ -294,13 +294,13 @@ function ThreeLevels() {
           </p>
         </div>
       </div>
+      ))}
     </div>
   );
 }
 
 function ElementTiles() {
   const [on, setOn] = useState(0);
-  const t = TILES[on];
   return (
     <div className="grid lg:grid-cols-12 gap-2.5 sm:gap-4 items-start">
       <div className="lg:col-span-5 grid grid-cols-6 sm:grid-cols-3 gap-1.5 sm:gap-2.5">
@@ -317,20 +317,24 @@ function ElementTiles() {
           );
         })}
       </div>
-      <div className="lg:col-span-7 rounded-[22px] bg-white border border-[#e3e9f2] shadow-[0_16px_36px_rgba(10,31,61,0.07)] overflow-hidden">
-        <div className="h-1.5" style={{ background: t.color }} />
-        <div className="p-3 sm:p-5">
-          <h3 className="text-[16px] sm:text-[20px] font-extrabold text-[#0a1f3d] mb-1 sm:mb-1.5">{t.name}</h3>
-          <p className="text-[12.5px] sm:text-[14px] text-[#4a5a72] leading-snug sm:leading-relaxed mb-2 sm:mb-3">{t.learn}</p>
-          <div className="rounded-xl bg-[#f4f7fc] border border-[#e3e9f2] px-3 py-2 sm:py-2.5 mb-2 sm:mb-2.5">
-            <span className="block text-[10.5px] font-extrabold uppercase tracking-[0.13em] text-[#0f4a9b] mb-0.5">Worked idea</span>
-            <p className="text-[12.5px] sm:text-[13.5px] text-[#0a1f3d] leading-snug sm:leading-relaxed">{t.example}</p>
+      <div className="lg:col-span-7">
+        {TILES.map((t, i) => (
+          <div key={t.sym} className={`${i === on ? 'block' : 'hidden'} rounded-[22px] bg-white border border-[#e3e9f2] shadow-[0_16px_36px_rgba(10,31,61,0.07)] overflow-hidden`}>
+            <div className="h-1.5" style={{ background: t.color }} />
+            <div className="p-3 sm:p-5">
+              <h3 className="text-[16px] sm:text-[20px] font-extrabold text-[#0a1f3d] mb-1 sm:mb-1.5">{t.name}</h3>
+              <p className="text-[12.5px] sm:text-[14px] text-[#4a5a72] leading-snug sm:leading-relaxed mb-2 sm:mb-3">{t.learn}</p>
+              <div className="rounded-xl bg-[#f4f7fc] border border-[#e3e9f2] px-3 py-2 sm:py-2.5 mb-2 sm:mb-2.5">
+                <span className="block text-[10.5px] font-extrabold uppercase tracking-[0.13em] text-[#0f4a9b] mb-0.5">Worked idea</span>
+                <p className="text-[12.5px] sm:text-[13.5px] text-[#0a1f3d] leading-snug sm:leading-relaxed">{t.example}</p>
+              </div>
+              <div className="rounded-xl bg-[#fdf3f2] border border-[#f3d3cf] px-3 py-2 sm:py-2.5">
+                <span className="block text-[10.5px] font-extrabold uppercase tracking-[0.13em] text-[#b4372b] mb-0.5">Where marks slip</span>
+                <p className="text-[12.5px] sm:text-[13.5px] text-[#5a2a24] leading-snug sm:leading-relaxed">{t.slip}</p>
+              </div>
+            </div>
           </div>
-          <div className="rounded-xl bg-[#fdf3f2] border border-[#f3d3cf] px-3 py-2 sm:py-2.5">
-            <span className="block text-[10.5px] font-extrabold uppercase tracking-[0.13em] text-[#b4372b] mb-0.5">Where marks slip</span>
-            <p className="text-[12.5px] sm:text-[13.5px] text-[#5a2a24] leading-snug sm:leading-relaxed">{t.slip}</p>
-          </div>
-        </div>
+        ))}
       </div>
     </div>
   );
@@ -455,7 +459,7 @@ export default function ChemistryTutorAlAinPage() {
             </a>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-2 pt-1 text-xs text-blue-200/75">
-            {['Matched to your board', 'Free 15-min orientation', 'Every lesson recorded'].map((t) => (
+            {['Matched to your board', '15 min free with a paid lesson', 'Every lesson recorded'].map((t) => (
               <span key={t} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10">
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#f0c96a]" /> {t}
               </span>

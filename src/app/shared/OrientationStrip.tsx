@@ -14,15 +14,9 @@ interface LineItem {
 
 const LINES: LineItem[] = [
   {
-    id: 'line-1',
-    type: 'headline',
-    text: 'A Little Extra in Your First Lesson',
-    durationMs: 3200,
-  },
-  {
     id: 'line-2',
     type: 'detail',
-    text: 'Enjoy a complimentary 15-minute orientation with your first 1-hour paid session.',
+    text: 'Enjoy a free 15-minute orientation with a paid lesson.',
     durationMs: 4000,
   },
 ];
@@ -174,10 +168,10 @@ export default function OrientationStrip() {
                 ) : (
                   <p className="us-detail-text">
                     <span className="us-detail--desktop">
-                      Enjoy a <strong className="us-gold-accent">complimentary 15-minute orientation</strong> with your first 1-hour paid session.
+                      Enjoy a <strong className="us-gold-accent">free 15-minute orientation</strong> with a paid lesson.
                     </span>
                     <span className="us-detail--mobile">
-                      Your first lesson includes a <strong className="us-gold-accent">free 15 minute orientation</strong>
+                      <strong className="us-gold-accent">Free 15-minute orientation</strong> with a paid lesson
                     </span>
                   </p>
                 )}
@@ -185,7 +179,7 @@ export default function OrientationStrip() {
             </AnimatePresence>
 
             {/* Minimalist 2-Step Line Progress Indicator */}
-            {!isNoDotsPage && (
+            {!isNoDotsPage && LINES.length > 1 && (
               <div className="us-dots" role="tablist" aria-label="Line selector">
                 {LINES.map((line, idx) => (
                   <button

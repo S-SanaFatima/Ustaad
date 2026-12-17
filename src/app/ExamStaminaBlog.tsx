@@ -114,6 +114,12 @@ const TOC_ITEMS = [
 
 const RELATED = [
   {
+    slug: 'how-to-study-during-ramadan-uae',
+    category: 'Psychology of Learning',
+    title: 'How to Study During Ramadan: A Revision Routine That Works With Fasting',
+    description: 'When focus peaks while fasting, and how to fit timed past papers around suhoor and iftar.',
+  },
+  {
     slug: 'uae-exams-return-students-never-sat-one',
     category: 'Psychology of Learning',
     title: 'Exams Are Back. What Changes for Students Who Have Never Sat One',
