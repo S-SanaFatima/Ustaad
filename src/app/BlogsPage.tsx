@@ -50,6 +50,18 @@ export const CATEGORY_META = {
 
 export const BLOGS: BlogPost[] = [
   {
+    slug: 'does-music-help-you-study',
+    image: '/images/blogs/does-music-help-you-study-hero.webp',
+    alt: 'Teenage student wearing over-ear headphones while reading a chemistry textbook and writing notes at a desk in a bright Dubai apartment',
+    category: 'Psychology of Learning',
+    title: 'Does Music Help You Study? What the Research Says About Lyrics, Focus and Memory',
+    description: 'Lyrics vs instrumental, songs you like, the Mozart effect myth, which tasks music suits, and a simple music rule for revision at home.',
+    date: '18 Dec 2026',
+    readTime: '8 min read',
+    author: 'Nimra Shahzada',
+    featured: true,
+  },
+  {
     slug: 'ib-biology-ia-research-question',
     image: '/images/blogs/ib-biology-ia-research-question-student-lab.webp',
     alt: 'IB Biology student planning an Internal Assessment research question beside test tubes in a water bath',

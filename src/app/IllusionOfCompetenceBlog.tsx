@@ -1003,7 +1003,9 @@ export default function IllusionOfCompetenceBlog() {
 
           <div className="text-sm sm:text-[14.5px] text-gray-700 leading-relaxed space-y-4 text-left">
             <p>
-              Many UAE students invest serious effort in their notes: coloured pens, neat headings, consistent layouts. The effort is real, but the return is poor, because the work is largely copying and organising rather than remembering.
+              Many UAE students invest serious effort in their notes: coloured pens, neat headings, consistent layouts. The effort is real, but the return is poor, because the work is largely copying and organising rather than remembering. A favourite playlist in the background can deepen the illusion, making a session feel productive while less of it sticks, as our guide to{' '}
+              <a href="/blogs/does-music-help-you-study" className="text-[#0f4a9b] font-semibold hover:underline">whether music helps you study</a>{' '}
+              explains.
             </p>
             <p>
               The most cited evidence here is{' '}

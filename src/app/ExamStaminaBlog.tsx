@@ -114,6 +114,12 @@ const TOC_ITEMS = [
 
 const RELATED = [
   {
+    slug: 'does-music-help-you-study',
+    category: 'Psychology of Learning',
+    title: 'Does Music Help You Study? What the Research Says',
+    description: 'Why lyrics compete with reading and memory, and why timed papers belong in silence.',
+  },
+  {
     slug: 'how-to-study-during-ramadan-uae',
     category: 'Psychology of Learning',
     title: 'How to Study During Ramadan: A Revision Routine That Works With Fasting',

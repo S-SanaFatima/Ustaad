@@ -505,7 +505,7 @@ export const ROUTES: RouteConfig[] = [
       description: 'Your child revises for hours but fades halfway through a paper. Exam stamina is the missing skill, and here is how to build it before exams start.',
       priority: 0.9,
       changefreq: 'monthly',
-      lastmod: '2026-12-07'
+      lastmod: '2026-12-18'
     },
     breadcrumbs: [
       { name: 'Home', url: '/' },
@@ -1087,7 +1087,7 @@ export const ROUTES: RouteConfig[] = [
       description: 'Why highlighting and re-reading notes tricks the brain into false exam confidence, and how UAE students can build real retrieval strength.',
       priority: 0.9,
       changefreq: 'monthly',
-      lastmod: '2026-09-21'
+      lastmod: '2026-12-18'
     },
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs' }, { name: 'Psychology of Learning', url: '/blogs/psychology-of-learning' }, { name: 'The Illusion of Competence', url: '/blogs/illusion-of-competence-revision-false-confidence' }]
   },
@@ -1302,6 +1302,19 @@ export const ROUTES: RouteConfig[] = [
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs' }, { name: 'Parent Guidance', url: '/blogs/parent-guidance' }, { name: 'How to Choose A-Level Subjects', url: '/blogs/how-to-choose-a-level-subjects-uae' }]
   },
   {
+    path: '/blogs/does-music-help-you-study',
+    component: 'DoesMusicHelpYouStudyBlog',
+    seo: {
+      title: 'Does Music Help You Study? What Research Says | Ustaad',
+      description: 'Does music help you study? What studies show about lyrics, instrumental music and songs you like, which tasks music suits, and a simple rule for exam revision.',
+      keywords: 'does music help you study, is listening to music while studying good or bad, music while studying research, best music to study to, lyrics vs instrumental music for studying, does music help you focus, Mozart effect',
+      priority: 0.9,
+      changefreq: 'monthly',
+      lastmod: '2026-12-18'
+    },
+    breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs' }, { name: 'Psychology of Learning', url: '/blogs/psychology-of-learning' }, { name: 'Does Music Help You Study?', url: '/blogs/does-music-help-you-study' }]
+  },
+  {
     path: '/blogs/how-to-study-during-ramadan-uae',
     component: 'HowToStudyDuringRamadanBlog',
     seo: {
@@ -1323,7 +1336,7 @@ export const ROUTES: RouteConfig[] = [
       keywords: 'phone distraction while studying, how to stop getting distracted by phone while studying, how to focus while studying, phone ban UAE schools, screen time and grades, study tips for teenagers UAE',
       priority: 0.9,
       changefreq: 'monthly',
-      lastmod: '2026-11-20'
+      lastmod: '2026-12-18'
     },
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs' }, { name: 'Psychology of Learning', url: '/blogs/psychology-of-learning' }, { name: 'Phone Distraction While Studying', url: '/blogs/phone-distraction-while-studying-uae' }]
   },

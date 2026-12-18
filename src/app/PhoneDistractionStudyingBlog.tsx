@@ -120,6 +120,10 @@ const TOC_ITEMS = [
 
 const RELATED_GUIDES = [
   {
+    slug: 'does-music-help-you-study',
+    title: 'Does Music Help You Study? What the Research Says About Lyrics, Focus and Memory',
+  },
+  {
     slug: 'how-to-study-during-ramadan-uae',
     title: 'How to Study During Ramadan: A Revision Routine That Works With Fasting, for UAE Students',
   },
