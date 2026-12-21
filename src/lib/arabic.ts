@@ -127,6 +127,8 @@ function lookup(node: Text, key: string): string | undefined {
 function translateText(node: Text): void {
   const raw = node.nodeValue;
   if (!raw || !LATIN.test(raw)) return;
+  // Already translated (Arabic text that still holds a Latin word such as "Ustaad").
+  if (/[\u0600-\u06FF]/.test(raw)) return;
   if (skipped(node.parentElement)) return;
   const ar = lookup(node, normalize(raw));
   if (ar === undefined) {
