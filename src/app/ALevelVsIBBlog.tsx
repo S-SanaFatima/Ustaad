@@ -16,6 +16,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { Layout } from './shared';
+import { useIsArabic } from '../lib/useIsArabic';
 import SEOHead from './shared/SEOHead';
 import { breadcrumbSchema, articleSchema } from './shared/schemas';
 
@@ -46,7 +47,7 @@ const BLOG = {
     'Sometime in Year 11, most families in British-curriculum schools in the UAE face the same question: A-Levels or the IB Diploma? Neither is the better qualification. They suit different students, and the right choice depends far more on how your child learns than on which one sounds more impressive.',
   heroImage: '/images/blogs/a-level-vs-ib-uae-hero.webp',
   heroAlt:
-    'Mother and teenage daughter at a dining table in a bright Dubai apartment comparing two sixth-form course booklets, with a laptop and a notebook of subject lists',
+    'Mother and teenage son at a marble dining table in a Dubai apartment comparing two sixth-form course booklets, with the city skyline behind them',
   heroCaption: 'The A-Level or IB decision is easier when it starts from how your child learns, not from which name sounds stronger.',
   datePublished: '2026-12-21',
   dateModified: '2026-12-21',
@@ -263,6 +264,20 @@ function BlogFigure({ src, alt, caption }: { src: string; alt: string; caption: 
   );
 }
 
+/* Comparison graphic: an image with an Arabic version swapped in when the page is in Arabic */
+function GraphicFigure({ name, alt, caption, h }: { name: string; alt: string; caption: string; h: number }) {
+  const isArabic = useIsArabic();
+  const src = `/images/blogs/a-level-vs-ib-${name}-${isArabic ? 'ar' : 'en'}.webp`;
+  return (
+    <figure className="my-7">
+      <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-[#f4f6fa]">
+        <img src={src} alt={alt} width={1344} height={h} loading="lazy" decoding="async" className="w-full h-auto block" />
+      </div>
+      <figcaption className="mt-2 text-center text-xs text-gray-400 italic">{caption}</figcaption>
+    </figure>
+  );
+}
+
 /* Coded graphic: which pathway each student trait points towards */
 function PathwayFitGrid() {
   const rows: { trait: string; lean: 0 | 1 | 2 }[] = [
@@ -426,6 +441,13 @@ export default function ALevelVsIBBlog() {
             </p>
           </div>
 
+          <GraphicFigure
+            name="comparison-table"
+            h={949}
+            alt="Comparison table of A-Level and IB Diploma: number of subjects, compulsory subjects, grades, assessment, extra work and which student each suits"
+            caption="A-Level and the IB Diploma compared on six points that matter most to families."
+          />
+
           {/* 01 */}
           <SectionHeading num="01" id="how-a-levels-work">How A-Levels work</SectionHeading>
           <div className={proseCls}>
@@ -460,7 +482,7 @@ export default function ALevelVsIBBlog() {
           </div>
           <BlogFigure
             src="/images/blogs/a-level-vs-ib-extended-essay-research.webp"
-            alt="Teenage boy working on a long research essay draft on a laptop at a home desk in the evening, with library books and handwritten notes beside him"
+            alt="Teenage girl in a grey hoodie writing a long research essay on a laptop at her desk in the evening, with open library books and annotated notes beside her"
             caption="The Extended Essay and internal assessments mean IB students carry coursework deadlines through both years."
           />
 
@@ -501,8 +523,8 @@ export default function ALevelVsIBBlog() {
           </div>
           <BlogFigure
             src="/images/blogs/a-level-vs-ib-past-paper-focus.webp"
-            alt="Teenage girl working through a past exam paper at a tidy desk in a bright bedroom, with a calculator, ruler, highlighted mark scheme and a desk timer"
-            caption="A student who does her best work under timed exam conditions often finds A-Levels a natural fit."
+            alt="Teenage boy in a white school shirt timing himself on a practice exam paper at a sunny desk, with a calculator, ruler and digital timer"
+            caption="A student who does his best work under timed exam conditions often finds A-Levels a natural fit."
           />
 
           {/* 05 */}
@@ -520,6 +542,12 @@ export default function ALevelVsIBBlog() {
               The pattern is clear: universities care much more about the grades and the subjects than about the name of the qualification. A strong A-Level student and a strong IB student are treated as equals. A student who would get top grades in A-Levels but middling ones in the IB, or the other way round, is not.
             </p>
           </div>
+          <GraphicFigure
+            name="ucas-tariff-chart"
+            h={908}
+            alt="Bar chart of UCAS Tariff points: A* and IB Higher Level 7 both 56, A and HL 6 both 48, B 40, C and HL 5 both 32, D and HL 4 both 24, E 16, HL 3 12"
+            caption="In the UCAS Tariff, top A-Level and IB Higher Level grades carry the same points."
+          />
 
           {/* 06 */}
           <SectionHeading num="06" id="open-evening">Questions to ask at a sixth-form open evening</SectionHeading>
@@ -538,6 +566,11 @@ export default function ALevelVsIBBlog() {
               ]}
             />
           </div>
+          <BlogFigure
+            src="/images/blogs/a-level-vs-ib-open-evening.webp"
+            alt="Father in a white kandura and his daughter in a navy school blazer talking with a teacher at a sixth-form open evening in a UAE school hall"
+            caption="An open evening is the best time to ask which subject combinations the school can actually timetable."
+          />
 
           {/* 07 */}
           <SectionHeading num="07" id="for-parents">For parents: making the decision together</SectionHeading>
@@ -556,6 +589,11 @@ export default function ALevelVsIBBlog() {
               If the answer is still unclear, talk to the school&apos;s careers or sixth-form team, and if your child has a gap in a subject they need, such as maths for IB or chemistry for an A-Level science route, address it before Year 12 begins. Specialist support over the summer is much easier than catching up in the first term. We offer online 1-to-1 help for both pathways: <a href="/a-level" className={linkCls}>A-Level tutoring</a> and <a href="/ib-curriculum" className={linkCls}>IB tutoring</a>.
             </p>
           </div>
+          <BlogFigure
+            src="/images/blogs/a-level-vs-ib-online-lesson.webp"
+            alt="Teenage girl with earbuds smiling as she takes notes at a desk by a window overlooking Abu Dhabi"
+            caption="A few weeks of focused online support over the summer can close a gap before Year 12 starts."
+          />
           <NarrativeBox>
             The best pathway is the one your child will work hardest in and earn the highest grades in. Start from how they learn and what they want to study, and the choice usually becomes clear.
           </NarrativeBox>

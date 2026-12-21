@@ -52,7 +52,7 @@ export const BLOGS: BlogPost[] = [
   {
     slug: 'a-level-vs-ib-uae',
     image: '/images/blogs/a-level-vs-ib-uae-hero.webp',
-    alt: 'Parent and teenage daughter reading a sixth-form course brochure together at a dining table in a Dubai apartment',
+    alt: 'Mother and teenage son comparing two sixth-form course booklets at a dining table in a Dubai apartment',
     category: 'Parent Guidance',
     title: 'A-Level vs IB in the UAE: Which Pathway Suits Your Child After IGCSE?',
     description: 'Subjects, workload, assessment and university entry compared, with the kind of student each pathway suits and questions to ask at an open evening.',
