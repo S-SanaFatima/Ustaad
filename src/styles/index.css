@@ -10,3 +10,22 @@ main :has(h1),
 main section:has(h1) [style*="opacity"]:is(h2, p, a, :has(h2, h3, p, a, li, img, figcaption, button)) {
   opacity: 1 !important;
 }
+
+/* Arabic (self-hosted translation, see src/lib/arabic.ts). Layout stays as it is;
+   each block of text takes its reading direction from its own first letter, so
+   Arabic paragraphs read right to left and English names or numbers stay intact. */
+html.lang-ar {
+  --font-sans: "Cairo", "Noto Sans Arabic", "Geeza Pro", ui-sans-serif, system-ui, "Segoe UI", Arial, sans-serif;
+  --font-display: var(--font-sans);
+}
+html.lang-ar body,
+html.lang-ar :is(h1, h2, h3, h4, h5, h6, p, li, a, button, span, label, td, th, input, textarea, select) {
+  font-family: var(--font-sans);
+  letter-spacing: 0 !important;
+}
+html.lang-ar :is(h1, h2, h3, h4, h5, h6, p, li, td, th, dt, dd, figcaption, blockquote, label, summary, span, a, button, strong, em, small, div) {
+  unicode-bidi: plaintext;
+}
+html.lang-ar :is(h1, h2, h3, h4, h5, h6) {
+  line-height: 1.35;
+}

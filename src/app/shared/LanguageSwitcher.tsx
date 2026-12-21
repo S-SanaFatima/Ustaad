@@ -1,19 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ChevronDown } from 'lucide-react';
-
-function switchLang(lang: 'en' | 'ar') {
-  if (typeof window === 'undefined') return;
-  const domain = window.location.hostname;
-  if (lang === 'en') {
-    document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=${domain}`;
-    document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/`;
-  } else {
-    document.cookie = `googtrans=/en/ar; path=/; domain=${domain}`;
-    document.cookie = `googtrans=/en/ar; path=/`;
-  }
-  window.location.reload();
-}
+import { getLang, setLang as storeLang } from '../../lib/arabic';
 
 const glassShell =
   'group/lang relative shrink-0 notranslate rounded-full ' +
@@ -211,8 +199,8 @@ export default function LanguageSwitcher({
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Read cookie client-side only — avoids SSR/client hydration mismatch
-    if (document.cookie.includes('googtrans=/en/ar')) setLang('ar');
+    // Read the saved choice client-side only — avoids SSR/client hydration mismatch
+    if (getLang() === 'ar') setLang('ar');
 
     function handleClick(e: MouseEvent) {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
@@ -224,7 +212,7 @@ export default function LanguageSwitcher({
   const toggle = (selected: Lang) => {
     if (selected === lang) return;
     setLang(selected);
-    switchLang(selected);
+    storeLang(selected);
   };
 
   if (variant === 'header' && mobile) {

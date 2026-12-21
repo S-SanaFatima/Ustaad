@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from 'motion/react';
+import { useIsArabic } from '../../lib/useIsArabic';
 
 type TypewriterHeadingTextProps = {
   text: string;
@@ -16,8 +17,11 @@ export const TypewriterHeadingText = ({
   className,
 }: TypewriterHeadingTextProps) => {
   const reduceMotion = useReducedMotion();
+  // Arabic letters must join, so the letter-by-letter animation is skipped and the
+  // whole text is rendered (and then translated) as words.
+  const isArabic = useIsArabic();
 
-  if (reduceMotion) {
+  if (reduceMotion || isArabic) {
     if (!highlightLastWord) {
       return <span className={className}>{text}</span>;
     }
