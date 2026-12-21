@@ -130,9 +130,12 @@ function translateText(node: Text): void {
   // Already translated (Arabic text that still holds a Latin word such as "Ustaad").
   if (/[\u0600-\u06FF]/.test(raw)) return;
   if (skipped(node.parentElement)) return;
-  const ar = lookup(node, normalize(raw));
+  const key = normalize(raw);
+  // The LinkedIn share button's "in" logo is not a word.
+  if (key === 'in' && node.parentElement?.tagName === 'A' && node.parentElement.textContent?.trim() === 'in') return;
+  const ar = lookup(node, key);
   if (ar === undefined) {
-    missing.add(normalize(raw));
+    missing.add(key);
     return;
   }
   const lead = raw.match(/^\s*/)?.[0] ?? '';

@@ -29,3 +29,8 @@ html.lang-ar :is(h1, h2, h3, h4, h5, h6, p, li, td, th, dt, dd, figcaption, bloc
 html.lang-ar :is(h1, h2, h3, h4, h5, h6) {
   line-height: 1.35;
 }
+/* Spaced monospace labels pull Arabic letters apart, so they use the Arabic font. */
+html.lang-ar :is(.font-mono, text, tspan) {
+  font-family: var(--font-sans) !important;
+  letter-spacing: 0 !important;
+}

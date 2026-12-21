@@ -57,8 +57,7 @@ export default function StatsBar({ customText }: StatsBarProps = {}) {
 
                 {/* Counter Value: Permanent Blue from UAE Logo */}
                 <div
-                  className="text-xl sm:text-2xl lg:text-[26px] font-black text-[#0b3d80] tracking-tight notranslate leading-none mb-1.5"
-                  translate="no"
+                  className="text-xl sm:text-2xl lg:text-[26px] font-black text-[#0b3d80] tracking-tight leading-none mb-1.5"
                 >
                   {s.val}
                 </div>
