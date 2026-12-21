@@ -87,6 +87,7 @@ export const ROUTES = [
   { path: '/blogs/chatgpt-for-studying-does-ai-hurt-memory', component: 'ChatGPTForStudyingBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-30' },
   { path: '/blogs/area-under-graph-meaning-physics-maths', component: 'AreaUnderGraphBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-15' },
   { path: '/blogs/ib-exams-grade-boundaries-uae', component: 'IBExamsGradeBoundariesBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-11-23' },
+  { path: '/blogs/a-level-vs-ib-uae', component: 'ALevelVsIBBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-21' },
   { path: '/blogs/does-music-help-you-study', component: 'DoesMusicHelpYouStudyBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-18' },
   { path: '/blogs/how-to-study-during-ramadan-uae', component: 'HowToStudyDuringRamadanBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-07' },
   { path: '/blogs/phone-distraction-while-studying-uae', component: 'PhoneDistractionStudyingBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-18' },

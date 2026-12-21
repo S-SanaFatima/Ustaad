@@ -50,6 +50,18 @@ export const CATEGORY_META = {
 
 export const BLOGS: BlogPost[] = [
   {
+    slug: 'a-level-vs-ib-uae',
+    image: '/images/blogs/a-level-vs-ib-uae-hero.webp',
+    alt: 'Parent and teenage daughter reading a sixth-form course brochure together at a dining table in a Dubai apartment',
+    category: 'Parent Guidance',
+    title: 'A-Level vs IB in the UAE: Which Pathway Suits Your Child After IGCSE?',
+    description: 'Subjects, workload, assessment and university entry compared, with the kind of student each pathway suits and questions to ask at an open evening.',
+    date: '21 Dec 2026',
+    readTime: '9 min read',
+    author: 'Nimra Shahzada',
+    featured: true,
+  },
+  {
     slug: 'does-music-help-you-study',
     image: '/images/blogs/does-music-help-you-study-hero.webp',
     alt: 'Teenage student wearing over-ear headphones while reading a chemistry textbook and writing notes at a desk in a bright Dubai apartment',

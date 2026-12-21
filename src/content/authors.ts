@@ -54,6 +54,7 @@ export const AUTHORS: Author[] = [
     photoAlt: 'Nimra Shahzada, Writer on learning and the psychology of studying at Ustaad UAE',
     linkedIn: 'https://www.linkedin.com/company/ustaaduae',
     articles: [
+      { title: 'A-Level vs IB in the UAE: Which Pathway Suits Your Child After IGCSE?', href: '/blogs/a-level-vs-ib-uae', role: 'authored' },
       { title: 'IB Biology IA Research Question: How to Choose a Strong, Testable One', href: '/blogs/ib-biology-ia-research-question', role: 'authored' },
       { title: 'ChatGPT for Studying: Does AI Hurt Memory? How UAE Students Can Use It the Smart Way', href: '/blogs/chatgpt-for-studying-does-ai-hurt-memory', role: 'authored' },
       { title: 'Winter Break Revision Plan for UAE Students: How to Rest, Reset and Be Ready for the New Term', href: '/blogs/winter-break-revision-plan-uae-students', role: 'authored' },

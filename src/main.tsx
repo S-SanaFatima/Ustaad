@@ -112,6 +112,7 @@ const loadIBExamsGradeBoundariesBlog = () => import('./app/IBExamsGradeBoundarie
 const loadPhoneDistractionStudyingBlog = () => import('./app/PhoneDistractionStudyingBlog');
 const loadHowToStudyDuringRamadanBlog = () => import('./app/HowToStudyDuringRamadanBlog');
 const loadDoesMusicHelpYouStudyBlog = () => import('./app/DoesMusicHelpYouStudyBlog');
+const loadALevelVsIBBlog = () => import('./app/ALevelVsIBBlog');
 const loadChooseALevelSubjectsBlog = () => import('./app/ChooseALevelSubjectsBlog');
 const loadAmericanToBritishCurriculumBlog = () => import('./app/AmericanToBritishCurriculumBlog');
 const loadCat4ResultsExplainedBlog = () => import('./app/Cat4ResultsExplainedBlog');
@@ -127,6 +128,7 @@ const PAGE_LOADERS: Record<string, PageLoader> = {
   '/blogs/phone-distraction-while-studying-uae': loadPhoneDistractionStudyingBlog,
   '/blogs/how-to-study-during-ramadan-uae': loadHowToStudyDuringRamadanBlog,
   '/blogs/does-music-help-you-study': loadDoesMusicHelpYouStudyBlog,
+  '/blogs/a-level-vs-ib-uae': loadALevelVsIBBlog,
   '/blogs/how-to-choose-a-level-subjects-uae': loadChooseALevelSubjectsBlog,
   '/blogs/american-to-british-curriculum-uae': loadAmericanToBritishCurriculumBlog,
   '/blogs/cat4-test-results-explained-uae': loadCat4ResultsExplainedBlog,
@@ -328,6 +330,7 @@ const IBExamsGradeBoundariesBlog = lazy(loadIBExamsGradeBoundariesBlog);
 const PhoneDistractionStudyingBlog = lazy(loadPhoneDistractionStudyingBlog);
 const HowToStudyDuringRamadanBlog = lazy(loadHowToStudyDuringRamadanBlog);
 const DoesMusicHelpYouStudyBlog = lazy(loadDoesMusicHelpYouStudyBlog);
+const ALevelVsIBBlog = lazy(loadALevelVsIBBlog);
 const ChooseALevelSubjectsBlog = lazy(loadChooseALevelSubjectsBlog);
 const AmericanToBritishCurriculumBlog = lazy(loadAmericanToBritishCurriculumBlog);
 const Cat4ResultsExplainedBlog = lazy(loadCat4ResultsExplainedBlog);
@@ -486,6 +489,7 @@ function AppRoutes() {
           <Route path="/blogs/phone-distraction-while-studying-uae" element={<PhoneDistractionStudyingBlog />} />
           <Route path="/blogs/how-to-study-during-ramadan-uae" element={<HowToStudyDuringRamadanBlog />} />
           <Route path="/blogs/does-music-help-you-study" element={<DoesMusicHelpYouStudyBlog />} />
+          <Route path="/blogs/a-level-vs-ib-uae" element={<ALevelVsIBBlog />} />
           <Route path="/blogs/how-to-choose-a-level-subjects-uae" element={<ChooseALevelSubjectsBlog />} />
           <Route path="/blogs/american-to-british-curriculum-uae" element={<AmericanToBritishCurriculumBlog />} />
           <Route path="/blogs/cat4-test-results-explained-uae" element={<Cat4ResultsExplainedBlog />} />

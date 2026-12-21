@@ -1302,6 +1302,19 @@ export const ROUTES: RouteConfig[] = [
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs' }, { name: 'Parent Guidance', url: '/blogs/parent-guidance' }, { name: 'How to Choose A-Level Subjects', url: '/blogs/how-to-choose-a-level-subjects-uae' }]
   },
   {
+    path: '/blogs/a-level-vs-ib-uae',
+    component: 'ALevelVsIBBlog',
+    seo: {
+      title: 'A-Level vs IB: Which Suits Your Child? UAE Guide | Ustaad',
+      description: 'A-Level or IB? How the two sixth-form pathways differ in subjects, workload and assessment, what universities in the UK, US and UAE expect, and how to choose.',
+      keywords: 'a level vs ib, ib vs a level, a level or ib which is better, ib vs a level uae, is ib harder than a level, ib or a levels for university, ib vs a level for medicine',
+      priority: 0.9,
+      changefreq: 'monthly',
+      lastmod: '2026-12-21'
+    },
+    breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs' }, { name: 'Parent Guidance', url: '/blogs/parent-guidance' }, { name: 'A-Level vs IB', url: '/blogs/a-level-vs-ib-uae' }]
+  },
+  {
     path: '/blogs/does-music-help-you-study',
     component: 'DoesMusicHelpYouStudyBlog',
     seo: {
