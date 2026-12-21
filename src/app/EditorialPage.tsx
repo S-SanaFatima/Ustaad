@@ -1,3 +1,4 @@
+import { useIsArabic } from '../lib/useIsArabic';
 import { motion, useReducedMotion } from 'motion/react';
 import {
   Sparkles, ShieldCheck, BookOpen,
@@ -134,6 +135,7 @@ const MANIFESTO =
 
 function AnimatedManifestoText({ text }: { text: string }) {
   const reduceMotion = useReducedMotion();
+  const isArabic = useIsArabic();
   const words = text.split(' ');
   const highlightFrom = words.length - 6; // "who wrote what you are reading."
 
@@ -149,6 +151,13 @@ function AnimatedManifestoText({ text }: { text: string }) {
     }
     return undefined;
   };
+
+  if (isArabic) {
+    // Arabic: one sentence, so it can be translated whole and its letters join.
+    return (
+      <p className="relative z-10 text-[#1a3358] text-lg sm:text-xl lg:text-[1.35rem] leading-[1.7] sm:leading-[1.75] font-medium">{text}</p>
+    );
+  }
 
   if (reduceMotion) {
     return (

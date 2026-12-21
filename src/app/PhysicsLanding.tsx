@@ -1,3 +1,4 @@
+import { useIsArabic } from '../lib/useIsArabic';
 import { useState, useEffect, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
@@ -1366,7 +1367,9 @@ function AnimatedTextWords({
   text: string;
   className?: string;
 }) {
+  const isArabic = useIsArabic();
   const words = text.split(' ');
+  if (isArabic) return <span className={`inline ${className}`}>{text}</span>;
 
   const containerVariants = {
     hidden: { opacity: 0 },

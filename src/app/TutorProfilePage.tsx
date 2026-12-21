@@ -1,3 +1,4 @@
+import { useIsArabic } from '../lib/useIsArabic';
 import { useState, useEffect } from 'react';
 import { useLocation, Link } from 'react-router-dom';
 import { motion, type Variants } from 'motion/react';
@@ -251,6 +252,7 @@ const faqItemVariants: Variants = {
 
 export default function TutorProfilePage({ tutorSlug }: { tutorSlug?: string }) {
   const { pathname } = useLocation();
+  const isArabic = useIsArabic();
   const slug = tutorSlug || pathname.replace(/^\/tutors\//, '').replace(/\/$/, '');
   const tutor = getTutorBySlug(slug) || TUTORS['tabraiz-khan'];
 
@@ -514,7 +516,7 @@ export default function TutorProfilePage({ tutorSlug }: { tutorSlug?: string }) 
               className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0a1f3d] tracking-tight mb-8 leading-tight"
             >
               <span className="inline">
-                {tutor.about.titlePrefix.trim().split(/\s+/).map((word, idx) => (
+                {(isArabic ? [tutor.about.titlePrefix.trim()] : tutor.about.titlePrefix.trim().split(/\s+/)).map((word, idx) => (
                   <motion.span
                     key={`prefix-${idx}`}
                     variants={wordVariants}
@@ -525,7 +527,7 @@ export default function TutorProfilePage({ tutorSlug }: { tutorSlug?: string }) 
                 ))}
               </span>{' '}
               <span className="inline">
-                {tutor.about.titleAccent.trim().split(/\s+/).map((word, idx) => (
+                {(isArabic ? [tutor.about.titleAccent.trim()] : tutor.about.titleAccent.trim().split(/\s+/)).map((word, idx) => (
                   <motion.span
                     key={`accent-${idx}`}
                     variants={wordVariants}

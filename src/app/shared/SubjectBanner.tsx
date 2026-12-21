@@ -1,3 +1,4 @@
+import { useIsArabic } from '../../lib/useIsArabic';
 import { LucideIcon } from 'lucide-react';
 
 interface StatItem {
@@ -28,7 +29,9 @@ export default function SubjectBanner({
   stats,
   keywords
 }: SubjectBannerProps) {
+  const isArabic = useIsArabic();
   const highlightedText = (text: string) => {
+    if (isArabic) return [<span key="t">{text}</span>];
     return text.split(' ').map((word, index) => 
       keywords.some(keyword => word.toLowerCase().includes(keyword.toLowerCase())) ? 
         <strong key={index} className="text-white">{word}</strong> : 
