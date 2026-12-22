@@ -2,7 +2,7 @@ import { Star } from 'lucide-react';
 
 export default function GoogleReviewCard() {
   return (
-    <div className="inline-flex items-center gap-4 p-4 pr-6 bg-white border border-[#E5E7EB] rounded-2xl max-w-max shadow-[0_4px_20px_rgba(0,0,0,0.06)] notranslate" translate="no">
+    <div className="inline-flex items-center gap-4 p-4 pe-6 bg-white border border-[#E5E7EB] rounded-2xl max-w-max shadow-[0_4px_20px_rgba(0,0,0,0.06)] notranslate" translate="no">
       <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-white border border-[#E5E7EB] shadow-sm flex-shrink-0">
         <svg viewBox="0 0 48 48" className="w-6 h-6">
           <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
@@ -13,7 +13,7 @@ export default function GoogleReviewCard() {
       </div>
       <div className="flex flex-col justify-center">
         <div className="flex items-center gap-1.5 mb-1">
-          <span className="text-sm font-extrabold text-[#1F3F66] mr-1">5.0</span>
+          <span className="text-sm font-extrabold text-[#1F3F66] me-1">5.0</span>
           {[1,2,3,4,5].map(j => <Star key={j} className="h-3.5 w-3.5 fill-[#C7A24A] text-[#C7A24A]" />)}
         </div>
         <span className="text-xs text-[#6B7280] font-medium notranslate" translate="no">Google · 200+ reviews</span>

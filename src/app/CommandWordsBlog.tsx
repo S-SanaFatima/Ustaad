@@ -273,7 +273,7 @@ function FAQAccordion() {
               <button
                 onClick={() => setActive(isOpen ? null : i)}
                 aria-expanded={isOpen}
-                className="flex-1 flex items-center gap-2.5 text-left rounded-full border"
+                className="flex-1 flex items-center gap-2.5 text-start rounded-full border"
                 style={{
                   minHeight: 44,
                   padding: '7px 14px',
@@ -307,7 +307,7 @@ function FAQAccordion() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                  className="ml-[48px]"
+                  className="ms-[48px]"
                 >
                   <div
                     className="flex items-start gap-2.5 rounded-2xl border p-3.5"
@@ -575,28 +575,28 @@ export default function CommandWordsBlog() {
 
             {/* Side-by-side table */}
             <div className="my-5 rounded-xl border border-slate-200 overflow-hidden shadow-xs">
-              <table className="w-full text-xs text-left border-collapse">
+              <table className="w-full text-xs text-start border-collapse">
                 <thead>
                   <tr className="bg-[#0f4a9b] text-white">
-                    <th className="p-3 w-1/2 font-bold border-r border-white/10">"Describe" wants</th>
+                    <th className="p-3 w-1/2 font-bold border-e border-white/10">"Describe" wants</th>
                     <th className="p-3 w-1/2 font-bold">"Explain" wants</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 bg-white">
                   <tr className="hover:bg-slate-50">
-                    <td className="p-3 border-r border-slate-100 text-slate-700 font-medium">What you see or what occurs</td>
+                    <td className="p-3 border-e border-slate-100 text-slate-700 font-medium">What you see or what occurs</td>
                     <td className="p-3 text-slate-700 font-medium">The reason it occurs</td>
                   </tr>
                   <tr className="hover:bg-slate-50 bg-[#f8fafd]">
-                    <td className="p-3 border-r border-slate-100 text-slate-600">The graph rises then levels off</td>
+                    <td className="p-3 border-e border-slate-100 text-slate-600">The graph rises then levels off</td>
                     <td className="p-3 text-slate-600">The rate slows because the substrate runs out</td>
                   </tr>
                   <tr className="hover:bg-slate-50">
-                    <td className="p-3 border-r border-slate-100 text-slate-600">Facts, observations, steps</td>
+                    <td className="p-3 border-e border-slate-100 text-slate-600">Facts, observations, steps</td>
                     <td className="p-3 text-slate-600">Causes, mechanisms, <em>because</em> and <em>therefore</em></td>
                   </tr>
                   <tr className="hover:bg-slate-50 bg-[#f8fafd]">
-                    <td className="p-3 border-r border-slate-100 text-slate-600 font-semibold text-rose-600">No reasoning needed</td>
+                    <td className="p-3 border-e border-slate-100 text-slate-600 font-semibold text-rose-600">No reasoning needed</td>
                     <td className="p-3 text-slate-600 font-semibold text-emerald-700">Reasoning is the whole point</td>
                   </tr>
                 </tbody>
@@ -731,7 +731,7 @@ export default function CommandWordsBlog() {
               You do not need to know the subject to help with this. Within one exam board, command words mean the same across biology, history and economics, so you can drill them without understanding the topic at all.
             </p>
 
-            <ul className="space-y-2.5 my-3 pl-2">
+            <ul className="space-y-2.5 my-3 ps-2">
               <li className="flex items-start gap-2.5 text-xs text-gray-700">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#0f4a9b] mt-1.5 shrink-0" />
                 <span>
@@ -814,7 +814,7 @@ export default function CommandWordsBlog() {
             {/* Table */}
             <div className="my-4 rounded-xl border border-slate-200 overflow-hidden shadow-xs">
               <div className="overflow-x-auto">
-                <table className="w-full text-xs text-left border-collapse min-w-[500px]">
+                <table className="w-full text-xs text-start border-collapse min-w-[500px]">
                   <thead>
                     <tr className="bg-[#0f4a9b] text-white">
                       <th className="p-3 font-bold">Command word</th>

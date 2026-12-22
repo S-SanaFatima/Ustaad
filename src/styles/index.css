@@ -11,9 +11,9 @@ main section:has(h1) [style*="opacity"]:is(h2, p, a, :has(h2, h3, p, a, li, img,
   opacity: 1 !important;
 }
 
-/* Arabic (self-hosted translation, see src/lib/arabic.ts). Layout stays as it is;
-   each block of text takes its reading direction from its own first letter, so
-   Arabic paragraphs read right to left and English names or numbers stay intact. */
+/* Arabic (self-hosted translation, see src/lib/arabic.ts). The page runs right to
+   left (html dir="rtl"); each block of text still takes its reading direction from
+   its own first letter, so English names, codes and numbers stay intact. */
 html.lang-ar {
   --font-sans: "Cairo", "Noto Sans Arabic", "Geeza Pro", ui-sans-serif, system-ui, "Segoe UI", Arial, sans-serif;
   --font-display: var(--font-sans);
@@ -33,4 +33,30 @@ html.lang-ar :is(h1, h2, h3, h4, h5, h6) {
 html.lang-ar :is(.font-mono, text, tspan) {
   font-family: var(--font-sans) !important;
   letter-spacing: 0 !important;
+}
+
+/* Right-to-left layout for Arabic. */
+/* Scrolling logo strips are built to move leftwards from a left edge. */
+html[dir="rtl"] :is([class*="marquee"], :has(> [class*="marquee"])) {
+  direction: ltr;
+}
+/* Arrows and chevrons that point along the reading line turn round. */
+html[dir="rtl"] :is(.lucide-chevron-right, .lucide-chevron-left, .lucide-arrow-right, .lucide-arrow-left, .lucide-chevrons-right, .lucide-chevrons-left, .lucide-arrow-up-right, .lucide-move-right, .lucide-send) {
+  scale: -1 1;
+}
+/* Phone numbers, emails and links to them always read left to right. */
+html[dir="rtl"] :is(a[href^="tel:"], a[href^="mailto:"]) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+/* 3D objects (books, folders, page stacks) are built on a left hinge. */
+html[dir="rtl"] [style*="perspective"] {
+  direction: ltr;
+}
+/* Programme-card diagrams sit behind longer Arabic text: fainter, and without their own labels. */
+html.lang-ar .card-art {
+  opacity: 0.14 !important;
+}
+html.lang-ar .card-art :is(text, tspan) {
+  display: none;
 }

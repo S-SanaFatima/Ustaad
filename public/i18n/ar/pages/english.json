@@ -92,7 +92,7 @@
  "We distribute effort across each assessment objective": "نوزع الجهد على كل هدف من أهداف التقييم",
  "Task Decoding": "فهم المطلوب",
  "Treats every prompt as the same task": "يتعامل مع كل سؤال على أنه المهمة نفسها",
- "We match command words to precise response styles": "نطابق كلمات الأمر مع أساليب الإجابة الدقيقة",
+ "We match command words to precise response styles": "نطابق الكلمات الإجرائية مع أساليب الإجابة الدقيقة",
  "Timing Distribution": "توزيع الوقت",
  "Stays too long on the first response": "يطيل البقاء عند الإجابة الأولى",
  "We time planning, writing, and review separately": "نوقّت التخطيط والكتابة والمراجعة كلًّا على حدة",
@@ -149,5 +149,7 @@
  "English FAQs Answered ::: English": "اللغة الإنجليزية:",
  "English FAQs Answered ::: FAQs Answered": "إجابات عن الأسئلة الشائعة",
  "Diagnose the Habit Limiting Bands ::: Diagnose the Habit Limiting": "اكتشف العادة التي تحدّ من",
- "Diagnose the Habit Limiting Bands ::: Bands": "مستواك"
+ "Diagnose the Habit Limiting Bands ::: Bands": "مستواك",
+ "__title": "مدرس لغة إنجليزية في الإمارات | IGCSE و IB | Ustaad",
+ "__description": "مدرس إنجليزية يقدم دروسًا فردية عبر الإنترنت لطلاب IGCSE و GCSE و A-Level في المنهج البريطاني، إضافة إلى لغة وأدب IB و AP، في أنحاء الإمارات."
 }

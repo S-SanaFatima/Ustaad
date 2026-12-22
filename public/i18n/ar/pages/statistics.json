@@ -55,7 +55,7 @@
  "A-Level Statistics, AP Statistics, IB Mathematics AI HL": "إحصاء A-Level، وإحصاء AP، ورياضيات IB AI HL",
  "Confidence intervals and t-tests confuse students under exam time. We measure formula choice carefully.": "فترات الثقة واختبارات t تربك الطلاب تحت ضغط وقت الامتحان. نقيس اختيار الصيغة بعناية.",
  "Statistical Reports": "التقارير الإحصائية",
- "Cambridge IGCSE 0455, A-Level coursework, IB Internal Assessment": "Cambridge IGCSE 0455، والعمل الفصلي في A-Level، والتقييم الداخلي في IB",
+ "Cambridge IGCSE 0455, A-Level coursework, IB Internal Assessment": "Cambridge IGCSE 0455، والأعمال الفصلية في A-Level، والتقييم الداخلي في IB",
  "Reports drift between data, hypothesis, and conclusion. We stage each section in proper order.": "تتشتت التقارير بين البيانات والفرضية والاستنتاج. نرتب كل قسم بالتسلسل الصحيح.",
  "Data Thinking": "مهارات التفكير",
  "Four skills that keep answers clean, clear, and credit-worthy.": "أربع مهارات تبقي الإجابات نظيفة وواضحة وجديرة بالعلامات.",
@@ -103,8 +103,8 @@
  "Yes. Past-paper marks and examiner notes are shared in plain language after each session, so progress is visible from week to week.": "نعم. تُشارَك علامات أوراق الامتحانات السابقة وملاحظات المصححين بلغة بسيطة بعد كل جلسة، فيظهر التقدم أسبوعًا بعد أسبوع.",
  "Can statistics tutoring help with both calculator and non-calculator papers?": "هل تساعد دروس الإحصاء في أوراق الامتحان بالآلة الحاسبة ومن دونها؟",
  "Yes. Tutors switch between calculator and non-calculator working at every level, so your child stays sharp in either paper format.": "نعم. ينتقل المدرسون بين الحل بالآلة الحاسبة ومن دونها في كل مستوى، فيبقى طفلك متمكنًا في كلا النوعين من الأوراق.",
- "How do you support students preparing for IA or coursework in statistics?": "كيف تدعمون الطلاب الذين يستعدون للتقييم الداخلي IA أو العمل الفصلي في الإحصاء؟",
- "Internal Assessment and coursework get planned and reviewed step by step, with feedback on each draft until it meets examiner standards.": "يُخطَّط للتقييم الداخلي والعمل الفصلي ويُراجَعان خطوة بخطوة، مع ملاحظات على كل مسودة حتى تبلغ معايير المصححين.",
+ "How do you support students preparing for IA or coursework in statistics?": "كيف تدعمون الطلاب الذين يستعدون للتقييم الداخلي IA أو الأعمال الفصلية في الإحصاء؟",
+ "Internal Assessment and coursework get planned and reviewed step by step, with feedback on each draft until it meets examiner standards.": "يُخطَّط للتقييم الداخلي والأعمال الفصلية ويُراجَعان خطوة بخطوة، مع ملاحظات على كل مسودة حتى تبلغ معايير المصححين.",
  "Expose the Habit Limiting": "اكشف العادة التي تحدّ من",
  "Marks": "إدارة الأعمال",
  "When statistics revision feels solid yet exam marks stall, a short check finds the habit costing each mark.": "عندما تبدو مراجعة الإحصاء متينة لكن علامات الامتحان متوقفة، يكشف فحص قصير العادة التي تكلّف كل علامة.",
@@ -131,5 +131,7 @@
  "Statistics Parent Queries ::: Statistics": "أسئلة أولياء الأمور",
  "Statistics Parent Queries ::: Parent Queries": "عن الإحصاء",
  "Expose the Habit Limiting Marks ::: Expose the Habit Limiting": "اكشف العادة التي تحدّ من",
- "Expose the Habit Limiting Marks ::: Marks": "العلامات"
+ "Expose the Habit Limiting Marks ::: Marks": "العلامات",
+ "__title": "مدرسو الإحصاء بالإمارات | IGCSE و A-Level و IB و AP | Ustaad",
+ "__description": "اختبارات الفرضيات والتوزيعات واستخدام الآلة الحاسبة في رياضيات A-Level و IB Maths AI وإحصاء AP، نعمل عليها بتأنٍّ حتى تتضح كل خطوة."
 }

@@ -35,7 +35,7 @@ export function WhyFamiliesChooseSection() {
         
         {/* Header */}
         <div className="text-center mb-8 md:mb-10">
-          <p className="text-xs font-bold text-[#C7A24A] tracking-widest uppercase mb-3">The Ustaad Difference</p>
+          <p className="text-xs font-bold text-[#8A6A1F] tracking-widest uppercase mb-3">The Ustaad Difference</p>
           <h2 className="text-2xl lg:text-4xl font-black text-[#0a1f3d] mb-3">
             Why Families Choose <span className="text-[#0f4a9b]">Ustaad</span>
           </h2>
@@ -125,7 +125,7 @@ export function WhyFamiliesChooseSection() {
         </div>
 
         {/* Indicators */}
-        <div className="flex justify-center gap-1.5 md:gap-2 mt-8 md:mt-10">
+        <div className="flex justify-center mt-8 md:mt-10">
           {REASONS.map((_, i) => {
              const normalizedActive = ((activeIndex % 6) + 6) % 6;
              const isActive = normalizedActive === i;
@@ -139,9 +139,11 @@ export function WhyFamiliesChooseSection() {
                    if (diff < -3) jump += 6;
                    setActiveIndex(activeIndex + jump);
                  }}
-                 className={`h-2 md:h-2.5 rounded-full transition-all duration-300 ${isActive ? 'w-8 md:w-10 bg-[#C7A24A]' : 'w-2 md:w-2.5 bg-gray-300 hover:bg-gray-400'}`}
+                 className="group h-6 min-w-6 px-[3px] flex items-center justify-center"
                  aria-label={`Go to reason ${i + 1}`}
-               />
+               >
+                 <span className={`block h-2 md:h-2.5 rounded-full transition-all duration-300 ${isActive ? 'w-8 md:w-10 bg-[#C7A24A]' : 'w-2 md:w-2.5 bg-gray-300 group-hover:bg-gray-400'}`} />
+               </button>
              )
           })}
         </div>

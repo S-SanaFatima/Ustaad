@@ -158,7 +158,7 @@ function NarrativeBox({ label = 'PARENT TAKEAWAY', children }: { label?: string;
 
 function CheckList({ items, icon = 'check' }: { items: React.ReactNode[]; icon?: 'check' | 'cross' }) {
   return (
-    <ul className="space-y-2.5 my-3 pl-1">
+    <ul className="space-y-2.5 my-3 ps-1">
       {items.map((item, i) => (
         <li key={i} className="flex items-start gap-2.5">
           {icon === 'check' ? (
@@ -177,7 +177,7 @@ function SocialShare({ url, title }: { url: string; title: string }) {
   const enc = encodeURIComponent(url);
   const encT = encodeURIComponent(title);
   return (
-    <div className="flex items-center gap-1.5 ml-auto">
+    <div className="flex items-center gap-1.5 ms-auto">
       <a href={`https://twitter.com/intent/tweet?url=${enc}&text=${encT}`} target="_blank" rel="noopener noreferrer"
         className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-gray-100 hover:bg-gray-200 transition text-gray-500 hover:text-[#0f4a9b]" aria-label="Share on X">
         <span className="text-xs font-bold">X</span>
@@ -201,7 +201,7 @@ function SocialShare({ url, title }: { url: string; title: string }) {
 function TOC({ open, setOpen }: { open: boolean; setOpen: (v: boolean) => void }) {
   return (
     <div className="my-6 rounded-2xl border border-[#0f4a9b]/10 bg-[#f8fafd] overflow-hidden">
-      <button onClick={() => setOpen(!open)} className="w-full flex items-center justify-between px-5 py-3.5 text-left">
+      <button onClick={() => setOpen(!open)} className="w-full flex items-center justify-between px-5 py-3.5 text-start">
         <div className="flex items-center gap-2">
           <BookOpen className="h-3.5 w-3.5 text-[#0f4a9b] shrink-0" />
           <span className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#0f4a9b]">In This Guide</span>
@@ -230,7 +230,7 @@ function TOC({ open, setOpen }: { open: boolean; setOpen: (v: boolean) => void }
 function ResponsiveTable({ headers, rows, widths }: { headers: string[]; rows: React.ReactNode[][]; widths: string[] }) {
   return (
     <div className="my-6 rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
-      <table className="w-full text-left text-xs sm:text-[13px] border-collapse">
+      <table className="w-full text-start text-xs sm:text-[13px] border-collapse">
         <thead className="hidden sm:table-header-group bg-[#0a1f3d] text-white">
           <tr>
             {headers.map((h, i) => (
@@ -281,7 +281,7 @@ function PointsBuilder() {
           <div key={p.label} className="flex items-center gap-3 rounded-xl bg-white border border-slate-200 px-3 py-2.5">
             <span className="flex-1 text-[13px] font-semibold text-[#0a1f3d] leading-snug">{p.label}</span>
             <span className="text-[11px] text-gray-500 whitespace-nowrap">{p.calc}</span>
-            <span className="w-10 text-right text-lg font-extrabold text-[#0f4a9b]">{p.pts}</span>
+            <span className="w-10 text-end text-lg font-extrabold text-[#0f4a9b]">{p.pts}</span>
           </div>
         ))}
       </div>
@@ -317,7 +317,7 @@ function BoundaryShift() {
             <span>Grade 7 from <strong className="text-[#0f4a9b]">{s.cut}%</strong></span>
           </div>
           <div className="relative h-7 rounded-lg bg-[#e6ecf6]">
-            <div className="absolute inset-y-0 rounded-r-lg" style={{ left: `${s.cut}%`, right: 0, background: 'linear-gradient(135deg,#f0c96a,#A8892A)' }} />
+            <div className="absolute inset-y-0 rounded-e-lg" style={{ left: `${s.cut}%`, right: 0, background: 'linear-gradient(135deg,#f0c96a,#A8892A)' }} />
             <div className="absolute -top-1 -bottom-1 w-[3px] rounded bg-[#0a1f3d]" style={{ left: '66%' }} />
             <span className="absolute top-1/2 -translate-y-1/2 text-[11px] font-extrabold text-white" style={{ right: '8px' }}>7</span>
           </div>
@@ -594,7 +594,7 @@ export default function IBExamsGradeBoundariesBlog() {
                   <h3 className="m-0">
                     <button
                       onClick={() => setOpenFaq(isOpen ? null : index)}
-                      className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4 font-bold text-[#0a1f3d] text-sm sm:text-base hover:bg-slate-50 transition cursor-pointer"
+                      className="w-full text-start p-4 sm:p-5 flex items-center justify-between gap-4 font-bold text-[#0a1f3d] text-sm sm:text-base hover:bg-slate-50 transition cursor-pointer"
                       aria-expanded={isOpen}
                       aria-controls={`ib-faq-${index}`}
                     >

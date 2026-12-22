@@ -211,7 +211,7 @@
  "And how to make it stick": "وكيف تجعلها راسخة",
  "Early signs a child needs chemistry help": "علامات مبكرة على حاجة الطفل إلى مساعدة في الكيمياء",
  "What parents notice first": "ما يلاحظه أولياء الأمور أولاً",
- "Command words in IGCSE and A-Level": "كلمات الأمر في IGCSE و A-Level",
+ "Command words in IGCSE and A-Level": "الكلمات الإجرائية في IGCSE و A-Level",
  "Describe, explain, suggest": "صِف، اشرح، اقترح",
  "Contact Ustaad": "تواصل مع Ustaad",
  "Ask about a chemistry tutor": "استفسر عن مدرس كيمياء",
@@ -231,5 +231,9 @@
  "Ask any tutor these four questions. Longer list: 10 questions before hiring a tutor. ::: Ask any tutor these four questions. Longer list:": "اطرح هذه الأسئلة الأربعة على أي مدرس. قائمة أطول:",
  "Ask any tutor these four questions. Longer list: 10 questions before hiring a tutor. ::: 10 questions before hiring a tutor": "10 أسئلة قبل التعاقد مع مدرس",
  "The best chemistry teacher for your child is the one who knows their course and explains it in a way they follow. Ask any tutor these four questions. Here is how Ustaad answers them. For a longer checklist, read 10 questions to ask before hiring a private tutor. ::: The best chemistry teacher for your child is the one who knows their course and explains it in a way they follow. Ask any tutor these four questions. Here is how Ustaad answers them. For a longer checklist, read": "أفضل مدرس كيمياء لطفلك هو من يعرف منهجه ويشرحه بطريقة يستطيع متابعتها. اطرح هذه الأسئلة الأربعة على أي مدرس، وإليك إجابات Ustaad عنها. وللاطلاع على قائمة أطول، اقرأ",
- "The best chemistry teacher for your child is the one who knows their course and explains it in a way they follow. Ask any tutor these four questions. Here is how Ustaad answers them. For a longer checklist, read 10 questions to ask before hiring a private tutor. ::: 10 questions to ask before hiring a private tutor": "10 أسئلة تطرحها قبل التعاقد مع مدرس خصوصي"
+ "The best chemistry teacher for your child is the one who knows their course and explains it in a way they follow. Ask any tutor these four questions. Here is how Ustaad answers them. For a longer checklist, read 10 questions to ask before hiring a private tutor. ::: 10 questions to ask before hiring a private tutor": "10 أسئلة تطرحها قبل التعاقد مع مدرس خصوصي",
+ "Free 15-min orientation with a paid lesson": "جلسة تعريفية مجانية مدتها 15 دقيقة مع درس مدفوع",
+ "Online tuition, from home": "دروس عبر الإنترنت، من المنزل",
+ "__title": "مدرس كيمياء في العين | دروس كيمياء مخصصة لطفلك",
+ "__description": "مدرس كيمياء في العين لمناهج IGCSE و GCSE و A-Level و IB و AP: دروس فردية مخصصة عبر الإنترنت في المولات والروابط والعضوية. جلسة تعريفية مجانية مدتها 15 دقيقة."
 }

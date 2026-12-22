@@ -85,7 +85,7 @@ export function DynamicSpotlightCard({
           stiffness: 300,
           mass: 0.8
         }}
-        className="relative w-full h-full bg-white rounded-[24px] border border-[#E5E7EB] p-7 flex flex-col items-start text-left shadow-[0_4px_20px_rgba(0,0,0,0.05)] transition-shadow duration-300 overflow-hidden"
+        className="relative w-full h-full bg-white rounded-[24px] border border-[#E5E7EB] p-7 flex flex-col items-start text-start shadow-[0_4px_20px_rgba(0,0,0,0.05)] transition-shadow duration-300 overflow-hidden"
         style={{
           boxShadow: isHovered ? '0 20px 50px rgba(15,74,155,0.15)' : '0 4px 20px rgba(0,0,0,0.05)',
           transformStyle: 'preserve-3d'

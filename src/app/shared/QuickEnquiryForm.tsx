@@ -145,7 +145,7 @@ Message: ${requirements}`,
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="rounded-2xl bg-white border border-[#d6dfec] p-4 sm:p-6 text-left shadow-[0_12px_32px_rgba(10,31,61,0.08)]" aria-describedby={`${idPrefix}-note`}>
+    <form onSubmit={onSubmit} noValidate className="rounded-2xl bg-white border border-[#d6dfec] p-4 sm:p-6 text-start shadow-[0_12px_32px_rgba(10,31,61,0.08)]" aria-describedby={`${idPrefix}-note`}>
       <div className="grid sm:grid-cols-2 gap-3">
         <div>
           <label htmlFor={`${idPrefix}-name`} className={labelCls}>Parent or student name</label>

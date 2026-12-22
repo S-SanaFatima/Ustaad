@@ -15,7 +15,7 @@ export function PhysicsDiagnosticApproachSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-left">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-start">
           
           {/* Step 1 */}
           <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-[#0f4a9b]/40 transition-all duration-300 flex flex-col justify-between group">

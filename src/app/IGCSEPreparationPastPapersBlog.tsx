@@ -134,7 +134,7 @@ function SectionHeading({ num, id, children }: { num: string; id: string; childr
 
 function Blockquote({ children }: { children: React.ReactNode }) {
   return (
-    <div className="my-6 p-4 sm:p-5 rounded-2xl border-l-4 border-[#0f4a9b] bg-[#f8fafd] text-[#0a1f3d] text-xs sm:text-sm leading-relaxed shadow-sm">
+    <div className="my-6 p-4 sm:p-5 rounded-2xl border-s-4 border-[#0f4a9b] bg-[#f8fafd] text-[#0a1f3d] text-xs sm:text-sm leading-relaxed shadow-sm">
       {children}
     </div>
   );
@@ -158,7 +158,7 @@ function TOC({ open, setOpen }: { open: boolean; setOpen: (v: boolean) => void }
     <div className="my-8 rounded-2xl border border-slate-200 bg-[#f8fafd] overflow-hidden transition-all shadow-sm">
       <button
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between p-4 text-left font-extrabold text-[#0a1f3d] text-xs sm:text-sm tracking-wide uppercase bg-slate-100/60 hover:bg-slate-100 transition"
+        className="w-full flex items-center justify-between p-4 text-start font-extrabold text-[#0a1f3d] text-xs sm:text-sm tracking-wide uppercase bg-slate-100/60 hover:bg-slate-100 transition"
       >
         <span className="flex items-center gap-2">
           <BookOpen className="h-4 w-4 text-[#0f4a9b]" />
@@ -251,7 +251,7 @@ function FAQAccordion() {
               <button
                 onClick={() => setActive(isOpen ? null : i)}
                 aria-expanded={isOpen}
-                className="flex-1 flex items-center gap-2.5 text-left rounded-2xl border p-3.5 transition-colors bg-white hover:bg-slate-50/80 border-slate-200"
+                className="flex-1 flex items-center gap-2.5 text-start rounded-2xl border p-3.5 transition-colors bg-white hover:bg-slate-50/80 border-slate-200"
               >
                 <span className="flex-1 font-bold text-xs sm:text-sm text-[#0a1f3d] leading-snug" itemProp="name">
                   {faq.q}
@@ -266,13 +266,13 @@ function FAQAccordion() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                  className="ml-0 sm:ml-[48px] mt-1"
+                  className="ms-0 sm:ms-[48px] mt-1"
                   itemScope
                   itemProp="acceptedAnswer"
                   itemType="https://schema.org/Answer"
                 >
                   <div className="flex items-start gap-2.5 rounded-2xl border p-4 bg-[#f8fafc] border-[#0f4a9b]/15 shadow-sm">
-                    <p className="flex-1 text-gray-600 text-xs sm:text-[13px] leading-relaxed text-left" itemProp="text">
+                    <p className="flex-1 text-gray-600 text-xs sm:text-[13px] leading-relaxed text-start" itemProp="text">
                       {faq.aNode ?? faq.a}
                     </p>
                     <span className="flex-shrink-0 flex items-center justify-center rounded-full bg-[#0f4a9b] text-white w-7 h-7">
@@ -392,7 +392,7 @@ export default function IGCSEPreparationPastPapersBlog() {
             </h1>
 
             {/* Description */}
-            <p className="text-gray-500 text-sm lg:text-[15px] leading-relaxed mb-4 text-left sm:text-justify">{BLOG.description}</p>
+            <p className="text-gray-500 text-sm lg:text-[15px] leading-relaxed mb-4 text-start sm:text-justify">{BLOG.description}</p>
 
             {/* Meta Byline Box */}
             <div className="mb-4 mt-2 space-y-3 p-4 bg-white rounded-2xl border border-slate-200/80 shadow-sm">
@@ -447,7 +447,7 @@ export default function IGCSEPreparationPastPapersBlog() {
       {/* Main Article Body */}
       <article className="pb-12 bg-white">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-gray-700 text-sm lg:text-[15px] leading-[1.8] [&_p]:text-left sm:[&_p]:text-justify [&_p]:mb-4">
+          <div className="text-gray-700 text-sm lg:text-[15px] leading-[1.8] [&_p]:text-start sm:[&_p]:text-justify [&_p]:mb-4">
 
             {/* Trust Box Card */}
             <div className="my-6 p-4 sm:p-5 bg-[#f8fafd] border border-slate-200 rounded-2xl">
@@ -455,7 +455,7 @@ export default function IGCSEPreparationPastPapersBlog() {
                 <ShieldCheck className="w-4 h-4 text-[#0f4a9b] shrink-0" />
                 <h3 className="font-extrabold text-[#0a1f3d] text-xs uppercase tracking-wider">Why you can trust this guide</h3>
               </div>
-              <p className="text-xs sm:text-sm text-gray-600 leading-relaxed mb-0 text-left">
+              <p className="text-xs sm:text-sm text-gray-600 leading-relaxed mb-0 text-start">
                 Ask a builder why a project fell behind, and they will rarely blame the roof. The trouble began underground, in work nobody sees once the house is finished. IGCSE preparation fails the same quiet way: past papers are treated as the whole plan when they were only ever meant to be the roof.
               </p>
             </div>

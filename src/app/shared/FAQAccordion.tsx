@@ -39,7 +39,7 @@ export default function FAQAccordion({ faqs }: FAQAccordionProps) {
                 onClick={() => setActiveFaq(isOpen ? null : i)}
                 aria-expanded={isOpen}
                 aria-controls={`faq-answer-${i}`}
-                className="flex-1 flex items-center gap-3 text-left rounded-full border"
+                className="flex-1 flex items-center gap-3 text-start rounded-full border"
                 style={{
                   minHeight: '48px', padding: '8px 14px', cursor: 'pointer',
                   background: 'transparent',
@@ -69,7 +69,7 @@ export default function FAQAccordion({ faqs }: FAQAccordionProps) {
                 y: isOpen ? 0 : -8 
               }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="ml-0 sm:ml-[52px] overflow-hidden"
+              className="ms-0 sm:ms-[52px] overflow-hidden"
               style={{ pointerEvents: isOpen ? 'auto' : 'none' }}
               id={`faq-answer-${i}`}
             >

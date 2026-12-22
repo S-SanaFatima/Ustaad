@@ -20,9 +20,9 @@
  "Six rules for using ChatGPT to study": "ست قواعد لاستخدام ChatGPT في الدراسة",
  "Copy-and-paste prompts that build memory": "أوامر جاهزة للنسخ واللصق تبني الذاكرة",
  "What parents can look for (and say)": "ما يمكن لأولياء الأمور ملاحظته (وقوله)",
- "Coursework, honesty and the rules": "الأعمال الدراسية المقيّمة والأمانة والقواعد",
+ "Coursework, honesty and the rules": "الأعمال الفصلية المقيّمة والأمانة والقواعد",
  "When reliance on AI is a sign of something else": "عندما يكون الاعتماد على الذكاء الاصطناعي علامة على أمر آخر",
- "It is 9:40 p.m. in Sharjah. A Year 10 student finishes his maths homework in twelve minutes. Every answer is correct, neatly laid out, with working shown. His mother is impressed.": "الساعة 9:40 مساءً في الشارقة. ينهي طالب في Year 10 واجبه في الرياضيات خلال اثنتي عشرة دقيقة. كل الإجابات صحيحة، ومرتبة بعناية، مع خطوات الحل. وتُعجب والدته بذلك.",
+ "It is 9:40 p.m. in Sharjah. A Year 10 student finishes his maths homework in twelve minutes. Every answer is correct, neatly laid out, with working shown. His mother is impressed.": "الساعة 9:40 مساءً في الشارقة. ينهي طالب في السنة 10 واجبه في الرياضيات خلال اثنتي عشرة دقيقة. كل الإجابات صحيحة، ومرتبة بعناية، مع خطوات الحل. وتُعجب والدته بذلك.",
  "The next morning, he sits a short class test on the same topic and scores far below his homework. Nothing about him changed overnight. The difference was that, the night before, ChatGPT had been open in the next tab.": "في صباح اليوم التالي، يؤدي اختبارًا قصيرًا في الصف عن الموضوع نفسه، فيحصل على درجة أقل بكثير من مستوى واجبه. لم يتغير فيه شيء بين ليلة وضحاها، لكن الفرق أن ChatGPT كان مفتوحًا في التبويب المجاور في الليلة السابقة.",
  "Families across the UAE are asking the same question: is ChatGPT for studying a shortcut to better grades, or a shortcut around learning? The honest answer is that it can be either, and the difference comes down to one thing: who does the thinking first.": "تطرح العائلات في جميع أنحاء الإمارات السؤال نفسه: هل استخدام ChatGPT في الدراسة طريق مختصر إلى درجات أفضل، أم طريق مختصر يتجاوز التعلّم؟ والإجابة الصادقة أنه قد يكون هذا أو ذاك، والفرق يعود إلى أمر واحد: من يقوم بالتفكير أولًا.",
  "The short answer:": "الإجابة المختصرة:",
@@ -233,5 +233,7 @@
  "They are overwhelmed or exhausted. Sleep and workload both matter (see Sleep and Memory). ::: They are overwhelmed or exhausted.": "يشعر بالإرهاق أو بثقل الأعباء.",
  "They are overwhelmed or exhausted. Sleep and workload both matter (see Sleep and Memory). ::: Sleep and workload both matter (see": "النوم وحجم الأعباء كلاهما مهم (راجع",
  "They are overwhelmed or exhausted. Sleep and workload both matter (see Sleep and Memory). ::: Sleep and Memory": "النوم والذاكرة",
- "Cambridge International: Guidance on generative AI in coursework. ::: Guidance on generative AI in coursework": "إرشادات بشأن الذكاء الاصطناعي التوليدي في الأعمال المقيّمة"
+ "Cambridge International: Guidance on generative AI in coursework. ::: Guidance on generative AI in coursework": "إرشادات بشأن الذكاء الاصطناعي التوليدي في الأعمال المقيّمة",
+ "__title": "ChatGPT للدراسة: هل يضر الذكاء الاصطناعي بالذاكرة؟ | Ustaad",
+ "__description": "هل يضر ChatGPT بذاكرة الطلاب؟ ما تقوله الأبحاث، و6 قواعد لاستخدام الذكاء الاصطناعي في المراجعة دون أن تفقد ما تتعلمه. دليل للعائلات في الإمارات."
 }

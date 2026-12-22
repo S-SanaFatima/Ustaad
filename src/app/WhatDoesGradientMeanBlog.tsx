@@ -401,7 +401,7 @@ function FAQAccordion() {
                 <span className="font-extrabold text-sm">?</span>
               </button>
               <button onClick={() => setActive(isOpen ? null : i)} aria-expanded={isOpen}
-                className="flex-1 flex items-center gap-2.5 text-left rounded-full border"
+                className="flex-1 flex items-center gap-2.5 text-start rounded-full border"
                 style={{ minHeight: 44, padding: '7px 14px', cursor: 'pointer', background: 'transparent', borderColor: isOpen ? 'rgba(15,74,155,0.25)' : 'rgba(15,74,155,0.1)' }}>
                 <span className="flex-1 font-semibold text-[#0a1f3d] text-[13px] leading-snug">{faq.q}</span>
                 <span className="flex-shrink-0 flex items-center justify-center"
@@ -412,7 +412,7 @@ function FAQAccordion() {
             </div>
             <AnimatePresence initial={false}>
               <div hidden={!isOpen}>
-                <motion.div initial={false} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }} className="ml-[48px]">
+                <motion.div initial={false} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }} className="ms-[48px]">
                   <div className="flex items-start gap-2.5 rounded-2xl border p-3.5"
                     style={{ background: '#f8fafc', borderColor: 'rgba(15,74,155,0.12)', boxShadow: '0 3px 12px rgba(15,74,155,0.05)' }}>
                     <p className="flex-1 text-gray-600 text-[13px] leading-relaxed text-justify">{faq.a}</p>
@@ -592,7 +592,7 @@ export default function WhatDoesGradientMeanBlog() {
             <CoordinateSlopeChart />
 
             <p>That sign matters as much as the size:</p>
-            <ul className="my-3 space-y-2 pl-1">
+            <ul className="my-3 space-y-2 ps-1">
               <li className="flex items-start gap-2.5 text-sm text-gray-700">
                 <span className="shrink-0 mt-[7px] w-2 h-2 rounded-full bg-emerald-500" />
                 <span><strong>Positive gradient</strong>: as x increases, y increases. The line climbs.</span>
@@ -702,6 +702,10 @@ export default function WhatDoesGradientMeanBlog() {
               <a href="/maths-tutor-dubai" className="text-[#0f4a9b] font-semibold hover:underline">
                 maths tutor in Dubai
               </a>{' '}
+              or a{' '}
+              <a href="/maths-tutor-abu-dhabi" className="text-[#0f4a9b] font-semibold hover:underline">
+                maths tutor in Abu Dhabi
+              </a>{' '}
               can work through gradient and rate-of-change questions on your child's own exam board.
             </p>
 
@@ -783,7 +787,7 @@ export default function WhatDoesGradientMeanBlog() {
               <div className="absolute top-3 right-3">
                 <span className="inline-block px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-widest text-[#0f4a9b] border border-[#0f4a9b]/15 bg-[#0f4a9b]/5">About the Author</span>
               </div>
-              <p className="font-extrabold text-[#0a1f3d] text-sm mb-0.5 pr-28 mt-4">
+              <p className="font-extrabold text-[#0a1f3d] text-sm mb-0.5 pe-28 mt-4">
                 <a href="/tutors/tabraiz-khan" className="hover:text-[#0f4a9b] hover:underline">Tabraiz Khan</a>
               </p>
               <p className="text-[11px] font-semibold text-[#0f4a9b] mb-1.5">Cambridge Certified Maths &amp; Physics Specialist</p>
@@ -793,7 +797,7 @@ export default function WhatDoesGradientMeanBlog() {
               <div className="absolute top-3 right-3">
                 <span className="inline-block px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-widest text-[#A8892A] border border-[#C7A24A]/20 bg-[#C7A24A]/6">Reviewed By</span>
               </div>
-              <p className="font-extrabold text-[#0a1f3d] text-sm mb-1 pr-24 mt-4">Nida Iqbal | MPhil in Education Leadership and Management</p>
+              <p className="font-extrabold text-[#0a1f3d] text-sm mb-1 pe-24 mt-4">Nida Iqbal | MPhil in Education Leadership and Management</p>
               <p className="text-xs text-gray-500 leading-relaxed text-justify">Nida Iqbal reviewed this article for pedagogical accuracy, verifying that the cross-curricular maths and physics graph explanations reflect standard UK and IB mark scheme criteria.</p>
             </div>
           </div>

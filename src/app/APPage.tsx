@@ -446,7 +446,7 @@ export default function APPage() {
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
-            className="max-w-2xl pr-6 sm:pr-0"
+            className="max-w-2xl pe-6 sm:pe-0"
           >
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-gradient-to-r from-[#0f4a9b]/10 to-[#0a3a79]/10 text-[#0f4a9b] text-xs sm:text-sm font-bold rounded-full mb-3 sm:mb-4 border border-[#0f4a9b]/20 shadow-[0_0_15px_rgba(15,74,155,0.15)]">
               <Award className="h-3.5 w-3.5 sm:h-4 sm:w-4" /> AP Courses
@@ -543,7 +543,7 @@ export default function APPage() {
 
                   {/* Card Body with Right-aligned 3D Graphic */}
                   <div className="relative z-10 mt-3 sm:mt-4 flex items-end justify-between gap-2">
-                    <div className="flex-1 pr-1.5">
+                    <div className="flex-1 pe-1.5">
                       <h3 className="text-base sm:text-lg font-black text-[#0a1f3d] group-hover:text-[#0f4a9b] transition-colors leading-snug tracking-tight">
                         {subj.name}
                       </h3>
@@ -553,7 +553,7 @@ export default function APPage() {
                     </div>
 
                     {/* 3D Subject Artwork Graphic */}
-                    <div className="w-16 h-16 sm:w-18 sm:h-18 lg:w-20 lg:h-20 flex-shrink-0 transform group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-500 ease-out pointer-events-none select-none -mb-1 -mr-1">
+                    <div className="w-16 h-16 sm:w-18 sm:h-18 lg:w-20 lg:h-20 flex-shrink-0 transform group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-500 ease-out pointer-events-none select-none -mb-1 -me-1">
                       {subj.graphic}
                     </div>
                   </div>
@@ -791,7 +791,7 @@ export default function APPage() {
               <line x1="58" y1="36" x2="80" y2="34" strokeLinecap="round" />
             </svg>
             {/* Hourglass */}
-            <svg viewBox="0 0 60 80" className="w-12 h-14 sm:w-16 sm:h-20 rotate-6 ml-6 sm:ml-8" fill="none" stroke="currentColor" strokeWidth="1.8">
+            <svg viewBox="0 0 60 80" className="w-12 h-14 sm:w-16 sm:h-20 rotate-6 ms-6 sm:ms-8" fill="none" stroke="currentColor" strokeWidth="1.8">
               <rect x="10" y="8" width="40" height="6" rx="2" />
               <rect x="10" y="66" width="40" height="6" rx="2" />
               <path d="M15 14 C15 35, 45 35, 45 14" />
@@ -816,7 +816,7 @@ export default function APPage() {
               <line x1="32" y1="46" x2="60" y2="46" strokeLinecap="round" />
             </svg>
             {/* Graduation Cap */}
-            <svg viewBox="0 0 90 70" className="w-14 h-11 sm:w-22 sm:h-18 -rotate-12 mr-4 sm:mr-6" fill="none" stroke="currentColor" strokeWidth="1.8">
+            <svg viewBox="0 0 90 70" className="w-14 h-11 sm:w-22 sm:h-18 -rotate-12 me-4 sm:me-6" fill="none" stroke="currentColor" strokeWidth="1.8">
               <polygon points="45,10 82,26 45,42 8,26" />
               <path d="M20 32 V52 C20 52, 30 60, 45 60 C60 60, 70 52, 70 52 V32" />
               <circle cx="74" cy="52" r="2.5" fill="currentColor" />
@@ -868,7 +868,7 @@ export default function APPage() {
                 </div>
 
                 {/* Content */}
-                <div className="relative z-10 flex-1 min-w-0 pr-1">
+                <div className="relative z-10 flex-1 min-w-0 pe-1">
                   <div className="flex items-center gap-1.5 mb-0.5">
                     <span className="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded-full bg-blue-50 text-[#0f4a9b] text-[8px] sm:text-[9px] font-bold">
                       <Zap className="w-2 h-2" />
@@ -908,7 +908,7 @@ export default function APPage() {
                 </div>
 
                 {/* Content */}
-                <div className="relative z-10 flex-1 min-w-0 pr-1">
+                <div className="relative z-10 flex-1 min-w-0 pe-1">
                   <div className="flex items-center gap-1.5 mb-0.5">
                     <span className="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded-full bg-blue-50 text-[#0f4a9b] text-[8px] sm:text-[9px] font-bold">
                       <BookOpen className="w-2 h-2" />
@@ -951,7 +951,7 @@ export default function APPage() {
                 </div>
 
                 {/* Content */}
-                <div className="relative z-10 flex-1 min-w-0 pr-1">
+                <div className="relative z-10 flex-1 min-w-0 pe-1">
                   <div className="flex items-center gap-1.5 mb-0.5">
                     <span className="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded-full bg-blue-50 text-[#0f4a9b] text-[8px] sm:text-[9px] font-bold">
                       <Target className="w-2 h-2" />
@@ -1000,7 +1000,7 @@ export default function APPage() {
                 </div>
 
                 {/* Content */}
-                <div className="relative z-10 flex-1 min-w-0 pr-1">
+                <div className="relative z-10 flex-1 min-w-0 pe-1">
                   <div className="flex items-center gap-1.5 mb-0.5">
                     <span className="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded-full bg-blue-50 text-[#0f4a9b] text-[8px] sm:text-[9px] font-bold">
                       <Award className="w-2 h-2" />
@@ -1135,7 +1135,7 @@ export default function APPage() {
               </h2>
             </div>
 
-            <p className="text-gray-600 text-sm sm:text-base font-medium max-w-lg md:text-right leading-relaxed">
+            <p className="text-gray-600 text-sm sm:text-base font-medium max-w-lg md:text-end leading-relaxed">
               Online AP lessons in all seven emirates, timed to the May exams.
             </p>
           </div>
@@ -1208,7 +1208,7 @@ export default function APPage() {
       <section id="faqs" className="py-16 lg:py-24 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-[0.9fr_1.6fr] gap-12 lg:gap-16 items-start">
-            <div className="flex flex-col items-start text-left lg:sticky lg:top-28">
+            <div className="flex flex-col items-start text-start lg:sticky lg:top-28">
               <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-[#0f4a9b]/10 to-[#0a3a79]/10 text-[#0f4a9b] text-sm font-bold rounded-full mb-6 border border-[#0f4a9b]/20 shadow-[0_0_15px_rgba(15,74,155,0.15)]">
                 <HelpCircle className="h-3.5 w-3.5" />
                 <span className="text-xs uppercase tracking-wider">Common Questions</span>
@@ -1250,7 +1250,7 @@ export default function APPage() {
                       <button
                         onClick={() => setOpenFaq(isOpen ? null : i)}
                         aria-expanded={isOpen}
-                        className="flex-1 flex items-center gap-3 text-left rounded-full border"
+                        className="flex-1 flex items-center gap-3 text-start rounded-full border"
                         style={{
                           minHeight: '48px',
                           padding: '8px 14px',
@@ -1282,7 +1282,7 @@ export default function APPage() {
                     </div>
                     <div hidden={!isOpen}>
                       <div
-                        className="ml-[56px] flex items-start gap-3 rounded-2xl border p-4"
+                        className="ms-[56px] flex items-start gap-3 rounded-2xl border p-4"
                         style={{
                           background: '#f8fafc',
                           borderColor: 'rgba(15,74,155,0.15)',

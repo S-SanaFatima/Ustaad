@@ -137,7 +137,7 @@ function ReviewsScroller() {
     <button
       type="button"
       onClick={() => go(idx)}
-      className="hidden md:block w-[22%] shrink-0 text-left opacity-40 hover:opacity-70 transition duration-300"
+      className="hidden md:block w-[22%] shrink-0 text-start opacity-40 hover:opacity-70 transition duration-300"
       aria-label={`Show review by ${PARENT_REVIEWS[idx].name}`}
     >
       <div className="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm relative overflow-hidden h-full">
@@ -282,7 +282,7 @@ function ChallengesAccordion({ challenges }: { challenges: Challenge[] }) {
               type="button"
               onClick={() => setActive(isOpen ? -1 : i)}
               aria-expanded={isOpen}
-              className="w-full flex items-center justify-between gap-3 sm:gap-4 px-4 py-3.5 sm:px-5 sm:py-4 text-left transition-colors cursor-pointer group"
+              className="w-full flex items-center justify-between gap-3 sm:gap-4 px-4 py-3.5 sm:px-5 sm:py-4 text-start transition-colors cursor-pointer group"
             >
               <div className="flex items-center gap-3 sm:gap-3.5 min-w-0">
                 <div
@@ -325,7 +325,7 @@ function ChallengesAccordion({ challenges }: { challenges: Challenge[] }) {
                   className="overflow-hidden"
                 >
                   <div className="px-4 pb-3.5 sm:px-5 sm:pb-4 pt-0">
-                    <div className="rounded-xl px-4 py-2.5 bg-[#f4f7fc] border border-[#0f4a9b]/10 border-l-[3px] border-l-[#0f4a9b]">
+                    <div className="rounded-xl px-4 py-2.5 bg-[#f4f7fc] border border-[#0f4a9b]/10 border-s-[3px] border-s-[#0f4a9b]">
                       <p className="text-[12.5px] sm:text-[13px] text-[#3a4f6e] leading-relaxed mb-0">
                         {c.problem}
                       </p>
@@ -626,7 +626,7 @@ function IgcseSubjectsShowcase() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header with Category Tabs & Controls */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5 sm:mb-6">
-          <div className="text-center md:text-left">
+          <div className="text-center md:text-start">
             <div className="inline-flex items-center gap-2 px-3 py-0.5 bg-white border border-[#0f4a9b]/15 text-[#0f4a9b] rounded-full text-xs font-bold mb-2 shadow-2xs">
               Specialised Tutoring
             </div>
@@ -1072,7 +1072,7 @@ function IgcseBoardConsole() {
                         </div>
                       </div>
 
-                      <p className="text-slate-600 text-[11px] sm:text-xs leading-relaxed mb-2 sm:mb-3 pl-0.5 sm:pl-1">
+                      <p className="text-slate-600 text-[11px] sm:text-xs leading-relaxed mb-2 sm:mb-3 ps-0.5 sm:ps-1">
                         Cambridge IGCSE exams heavily weight strict command-word adherence, algebraic precision, and Paper 6 Alternative to Practical experimental design.
                       </p>
                     </div>
@@ -1170,7 +1170,7 @@ function IgcseBoardConsole() {
                         </div>
                       </div>
 
-                      <p className="text-slate-600 text-[11px] sm:text-xs leading-relaxed mb-2 sm:mb-3 pl-0.5 sm:pl-1">
+                      <p className="text-slate-600 text-[11px] sm:text-xs leading-relaxed mb-2 sm:mb-3 ps-0.5 sm:ps-1">
                         Edexcel IGCSE papers reward structured multi-step calculations, case study data extraction, and higher-tariff 6 to 9-mark extended evaluation chains.
                       </p>
                     </div>
@@ -1835,7 +1835,7 @@ export default function IgcseTutorDubaiPage() {
           <div className="bg-[#f8fafd] rounded-3xl border border-slate-200/80 p-6 sm:p-8 lg:p-10 shadow-xs">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-14 items-center">
               {/* Left Column: Heading & Context */}
-              <div className="lg:col-span-5 text-left">
+              <div className="lg:col-span-5 text-start">
                 <span className="inline-flex items-center text-[#0f4a9b] text-xs font-extrabold uppercase tracking-widest bg-[#0f4a9b]/8 px-3.5 py-1.5 rounded-full border border-[#0f4a9b]/15 mb-4">
                   Targeted Exam Repair
                 </span>
@@ -1939,7 +1939,7 @@ export default function IgcseTutorDubaiPage() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="lg:col-span-5 flex flex-col items-start text-left lg:sticky lg:top-24"
+              className="lg:col-span-5 flex flex-col items-start text-start lg:sticky lg:top-24"
             >
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0f4a9b]/5 border border-[#0f4a9b]/12 text-[#0f4a9b] text-xs font-bold mb-4">
                 <span className="flex items-center justify-center w-4 h-4 rounded-full bg-[#0f4a9b]/10 text-[10px]">?</span>
@@ -1985,7 +1985,7 @@ export default function IgcseTutorDubaiPage() {
                         type="button"
                         onClick={() => setOpenFaq(isOpen ? null : i)}
                         aria-expanded={isOpen}
-                        className="flex-1 flex items-center gap-2.5 sm:gap-3 text-left rounded-full border bg-white shadow-2xs"
+                        className="flex-1 flex items-center gap-2.5 sm:gap-3 text-start rounded-full border bg-white shadow-2xs"
                         style={{ minHeight: '48px', padding: '8px 14px', cursor: 'pointer', borderColor: isOpen ? '#0f4a9b' : 'rgba(15,74,155,0.12)' }}
                       >
                         <span className="flex-1 font-semibold text-[#0a1f3d] text-[13px] sm:text-[14px] leading-snug">{f.q}</span>
@@ -2005,7 +2005,7 @@ export default function IgcseTutorDubaiPage() {
                     </div>
 
                     {/* Always in the HTML (indexable); shown when open */}
-                    <div hidden={!isOpen} className="ml-0 sm:ml-[48px]">
+                    <div hidden={!isOpen} className="ms-0 sm:ms-[48px]">
                           <div className="flex items-start gap-2.5 sm:gap-3 rounded-2xl border p-3.5 sm:p-4.5 bg-[#f8fafc]" style={{ borderColor: 'rgba(15,74,155,0.15)', boxShadow: '0 4px 16px rgba(15,74,155,0.06)' }}>
                             <p className="flex-1 text-gray-600 text-[12.5px] sm:text-[13.5px] leading-relaxed">{'link' in f && f.link ? (<>{f.a.split(f.link.text)[0]}<a href={f.link.href} className="text-[#0f4a9b] font-semibold underline underline-offset-2">{f.link.text}</a>{f.a.split(f.link.text)[1]}</>) : f.a}</p>
                             <span className="flex-shrink-0 flex items-center justify-center rounded-full" style={{ width: 28, height: 28, minWidth: 28, minHeight: 28, background: '#0f4a9b', color: '#fff' }}>

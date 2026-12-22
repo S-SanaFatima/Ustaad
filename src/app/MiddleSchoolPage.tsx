@@ -99,7 +99,7 @@ export default function MiddleSchoolPage() {
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
-            className="max-w-2xl pr-8 sm:pr-0"
+            className="max-w-2xl pe-8 sm:pe-0"
           >
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-[#0f4a9b]/10 to-[#0a3a79]/10 text-[#0f4a9b] text-sm font-bold rounded-full mb-6 border border-[#0f4a9b]/20 shadow-[0_0_15px_rgba(15,74,155,0.15)]">
               <BookOpen className="h-4 w-4" /> Middle School
@@ -238,7 +238,7 @@ export default function MiddleSchoolPage() {
           <div className="max-w-5xl mx-auto">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-6">
               {trackItems.map((m, i) => (
-                <div key={i} className="relative bg-white border border-[#0f4a9b]/10 rounded-[24px] p-5 sm:p-8 pt-8 sm:pt-10 flex flex-col items-start text-left hover:shadow-[0_8px_32px_rgba(15,74,155,0.10)] hover:border-[#0f4a9b]/40 hover:ring-2 hover:ring-[#0f4a9b]/15 transition-all duration-300 overflow-hidden" style={{ minHeight: 180 }}>
+                <div key={i} className="relative bg-white border border-[#0f4a9b]/10 rounded-[24px] p-5 sm:p-8 pt-8 sm:pt-10 flex flex-col items-start text-start hover:shadow-[0_8px_32px_rgba(15,74,155,0.10)] hover:border-[#0f4a9b]/40 hover:ring-2 hover:ring-[#0f4a9b]/15 transition-all duration-300 overflow-hidden" style={{ minHeight: 180 }}>
                   <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-[#0f4a9b]/50 to-transparent" />
                   <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-[#0f4a9b] to-[#0a3a79] rounded-2xl flex items-center justify-center mb-4 sm:mb-5 shadow-[0_0_15px_rgba(15,74,155,0.4)] z-10 flex-shrink-0">{m.icon}</div>
                   <h3 className="text-base sm:text-lg font-extrabold text-[#0a1f3d] mb-1 z-10">{m.title}</h3>
@@ -357,7 +357,7 @@ export default function MiddleSchoolPage() {
                       >?</button>
                       <button
                         onClick={() => setOpenFaq(isOpen ? null : i)}
-                        className="flex-1 flex items-center gap-3 text-left rounded-full border"
+                        className="flex-1 flex items-center gap-3 text-start rounded-full border"
                         style={{ minHeight: '48px', padding: '8px 14px', borderColor: isOpen ? 'rgba(15,74,155,0.25)' : 'rgba(15,74,155,0.1)', background: isOpen ? 'rgba(15,74,155,0.04)' : 'transparent', cursor: 'pointer' }}
                       >
                         <span className="flex-1 font-semibold text-[#0a1f3d] text-[14px] leading-snug">{faq.q}</span>
@@ -368,7 +368,7 @@ export default function MiddleSchoolPage() {
                     </div>
                     <div hidden={!isOpen}>
                       <div
-                        className="ml-[56px] flex items-start gap-3 rounded-2xl border p-4"
+                        className="ms-[56px] flex items-start gap-3 rounded-2xl border p-4"
                         style={{ background: '#f8fafc', borderColor: 'rgba(15,74,155,0.15)', boxShadow: '0 4px 16px rgba(15,74,155,0.06)' }}
                       >
                         <p className="flex-1 text-gray-600 text-[13px] leading-relaxed">{faq.a}</p>

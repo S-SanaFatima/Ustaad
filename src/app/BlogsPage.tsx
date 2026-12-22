@@ -645,7 +645,7 @@ export default function BlogsPage() {
           </div>
 
           {/* 3 White Elegant Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 text-left mb-12 sm:mb-16">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 text-start mb-12 sm:mb-16">
             
             {/* Card 1: Academic */}
             <a 
@@ -713,7 +713,7 @@ export default function BlogsPage() {
           </div>
 
           {/* Revision Companion Section */}
-          <div className="relative bg-white rounded-3xl p-8 lg:p-12 border border-slate-100 shadow-[0_8px_30px_rgba(15,74,155,0.06)] text-left flex flex-col gap-8 overflow-hidden group">
+          <div className="relative bg-white rounded-3xl p-8 lg:p-12 border border-slate-100 shadow-[0_8px_30px_rgba(15,74,155,0.06)] text-start flex flex-col gap-8 overflow-hidden group">
             {/* Decorative background elements */}
             <div className="absolute top-0 right-0 w-96 h-96 bg-[#0f4a9b] rounded-full blur-[100px] opacity-[0.07] -z-0"></div>
             <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#d97706] rounded-full blur-[100px] opacity-[0.07] -z-0"></div>

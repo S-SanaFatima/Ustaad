@@ -179,7 +179,7 @@ function SocialShare({ url, title }: { url: string; title: string }) {
   const enc = encodeURIComponent(url);
   const encT = encodeURIComponent(title);
   return (
-    <div className="flex items-center gap-1.5 ml-auto">
+    <div className="flex items-center gap-1.5 ms-auto">
       <a
         href={`https://twitter.com/intent/tweet?url=${enc}&text=${encT}`}
         target="_blank"
@@ -230,7 +230,7 @@ function SocialShare({ url, title }: { url: string; title: string }) {
 function TOC({ open, setOpen }: { open: boolean; setOpen: (v: boolean) => void }) {
   return (
     <div className="my-6 rounded-2xl border border-[#0f4a9b]/10 bg-[#f8fafd] overflow-hidden">
-      <button onClick={() => setOpen(!open)} className="w-full flex items-center justify-between px-5 py-3.5 text-left">
+      <button onClick={() => setOpen(!open)} className="w-full flex items-center justify-between px-5 py-3.5 text-start">
         <div className="flex items-center gap-2">
           <BookOpen className="h-3.5 w-3.5 text-[#0f4a9b] shrink-0" />
           <span className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#0f4a9b]">In This Guide</span>
@@ -451,7 +451,7 @@ Kind regards,
             <p>
               A primary-school meeting is usually one conversation with one teacher who sees your child all day. A secondary-school meeting for an IGCSE or A-Level student is different in three ways:
             </p>
-            <ul className="space-y-2.5 my-3 pl-2">
+            <ul className="space-y-2.5 my-3 ps-2">
               <li className="flex items-start gap-2">
                 <span className="text-[#0f4a9b] font-bold mt-0.5">&bull;</span>
                 <div>
@@ -492,7 +492,7 @@ Kind regards,
             Before you go: the 20-minute preparation
           </SectionHeading>
           <div className="space-y-3.5 text-sm lg:text-[15px] text-gray-700 leading-[1.8] text-justify">
-            <ol className="space-y-3 list-none pl-0 my-3">
+            <ol className="space-y-3 list-none ps-0 my-3">
               <li className="p-4 rounded-xl bg-[#f8fafd] border border-slate-200/80">
                 <strong className="text-[#0a1f3d] block mb-1">1. Ask your child first</strong>
                 A few minutes at home changes the meeting. Ask which subjects they feel most and least comfortable in, what they would like you to ask, and whether there is anything they would prefer you did not raise. Older students often have a sharper view of the problem than the report suggests.
@@ -702,7 +702,7 @@ Kind regards,
             </p>
 
             <div className="my-5 overflow-x-auto rounded-2xl border border-slate-200 shadow-xs">
-              <table className="w-full text-left text-xs border-collapse">
+              <table className="w-full text-start text-xs border-collapse">
                 <thead>
                   <tr className="bg-[#0a1f3d] text-white">
                     <th className="p-3 font-bold border-b border-slate-700">Term</th>
@@ -808,7 +808,7 @@ Kind regards,
             <p>
               Exam results are the output, but wellbeing, emotional stamina, and classroom habits are the engine. In secondary school, exam panic, revision avoidance, and peer dynamics often drive falling grades before any report reflects them:
             </p>
-            <ul className="space-y-2.5 my-3 pl-2">
+            <ul className="space-y-2.5 my-3 ps-2">
               <li className="flex items-start gap-2">
                 <span className="text-[#0f4a9b] font-bold mt-0.5">&bull;</span>
                 <div>
@@ -897,7 +897,7 @@ Kind regards,
             <p>
               The difference between a meeting that changes grades and one that fades away happens in the 24 hours immediately following it:
             </p>
-            <ol className="space-y-2.5 my-3 pl-2 list-none">
+            <ol className="space-y-2.5 my-3 ps-2 list-none">
               <li className="flex items-start gap-2">
                 <span className="font-bold text-[#0f4a9b]">1.</span>
                 <div>
@@ -954,7 +954,7 @@ Kind regards,
           </SectionHeading>
           <div className="space-y-3.5 text-sm lg:text-[15px] text-gray-700 leading-[1.8] text-justify">
             <p>Not every meeting leaves you satisfied. If answers are vague:</p>
-            <ul className="space-y-2.5 my-3 pl-2">
+            <ul className="space-y-2.5 my-3 ps-2">
               <li className="flex items-start gap-2">
                 <span className="text-[#0f4a9b] font-bold mt-0.5">&bull;</span>
                 <div>
@@ -1015,7 +1015,7 @@ Kind regards,
                 >
                   <button
                     onClick={() => toggleFaq(index)}
-                    className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4 font-bold text-[#0a1f3d] text-sm sm:text-base hover:bg-slate-50 transition cursor-pointer"
+                    className="w-full text-start p-4 sm:p-5 flex items-center justify-between gap-4 font-bold text-[#0a1f3d] text-sm sm:text-base hover:bg-slate-50 transition cursor-pointer"
                     aria-expanded={isOpen}
                   >
                     <span>{faq.q}</span>

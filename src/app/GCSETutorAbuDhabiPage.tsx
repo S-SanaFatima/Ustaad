@@ -71,7 +71,7 @@ function ChallengesAccordion({ challenges }: { challenges: Challenge[] }) {
                 <button onClick={() => setActive(isOpen ? -1 : i)} className="flex-shrink-0 flex items-center justify-center rounded-full" style={{ width: 40, height: 40, minWidth: 40, minHeight: 40, background: isOpen ? '#0f4a9b' : 'rgba(15,74,155,0.08)', color: isOpen ? '#fff' : '#0f4a9b', transition: 'background 300ms ease, color 300ms ease', cursor: 'pointer', border: 'none', boxShadow: 'inset 0 0 0 2px #fff' }}>
                   <span className="flex items-center justify-center w-full h-full">{c.icon}</span>
                 </button>
-                <button onClick={() => setActive(isOpen ? -1 : i)} aria-expanded={isOpen} className="flex-1 flex items-center gap-3 text-left rounded-full border" style={{ minHeight: '48px', padding: '8px 14px', cursor: 'pointer', background: 'transparent', borderColor: 'rgba(15,74,155,0.1)' }}>
+                <button onClick={() => setActive(isOpen ? -1 : i)} aria-expanded={isOpen} className="flex-1 flex items-center gap-3 text-start rounded-full border" style={{ minHeight: '48px', padding: '8px 14px', cursor: 'pointer', background: 'transparent', borderColor: 'rgba(15,74,155,0.1)' }}>
                   <span className="flex-1 font-semibold text-[#0a1f3d] text-[14px] leading-snug">{c.title}</span>
                   <span className="flex-shrink-0 flex items-center justify-center" style={{ width: 32, height: 32, minWidth: 32, minHeight: 32, borderRadius: '50%', background: isOpen ? '#0f4a9b' : 'rgba(15,74,155,0.08)', color: isOpen ? '#fff' : '#0f4a9b', transition: 'background 300ms ease, color 300ms ease, transform 300ms cubic-bezier(0.22,1,0.36,1)', transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}>
                     <ChevronDown className="h-3.5 w-3.5" />
@@ -81,7 +81,7 @@ function ChallengesAccordion({ challenges }: { challenges: Challenge[] }) {
               <AnimatePresence initial={false}>
                 {isOpen && (
                   <motion.div key="content" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }} className="overflow-hidden">
-                    <div className="ml-[52px] mt-1">
+                    <div className="ms-[52px] mt-1">
                       <div className="rounded-2xl px-4 py-3" style={{ background: 'linear-gradient(135deg, rgba(15,74,155,0.06) 0%, rgba(30,91,168,0.03) 100%)', border: '1px solid rgba(15,74,155,0.12)', backdropFilter: 'blur(8px)' }}>
                         <p className="text-[13px] text-[#3a4f6e] leading-relaxed">{c.problem}</p>
                       </div>
@@ -414,7 +414,7 @@ export default function GCSETutorAbuDhabiPage() {
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white">From an <span style={{ color: '#f0c96a' }}>Abu Dhabi Family</span></h2>
             <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-white/20 bg-white/5 backdrop-blur-sm text-xs text-white/90 font-semibold self-start sm:self-auto"><span className="text-[#f0c96a] tracking-tighter">★★★★★</span><span>Verified</span></div>
           </div>
-          <div className="rounded-3xl border border-white/15 bg-white/5 backdrop-blur-md p-6 sm:p-8 shadow-2xl relative text-left">
+          <div className="rounded-3xl border border-white/15 bg-white/5 backdrop-blur-md p-6 sm:p-8 shadow-2xl relative text-start">
             <div className="text-6xl font-serif text-white/15 absolute top-3 left-6 select-none pointer-events-none">“</div>
             <p className="relative z-10 text-white text-base sm:text-lg lg:text-xl font-medium leading-relaxed mb-6 pt-2">The live past paper marking made a huge difference to my daughter's confidence. Her AQA Science tutor in Abu Dhabi explained exactly where the marks were slipping. Highly recommend the online setup.</p>
             <div className="flex items-center gap-3.5 relative z-10">
@@ -440,7 +440,7 @@ export default function GCSETutorAbuDhabiPage() {
               const isOpen = openFaq === i;
               return (
                 <div key={i} className="border border-gray-100 rounded-2xl overflow-hidden bg-white shadow-sm transition-all duration-300" style={{ boxShadow: isOpen ? '0 10px 30px rgba(15,74,155,0.06)' : '0 2px 10px rgba(0,0,0,0.02)' }}>
-                  <button onClick={() => setOpenFaq(isOpen ? null : i)} className="w-full text-left px-5 py-4 flex items-center justify-between gap-4">
+                  <button onClick={() => setOpenFaq(isOpen ? null : i)} className="w-full text-start px-5 py-4 flex items-center justify-between gap-4">
                     <span className="font-bold text-[#0a1f3d] text-[15px]">{faq.q}</span>
                     <span className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-colors ${isOpen ? 'bg-[#0f4a9b] text-white' : 'bg-[#f4f7fc] text-[#0f4a9b]'}`}>
                       <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />

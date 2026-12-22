@@ -142,7 +142,7 @@ function SocialShare({ url, title, center }: { url: string; title: string; cente
   const enc = encodeURIComponent(url);
   const encT = encodeURIComponent(title);
   return (
-    <div className={`flex items-center gap-1.5 ${center ? 'justify-center' : 'ml-auto sm:ml-2'}`}>
+    <div className={`flex items-center gap-1.5 ${center ? 'justify-center' : 'ms-auto sm:ms-2'}`}>
       <a
         href={`https://wa.me/?text=${encT}%20${enc}`}
         target="_blank"
@@ -226,7 +226,7 @@ function FAQAccordion() {
             <button
               onClick={() => setActive(isOpen ? null : i)}
               aria-expanded={isOpen}
-              className="flex items-center gap-3 w-full text-left cursor-pointer p-1"
+              className="flex items-center gap-3 w-full text-start cursor-pointer p-1"
             >
               <span
                 className="flex-shrink-0 flex items-center justify-center rounded-full text-xs font-bold transition-colors"
@@ -581,7 +581,7 @@ export default function MathsAnxietyTeenagersBlog() {
             Maths anxiety is a feeling of tension, worry or dread around maths, in lessons, homework and tests, that gets in the way of doing it. Researchers have studied it for decades, and three points matter most for parents:
           </p>
 
-          <ul className="space-y-3 pl-2">
+          <ul className="space-y-3 ps-2">
             <li className="flex items-start gap-2.5">
               <CheckCircle2 className="w-4 h-4 text-[#0f4a9b] shrink-0 mt-1" />
               <span>

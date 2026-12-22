@@ -57,7 +57,7 @@ export function PhysicsDiagnosticApproach3D() {
   };
 
   return (
-    <section className="py-10 sm:py-12 lg:py-14 bg-white relative overflow-hidden text-left border-t border-slate-100">
+    <section className="py-10 sm:py-12 lg:py-14 bg-white relative overflow-hidden text-start border-t border-slate-100">
       {/* Ambient background blueprint accents */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[250px] bg-gradient-to-r from-blue-50/50 via-amber-50/30 to-blue-50/50 rounded-full blur-3xl opacity-60" />

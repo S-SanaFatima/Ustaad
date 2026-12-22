@@ -144,7 +144,7 @@ function FAQAccordion() {
                 <span className="font-extrabold text-sm">?</span>
               </button>
               <button onClick={() => setActive(isOpen ? null : i)} aria-expanded={isOpen}
-                className="flex-1 flex items-center gap-2.5 text-left rounded-full border"
+                className="flex-1 flex items-center gap-2.5 text-start rounded-full border"
                 style={{ minHeight: 44, padding: '7px 14px', cursor: 'pointer', background: 'transparent', borderColor: isOpen ? 'rgba(15,74,155,0.25)' : 'rgba(15,74,155,0.1)' }}>
                 <span className="flex-1 font-semibold text-[#0a1f3d] text-[13px] leading-snug" itemProp="name">{faq.q}</span>
                 <span className="flex-shrink-0 flex items-center justify-center"
@@ -155,7 +155,7 @@ function FAQAccordion() {
             </div>
             <AnimatePresence initial={false}>
               <div hidden={!isOpen}>
-                <motion.div initial={false} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }} className="ml-[48px]">
+                <motion.div initial={false} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }} className="ms-[48px]">
                   <div className="flex items-start gap-2.5 rounded-2xl border p-3.5"
                     style={{ background: '#f8fafc', borderColor: 'rgba(15,74,155,0.12)', boxShadow: '0 3px 12px rgba(15,74,155,0.05)' }} itemScope itemProp="acceptedAnswer" itemType="https://schema.org/Answer">
                     <p className="flex-1 text-gray-600 text-[13px] leading-relaxed text-justify" itemProp="text">{faq.a}</p>
@@ -374,7 +374,7 @@ export default function EarlySignsChemistryBlog() {
 
             <SectionHeading num="05" id="what-parents-can-do-this-week">What Parents Can Do This Week</SectionHeading>
             <p>The most useful checks take under fifteen minutes and give parents a clearer picture than any report card.</p>
-            <ul className="list-disc pl-5 mb-4 space-y-2">
+            <ul className="list-disc ps-5 mb-4 space-y-2">
               <li>Ask a specific question, not a general one. “How is chemistry going?” almost always returns “fine”. “Can you explain what the mole is, without opening the book?” returns real information within thirty seconds.</li>
               <li>Look at the last practical write-up rather than the last test. The write-up shows whether they understood what they were doing. The test shows only whether they could recall the answer.</li>
               <li>Give them one past paper question from the current topic and watch how they start. Confident students read the question once and begin. Struggling students reread, flip through notes, or ask which formula to use. The first thirty seconds tell you almost everything.</li>
@@ -418,14 +418,14 @@ export default function EarlySignsChemistryBlog() {
               <div className="absolute top-3 right-3">
                 <span className="inline-block px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-widest text-[#0f4a9b] border border-[#0f4a9b]/15 bg-[#0f4a9b]/5">About the Author</span>
               </div>
-              <p className="font-extrabold text-[#0a1f3d] text-sm mb-1 pr-28 mt-4">Nimra Shahzada | Education Counsellor & Student Support Specialist | Ustaad UAE</p>
+              <p className="font-extrabold text-[#0a1f3d] text-sm mb-1 pe-28 mt-4">Nimra Shahzada | Education Counsellor & Student Support Specialist | Ustaad UAE</p>
               <p className="text-xs text-gray-500 leading-relaxed text-justify">Nimra Shahzada holds a Bachelor’s degree in Psychology and works as an Education Counsellor with children across different school settings and age groups. Her work focuses on student wellbeing, academic confidence, and early-stage learning support. She helps families notice the small routine shifts that appear before performance drops.</p>
             </div>
             <div className="relative rounded-2xl border border-[#C7A24A]/15 bg-gradient-to-br from-white to-[#fdf9f0] p-4 overflow-hidden">
               <div className="absolute top-3 right-3">
                 <span className="inline-block px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-widest text-[#A8892A] border border-[#C7A24A]/20 bg-[#C7A24A]/6">Reviewed By</span>
               </div>
-              <p className="font-extrabold text-[#0a1f3d] text-sm mb-1 pr-24 mt-4">Nida Iqbal | MPhil in Education Leadership and Management</p>
+              <p className="font-extrabold text-[#0a1f3d] text-sm mb-1 pe-24 mt-4">Nida Iqbal | MPhil in Education Leadership and Management</p>
               <p className="text-xs text-gray-500 leading-relaxed text-justify">Nida Iqbal holds an MPhil in Education Leadership and Management. She reviewed this article for educational accuracy and parent relevance, ensuring the guidance reflects sound classroom practice for UAE families navigating early academic warning signs.</p>
             </div>
           </div>

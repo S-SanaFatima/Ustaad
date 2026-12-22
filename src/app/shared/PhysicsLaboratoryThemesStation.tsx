@@ -259,7 +259,7 @@ export function PhysicsLaboratoryThemesStation({ bookingUrl = '/contact#form' }:
   };
 
   return (
-    <section className="py-6 sm:py-8 lg:py-10 bg-white relative overflow-hidden text-left">
+    <section className="py-6 sm:py-8 lg:py-10 bg-white relative overflow-hidden text-start">
       <div className="max-w-5xl mx-auto px-3 sm:px-6 lg:px-8 relative z-10">
         
         {/* Minimal Section Header */}

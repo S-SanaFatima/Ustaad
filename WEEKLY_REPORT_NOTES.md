@@ -72,3 +72,40 @@ Checked on 17 December against the code, the built HTML and a browser render. 8 
 | 10 | /chemistry-tutor-al-ain crawled, not indexed | Not checkable here; page is in the sitemap | Ustaad team: request indexing |
 
 lastmod set to 2026-12-17 for /chemistry-tutor-al-ain, /biology, /dp-hl, /dp-sl, /exam-preparation and both blog posts.
+
+## PDF of 21 December 2026: "Ustaad Website Fixes" (6 pages)
+Checked on 22 December against the code, the built HTML, Lighthouse and a browser render.
+
+| Item | Statement | Verdict | Action |
+|---|---|---|---|
+| A1 | Next report must list the changes to /blogs/how-to-draw-line-of-best-fit from 5 to 12 Dec | True, two small edits | 7 Dec (3cd20f8): one paragraph added linking to the percentage-uncertainty guide. 10 Dec (9849871): /physics-tutor-al-ain added to the "science support by city" strip. No rewrite |
+| A2 | Indexing statuses: does-music "Crawled, not indexed" (18 Dec), /privacy "Discovered, not indexed", /blogs already indexed | Recorded as stated; not re-checked here (no Search Console inspection credits) | Use these statuses in the report |
+| A3 | Report should list each backlink with source, target, live date, follow/nofollow, source indexed | Fair request | Backlink tool has no credits this week; list to be built from INDEXING_AND_BACKLINK_PLAN.md |
+| A4 | No edits to a new post in its first 7 days | Noted. The A-Level vs IB post had its images changed the day after publishing, at the site owner's request | Rule followed from now on |
+| 1 | Chemistry Al Ain hero chip wording | True | "Free 15-min orientation with a paid lesson" |
+| 2 | Chemistry Al Ain label says "home tuition" | True | "Online tuition, from home" |
+| 3 | /gcse-tutor-al-ain Related Subjects lacks Chemistry | True | Card added after Physics, links to /chemistry-tutor-al-ain |
+| 4 | Music blog claims the feeling fades "within a week or two" | True (unsupported timeframe) | "For many students, that feeling fades once quiet sessions become routine." |
+| 5 | Gradient blog links only a Dubai maths tutor | True | "...a maths tutor in Dubai or a maths tutor in Abu Dhabi", new link to /maths-tutor-abu-dhabi |
+| 6 | Area-under-graph blog sentence missing comma and Abu Dhabi maths | True | "physics tutor in Dubai or Abu Dhabi, a maths tutor in Dubai or Abu Dhabi, or an A-Level tutor", both Abu Dhabi links added |
+| 7 | /ib-tutor-dubai and /biology-tutor-dubai do not link the IB Biology IA post | True (0 links) | One sentence with the link added to the IA paragraph on each page |
+| 8 | Homepage title should lead with the brand | Done as asked | "Ustaad \| Private Online Tutors in UAE \| IGCSE, A-Level, IB" |
+| 9 | City pages carry LocalBusiness with a city address, geo and opening hours | True (21 pages) | Replaced by Service: serviceType "Online private tutoring", areaServed the city, provider the Organization. Breadcrumb and FAQ kept |
+| 10 | /maths and /maths-tutor-dubai overlap | Partly true: titles already differ (UAE vs Dubai) | Opening lines made distinct: /maths "anywhere in the UAE", Dubai page "Online one-to-one ... in Dubai". Titles not changed |
+| 11 | Homepage Lighthouse issues | True | Fixed: collapsed FAQ answers use inert (no hidden focusable links), star rating role, WhatsApp button name, heading order, 24px dot targets, contrast on 8 elements, 1.4 MB of landmark PNGs replaced by 83 KB WebP, lazy-loaded. Accessibility 0.85 to 0.97 (last item, WhatsApp button colour, fixed after). Not done: unused JS and long tasks need a bundle split, a bigger change |
+| 12 | 12 titles over 60 characters and one 163-character description | True | All 12 titles trimmed to 60 or less; description cut to 151 |
+
+lastmod set to 2026-12-22 for the 38 pages whose English text or schema changed.
+
+## PDF of 21 December 2026: "Ustaad Arabic Version: Translation and Design Revisions" (12 pages)
+
+| Item | Statement | Verdict | Action |
+|---|---|---|---|
+| 1 | Arabic pages have no dir="rtl", so layout does not mirror | True | html gets dir="rtl" in Arabic. Margin, padding, alignment, border and corner classes switched to logical ones (1,170 class changes; English renders the same). Arrows and chevrons mirror. Logo strips and 3D books stay left to right. Phone and email links stay left to right |
+| 2 | 740 text-left blocks keep Arabic left aligned | True | All text-left/right became text-start/end |
+| 3 | /biology-tutor-dubai programme card text runs over the diagram | True | Diagram moved to the far edge, fainter in Arabic, its labels hidden in Arabic. Same card on /maths-tutor-dubai fixed |
+| 4 | Titles and meta descriptions stay English | True | Arabic __title and __description added to all 114 page files and swapped in Arabic mode. Separate /ar/ URLs with hreflang not done: an SEO decision for the site owner |
+| 5 | One-letter prefixes split from the next word | True | Join rule added to the translation engine (also across link boundaries); "ل" + "ال" becomes "لل". Checked on the pages listed |
+| 6 | British Year written as الصف, Latin "Year" left in Arabic | True | British Year is السنة N (about 440 strings), ranges "من السنة 7 إلى السنة 13", Latin Year removed. American Grade stays الصف N |
+| 7 | "When", "What", "What to do" and the A-Level vs IB card title untranslated or wrong | True | متى، الحدث، ما الذي ينبغي فعله؛ Arabic title on /authors/nimra-shahzada and /blogs/parent-guidance |
+| 8 | Inconsistent terms | True | عدم اليقين, القوى بين الجزيئات, الورقة N, تقرير الممتحنين, الكلمات الإجرائية, الأعمال الفصلية, one FAQ label (90 labels), "وفصل دراسي هادئ واحد". Reaction arrow request NOT applied: conflicts with the no-arrows rule, held for the site owner |

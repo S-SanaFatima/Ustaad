@@ -154,7 +154,7 @@ function EmiratesSection() {
                   <button
                     key={item.id}
                     onClick={() => setActive(idx)}
-                    className={`group relative text-left p-3 sm:p-4 rounded-2xl transition-all duration-200 cursor-pointer flex flex-col justify-between border ${
+                    className={`group relative text-start p-3 sm:p-4 rounded-2xl transition-all duration-200 cursor-pointer flex flex-col justify-between border ${
                       isSelected
                         ? 'bg-[#0b3d80] text-white border-[#C7A24A]/60 shadow-md ring-1 ring-[#C7A24A]/30'
                         : 'bg-white text-[#0a1f3d] border-slate-200/90 hover:border-[#0f4a9b]/30 hover:bg-slate-50 shadow-2xs'
@@ -204,7 +204,7 @@ function EmiratesSection() {
                     {isSelected && (
                       <motion.div
                         layoutId="activeConsoleBar"
-                        className="absolute -left-[2px] top-3 bottom-3 w-1 rounded-r-full bg-[#C7A24A] hidden lg:block"
+                        className="absolute -left-[2px] top-3 bottom-3 w-1 rounded-e-full bg-[#C7A24A] hidden lg:block"
                       />
                     )}
                   </button>
@@ -283,7 +283,7 @@ function EmiratesSection() {
                       {current.highlightText}
                     </p>
 
-                    <div className="flex items-center gap-2 ml-auto">
+                    <div className="flex items-center gap-2 ms-auto">
                       <button
                         onClick={prevConsoleItem}
                         aria-label="Previous mode"
@@ -1058,7 +1058,7 @@ function TutorScreeningSection() {
                 <span>Book First Session</span>
               </a>
 
-              <span className="text-xs sm:text-sm text-[#FBF9F4]/75 font-medium text-center sm:text-left">
+              <span className="text-xs sm:text-sm text-[#FBF9F4]/75 font-medium text-center sm:text-start">
                 Reply in <strong className="text-[#E6C575] font-bold">12 minutes</strong> on WhatsApp
               </span>
             </div>
@@ -2010,7 +2010,7 @@ export default function HowItWorksPage() {
                       <button onClick={() => toggleFaq(i)}
                         style={{ width:40, height:40, background: isOpen ? '#0f4a9b' : 'rgba(15,74,155,0.08)', color: isOpen ? '#fff' : '#0f4a9b', borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0, fontWeight:'bold', fontSize:'18px', border:'none', cursor:'pointer' }}>?</button>
                       <button onClick={() => toggleFaq(i)}
-                        className="flex-1 flex items-center gap-3 text-left rounded-full border"
+                        className="flex-1 flex items-center gap-3 text-start rounded-full border"
                         style={{ minHeight:'48px', padding:'8px 14px', borderColor: isOpen ? 'rgba(15,74,155,0.25)' : 'rgba(15,74,155,0.1)', background: isOpen ? 'rgba(15,74,155,0.04)' : 'transparent', cursor:'pointer' }}>
                         <span className="flex-1 font-semibold text-[#0a1f3d] text-[14px] leading-snug">{faq.q}</span>
                         <span style={{ width:32, height:32, borderRadius:'50%', background: isOpen ? '#0f4a9b' : 'rgba(15,74,155,0.08)', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0, transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)', transition:'transform 0.2s' }}>
@@ -2019,7 +2019,7 @@ export default function HowItWorksPage() {
                       </button>
                     </div>
                     <div hidden={!isOpen}>
-                      <div className="ml-[56px] flex items-start gap-3 rounded-2xl border p-4"
+                      <div className="ms-[56px] flex items-start gap-3 rounded-2xl border p-4"
                         style={{ background:'#f8fafc', borderColor:'rgba(15,74,155,0.15)', boxShadow:'0 4px 16px rgba(15,74,155,0.06)' }}>
                         <p className="flex-1 text-gray-600 text-[13px] leading-relaxed">{faq.a}</p>
                         <span style={{ width:32, height:32, background:'#0f4a9b', color:'#fff', borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>

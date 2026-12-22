@@ -374,7 +374,7 @@ function MarkSchemeDecoder() {
   ];
 
   return (
-    <section className="py-6 sm:py-8 lg:py-10 bg-white relative overflow-hidden text-left border-t border-slate-100 flex flex-col justify-center">
+    <section className="py-6 sm:py-8 lg:py-10 bg-white relative overflow-hidden text-start border-t border-slate-100 flex flex-col justify-center">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
         
         {/* Section Header - Compact */}
@@ -404,7 +404,7 @@ function MarkSchemeDecoder() {
                 <button
                   key={card.id}
                   onClick={() => setActiveCard(idx)}
-                  className={`p-2.5 sm:p-3 rounded-xl sm:rounded-2xl text-left transition-all border cursor-pointer flex flex-col justify-between ${
+                  className={`p-2.5 sm:p-3 rounded-xl sm:rounded-2xl text-start transition-all border cursor-pointer flex flex-col justify-between ${
                     isActive
                       ? 'bg-gradient-to-r from-[#0a1f3d] to-[#0f4a9b] text-white border-transparent shadow-md shadow-[#0f4a9b]/20 scale-[1.01]'
                       : 'bg-slate-50 hover:bg-slate-100 text-[#0a1f3d] border-slate-200/90'
@@ -557,7 +557,7 @@ function BiologySyllabusBreakdown() {
             return (
               <div
                 key={idx}
-                className="w-[78vw] max-w-[280px] shrink-0 snap-center sm:w-auto sm:max-w-none sm:shrink bg-white rounded-2xl border border-[#0f4a9b]/25 p-4 shadow-[0_4px_18px_rgba(15,74,155,0.06)] hover:shadow-[0_12px_30px_rgba(15,74,155,0.12)] hover:border-[#0f4a9b]/60 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between relative overflow-hidden group text-left"
+                className="w-[78vw] max-w-[280px] shrink-0 snap-center sm:w-auto sm:max-w-none sm:shrink bg-white rounded-2xl border border-[#0f4a9b]/25 p-4 shadow-[0_4px_18px_rgba(15,74,155,0.06)] hover:shadow-[0_12px_30px_rgba(15,74,155,0.12)] hover:border-[#0f4a9b]/60 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between relative overflow-hidden group text-start"
               >
                 {/* Top accent gradient line */}
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0f4a9b] to-[#C7A24A]" />
@@ -871,7 +871,7 @@ function BiologyTwoYearTimeline() {
   ];
 
   return (
-    <section className="py-12 sm:py-16 lg:py-20 bg-[#f4f7fc] border-t border-b border-slate-200/80 relative overflow-hidden select-none text-left">
+    <section className="py-12 sm:py-16 lg:py-20 bg-[#f4f7fc] border-t border-b border-slate-200/80 relative overflow-hidden select-none text-start">
       {/* Soft background ambient glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[300px] bg-gradient-to-tr from-[#0f4a9b]/10 via-[#10b981]/10 to-transparent rounded-full blur-3xl pointer-events-none" />
 
@@ -909,7 +909,7 @@ function BiologyTwoYearTimeline() {
 
                   {/* Floating 3D Biological Artwork in Background */}
                   <motion.div
-                    className="absolute -right-4 -bottom-4 sm:-right-2 sm:-bottom-2 w-52 h-52 sm:w-64 sm:h-64 pointer-events-none opacity-25 sm:opacity-35 group-hover:opacity-45 transition-opacity duration-500 overflow-visible"
+                    className="card-art absolute -end-4 -bottom-4 sm:-end-2 sm:-bottom-2 w-52 h-52 sm:w-64 sm:h-64 pointer-events-none opacity-25 sm:opacity-35 group-hover:opacity-45 transition-opacity duration-500 overflow-visible"
                     animate={{
                       x: [0, 8, -6, 0],
                       y: [0, -7, 5, 0],
@@ -945,7 +945,7 @@ function BiologyTwoYearTimeline() {
                     <h3 className="text-base sm:text-lg font-black text-[#0a1f3d] mb-1.5 leading-snug">
                       {step.title}
                     </h3>
-                    <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed mb-3 pr-6 sm:pr-10">
+                    <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed mb-3 pe-6 sm:pe-10">
                       {step.desc}
                     </p>
 
@@ -1014,7 +1014,7 @@ function PracticalSkillsAndIA() {
   ];
 
   return (
-    <section className="py-6 sm:py-8 lg:py-10 bg-slate-50 relative overflow-hidden text-left border-t border-slate-100 flex flex-col justify-center">
+    <section className="py-6 sm:py-8 lg:py-10 bg-slate-50 relative overflow-hidden text-start border-t border-slate-100 flex flex-col justify-center">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
         
         <div className="text-center mb-4 sm:mb-5 max-w-2xl mx-auto">
@@ -1028,7 +1028,7 @@ function PracticalSkillsAndIA() {
           </h2>
           
           <p className="text-slate-600 text-xs sm:text-[13px] leading-relaxed max-w-2xl mx-auto">
-            Practical skills, Paper 6 / Alternative to Practical, and the IB Biology Internal Assessment reward experimental design, statistical treatment and honest evaluation. We coach every stage with mark-scheme precision.
+            Practical skills, Paper 6 / Alternative to Practical, and the IB Biology Internal Assessment reward experimental design, statistical treatment and honest evaluation. We coach every stage with mark-scheme precision. For the IA, start with our guide to <a href="/blogs/ib-biology-ia-research-question" className="font-semibold text-[#0f4a9b] underline">choosing an IB Biology IA research question</a>.
           </p>
         </div>
 
@@ -1048,7 +1048,7 @@ function PracticalSkillsAndIA() {
                   <span className="text-[10px] font-mono font-black text-[#0f4a9b] bg-blue-50/90 px-2 py-0.5 rounded border border-blue-200/70 shrink-0">
                     STEP {c.num}
                   </span>
-                  <span className="text-[9px] font-bold uppercase tracking-wider text-slate-500 truncate text-right">
+                  <span className="text-[9px] font-bold uppercase tracking-wider text-slate-500 truncate text-end">
                     {c.tag}
                   </span>
                 </div>
@@ -1086,7 +1086,7 @@ function PracticalSkillsAndIA() {
         </div>
 
         {/* Compact Sub-block: Crucial Mark Recovery & Statistics Guide */}
-        <div className="bg-gradient-to-r from-blue-50/80 via-white to-amber-50/60 rounded-2xl p-2.5 sm:p-3 border border-slate-200/80 shadow-2xs flex flex-col sm:flex-row items-center justify-between gap-2 text-left">
+        <div className="bg-gradient-to-r from-blue-50/80 via-white to-amber-50/60 rounded-2xl p-2.5 sm:p-3 border border-slate-200/80 shadow-2xs flex flex-col sm:flex-row items-center justify-between gap-2 text-start">
           <div className="flex items-center gap-2">
             <span className="text-[9.5px] font-extrabold uppercase tracking-wider text-[#0f4a9b] bg-blue-100/70 px-2 py-0.5 rounded border border-blue-200 shrink-0">
               CRUCIAL MARK RECOVERY
@@ -1169,7 +1169,7 @@ function BiologyDecisionHelper() {
   ];
 
   return (
-    <section className="py-8 sm:py-12 lg:py-14 bg-slate-50 relative overflow-hidden text-left border-t border-slate-100">
+    <section className="py-8 sm:py-12 lg:py-14 bg-slate-50 relative overflow-hidden text-start border-t border-slate-100">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         <div className="text-center mb-6 sm:mb-8 max-w-2xl mx-auto">
@@ -1200,22 +1200,22 @@ function BiologyDecisionHelper() {
                 key={book.num}
                 type="button"
                 onClick={() => setActiveQuestion(isSelected ? null : idx)}
-                className={`group relative text-left rounded-xl sm:rounded-2xl p-3.5 sm:p-4 transition-all duration-300 cursor-pointer overflow-hidden flex flex-col justify-between aspect-[3/4] shadow-md border ${
+                className={`group relative text-start rounded-xl sm:rounded-2xl p-3.5 sm:p-4 transition-all duration-300 cursor-pointer overflow-hidden flex flex-col justify-between aspect-[3/4] shadow-md border ${
                   isSelected
                     ? "ring-2 sm:ring-[3px] ring-[#C7A24A] -translate-y-2 shadow-2xl scale-[1.02]"
                     : "hover:-translate-y-1.5 hover:shadow-xl opacity-90 hover:opacity-100"
                 } bg-gradient-to-br ${book.gradient}`}
               >
                 {/* Book Spine Texture Shadow (Left edge) */}
-                <div className="absolute inset-y-0 left-0 w-3 sm:w-4 bg-black/25 border-r border-white/10" />
+                <div className="absolute inset-y-0 left-0 w-3 sm:w-4 bg-black/25 border-e border-white/10" />
                 
                 {/* Book Bookmark Ribbon */}
                 <div className="absolute top-0 right-3.5 sm:right-4 w-3.5 sm:w-4 h-6 sm:h-7 bg-[#C7A24A] shadow-sm flex flex-col items-center">
-                  <div className="w-0 h-0 border-l-[7px] border-l-transparent border-r-[7px] border-r-transparent border-b-[5px] border-b-transparent mt-auto" />
+                  <div className="w-0 h-0 border-s-[7px] border-s-transparent border-e-[7px] border-e-transparent border-b-[5px] border-b-transparent mt-auto" />
                 </div>
 
                 {/* Top Book Header */}
-                <div className="pl-2 relative z-10">
+                <div className="ps-2 relative z-10">
                   <div className="flex items-center gap-1.5">
                     <span className="text-[9px] sm:text-[10px] font-mono font-bold tracking-wider uppercase text-white/70">
                       IB BIO {book.volume}
@@ -1227,14 +1227,14 @@ function BiologyDecisionHelper() {
                 </div>
 
                 {/* Middle: Biology Cover Icon */}
-                <div className="pl-2 my-auto relative z-10 flex flex-col items-center justify-center py-2">
+                <div className="ps-2 my-auto relative z-10 flex flex-col items-center justify-center py-2">
                   <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-white/10 border border-white/20 backdrop-blur-xs flex items-center justify-center text-white shadow-inner group-hover:scale-110 transition-transform">
                     <IconComp className="w-5 h-5 sm:w-6 sm:h-6" />
                   </div>
                 </div>
 
                 {/* Bottom Cover Title */}
-                <div className="pl-2 relative z-10 border-t border-white/15 pt-2">
+                <div className="ps-2 relative z-10 border-t border-white/15 pt-2">
                   <span className="text-[9px] font-bold text-[#fde68a] uppercase tracking-wider block">
                     Question
                   </span>
@@ -1342,7 +1342,7 @@ function BiologyDecisionHelper() {
                     onClick={() => setActiveQuestion((prev) => (prev !== null ? Math.max(0, prev - 1) : 0))}
                     className="px-3 sm:px-3.5 py-1.5 sm:py-2 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl disabled:opacity-30 disabled:cursor-not-allowed flex items-center justify-center cursor-pointer transition-colors shrink-0"
                   >
-                    <ChevronLeft className="hidden sm:inline w-4 h-4 mr-0.5" />
+                    <ChevronLeft className="hidden sm:inline w-4 h-4 me-0.5" />
                     <span>Prev</span>
                   </button>
 
@@ -1380,7 +1380,7 @@ function BiologyDecisionHelper() {
                     className="px-3.5 sm:px-4 py-1.5 sm:py-2 text-xs font-bold text-white bg-[#0f4a9b] hover:bg-[#0a3a79] rounded-xl disabled:opacity-30 disabled:cursor-not-allowed flex items-center justify-center cursor-pointer shadow-2xs transition-colors shrink-0"
                   >
                     <span>Next</span>
-                    <ChevronRight className="hidden sm:inline w-4 h-4 ml-0.5" />
+                    <ChevronRight className="hidden sm:inline w-4 h-4 ms-0.5" />
                   </button>
                 </div>
               </motion.div>
@@ -1613,7 +1613,7 @@ function BiologyCurriculumPathways() {
   ];
 
   return (
-    <section className="py-8 sm:py-10 lg:py-12 bg-slate-50/70 relative overflow-hidden text-left border-t border-slate-100">
+    <section className="py-8 sm:py-10 lg:py-12 bg-slate-50/70 relative overflow-hidden text-start border-t border-slate-100">
       {/* Ambient Scientific Background Glow */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[720px] h-[340px] bg-gradient-to-r from-emerald-100/25 via-blue-100/35 to-amber-100/25 rounded-full blur-3xl opacity-70" />
@@ -1779,7 +1779,7 @@ function WorkedQuestionShowcase() {
   ];
 
   return (
-    <section className="py-6 sm:py-8 lg:py-10 bg-slate-50 relative overflow-hidden text-left border-t border-slate-100 flex flex-col justify-center">
+    <section className="py-6 sm:py-8 lg:py-10 bg-slate-50 relative overflow-hidden text-start border-t border-slate-100 flex flex-col justify-center">
       {/* ── Biology Background Theme: Ambient Molecular Grid, Floating Badges & Icons ── */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden select-none z-0">
         {/* Soft Radial Gradients */}
@@ -1945,7 +1945,7 @@ function CurriculumTransition() {
   ];
 
   return (
-    <section className="py-6 sm:py-8 lg:py-10 bg-white relative overflow-hidden text-left border-t border-slate-100 flex flex-col justify-center">
+    <section className="py-6 sm:py-8 lg:py-10 bg-white relative overflow-hidden text-start border-t border-slate-100 flex flex-col justify-center">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
         
         <div className="text-center mb-4 sm:mb-6 max-w-2xl mx-auto">
@@ -2039,7 +2039,7 @@ function ParentsSlider() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -20 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="relative rounded-2xl p-5 sm:p-7 overflow-hidden text-left"
+            className="relative rounded-2xl p-5 sm:p-7 overflow-hidden text-start"
             style={{
               background: 'rgba(255,255,255,0.08)',
               backdropFilter: 'blur(20px)',
@@ -2347,7 +2347,7 @@ export default function BiologyTutorDubaiPage() {
       <section className="py-8 sm:py-10 lg:py-12 bg-white border-t border-slate-100">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-6 lg:gap-10 items-start">
-            <div className="lg:col-span-5 flex flex-col items-start text-left lg:sticky lg:top-24">
+            <div className="lg:col-span-5 flex flex-col items-start text-start lg:sticky lg:top-24">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider mb-2 bg-[#0f4a9b]/5 border border-[#0f4a9b]/15 text-[#0f4a9b]">
                 <HelpCircle className="h-3.5 w-3.5" /> Common Questions
               </div>
@@ -2386,7 +2386,7 @@ export default function BiologyTutorDubaiPage() {
                       <button
                         onClick={() => setOpenFaq(isOpen ? null : i)}
                         aria-expanded={isOpen}
-                        className="flex-1 flex items-center gap-2.5 text-left rounded-full border bg-white shadow-2xs cursor-pointer"
+                        className="flex-1 flex items-center gap-2.5 text-start rounded-full border bg-white shadow-2xs cursor-pointer"
                         style={{
                           minHeight: '46px',
                           padding: '8px 14px',
@@ -2420,10 +2420,10 @@ export default function BiologyTutorDubaiPage() {
                           animate={{ opacity: 1, height: 'auto' }}
                           exit={{ opacity: 0, height: 0 }}
                           transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                          className="ml-[46px] overflow-hidden"
+                          className="ms-[46px] overflow-hidden"
                         >
                           <div
-                            className="flex items-start gap-2.5 rounded-xl border p-3.5 bg-[#f8fafc] text-left"
+                            className="flex items-start gap-2.5 rounded-xl border p-3.5 bg-[#f8fafc] text-start"
                             style={{ borderColor: 'rgba(15,74,155,0.15)', boxShadow: '0 3px 12px rgba(15,74,155,0.05)' }}
                           >
                             <p className="flex-1 text-slate-600 text-xs sm:text-[13px] leading-relaxed">{f.a}</p>

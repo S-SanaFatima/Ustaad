@@ -61,7 +61,7 @@ export function InteractiveCriterionDecoder3D() {
   const [activeLetter, setActiveLetter] = useState<'A' | 'B' | 'C' | 'D'>('A');
 
   return (
-    <section className="py-6 sm:py-8 lg:py-10 bg-white relative overflow-hidden text-left">
+    <section className="py-6 sm:py-8 lg:py-10 bg-white relative overflow-hidden text-start">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
@@ -131,7 +131,7 @@ export function InteractiveCriterionDecoder3D() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ duration: 0.25 }}
-                    className="p-4 sm:p-6 flex-1 flex flex-col justify-between text-left h-full"
+                    className="p-4 sm:p-6 flex-1 flex flex-col justify-between text-start h-full"
                   >
                     <div>
                       {/* Top Header Row */}

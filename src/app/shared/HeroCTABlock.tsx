@@ -26,7 +26,7 @@ export default function HeroCTABlock({
           <GoldButton href={href} className={`w-fit self-start px-5 sm:px-8 py-2.5 sm:py-3.5 text-xs sm:text-sm shadow-[0_0_20px_rgba(199,162,74,0.35)] ${buttonClassName}`}>
             {children}
           </GoldButton>
-          <p className={`text-xs text-gray-400 font-medium text-left tracking-wide ${trustClassName}`}>
+          <p className={`text-xs text-gray-400 font-medium text-start tracking-wide ${trustClassName}`}>
             {trustText}
           </p>
         </div>

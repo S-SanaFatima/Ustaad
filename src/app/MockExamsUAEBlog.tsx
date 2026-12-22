@@ -122,7 +122,7 @@ function SectionHeading({ num, id, children }: { num: string; id: string; childr
 
 function ParentTakeaway({ children }: { children: React.ReactNode }) {
   return (
-    <div className="my-6 rounded-2xl border-l-4 border-[#0f4a9b] bg-[#f0f4fa] p-4 sm:p-5 shadow-sm">
+    <div className="my-6 rounded-2xl border-s-4 border-[#0f4a9b] bg-[#f0f4fa] p-4 sm:p-5 shadow-sm">
       <div className="flex items-center gap-2 mb-1.5">
         <ShieldCheck className="h-4 w-4 text-[#0f4a9b]" />
         <span className="text-[11px] font-black uppercase tracking-widest text-[#0f4a9b]">Parent Takeaway</span>
@@ -179,7 +179,7 @@ function TOC({ open, setOpen }: { open: boolean; setOpen: (v: boolean) => void }
                 e.preventDefault();
                 document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
               }}
-              className="flex items-center gap-2.5 group py-1 text-left"
+              className="flex items-center gap-2.5 group py-1 text-start"
             >
               <span className="shrink-0 text-[10px] font-extrabold text-[#0f4a9b]/40 w-4">{String(i + 1).padStart(2, '0')}</span>
               <span className="text-[13px] text-gray-600 group-hover:text-[#0f4a9b] transition-colors leading-snug">{item.label}</span>
@@ -263,7 +263,7 @@ function FAQAccordion() {
               <button
                 onClick={() => setActive(isOpen ? null : i)}
                 aria-expanded={isOpen}
-                className="flex-1 flex items-center gap-2.5 text-left rounded-2xl border p-3.5 transition-colors bg-white hover:bg-slate-50/80 border-slate-200"
+                className="flex-1 flex items-center gap-2.5 text-start rounded-2xl border p-3.5 transition-colors bg-white hover:bg-slate-50/80 border-slate-200"
               >
                 <span className="flex-1 font-bold text-xs sm:text-sm text-[#0a1f3d] leading-snug" itemProp="name">
                   {faq.q}
@@ -278,13 +278,13 @@ function FAQAccordion() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                  className="ml-0 sm:ml-[46px] mt-1"
+                  className="ms-0 sm:ms-[46px] mt-1"
                   itemScope
                   itemProp="acceptedAnswer"
                   itemType="https://schema.org/Answer"
                 >
                   <div className="flex items-start gap-2.5 rounded-2xl border p-4 bg-[#f8fafc] border-[#0f4a9b]/15 shadow-sm">
-                    <p className="flex-1 text-gray-600 text-xs sm:text-[13px] leading-relaxed text-left mb-0" itemProp="text">
+                    <p className="flex-1 text-gray-600 text-xs sm:text-[13px] leading-relaxed text-start mb-0" itemProp="text">
                       {faq.a}
                     </p>
                     <span className="flex-shrink-0 flex items-center justify-center rounded-full bg-[#0f4a9b] text-white w-7 h-7">
@@ -388,7 +388,7 @@ export default function MockExamsUAEBlog() {
               </span>
             </h1>
 
-            <p className="text-gray-600 text-sm lg:text-[15px] leading-relaxed mb-4 text-left">
+            <p className="text-gray-600 text-sm lg:text-[15px] leading-relaxed mb-4 text-start">
               {BLOG.description}
             </p>
 
@@ -454,7 +454,7 @@ export default function MockExamsUAEBlog() {
           <TOC open={tocOpen} setOpen={setTocOpen} />
 
           {/* Opening Narrative */}
-          <div className="text-sm sm:text-[14.5px] text-gray-700 leading-relaxed space-y-4 mb-6 text-left">
+          <div className="text-sm sm:text-[14.5px] text-gray-700 leading-relaxed space-y-4 mb-6 text-start">
             <p className="text-base sm:text-[16.5px] font-medium text-[#0a1f3d] leading-relaxed">
               Ask a parent what a mock exam is for, and most will say practice. Ask a school what it does with the result, and increasingly across the UAE, the answer is something closer to <em>evidence</em>.
             </p>
@@ -468,7 +468,7 @@ export default function MockExamsUAEBlog() {
             Why &quot;it&apos;s only a mock&quot; stopped being true
           </SectionHeading>
           
-          <div className="text-sm sm:text-[14.5px] text-gray-700 leading-relaxed space-y-4 text-left">
+          <div className="text-sm sm:text-[14.5px] text-gray-700 leading-relaxed space-y-4 text-start">
             <p>
               For decades, the school mock exam had a single pedagogical purpose: low-stakes rehearsal. It allowed a teenager to sit a full paper under formal conditions, experience the pressure of the clock, discover their weak topics, and repair them before the summer exams that determined their future.
             </p>
@@ -550,7 +550,7 @@ export default function MockExamsUAEBlog() {
             What actually changed, and when
           </SectionHeading>
 
-          <div className="text-sm sm:text-[14.5px] text-gray-700 leading-relaxed space-y-4 text-left">
+          <div className="text-sm sm:text-[14.5px] text-gray-700 leading-relaxed space-y-4 text-start">
             <p>
               The structural change occurred during the exam-cancellation years. When international boards (such as Cambridge Assessment International Education and Pearson Edexcel) were forced to replace public examinations with Teacher Assessed Grades (TAGs), a shift we cover in <a href="/blogs/uae-exams-return-students-never-sat-one" className="text-[#0f4a9b] font-semibold hover:underline">Exams Are Back. What Changes for Students Who Have Never Sat One</a>, schools had to assemble defensible, auditable portfolios of evidence.
             </p>
@@ -567,38 +567,38 @@ export default function MockExamsUAEBlog() {
             How UAE schools use mock results today
           </SectionHeading>
 
-          <div className="text-sm sm:text-[14.5px] text-gray-700 leading-relaxed space-y-4 text-left">
+          <div className="text-sm sm:text-[14.5px] text-gray-700 leading-relaxed space-y-4 text-start">
             <p>
               While policies vary between international school groups in Dubai, Abu Dhabi, and Sharjah, three core institutional use cases dominate:
             </p>
 
             <div className="grid sm:grid-cols-3 gap-3.5 my-5 items-stretch">
-              <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/90 flex flex-col justify-start h-full text-left">
+              <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/90 flex flex-col justify-start h-full text-start">
                 <div className="w-7 h-7 rounded-lg bg-amber-100 text-[#C7A24A] flex items-center justify-center font-bold text-xs mb-2.5">
                   01
                 </div>
-                <h4 className="font-extrabold text-xs sm:text-sm text-[#0a1f3d] mb-1.5 text-left">Predicted Grades</h4>
-                <p className="text-[11px] sm:text-xs text-gray-600 leading-relaxed mb-0 text-left flex-1">
+                <h4 className="font-extrabold text-xs sm:text-sm text-[#0a1f3d] mb-1.5 text-start">Predicted Grades</h4>
+                <p className="text-[11px] sm:text-xs text-gray-600 leading-relaxed mb-0 text-start flex-1">
                   University predicted grades submitted through UCAS are directly anchored to student mock performance.
                 </p>
               </div>
 
-              <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/90 flex flex-col justify-start h-full text-left">
+              <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/90 flex flex-col justify-start h-full text-start">
                 <div className="w-7 h-7 rounded-lg bg-blue-100 text-[#0f4a9b] flex items-center justify-center font-bold text-xs mb-2.5">
                   02
                 </div>
-                <h4 className="font-extrabold text-xs sm:text-sm text-[#0a1f3d] mb-1.5 text-left">Exam Tiering</h4>
-                <p className="text-[11px] sm:text-xs text-gray-600 leading-relaxed mb-0 text-left flex-1">
+                <h4 className="font-extrabold text-xs sm:text-sm text-[#0a1f3d] mb-1.5 text-start">Exam Tiering</h4>
+                <p className="text-[11px] sm:text-xs text-gray-600 leading-relaxed mb-0 text-start flex-1">
                   In tiered IGCSE subjects (Foundation/Higher on Edexcel, Core/Extended on Cambridge), mock exam scores inform which tier a student is entered for.
                 </p>
               </div>
 
-              <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/90 flex flex-col justify-start h-full text-left">
+              <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/90 flex flex-col justify-start h-full text-start">
                 <div className="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xs mb-2.5">
                   03
                 </div>
-                <h4 className="font-extrabold text-xs sm:text-sm text-[#0a1f3d] mb-1.5 text-left">Formal Records</h4>
-                <p className="text-[11px] sm:text-xs text-gray-600 leading-relaxed mb-0 text-left flex-1">
+                <h4 className="font-extrabold text-xs sm:text-sm text-[#0a1f3d] mb-1.5 text-start">Formal Records</h4>
+                <p className="text-[11px] sm:text-xs text-gray-600 leading-relaxed mb-0 text-start flex-1">
                   Official school transcripts record mock marks to guide headteacher references and scholarship entries.
                 </p>
               </div>
@@ -610,7 +610,7 @@ export default function MockExamsUAEBlog() {
             IGCSE mocks and A-Level mocks are not the same stakes
           </SectionHeading>
 
-          <div className="text-sm sm:text-[14.5px] text-gray-700 leading-relaxed space-y-4 text-left">
+          <div className="text-sm sm:text-[14.5px] text-gray-700 leading-relaxed space-y-4 text-start">
             <p>
               This is the crucial nuance most home discussions miss.
             </p>
@@ -638,7 +638,7 @@ export default function MockExamsUAEBlog() {
             </div>
 
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
+              <table className="w-full text-start text-xs">
                 <thead>
                   <tr className="bg-slate-50 text-[#0a1f3d] font-bold border-b border-slate-100">
                     <th className="py-2.5 px-3.5 w-1/4">Dimension</th>
@@ -682,7 +682,7 @@ export default function MockExamsUAEBlog() {
             Predicted grades: the part most parents don&apos;t see
           </SectionHeading>
 
-          <div className="text-sm sm:text-[14.5px] text-gray-700 leading-relaxed space-y-4 text-left">
+          <div className="text-sm sm:text-[14.5px] text-gray-700 leading-relaxed space-y-4 text-start">
             <p>
               A predicted grade is not a casual forecast. In British curriculum schools, teachers are required by senior management to defend every predicted grade with documented evidence. When an exam officer or head of department audits predictions, the mock exam mark sheet is the first document examined.
             </p>
@@ -699,7 +699,7 @@ export default function MockExamsUAEBlog() {
             The perception gap: why parents and schools read mocks differently
           </SectionHeading>
 
-          <div className="text-sm sm:text-[14.5px] text-gray-700 leading-relaxed space-y-4 text-left">
+          <div className="text-sm sm:text-[14.5px] text-gray-700 leading-relaxed space-y-4 text-start">
             <p>
               Here is where communication breaks down between home and school:
             </p>
@@ -716,11 +716,11 @@ export default function MockExamsUAEBlog() {
             What a mock exam is actually testing
           </SectionHeading>
 
-          <div className="text-sm sm:text-[14.5px] text-gray-700 leading-relaxed space-y-4 text-left">
+          <div className="text-sm sm:text-[14.5px] text-gray-700 leading-relaxed space-y-4 text-start">
             <p>
               Beyond the administrative dimension, sitting a formal mock tests three distinct cognitive competencies that homework and chapter tests cannot assess:
             </p>
-            <ul className="my-3 space-y-2 pl-1">
+            <ul className="my-3 space-y-2 ps-1">
               <li className="flex items-start gap-2.5 text-sm text-gray-700 leading-relaxed">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#0f4a9b] shrink-0 mt-2" />
                 <span><strong>Multi-Topic Retrieval Under Time Pressure:</strong> Accessing facts, formulas, and case studies across the entire two-year syllabus without chapter prompts.</span>
@@ -744,7 +744,7 @@ export default function MockExamsUAEBlog() {
             How to prepare for a mock that counts
           </SectionHeading>
 
-          <div className="text-sm sm:text-[14.5px] text-gray-700 leading-relaxed space-y-4 text-left">
+          <div className="text-sm sm:text-[14.5px] text-gray-700 leading-relaxed space-y-4 text-start">
             <p>
               Preparing effectively for high-stakes January and February mocks requires a realistic <a href="/blogs/winter-break-revision-plan-uae-students" className="text-[#0f4a9b] font-semibold hover:underline">winter break revision plan</a> and a structured, four-part protocol:
             </p>
@@ -811,7 +811,7 @@ export default function MockExamsUAEBlog() {
             What to do in the 48 hours after results land
           </SectionHeading>
 
-          <div className="text-sm sm:text-[14.5px] text-gray-700 leading-relaxed space-y-4 text-left">
+          <div className="text-sm sm:text-[14.5px] text-gray-700 leading-relaxed space-y-4 text-start">
             <p>
               When the mock report card arrives, emotional reactions can derail constructive progress. The 48-hour post-mock window is critical for setting up the recovery cycle.
             </p>
@@ -822,11 +822,11 @@ export default function MockExamsUAEBlog() {
               caption="The conversation that matters most happens after the mock results land, not during the exam itself."
             />
 
-            <div className="bg-[#f0f4fa] border-l-4 border-[#0f4a9b] rounded-2xl p-4 sm:p-5 my-6">
+            <div className="bg-[#f0f4fa] border-s-4 border-[#0f4a9b] rounded-2xl p-4 sm:p-5 my-6">
               <h4 className="font-bold text-xs sm:text-sm text-[#0a1f3d] mb-2 flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-[#0f4a9b]" /> The 3-Step Post-Mock Recovery Protocol
               </h4>
-              <ol className="space-y-2.5 text-xs sm:text-[13px] text-gray-700 list-decimal list-inside pl-1">
+              <ol className="space-y-2.5 text-xs sm:text-[13px] text-gray-700 list-decimal list-inside ps-1">
                 <li>
                   <strong>Obtain the Marked Script:</strong> Never settle for just the overall percentage. Request the full paper and official mark scheme to analyse where marks were dropped.
                 </li>

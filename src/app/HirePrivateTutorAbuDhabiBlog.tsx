@@ -9,7 +9,7 @@ import SEOHead from './shared/SEOHead';
 import { localBusinessSchema, breadcrumbSchema, articleSchema, faqSchema } from './shared/schemas';
 
 const BLOG = {
-  title: '10 Questions Before Hiring a Private Tutor in Abu Dhabi | Ustaad',
+  title: '10 Questions Before Hiring a Tutor in Abu Dhabi | Ustaad',
   titleLine1: '10 Honest Questions to Ask Before You Hire a',
   titleLine2: 'Private Tutor in Abu Dhabi',
   slug: '10-questions-hiring-private-tutor-abu-dhabi',
@@ -123,7 +123,7 @@ function SectionHeading({ num, id, children }: { num?: string; id: string; child
 function ParentTakeaway({ children }: { children: React.ReactNode }) {
   return (
     <div className="my-4 rounded-xl border border-[#C7A24A]/25 bg-[#fdf8ee] px-4 py-3.5 text-xs lg:text-[13px] text-[#0a1f3d] leading-relaxed">
-      <strong className="text-[#A8892A] uppercase tracking-wide text-[10px] mr-1">Parent takeaway:</strong>
+      <strong className="text-[#A8892A] uppercase tracking-wide text-[10px] me-1">Parent takeaway:</strong>
       {children}
     </div>
   );
@@ -131,7 +131,7 @@ function ParentTakeaway({ children }: { children: React.ReactNode }) {
 
 function BulletList({ items }: { items: React.ReactNode[] }) {
   return (
-    <ul className="my-3 space-y-2 pl-2">
+    <ul className="my-3 space-y-2 ps-2">
       {items.map((item, i) => (
         <li key={i} className="flex items-start gap-2 text-sm text-gray-700">
           <span className="shrink-0 mt-[7px] w-1.5 h-1.5 rounded-full bg-[#0f4a9b]" />
@@ -214,7 +214,7 @@ function FAQAccordion() {
                 <span className="font-extrabold text-sm">?</span>
               </button>
               <button onClick={() => setActive(isOpen ? null : i)} aria-expanded={isOpen}
-                className="flex-1 flex items-center gap-2.5 text-left rounded-full border"
+                className="flex-1 flex items-center gap-2.5 text-start rounded-full border"
                 style={{ minHeight: 44, padding: '7px 14px', cursor: 'pointer', background: 'transparent', borderColor: isOpen ? 'rgba(15,74,155,0.25)' : 'rgba(15,74,155,0.1)' }}>
                 <span className="flex-1 font-semibold text-[#0a1f3d] text-[13px] leading-snug">{faq.q}</span>
                 <span className="flex-shrink-0 flex items-center justify-center rounded-full"
@@ -225,7 +225,7 @@ function FAQAccordion() {
             </div>
             <AnimatePresence initial={false}>
               <div hidden={!isOpen}>
-                <motion.div initial={false} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.24 }} className="ml-[48px]">
+                <motion.div initial={false} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.24 }} className="ms-[48px]">
                   <div className="flex items-start gap-2.5 rounded-2xl border p-3.5"
                     style={{ background: '#f8fafc', borderColor: 'rgba(15,74,155,0.12)' }}>
                     <p className="flex-1 text-gray-600 text-[13px] leading-relaxed text-justify">{faq.a}</p>
@@ -712,7 +712,7 @@ export default function HirePrivateTutorAbuDhabiBlog() {
                     <span className="w-2.5 h-2.5 rounded-full bg-[#C7A24A] inline-block" />
                     <span className="w-2.5 h-2.5 rounded-full bg-red-400 inline-block" />
                   </div>
-                  <span className="text-xs font-black uppercase tracking-wider text-white ml-2">
+                  <span className="text-xs font-black uppercase tracking-wider text-white ms-2">
                     Tutor Selection Traffic-Light System
                   </span>
                 </div>

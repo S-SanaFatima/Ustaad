@@ -401,7 +401,7 @@ export default function SubjectsPage() {
                       <button onClick={() => toggleFaq(i)}
                         style={{ width:40, height:40, background: isOpen ? '#0f4a9b' : 'rgba(15,74,155,0.08)', color: isOpen ? '#fff' : '#0f4a9b', borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0, fontWeight:'bold', fontSize:'18px', border:'none', cursor:'pointer' }}>?</button>
                       <button onClick={() => toggleFaq(i)}
-                        className="flex-1 flex items-center gap-3 text-left rounded-full border"
+                        className="flex-1 flex items-center gap-3 text-start rounded-full border"
                         style={{ minHeight:'48px', padding:'8px 14px', borderColor: isOpen ? 'rgba(15,74,155,0.25)' : 'rgba(15,74,155,0.1)', background: isOpen ? 'rgba(15,74,155,0.04)' : 'transparent', cursor:'pointer' }}>
                         <span className="flex-1 font-semibold text-[#0a1f3d] text-[14px] leading-snug">{faq.q}</span>
                         <span style={{ width:32, height:32, borderRadius:'50%', background: isOpen ? '#0f4a9b' : 'rgba(15,74,155,0.08)', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0, transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)', transition:'transform 0.2s' }}>
@@ -410,7 +410,7 @@ export default function SubjectsPage() {
                       </button>
                     </div>
                     {isOpen && (
-                      <div className="ml-[56px] flex items-start gap-3 rounded-2xl border p-4"
+                      <div className="ms-[56px] flex items-start gap-3 rounded-2xl border p-4"
                         style={{ background:'#f8fafc', borderColor:'rgba(15,74,155,0.15)', boxShadow:'0 4px 16px rgba(15,74,155,0.06)' }}>
                         <p className="flex-1 text-gray-600 text-[13px] leading-relaxed">{faq.a}</p>
                         <span style={{ width:32, height:32, background:'#0f4a9b', color:'#fff', borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>

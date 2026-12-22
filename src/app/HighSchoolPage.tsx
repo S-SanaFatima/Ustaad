@@ -94,7 +94,7 @@ export default function HighSchoolPage() {
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
-            className="max-w-2xl pr-8 sm:pr-0"
+            className="max-w-2xl pe-8 sm:pe-0"
           >
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-[#0f4a9b]/10 to-[#0a3a79]/10 text-[#0f4a9b] text-sm font-bold rounded-full mb-6 border border-[#0f4a9b]/20 shadow-[0_0_15px_rgba(15,74,155,0.15)]">
               <GraduationCap className="h-4 w-4" /> High School
@@ -291,7 +291,7 @@ export default function HighSchoolPage() {
               High School Across{' '}
               <span className="text-[#C7A24A]">The UAE</span>
             </h2>
-            <p className="text-blue-100/50 text-sm leading-relaxed max-w-xs lg:text-right">
+            <p className="text-blue-100/50 text-sm leading-relaxed max-w-xs lg:text-end">
               High School tutors in every emirate, matched to the school's GPA-and-credits system and current course load.
             </p>
           </div>
@@ -350,7 +350,7 @@ export default function HighSchoolPage() {
                       >?</button>
                       <button
                         onClick={() => setOpenFaq(isOpen ? null : i)}
-                        className="flex-1 flex items-center gap-3 text-left rounded-full border"
+                        className="flex-1 flex items-center gap-3 text-start rounded-full border"
                         style={{ minHeight: '48px', padding: '8px 14px', borderColor: isOpen ? 'rgba(15,74,155,0.25)' : 'rgba(15,74,155,0.1)', background: isOpen ? 'rgba(15,74,155,0.04)' : 'transparent', cursor: 'pointer' }}
                       >
                         <span className="flex-1 font-semibold text-[#0a1f3d] text-[14px] leading-snug">{faq.q}</span>
@@ -361,7 +361,7 @@ export default function HighSchoolPage() {
                     </div>
                     <div hidden={!isOpen}>
                       <div
-                        className="ml-[56px] flex items-start gap-3 rounded-2xl border p-4"
+                        className="ms-[56px] flex items-start gap-3 rounded-2xl border p-4"
                         style={{ background: '#f8fafc', borderColor: 'rgba(15,74,155,0.15)', boxShadow: '0 4px 16px rgba(15,74,155,0.06)' }}
                       >
                         <p className="flex-1 text-gray-600 text-[13px] leading-relaxed">{faq.a}</p>

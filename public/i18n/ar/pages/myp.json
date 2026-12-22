@@ -34,7 +34,7 @@
  "ATL Skill Practice": "التدريب على مهارات ATL",
  "Research, self-management, and communication skills built through real assignments.": "مهارات البحث وإدارة الذات والتواصل تُبنى من خلال واجبات حقيقية.",
  "Personal Project Drafting": "صياغة المشروع الشخصي",
- "Year 10 Personal Project planned, drafted, and reviewed across the academic year.": "تخطيط المشروع الشخصي في Year 10 وصياغته ومراجعته على مدار العام الدراسي.",
+ "Year 10 Personal Project planned, drafted, and reviewed across the academic year.": "تخطيط المشروع الشخصي في السنة 10 وصياغته ومراجعته على مدار العام الدراسي.",
  "MYP Subjects We": "مواد MYP التي",
  "Three MYP subject groups covered across Grades 6 to 10.": "ثلاث مجموعات مواد في MYP نغطيها عبر الصفوف 6 إلى 10.",
  "Number Patterns · Linear Equations · Coordinate Geometry": "أنماط الأعداد · المعادلات الخطية · الهندسة الإحداثية",
@@ -69,7 +69,7 @@
  "Because MYP rewards application and criterion descriptors, not just knowledge recall.": "لأن MYP يكافئ التطبيق واستيفاء واصفات المعايير، لا مجرد استرجاع المعلومات.",
  "Do you support MYP assessments and the Personal Project?": "هل تدعمون تقييمات MYP والمشروع الشخصي؟",
  "Yes. IA-style tasks, research projects, and the Year 10": "نعم. ندعم المهام على نمط التقييم الداخلي (IA)، والمشاريع البحثية، إضافة إلى",
- "are all supported.": "في Year 10.",
+ "are all supported.": "في السنة 10.",
  "Which MYP subjects does Ustaad support?": "ما مواد MYP التي تدعمها Ustaad؟",
  ", Sciences,": "، والعلوم،",
  ", Individuals and Societies, Language Acquisition, and Design.": "، والأفراد والمجتمعات، واكتساب اللغة، والتصميم.",
@@ -109,7 +109,7 @@
  "Frequently Asked Questions ::: Questions": "الشائعة",
  "Yes. IA-style tasks, research projects, and the Year 10 Personal Project are all supported. ::: Yes. IA-style tasks, research projects, and the Year 10": "نعم. ندعم المهام على نمط التقييم الداخلي (IA)، والمشاريع البحثية، إضافة إلى",
  "Yes. IA-style tasks, research projects, and the Year 10 Personal Project are all supported. ::: Personal Project": "المشروع الشخصي (Personal Project)",
- "Yes. IA-style tasks, research projects, and the Year 10 Personal Project are all supported. ::: are all supported.": "في Year 10.",
+ "Yes. IA-style tasks, research projects, and the Year 10 Personal Project are all supported. ::: are all supported.": "في السنة 10.",
  "Mathematics, Sciences, English Language and Literature, Individuals and Societies, Language Acquisition, and Design. ::: Mathematics": "الرياضيات",
  "Mathematics, Sciences, English Language and Literature, Individuals and Societies, Language Acquisition, and Design. ::: , Sciences,": "، والعلوم،",
  "Mathematics, Sciences, English Language and Literature, Individuals and Societies, Language Acquisition, and Design. ::: English Language and Literature": "واللغة الإنجليزية وآدابها",
@@ -123,5 +123,7 @@
  "MYP itself is not a university entry qualification. It builds toward the IB Diploma, which UAE universities accept. ::: MYP itself is not a university entry qualification. It builds toward the": "لا يُعد MYP بحد ذاته مؤهلًا للالتحاق بالجامعة، لكنه يمهد الطريق إلى",
  "MYP itself is not a university entry qualification. It builds toward the IB Diploma, which UAE universities accept. ::: , which UAE universities accept.": "، الذي تقبله جامعات الإمارات.",
  "Book an MYP Tutor ::: Book an MYP": "احجز",
- "Book an MYP Tutor ::: Tutor": "مدرس MYP"
+ "Book an MYP Tutor ::: Tutor": "مدرس MYP",
+ "__title": "مدرسو MYP في الإمارات | برنامج IB للسنوات المتوسطة | Ustaad",
+ "__description": "دروس IB MYP من السنة 1 إلى السنة 5 في الإمارات. نشرح معايير التقييم من A إلى D، ليعرف طفلك أساس تقييم كل مهمة قبل تسليمها."
 }

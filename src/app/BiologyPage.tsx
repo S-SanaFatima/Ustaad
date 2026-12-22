@@ -44,9 +44,9 @@ const customTopicsSection = (
         </p>
       </div>
       <div className="max-w-7xl mx-auto border border-gray-200 rounded-2xl overflow-hidden">
-        <div className="grid grid-cols-1 sm:grid-cols-3 [grid-auto-rows:1fr] [&>*:nth-child(3n)]:border-r-0 [&>*:nth-last-child(-n+3)]:border-b-0">
+        <div className="grid grid-cols-1 sm:grid-cols-3 [grid-auto-rows:1fr] [&>*:nth-child(3n)]:border-e-0 [&>*:nth-last-child(-n+3)]:border-b-0">
           {troubleSpots.map((s, i) => (
-            <div key={i} className="group relative flex flex-col gap-2 p-5 bg-white hover:bg-[#f7f9ff] transition-colors duration-200 overflow-hidden h-full border-b border-r border-gray-200">
+            <div key={i} className="group relative flex flex-col gap-2 p-5 bg-white hover:bg-[#f7f9ff] transition-colors duration-200 overflow-hidden h-full border-b border-e border-gray-200">
               <div className="flex items-center gap-2 mb-1">{s.icon}</div>
               <h3 className="text-lg font-extrabold text-[#0a1f3d] leading-snug group-hover:text-[#0f4a9b] transition-colors duration-200">{s.title}</h3>
               <ul className="text-gray-500 text-[13px] leading-relaxed space-y-1">
@@ -221,7 +221,7 @@ const customPracticesSection = (
       </div>
       <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
         {markingHabits.map((r, i) => (
-          <div key={i} className="bg-white border border-[#0f4a9b]/10 rounded-[24px] p-6 md:p-8 flex flex-col items-start text-left hover:shadow-[0_15px_40px_rgba(15,74,155,0.08)] transition duration-300">
+          <div key={i} className="bg-white border border-[#0f4a9b]/10 rounded-[24px] p-6 md:p-8 flex flex-col items-start text-start hover:shadow-[0_15px_40px_rgba(15,74,155,0.08)] transition duration-300">
             <div className="w-14 h-14 bg-gradient-to-br from-[#C7A24A] to-[#A8892A] rounded-2xl flex items-center justify-center flex-shrink-0 text-white shadow-[0_0_20px_rgba(199,162,74,0.4)] mb-3">{r.icon}</div>
             <h3 className="text-base font-extrabold text-[#0a1f3d] mb-2">{r.title}</h3>
             <ul className="text-gray-500 text-sm font-medium space-y-1">
@@ -330,7 +330,7 @@ function BiologyFAQs() {
                       <span className="flex items-center justify-center w-full h-full">?</span>
                     </button>
                     <button onClick={() => setOpenFaq(isOpen ? null : i)}
-                      className="flex-1 flex items-center gap-3 text-left rounded-full border"
+                      className="flex-1 flex items-center gap-3 text-start rounded-full border"
                       style={{ minHeight:'48px', padding:'8px 14px', cursor:'pointer', background:'transparent', borderColor: isOpen ? 'rgba(15,74,155,0.25)' : 'rgba(15,74,155,0.1)' }}>
                       <span className="flex-1 font-semibold text-[#0a1f3d] text-[14px] leading-snug">{faq.q}</span>
                       <span className="flex-shrink-0 flex items-center justify-center"
@@ -340,7 +340,7 @@ function BiologyFAQs() {
                     </button>
                   </div>
                   <div hidden={!isOpen}>
-                    <div className="ml-[56px] flex items-start gap-3 rounded-2xl border p-4"
+                    <div className="ms-[56px] flex items-start gap-3 rounded-2xl border p-4"
                       style={{ background:'#f8fafc', borderColor:'rgba(15,74,155,0.15)', boxShadow:'0 4px 16px rgba(15,74,155,0.06)' }}>
                       <p className="flex-1 text-gray-600 text-[13px] leading-relaxed">{faq.a}{faq.link && <>{' '}<a href={faq.link.href} className="text-[#0f4a9b] font-semibold underline">{faq.link.text}</a>.</>}</p>
                       <span className="flex-shrink-0 flex items-center justify-center rounded-full"

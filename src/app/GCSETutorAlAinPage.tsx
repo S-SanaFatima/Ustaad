@@ -252,7 +252,7 @@ function SubjectSpotlight({ items }: { items: Subject[] }) {
             <button key={s.name} ref={(el) => { tabRefs.current[i] = el; }} type="button" role="tab" id={`gsp-tab-${i}`}
               aria-selected={on} aria-controls={`gsp-panel-${i}`} tabIndex={on ? 0 : -1}
               onClick={() => choose(i)} onKeyDown={(e) => onKey(e, i)}
-              className={`gsp-tab relative shrink-0 flex items-center gap-3 rounded-2xl border text-left overflow-hidden transition-all duration-300 px-3 py-2.5 lg:px-3.5 lg:py-2 ${on ? 'bg-white border-[#e3eaf5] shadow-[0_12px_30px_-20px_rgba(10,58,121,0.5)] text-[#0a1f3d]' : 'bg-transparent border-transparent text-[#33465f] hover:bg-white/70'}`}>
+              className={`gsp-tab relative shrink-0 flex items-center gap-3 rounded-2xl border text-start overflow-hidden transition-all duration-300 px-3 py-2.5 lg:px-3.5 lg:py-2 ${on ? 'bg-white border-[#e3eaf5] shadow-[0_12px_30px_-20px_rgba(10,58,121,0.5)] text-[#0a1f3d]' : 'bg-transparent border-transparent text-[#33465f] hover:bg-white/70'}`}>
               <span className={`w-8 h-8 lg:w-9 lg:h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-300 ${on ? 'bg-[#0a3a79] text-[#f0c96a]' : 'bg-[#f6efdc] text-[#0a3a79]'}`}>
                 <s.Icon className="w-4 h-4 lg:w-[18px] lg:h-[18px]" />
               </span>
@@ -499,12 +499,12 @@ function GradeStaircase() {
           {sel !== null && (
             <div className="absolute top-0 z-10 px-3 py-1.5 rounded-xl bg-[#0a1f3d] text-white text-[12px] sm:text-[13px] font-bold whitespace-nowrap pointer-events-none"
               style={{ left: `${((sel + 0.5) / 9) * 100}%`, transform: `translateX(${sel <= 1 ? '-15%' : sel >= 7 ? '-85%' : '-50%'})` }}>
-              <span className="text-[#f0c96a] mr-1.5">{asc[sel].g}</span>{asc[sel].note}
+              <span className="text-[#f0c96a] me-1.5">{asc[sel].g}</span>{asc[sel].note}
             </div>
           )}
           <div className="relative h-full grid grid-cols-9 gap-1.5 sm:gap-2 items-end">
             <div className="gst-pass absolute left-0 right-0 z-[2] border-t-2 border-dashed border-[#0a1f3d]/25 pointer-events-none" style={{ bottom: `${h(3)}%` }}>
-              <span className="absolute left-0 -top-5 text-[10.5px] sm:text-[11px] font-bold text-[#4a5a72] bg-white pr-1">grade 4 · standard pass</span>
+              <span className="absolute left-0 -top-5 text-[10.5px] sm:text-[11px] font-bold text-[#4a5a72] bg-white pe-1">grade 4 · standard pass</span>
             </div>
             {asc.map((r, i) => {
               const g = Number(r.g);
@@ -535,7 +535,7 @@ function GradeStaircase() {
       {/* Tier cards + advice */}
       <div className="lg:col-span-5 flex flex-col gap-3 lg:gap-2.5">
         <button type="button" aria-pressed={lens === 'f'} onClick={() => setLens(lens === 'f' ? null : 'f')}
-          className={`gst-tier text-left bg-white rounded-2xl border-[1.5px] p-4 sm:p-5 lg:px-5 lg:py-3.5 ${tierCls('f')}`}>
+          className={`gst-tier text-start bg-white rounded-2xl border-[1.5px] p-4 sm:p-5 lg:px-5 lg:py-3.5 ${tierCls('f')}`}>
           <div className="flex items-center justify-between gap-2 mb-1.5">
             <h3 className="text-[15px] sm:text-[17px] font-extrabold text-[#0a1f3d]">Foundation tier</h3>
             <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#e6ecf6] text-[#0a1f3d] whitespace-nowrap">Grades 1 to 5</span>
@@ -543,7 +543,7 @@ function GradeStaircase() {
           <p className="text-[13px] sm:text-sm font-normal text-[#4a5a72] leading-relaxed">Shorter steps and more accessible questions. The highest grade available is 5, a strong pass.</p>
         </button>
         <button type="button" aria-pressed={lens === 'h'} onClick={() => setLens(lens === 'h' ? null : 'h')}
-          className={`gst-tier text-left bg-white rounded-2xl border-[1.5px] p-4 sm:p-5 lg:px-5 lg:py-3.5 ${tierCls('h')}`}>
+          className={`gst-tier text-start bg-white rounded-2xl border-[1.5px] p-4 sm:p-5 lg:px-5 lg:py-3.5 ${tierCls('h')}`}>
           <div className="flex items-center justify-between gap-2 mb-1.5">
             <h3 className="text-[15px] sm:text-[17px] font-extrabold text-[#0a1f3d]">Higher tier</h3>
             <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full text-white whitespace-nowrap" style={{ background: GOLD }}>Grades 4 to 9</span>
@@ -617,7 +617,7 @@ function ComparePapers() {
       <div className={`relative h-[76px] lg:h-[64px] px-5 sm:px-6 flex items-center overflow-hidden ${k === 'l' ? 'text-white' : 'text-[#0a1f3d] border-b border-[#eadcb6]'}`}
         style={{ background: k === 'l' ? 'linear-gradient(135deg, #0a1f3d, #0f4a9b)' : 'linear-gradient(135deg, #fbf6ea, #f3e7c9)' }}>
         <h3 className="text-[17px] sm:text-[19px] font-extrabold">
-          {k === 'l' ? <>UK GCSE <span className="text-[13px] text-[#f0c96a] ml-1">(this page)</span></> : 'IGCSE / International GCSE'}
+          {k === 'l' ? <>UK GCSE <span className="text-[13px] text-[#f0c96a] ms-1">(this page)</span></> : 'IGCSE / International GCSE'}
         </h3>
         <span className={`absolute -right-8 -top-8 w-28 h-28 rounded-full border-[14px] ${k === 'l' ? 'border-white/10' : 'border-[#C7A24A]/20'}`} aria-hidden="true" />
         <span className="absolute left-5 right-5 bottom-0 h-1.5" aria-hidden="true"
@@ -978,7 +978,7 @@ export default function GCSETutorAlAinPage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start">
             <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}
-              className="lg:col-span-4 flex flex-col items-start text-left lg:sticky lg:top-20">
+              className="lg:col-span-4 flex flex-col items-start text-start lg:sticky lg:top-20">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0f4a9b]/5 border border-[#0f4a9b]/12 text-[#0f4a9b] text-xs font-bold mb-2.5">
                 <span className="flex items-center justify-center w-4 h-4 rounded-full bg-[#0f4a9b]/10 text-[10px]">?</span>
                 COMMON QUESTIONS
@@ -1004,7 +1004,7 @@ export default function GCSETutorAlAinPage() {
                         ?
                       </button>
                       <button type="button" onClick={() => setOpenFaq(isOpen ? null : i)} aria-expanded={isOpen}
-                        className="flex-1 flex items-center gap-3 text-left rounded-full border bg-white shadow-xs transition-colors hover:border-[#0f4a9b]/50"
+                        className="flex-1 flex items-center gap-3 text-start rounded-full border bg-white shadow-xs transition-colors hover:border-[#0f4a9b]/50"
                         style={{ minHeight: '44px', padding: '7px 16px', cursor: 'pointer', borderColor: isOpen ? '#0f4a9b' : 'rgba(15,74,155,0.12)' }}>
                         <h3 className="flex-1 font-semibold text-[#0a1f3d] text-[13.5px] sm:text-[14px] leading-snug">{faq.q}</h3>
                         <span className="flex-shrink-0 flex items-center justify-center"
@@ -1015,7 +1015,7 @@ export default function GCSETutorAlAinPage() {
                     </div>
                     <AnimatePresence initial={false}>
                       <div hidden={!isOpen}>
-                        <motion.div initial={false} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }} className="ml-[52px] overflow-hidden">
+                        <motion.div initial={false} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }} className="ms-[52px] overflow-hidden">
                           <div className="flex items-start gap-3 rounded-2xl border p-4 sm:p-4.5 lg:px-4 lg:py-3 bg-[#f8fafc]" style={{ borderColor: 'rgba(15,74,155,0.15)', boxShadow: '0 4px 16px rgba(15,74,155,0.06)' }}>
                             <p className="flex-1 text-gray-600 text-[13px] sm:text-[13.5px] leading-relaxed">{faq.a}</p>
                             <span className="flex-shrink-0 flex items-center justify-center rounded-full" style={{ width: 32, height: 32, minWidth: 32, minHeight: 32, background: '#0f4a9b', color: '#fff' }}>
@@ -1057,6 +1057,7 @@ export default function GCSETutorAlAinPage() {
         subjects={[
           { label: 'Maths Tutor Al Ain', href: '/maths-tutor-al-ain', note: 'Number, algebra and problem solving for GCSE Foundation and Higher tier.' },
           { label: 'Physics Tutor Al Ain', href: '/physics-tutor-al-ain', note: 'GCSE Physics, including the physics in Combined Science.' },
+          { label: 'Chemistry Tutor Al Ain', href: '/chemistry-tutor-al-ain', note: 'GCSE Chemistry, including the chemistry in Combined Science.' },
           { label: 'English Tutoring', href: '/english', note: 'GCSE English Language and Literature, including set texts.' },
           { label: 'Science Tutoring', href: '/sciences', note: 'Combined and separate sciences, with required practicals.' },
         ]}

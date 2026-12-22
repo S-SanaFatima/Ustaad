@@ -14,7 +14,7 @@ const SERIF: CSSProperties = { fontFamily: 'Georgia, "Times New Roman", serif' }
 const PERKS = [] as const;
 function HeadingBlock() {
   return (
-    <div className="min-w-0 w-full text-left">
+    <div className="min-w-0 w-full text-start">
       <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#0a1f3d]/60 leading-none md:text-[14px]">
         Back to
       </p>
@@ -89,7 +89,7 @@ export default function BackToSchoolPopup({ open, onClose }: BackToSchoolPopupPr
             </button>
 
             <div className="grid md:grid-cols-[1fr_260px] lg:grid-cols-[1fr_280px]">
-              <div className="flex flex-col items-start px-4 pb-4 pt-4 text-left md:px-8 md:pb-8 md:pt-6">
+              <div className="flex flex-col items-start px-4 pb-4 pt-4 text-start md:px-8 md:pb-8 md:pt-6">
                 <img
                   src="/ustaad-private-tutors-uae-logo.png"
                   srcSet="/ustaad-private-tutors-uae-logo.png 300w"
@@ -104,7 +104,7 @@ export default function BackToSchoolPopup({ open, onClose }: BackToSchoolPopupPr
                 {/* Mobile — integrated hero panel (photo blends into text area) */}
                 <div className="relative mb-3 w-full overflow-hidden rounded-xl border border-[#0a1f3d]/8 bg-gradient-to-br from-white via-[#f8fafc] to-[#eef2f8] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] md:hidden">
                   <div className="relative flex min-h-[7.5rem]">
-                    <div className="relative z-10 flex flex-1 flex-col justify-center py-3 pl-3 pr-1">
+                    <div className="relative z-10 flex flex-1 flex-col justify-center py-3 ps-3 pe-1">
                       <HeadingBlock />
                     </div>
                     <div className="relative w-[6.25rem] shrink-0 overflow-hidden">
@@ -128,7 +128,7 @@ export default function BackToSchoolPopup({ open, onClose }: BackToSchoolPopupPr
 
                 <div className="my-4 h-[2px] w-12 rounded-full bg-gradient-to-r from-[#C7A24A] to-transparent md:my-6 md:w-16" aria-hidden="true" />
 
-                <div className="w-full rounded-lg border border-[#0a1f3d]/8 bg-[#f8fafc] px-3 py-3 text-left md:rounded-xl md:px-5 md:py-4">
+                <div className="w-full rounded-lg border border-[#0a1f3d]/8 bg-[#f8fafc] px-3 py-3 text-start md:rounded-xl md:px-5 md:py-4">
                   <div className="flex items-baseline gap-x-1.5 md:gap-x-2">
                     <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#0a1f3d] md:text-[11px]">
                       Get
@@ -159,10 +159,10 @@ export default function BackToSchoolPopup({ open, onClose }: BackToSchoolPopupPr
                   Claim My 10% Discount
                 </a>
 
-                <div className="mt-2.5 flex w-full items-center gap-2.5 rounded-lg border border-[#C7A24A]/20 bg-[#fdfaf3] px-3 py-2.5 text-left md:mt-3 md:gap-3 md:rounded-xl md:px-4 md:py-3">                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0a1f3d] text-[#C7A24A] md:h-9 md:w-9">
+                <div className="mt-2.5 flex w-full items-center gap-2.5 rounded-lg border border-[#C7A24A]/20 bg-[#fdfaf3] px-3 py-2.5 text-start md:mt-3 md:gap-3 md:rounded-xl md:px-4 md:py-3">                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0a1f3d] text-[#C7A24A] md:h-9 md:w-9">
                     <Calendar className="h-3.5 w-3.5 md:h-4 md:w-4" strokeWidth={2} />
                   </div>
-                  <div className="min-w-0 text-left">
+                  <div className="min-w-0 text-start">
                     <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0a1f3d]/50 md:text-[10px]">
                       Valid until
                     </p>

@@ -347,7 +347,7 @@ export default function AboutPage() {
                     <button 
                       key={i} 
                       onClick={() => setActiveFeatureTab(i)}
-                      className={`group text-left px-4 py-4 sm:px-6 sm:py-5 rounded-[20px] transition-all duration-500 font-semibold text-base sm:text-[17px] border relative overflow-hidden ${
+                      className={`group text-start px-4 py-4 sm:px-6 sm:py-5 rounded-[20px] transition-all duration-500 font-semibold text-base sm:text-[17px] border relative overflow-hidden ${
                         activeFeatureTab === i 
                           ? 'text-white border-transparent shadow-[0_12px_40px_rgba(15,74,155,0.3)] lg:translate-x-3' 
                           : 'bg-white text-gray-500 border-[#E5E7EB] hover:bg-gray-50 hover:text-[#0f4a9b] hover:border-[#0f4a9b]/30'
@@ -607,7 +607,7 @@ export default function AboutPage() {
                     
                     {/* Live Online Badge */}
                     <div className="absolute -top-2.5 sm:-top-3 flex items-center justify-center bg-[#25D366] text-white text-[10px] sm:text-[11px] font-bold px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full shadow-lg shadow-green-500/30 z-20">
-                      <div className="w-1.5 h-1.5 bg-white rounded-full mr-1.5 animate-pulse" />
+                      <div className="w-1.5 h-1.5 bg-white rounded-full me-1.5 animate-pulse" />
                       ~15m Reply
                     </div>
 
@@ -628,7 +628,7 @@ export default function AboutPage() {
               </div>
 
               {/* Middle: Content */}
-              <div className="flex-1 text-center md:text-left relative z-20 max-w-lg">
+              <div className="flex-1 text-center md:text-start relative z-20 max-w-lg">
                 <h2 className="text-xl sm:text-3xl lg:text-4xl font-extrabold text-white mb-2 sm:mb-3 tracking-tight leading-tight">
                   Have a Quick <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#C7A24A] via-[#f3d994] to-[#C7A24A]">Question?</span>
                 </h2>

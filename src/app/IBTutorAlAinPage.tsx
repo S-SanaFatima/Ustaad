@@ -560,7 +560,7 @@ function SubjectScenes() {
             const on = i === active;
             return (
               <button key={SUBJ_SHORT[i]} role="tab" id={`ibq-tab-${i}`} aria-selected={on} aria-controls={`ibq-panel-${i}`} onClick={() => pick(i)}
-                className={`flex items-center justify-center sm:justify-start gap-2.5 rounded-full lg:rounded-xl px-2 sm:pl-1.5 sm:pr-4 lg:pr-3 py-2 sm:py-1.5 lg:py-2 text-center sm:text-left text-[11.5px] sm:text-[13px] font-bold whitespace-nowrap border transition-all ${on ? 'bg-[#0f4a9b] text-white border-[#0f4a9b] shadow-md lg:translate-x-1' : 'bg-white text-[#0a1f3d] border-[#0f4a9b]/12 hover:border-[#0f4a9b]/40'}`}>
+                className={`flex items-center justify-center sm:justify-start gap-2.5 rounded-full lg:rounded-xl px-2 sm:ps-1.5 sm:pe-4 lg:pe-3 py-2 sm:py-1.5 lg:py-2 text-center sm:text-start text-[11.5px] sm:text-[13px] font-bold whitespace-nowrap border transition-all ${on ? 'bg-[#0f4a9b] text-white border-[#0f4a9b] shadow-md lg:translate-x-1' : 'bg-white text-[#0a1f3d] border-[#0f4a9b]/12 hover:border-[#0f4a9b]/40'}`}>
                 <span className={`hidden sm:flex w-7 h-7 items-center justify-center rounded-full lg:rounded-lg ${on ? 'bg-white/15 text-[#f0c96a]' : 'bg-[#f6efdc] text-[#0a3a79]'}`}><TabIcon className="w-4 h-4" /></span>
                 {SUBJ_SHORT[i]}
               </button>
@@ -687,7 +687,7 @@ function StageSwitcher() {
         <div key={s.key} id={`ib-stage-${s.key}`} role="tabpanel" aria-labelledby={`ib-stage-tab-${s.key}`} hidden={i !== active}
           className="rounded-2xl bg-white border border-slate-200 shadow-[0_12px_40px_-24px_rgba(10,31,61,0.25)] overflow-hidden">
           <div className="grid md:grid-cols-[0.85fr_1.15fr]">
-            <div className="px-4 py-3.5 sm:p-5 md:border-r border-b md:border-b-0 border-slate-100 bg-[#fbfcfe]">
+            <div className="px-4 py-3.5 sm:p-5 md:border-e border-b md:border-b-0 border-slate-100 bg-[#fbfcfe]">
               <span className="inline-flex items-center gap-2 text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#8a6a1f]">
                 <span className="w-5 h-[2px]" style={{ background: GOLD }} />{s.years}
               </span>
@@ -835,7 +835,7 @@ export default function IBTutorAlAinPage() {
           <CoreCards />
           <p className="mt-4 max-w-3xl mx-auto text-center text-[12px] sm:text-[12.5px] text-[#4a5a72] leading-relaxed">
             The EE and TOK grades combine for up to <strong className="text-[#0a1f3d]">3 of the 45 Diploma points</strong>.
-            <span className="block mt-1"><ShieldCheck className="inline w-3.5 h-3.5 -mt-0.5 mr-1 text-[#A8892A]" aria-hidden="true" />Work written by someone else is academic misconduct under IB rules. Our tutors never write IA, EE or TOK work for a student.</span>
+            <span className="block mt-1"><ShieldCheck className="inline w-3.5 h-3.5 -mt-0.5 me-1 text-[#A8892A]" aria-hidden="true" />Work written by someone else is academic misconduct under IB rules. Our tutors never write IA, EE or TOK work for a student.</span>
           </p>
         </div>
       </section>
@@ -875,7 +875,7 @@ export default function IBTutorAlAinPage() {
             ))}
           </ul>
           <div className="mt-3 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 rounded-2xl bg-[#f4f7fc] border border-[#0f4a9b]/10 px-4 py-2.5">
-            <p className="flex items-center gap-2 text-[12.5px] sm:text-[13px] font-semibold text-[#2c3e5c] sm:mr-auto"><Info className="w-4 h-4 text-[#0f4a9b] shrink-0" />Not at the IB stage yet?</p>
+            <p className="flex items-center gap-2 text-[12.5px] sm:text-[13px] font-semibold text-[#2c3e5c] sm:me-auto"><Info className="w-4 h-4 text-[#0f4a9b] shrink-0" />Not at the IB stage yet?</p>
             <div className="flex flex-wrap gap-2">
               <a href="/igcse-tutor-al-ain" className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#0f4a9b]/20 px-3.5 py-1.5 text-[12.5px] font-bold text-[#0f4a9b] hover:border-[#0f4a9b]/50 hover:bg-[#0f4a9b]/[0.04] transition-colors">IGCSE Tutor Al Ain</a>
               <a href="/a-level-tutor-al-ain" className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#0f4a9b]/20 px-3.5 py-1.5 text-[12.5px] font-bold text-[#0f4a9b] hover:border-[#0f4a9b]/50 hover:bg-[#0f4a9b]/[0.04] transition-colors">A-Level route in Al Ain</a>
@@ -902,7 +902,7 @@ export default function IBTutorAlAinPage() {
                   <div className="flex md:justify-center items-center gap-2 mb-1.5 md:mb-2">
                     <span className="flex w-7 h-7 md:w-8 md:h-8 items-center justify-center rounded-lg bg-[#0f4a9b]/[0.07] text-[#0f4a9b]"><Icon className="w-4 h-4" /></span>
                     <span className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#8a6a1f]">Step {i + 1}</span>
-                    <span className="md:hidden ml-auto inline-flex items-center gap-1 rounded-full bg-[#fbf3df] border border-[#C7A24A]/40 px-2 py-0.5 text-[10.5px] font-bold text-[#7A5E10]">{tag}</span>
+                    <span className="md:hidden ms-auto inline-flex items-center gap-1 rounded-full bg-[#fbf3df] border border-[#C7A24A]/40 px-2 py-0.5 text-[10.5px] font-bold text-[#7A5E10]">{tag}</span>
                   </div>
                   <h3 className="text-[14.5px] md:text-[15px] font-extrabold text-[#0a1f3d] mb-1 md:mb-1.5 leading-snug">{title}</h3>
                   <p className="text-[12.5px] sm:text-[13px] text-[#4a5a72] leading-relaxed md:mb-3">{text}</p>
@@ -923,7 +923,7 @@ export default function IBTutorAlAinPage() {
       <section id="faqs" className="py-8 sm:py-10 bg-white border-b border-gray-100">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-            <div className="lg:col-span-4 flex flex-col items-start text-left lg:sticky lg:top-20">
+            <div className="lg:col-span-4 flex flex-col items-start text-start lg:sticky lg:top-20">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0f4a9b]/5 border border-[#0f4a9b]/12 text-[#0f4a9b] text-xs font-bold mb-2.5">
                 <span className="flex items-center justify-center w-4 h-4 rounded-full bg-[#0f4a9b]/10 text-[10px]">?</span>
                 COMMON QUESTIONS
@@ -949,7 +949,7 @@ export default function IBTutorAlAinPage() {
                         ?
                       </button>
                       <button type="button" onClick={() => setOpenFaq(isOpen ? null : i)} aria-expanded={isOpen} aria-controls={`ib-al-ain-faq-${i}`}
-                        className="flex-1 flex items-center gap-3 text-left rounded-full border bg-white shadow-xs transition-colors hover:border-[#0f4a9b]/50"
+                        className="flex-1 flex items-center gap-3 text-start rounded-full border bg-white shadow-xs transition-colors hover:border-[#0f4a9b]/50"
                         style={{ minHeight: '44px', padding: '7px 16px', cursor: 'pointer', borderColor: isOpen ? '#0f4a9b' : 'rgba(15,74,155,0.12)' }}>
                         <h3 className="flex-1 font-semibold text-[#0a1f3d] text-[13.5px] sm:text-[14px] leading-snug">{faq.q}</h3>
                         <span className="flex-shrink-0 flex items-center justify-center"
@@ -959,7 +959,7 @@ export default function IBTutorAlAinPage() {
                       </button>
                     </div>
                     {/* Always in the HTML (indexable); shown when open */}
-                    <div id={`ib-al-ain-faq-${i}`} hidden={!isOpen} className="ml-[52px]">
+                    <div id={`ib-al-ain-faq-${i}`} hidden={!isOpen} className="ms-[52px]">
                       <div className="flex items-start gap-3 rounded-2xl border p-4 lg:px-4 lg:py-3 bg-[#f8fafc]" style={{ borderColor: 'rgba(15,74,155,0.15)', boxShadow: '0 4px 16px rgba(15,74,155,0.06)' }}>
                         <p className="flex-1 text-gray-600 text-[13px] sm:text-[13.5px] leading-relaxed">{faq.a}</p>
                         <span className="flex-shrink-0 flex items-center justify-center rounded-full" style={{ width: 32, height: 32, minWidth: 32, minHeight: 32, background: '#0f4a9b', color: '#fff' }}>

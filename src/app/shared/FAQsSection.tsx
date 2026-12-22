@@ -60,7 +60,7 @@ export default function FAQsSection({ title, subtitle, description, faqs }: FAQs
                   <button
                     onClick={() => setActiveFaq(isOpen ? null : i)}
                     aria-expanded={isOpen}
-                    className="flex-1 flex items-center gap-3 text-left rounded-full border"
+                    className="flex-1 flex items-center gap-3 text-start rounded-full border"
                     style={{
                       minHeight: '48px',
                       padding: '8px 14px',
@@ -89,13 +89,13 @@ export default function FAQsSection({ title, subtitle, description, faqs }: FAQs
 
                 {/* Answer always in DOM — max-height CSS keeps it indexable by Google */}
                 <div
-                  className="ml-[52px]"
+                  className="ms-[52px]"
                   style={{
                     maxHeight: isOpen ? '600px' : '0',
                     overflow: 'hidden',
                     transition: 'max-height 0.28s ease',
                   }}
-                  aria-hidden={!isOpen}
+                  inert={!isOpen}
                 >
                   <div
                     className="flex items-start gap-3 rounded-2xl border p-4"

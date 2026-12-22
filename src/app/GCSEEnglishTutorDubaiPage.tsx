@@ -176,7 +176,7 @@ function NotebookCard({ n, Icon, title, items }: { n: number; Icon: typeof FileT
       </div>
       <div className="relative h-full rounded-xl bg-white border border-[#e3e9f2] shadow-[0_10px_30px_rgba(10,31,61,0.08)] transition-transform duration-300 group-hover:-translate-y-1 overflow-hidden">
         <span aria-hidden="true" className="absolute top-0 bottom-0 left-[30px] w-px bg-[#f2a7a7]" />
-        <div className="pl-[42px] pr-3.5 sm:pr-4 pt-5 pb-3.5">
+        <div className="ps-[42px] pe-3.5 sm:pe-4 pt-5 pb-3.5">
           <div className="flex items-center gap-2.5 mb-1.5">
             <span className="w-8 h-8 shrink-0 rounded-full grid place-items-center bg-[#0f4a9b]/[0.08] border border-dashed border-[#0f4a9b]/40">
               <Icon className="w-4 h-4 text-[#0f4a9b]" aria-hidden="true" />
@@ -263,7 +263,7 @@ function NotebookStrip() {
         {[...LANGUAGE_GROUPS, { title: 'timing' }].map((g, i) => (
           <span key={g.title} className={`h-1.5 rounded-full transition-all duration-300 ${i === active ? 'w-6 bg-[#C7A24A]' : 'w-1.5 bg-[#cfd8e6]'}`} />
         ))}
-        <span className="ml-2 text-[12px] italic text-[#8a6a1f]" style={SERIF}>swipe for more</span>
+        <span className="ms-2 text-[12px] italic text-[#8a6a1f]" style={SERIF}>swipe for more</span>
       </div>
     </div>
   );
@@ -346,7 +346,7 @@ function PencilSteps() {
         const pct = Math.round(((i + 1) / STEPS.length) * 100);
         return (
           <article key={title} className="group relative h-full rounded-2xl bg-white border border-[#e3e9f2] shadow-[0_10px_28px_rgba(10,31,61,0.07)] px-4 sm:px-5 pt-4 pb-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_34px_rgba(15,74,155,0.13)]">
-            <div className="relative h-5 mb-3 mr-14" aria-hidden="true">
+            <div className="relative h-5 mb-3 me-14" aria-hidden="true">
               <span className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-[3px] rounded-full bg-[#eef2f8]" />
               <span className="absolute left-0 top-1/2 -translate-y-1/2 h-[3px] rounded-full" style={{ width: `${pct}%`, background: 'linear-gradient(90deg,#0f4a9b,#C7A24A)' }} />
               <span className="absolute top-1/2 -translate-y-1/2" style={{ left: `max(0px, calc(${pct}% - 70px))` }}><Pencil /></span>
@@ -380,7 +380,7 @@ function MobileSwipe({ children, grid, width = 'w-[82%]', hint = 'swipe for more
       </div>
       <div className="md:hidden flex items-center justify-center gap-1.5 mt-2" aria-hidden="true">
         {children.map((_, i) => <span key={i} className={`h-1.5 rounded-full transition-all duration-300 ${i === active ? (dark ? 'w-6 bg-[#f0c96a]' : 'w-6 bg-[#C7A24A]') : (dark ? 'w-1.5 bg-white/35' : 'w-1.5 bg-[#cfd8e6]')}`} />)}
-        <span className={`ml-2 text-[12px] italic ${dark ? 'text-[#f0c96a]' : 'text-[#8a6a1f]'}`} style={SERIF}>{hint}</span>
+        <span className={`ms-2 text-[12px] italic ${dark ? 'text-[#f0c96a]' : 'text-[#8a6a1f]'}`} style={SERIF}>{hint}</span>
       </div>
     </div>
   );
@@ -422,7 +422,7 @@ function SwipeRow({ labels, children }: { labels: string[]; children: ReactNode[
       </div>
       <div className="md:hidden flex items-center justify-center gap-2 mt-1.5" aria-hidden="true">
         {labels.map((l, i) => <span key={l} className={`h-1.5 rounded-full transition-all duration-300 ${i === active ? 'w-6 bg-[#C7A24A]' : 'w-1.5 bg-[#cfd8e6]'}`} />)}
-        <span className="ml-1 text-[12px] italic text-[#8a6a1f]" style={SERIF}>swipe for {labels[active === 0 ? 1 : 0]}</span>
+        <span className="ms-1 text-[12px] italic text-[#8a6a1f]" style={SERIF}>swipe for {labels[active === 0 ? 1 : 0]}</span>
       </div>
     </div>
   );
@@ -460,7 +460,7 @@ function PaperMap() {
                 <h3 className="flex items-center gap-2.5 px-4 sm:px-5 py-3 border-b border-[#eef2f8] text-[14.5px] sm:text-[15px] font-extrabold text-[#0a1f3d]">
                   <span className="w-8 h-8 shrink-0 rounded-lg grid place-items-center bg-[#eef4ff]"><Icon className="w-4 h-4 text-[#0f4a9b]" aria-hidden="true" /></span>
                   <span><span className="sr-only">{b.label} GCSE </span>{label}</span>
-                  <span className="ml-auto text-[11.5px] font-bold text-[#8a6a1f] bg-[#C7A24A]/[0.1] border border-[#C7A24A]/30 rounded-md px-2 py-0.5">{d.code}</span>
+                  <span className="ms-auto text-[11.5px] font-bold text-[#8a6a1f] bg-[#C7A24A]/[0.1] border border-[#C7A24A]/30 rounded-md px-2 py-0.5">{d.code}</span>
                 </h3>
                 <div className="px-4 sm:px-5 py-3.5 divide-y divide-[#eef2f8]">{d.papers.map((p) => <PaperRow key={p.name} p={p} />)}</div>
               </div>
@@ -481,7 +481,7 @@ const LIT_ICONS = [Drama, BookOpen, Library, Feather, AlignLeft, Quote];
 function LitCard({ k, v, i }: { k: string; v: string; i: number }) {
   const Icon = LIT_ICONS[i];
   return (
-    <div className="relative h-full flex gap-3 rounded-xl bg-white border border-[#e3e9f2] shadow-[0_6px_18px_rgba(10,31,61,0.06)] pl-5 pr-3 py-3 overflow-hidden transition-transform duration-300 hover:-translate-y-0.5">
+    <div className="relative h-full flex gap-3 rounded-xl bg-white border border-[#e3e9f2] shadow-[0_6px_18px_rgba(10,31,61,0.06)] ps-5 pe-3 py-3 overflow-hidden transition-transform duration-300 hover:-translate-y-0.5">
       <span aria-hidden="true" className="absolute left-0 top-0 bottom-0 w-[6px]" style={{ background: 'linear-gradient(180deg,#0f4a9b,#0a1f3d)' }} />
       <span aria-hidden="true" className="absolute left-[1px] top-3 w-1 h-1 rounded-full bg-[#f0c96a]" />
       <span className="inline-flex w-9 h-9 shrink-0 rounded-lg items-center justify-center bg-[#eef4ff] border border-[#dbe6f7]"><Icon className="w-[18px] h-[18px] text-[#0f4a9b]" aria-hidden="true" /></span>
@@ -497,7 +497,7 @@ function LitCard({ k, v, i }: { k: string; v: string; i: number }) {
 /** A paper page of the Macbeth booklet: spine shading on the left, a page number at the foot. */
 function BookPage({ n, children }: { n: number; children: ReactNode }) {
   return (
-    <div className="relative h-full rounded-r-lg bg-[#fffdf8] px-5 sm:px-6 pt-5 pb-8 overflow-hidden">
+    <div className="relative h-full rounded-e-lg bg-[#fffdf8] px-5 sm:px-6 pt-5 pb-8 overflow-hidden">
       <span aria-hidden="true" className="absolute inset-y-0 left-0 w-6" style={{ background: 'linear-gradient(90deg, rgba(10,31,61,0.13), rgba(10,31,61,0))' }} />
       <div className="relative h-full flex flex-col">{children}</div>
       <span aria-hidden="true" className="absolute bottom-2.5 inset-x-0 text-center text-[11px] text-[#9aa8bd]" style={SERIF}>{n}</span>
@@ -506,7 +506,7 @@ function BookPage({ n, children }: { n: number; children: ReactNode }) {
 }
 
 const BOOK_LEAVES: ReactNode[] = [
-  <div key="cover" className="relative h-full rounded-r-lg overflow-hidden p-3" style={{ background: 'linear-gradient(150deg,#0f2f63 0%,#0a1f3d 55%,#071629 100%)' }}>
+  <div key="cover" className="relative h-full rounded-e-lg overflow-hidden p-3" style={{ background: 'linear-gradient(150deg,#0f2f63 0%,#0a1f3d 55%,#071629 100%)' }}>
     <span aria-hidden="true" className="absolute inset-y-0 left-0 w-4 bg-black/25" />
     <div className="relative h-full rounded-md border border-[#C7A24A]/70 p-1">
       <div className="h-full rounded-[4px] border border-[#C7A24A]/35 flex flex-col items-center justify-center text-center px-4">
@@ -523,10 +523,10 @@ const BOOK_LEAVES: ReactNode[] = [
   <BookPage key="p1" n={1}>
     <p className="text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-[#8a6a1f]">Act 1, Scene 3</p>
     <h4 className="mt-1 text-[19px] text-[#0a1f3d]" style={SERIF}>The moment</h4>
-    <blockquote className="mt-3 border-l-2 border-[#C7A24A] pl-3 text-[14px] italic leading-relaxed text-[#0a1f3d]" style={SERIF}>
+    <blockquote className="mt-3 border-s-2 border-[#C7A24A] ps-3 text-[14px] italic leading-relaxed text-[#0a1f3d]" style={SERIF}>
       If good, why do I yield to that suggestion<br />Whose horrid image doth unfix my hair<br />And make my seated heart knock at my ribs…
     </blockquote>
-    <p className="mt-1.5 pl-3 text-[11.5px] text-[#56657a]">Macbeth, in an aside, after the witches’ prophecy</p>
+    <p className="mt-1.5 ps-3 text-[11.5px] text-[#56657a]">Macbeth, in an aside, after the witches’ prophecy</p>
     <p className="mt-auto text-[13px] leading-relaxed text-[#4a5a72]">Retelling the story is the most common Literature problem. Turn the page to see one point about this moment written two ways.</p>
   </BookPage>,
   <BookPage key="p2" n={2}>
@@ -572,16 +572,16 @@ function ShakespeareBook() {
       <h3 className="sr-only">The same point, before and after</h3>
       <div className="relative w-full max-w-[340px] h-[365px] sm:h-[400px]">
         {/* page edges and shadow under the book */}
-        <span aria-hidden="true" className="absolute inset-0 translate-x-[6px] translate-y-[6px] rounded-r-lg bg-[#e9e2d0] shadow-[0_18px_36px_rgba(10,31,61,0.22)]" />
-        <span aria-hidden="true" className="absolute inset-0 translate-x-[3px] translate-y-[3px] rounded-r-lg bg-[#f4efe2] border border-[#e3dccb]" />
-        <span aria-hidden="true" className="absolute -left-2.5 -top-1 -bottom-1 w-3.5 rounded-l-md z-20" style={{ background: 'linear-gradient(90deg,#071629,#0f2f63 60%,#0a1f3d)' }}>
+        <span aria-hidden="true" className="absolute inset-0 translate-x-[6px] translate-y-[6px] rounded-e-lg bg-[#e9e2d0] shadow-[0_18px_36px_rgba(10,31,61,0.22)]" />
+        <span aria-hidden="true" className="absolute inset-0 translate-x-[3px] translate-y-[3px] rounded-e-lg bg-[#f4efe2] border border-[#e3dccb]" />
+        <span aria-hidden="true" className="absolute -left-2.5 -top-1 -bottom-1 w-3.5 rounded-s-md z-20" style={{ background: 'linear-gradient(90deg,#071629,#0f2f63 60%,#0a1f3d)' }}>
           <span className="absolute inset-x-0 top-6 h-px bg-[#C7A24A]/60" /><span className="absolute inset-x-0 bottom-6 h-px bg-[#C7A24A]/60" />
         </span>
         <div role="group" aria-roledescription="booklet" aria-label={`Macbeth booklet, page ${page + 1} of ${last + 1}`}
           className="relative h-full cursor-pointer select-none" style={{ perspective: '1600px', touchAction: 'pan-y' }}
           onPointerDown={onDown} onPointerUp={onUp} onPointerCancel={() => setStartX(null)}>
           {BOOK_LEAVES.map((leaf, i) => (
-            <div key={i} className="ge-leaf absolute inset-0 rounded-r-lg shadow-[2px_0_10px_rgba(10,31,61,0.12)]"
+            <div key={i} className="ge-leaf absolute inset-0 rounded-e-lg shadow-[2px_0_10px_rgba(10,31,61,0.12)]"
               style={{ zIndex: BOOK_LEAVES.length - i, transform: i < page ? 'rotateY(-180deg)' : 'rotateY(0deg)' }}>
               {leaf}
             </div>
@@ -796,7 +796,7 @@ export default function GCSEEnglishTutorDubaiPage() {
                 <div key={r.sits} role="listitem" className={`relative rounded-xl bg-white border overflow-hidden ${here ? 'border-[#C7A24A] shadow-[0_10px_28px_rgba(199,162,74,0.18)]' : 'border-[#e3e9f2]'}`}>
                   <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px]" style={{ background: here ? GOLD : NAVY }} />
                   <div className="p-3 sm:p-4 pt-3.5 sm:pt-5">
-                    <h3 className={`text-[14.5px] sm:text-[15.5px] font-extrabold text-[#0a1f3d] leading-snug ${here ? 'pr-24' : ''}`}><span className="sr-only">If your child sits </span>{r.sits}</h3>
+                    <h3 className={`text-[14.5px] sm:text-[15.5px] font-extrabold text-[#0a1f3d] leading-snug ${here ? 'pe-24' : ''}`}><span className="sr-only">If your child sits </span>{r.sits}</h3>
                     <p className="mt-1.5 sm:mt-2 flex flex-wrap gap-1">
                       {r.boards.split(' · ').map((c) => (
                         <span key={c} className="text-[11px] sm:text-[11.5px] font-semibold text-[#0f4a9b] bg-[#0f4a9b]/[0.06] border border-[#0f4a9b]/15 rounded-md px-1.5 py-0.5">{c}</span>
@@ -922,7 +922,7 @@ export default function GCSEEnglishTutorDubaiPage() {
       {/* ── 09 TUTOR ── */}
       <section className="ge-cv py-8 sm:py-11 bg-[#f4f7fc]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-4 lg:gap-12">
-          <div className="lg:col-span-4 text-center lg:text-left lg:pt-2">
+          <div className="lg:col-span-4 text-center lg:text-start lg:pt-2">
             <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] mb-2 text-[#8a6a1f]">
               <span className="w-5 h-[2px] rounded-full" style={{ background: GOLD }} />Your tutor
             </span>
@@ -951,7 +951,7 @@ export default function GCSEEnglishTutorDubaiPage() {
             <LessonWindow />
           </div>
           <div className="lg:col-span-6 order-1 lg:order-2">
-            <div className="text-center lg:text-left mb-4">
+            <div className="text-center lg:text-start mb-4">
               <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] mb-2 text-[#8a6a1f]">
                 <span className="w-5 h-[2px] rounded-full" style={{ background: GOLD }} />Location and delivery
               </span>
@@ -990,12 +990,12 @@ export default function GCSEEnglishTutorDubaiPage() {
                 return (
                   <div key={faq.q} className="rounded-2xl border bg-white transition-colors" style={{ borderColor: isOpen ? NAVY : 'rgba(15,74,155,0.14)' }}>
                     <button type="button" onClick={() => setOpenFaq(isOpen ? null : i)} aria-expanded={isOpen} aria-controls={`gcse-eng-faq-${i}`}
-                      className="w-full flex items-center gap-3 text-left px-3 py-2.5 sm:px-4 min-h-[48px]">
+                      className="w-full flex items-center gap-3 text-start px-3 py-2.5 sm:px-4 min-h-[48px]">
                       <span className="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-extrabold" style={{ background: isOpen ? NAVY : 'rgba(15,74,155,0.08)', color: isOpen ? '#fff' : NAVY }}>{String(i + 1).padStart(2, '0')}</span>
                       <h3 className="flex-1 font-semibold text-[#0a1f3d] text-[14px] leading-snug">{faq.q}</h3>
                       {isOpen ? <Minus className="w-4 h-4 text-[#0f4a9b]" aria-hidden="true" /> : <Plus className="w-4 h-4 text-[#0f4a9b]" aria-hidden="true" />}
                     </button>
-                    <div id={`gcse-eng-faq-${i}`} hidden={!isOpen} className="px-4 pb-4 pl-14">
+                    <div id={`gcse-eng-faq-${i}`} hidden={!isOpen} className="px-4 pb-4 ps-14">
                       <p className="text-gray-600 text-[13.5px] leading-relaxed">
                         {faq.a.includes('English tutoring page') ? (
                           <>{faq.a.split('English tutoring page')[0]}<a href="/english" className={linkCls}>English tutoring page</a>{faq.a.split('English tutoring page')[1]}</>
@@ -1013,7 +1013,7 @@ export default function GCSEEnglishTutorDubaiPage() {
       {/* ── 11 FINAL CTA ── */}
       <section id="enquire" className="scroll-mt-24 py-8 sm:py-12" style={{ background: `linear-gradient(135deg, ${INK} 0%, #0f3a7a 60%, #1e5ba8 100%)` }}>
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-6 lg:gap-10 items-center">
-          <div className="lg:col-span-5 text-center lg:text-left text-white">
+          <div className="lg:col-span-5 text-center lg:text-start text-white">
             <h2 className="text-[24px] sm:text-[30px] font-extrabold leading-tight mb-2">Book a free 15-minute orientation</h2>
             <p className="text-blue-100/85 text-[14px] sm:text-[15px] leading-relaxed mb-4">
               Tell us your child’s year group, exam board and what their last English feedback said. We will suggest a starting point and match a GCSE English tutor.

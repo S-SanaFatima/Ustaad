@@ -150,7 +150,7 @@ function ChamferedReasonCard({
     >
       {/* Interactive Chamfered Container matching reference design */}
       <div
-        className={`relative px-2.5 py-2 sm:px-4 sm:py-3 md:px-5 md:py-3.5 transition-all duration-300 rounded-lg sm:rounded-xl bg-white/95 backdrop-blur-md border text-left ${
+        className={`relative px-2.5 py-2 sm:px-4 sm:py-3 md:px-5 md:py-3.5 transition-all duration-300 rounded-lg sm:rounded-xl bg-white/95 backdrop-blur-md border text-start ${
           isHovered
             ? 'border-[#0f4a9b]/50 shadow-[0_8px_20px_rgba(15,74,155,0.12)] -translate-y-0.5'
             : 'border-slate-200/90 shadow-[0_2px_8px_rgba(15,74,155,0.03)] hover:border-slate-300'

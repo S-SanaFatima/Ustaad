@@ -167,7 +167,7 @@ export default function ALevelPage() {
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
-            className="max-w-2xl pr-6 sm:pr-0"
+            className="max-w-2xl pe-6 sm:pe-0"
           >
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-gradient-to-r from-[#0f4a9b]/10 to-[#0a3a79]/10 text-[#0f4a9b] text-xs sm:text-sm font-bold rounded-full mb-3 sm:mb-4 border border-[#0f4a9b]/20 shadow-[0_0_15px_rgba(15,74,155,0.15)]">
               <Landmark className="h-3.5 w-3.5 sm:h-4 sm:w-4" /> A-Level
@@ -487,7 +487,7 @@ export default function ALevelPage() {
 
                   {/* Card Body with Right-aligned 3D Graphic */}
                   <div className="relative z-10 mt-3 sm:mt-4 flex items-end justify-between gap-2">
-                    <div className="flex-1 pr-1.5">
+                    <div className="flex-1 pe-1.5">
                       <h3 className="text-base sm:text-lg font-black text-[#0a1f3d] group-hover:text-[#0f4a9b] transition-colors leading-snug tracking-tight">
                         {subj.name}
                       </h3>
@@ -497,7 +497,7 @@ export default function ALevelPage() {
                     </div>
 
                     {/* 3D Subject Artwork Graphic */}
-                    <div className="w-16 h-16 sm:w-18 sm:h-18 lg:w-20 lg:h-20 flex-shrink-0 transform group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-500 ease-out pointer-events-none select-none -mb-1 -mr-1">
+                    <div className="w-16 h-16 sm:w-18 sm:h-18 lg:w-20 lg:h-20 flex-shrink-0 transform group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-500 ease-out pointer-events-none select-none -mb-1 -me-1">
                       {subj.graphic}
                     </div>
                   </div>
@@ -1130,15 +1130,15 @@ export default function ALevelPage() {
                   <div className="space-y-2 sm:space-y-3 text-[11px] sm:text-xs lg:text-[13px] text-blue-50/95 leading-relaxed">
                     <div className="flex items-start gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#E5C368] mt-1 shrink-0 shadow-[0_0_6px_rgba(229,195,104,0.8)]" />
-                      <p className="text-left">Every offer letter turns on two things: A-Level grades and the subjects behind them.</p>
+                      <p className="text-start">Every offer letter turns on two things: A-Level grades and the subjects behind them.</p>
                     </div>
                     <div className="flex items-start gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#E5C368] mt-1 shrink-0 shadow-[0_0_6px_rgba(229,195,104,0.8)]" />
-                      <p className="text-left">Medicine, engineering, and law each set their own non-negotiable subject combinations and minimum grades.</p>
+                      <p className="text-start">Medicine, engineering, and law each set their own non-negotiable subject combinations and minimum grades.</p>
                     </div>
                     <div className="flex items-start gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#E5C368] mt-1 shrink-0 shadow-[0_0_6px_rgba(229,195,104,0.8)]" />
-                      <p className="text-left">
+                      <p className="text-start">
                         Ustaad guides A-Level choices in{' '}
                         <a href="/igcse" className="font-bold underline text-[#E5C368] hover:text-[#fff5d6] transition-colors">
                           Year 11
@@ -1149,7 +1149,7 @@ export default function ALevelPage() {
                   </div>
                 </div>
 
-                <div className="pt-2 sm:pt-2.5 border-t border-white/10 text-[10px] sm:text-[11px] text-blue-200/70 italic text-left">
+                <div className="pt-2 sm:pt-2.5 border-t border-white/10 text-[10px] sm:text-[11px] text-blue-200/70 italic text-start">
                   Requirements differ by university, so check each course page before choosing. Our guide to{' '}
                   <a href="/blogs/how-to-choose-a-level-subjects-uae" className="underline underline-offset-2 text-blue-100 hover:text-white not-italic font-semibold">choosing A-Level subjects</a>{' '}
                   walks through the Year 11 options form.
@@ -1159,7 +1159,7 @@ export default function ALevelPage() {
               {/* Right Column: Degree Table */}
               <div className="lg:col-span-7 flex flex-col justify-center">
                 <div className="w-full">
-                  <table className="w-full text-left border-collapse table-fixed">
+                  <table className="w-full text-start border-collapse table-fixed">
                     <thead>
                       <tr className="bg-white/[0.08] border-b border-white/10">
                         <th className="py-2 sm:py-2.5 px-3 sm:px-5 font-black text-[10px] sm:text-xs text-[#E5C368] uppercase tracking-wider w-[36%] sm:w-[32%] align-middle">
@@ -1218,7 +1218,7 @@ export default function ALevelPage() {
               </h2>
             </div>
 
-            <p className="text-gray-600 text-sm sm:text-base font-medium max-w-lg md:text-right leading-relaxed">
+            <p className="text-gray-600 text-sm sm:text-base font-medium max-w-lg md:text-end leading-relaxed">
               Online lessons for Year 12 and 13 students in all seven emirates.
             </p>
           </div>
@@ -1297,7 +1297,7 @@ export default function ALevelPage() {
       <section id="faqs" className="py-16 lg:py-24 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-[0.9fr_1.6fr] gap-12 lg:gap-16 items-start">
-            <div className="flex flex-col items-start text-left lg:sticky lg:top-28">
+            <div className="flex flex-col items-start text-start lg:sticky lg:top-28">
               <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-[#0f4a9b]/10 to-[#0a3a79]/10 text-[#0f4a9b] text-sm font-bold rounded-full mb-6 border border-[#0f4a9b]/20 shadow-[0_0_15px_rgba(15,74,155,0.15)]">
                 <HelpCircle className="h-3.5 w-3.5" />
                 <span className="text-xs uppercase tracking-wider">Common Questions</span>
@@ -1339,7 +1339,7 @@ export default function ALevelPage() {
                       <button
                         onClick={() => setOpenFaq(isOpen ? null : i)}
                         aria-expanded={isOpen}
-                        className="flex-1 flex items-center gap-3 text-left rounded-full border"
+                        className="flex-1 flex items-center gap-3 text-start rounded-full border"
                         style={{
                           minHeight: '48px',
                           padding: '8px 14px',
@@ -1371,7 +1371,7 @@ export default function ALevelPage() {
                     </div>
                     <div hidden={!isOpen}>
                       <div
-                        className="ml-[56px] flex items-start gap-3 rounded-2xl border p-4"
+                        className="ms-[56px] flex items-start gap-3 rounded-2xl border p-4"
                         style={{
                           background: '#f8fafc',
                           borderColor: 'rgba(15,74,155,0.15)',

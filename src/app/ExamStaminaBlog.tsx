@@ -164,7 +164,7 @@ function SectionHeading({ num, id, children }: { num: string; id: string; childr
 
 function BulletList({ items }: { items: React.ReactNode[] }) {
   return (
-    <ul className="my-3 space-y-2 pl-1">
+    <ul className="my-3 space-y-2 ps-1">
       {items.map((item, i) => (
         <li key={i} className="flex items-start gap-2.5 text-sm text-gray-700 leading-relaxed">
           <span className="h-1.5 w-1.5 rounded-full bg-[#0f4a9b] shrink-0 mt-2" />
@@ -177,7 +177,7 @@ function BulletList({ items }: { items: React.ReactNode[] }) {
 
 function ParentTakeaway({ children }: { children: React.ReactNode }) {
   return (
-    <div className="my-6 rounded-2xl border-l-4 border-[#0f4a9b] bg-[#f0f4fa] p-4 sm:p-5 shadow-sm">
+    <div className="my-6 rounded-2xl border-s-4 border-[#0f4a9b] bg-[#f0f4fa] p-4 sm:p-5 shadow-sm">
       <div className="flex items-center gap-2 mb-1.5">
         <ShieldCheck className="h-4 w-4 text-[#0f4a9b]" />
         <span className="text-[11px] font-black uppercase tracking-widest text-[#0f4a9b]">Parent Takeaway</span>
@@ -234,7 +234,7 @@ function TOC({ open, setOpen }: { open: boolean; setOpen: (v: boolean) => void }
                 e.preventDefault();
                 document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
               }}
-              className="flex items-center gap-2.5 group py-1 text-left"
+              className="flex items-center gap-2.5 group py-1 text-start"
             >
               <span className="shrink-0 text-[10px] font-extrabold text-[#0f4a9b]/40 w-4">{String(i + 1).padStart(2, '0')}</span>
               <span className="text-[13px] text-gray-600 group-hover:text-[#0f4a9b] transition-colors leading-snug">{item.label}</span>
@@ -287,7 +287,7 @@ function FAQAccordion() {
               <button
                 onClick={() => setActive(isOpen ? null : i)}
                 aria-expanded={isOpen}
-                className="flex-1 flex items-center gap-2.5 text-left rounded-2xl border p-3.5 transition-colors bg-white hover:bg-slate-50/80 border-slate-200"
+                className="flex-1 flex items-center gap-2.5 text-start rounded-2xl border p-3.5 transition-colors bg-white hover:bg-slate-50/80 border-slate-200"
               >
                 <span className="flex-1 font-bold text-xs sm:text-sm text-[#0a1f3d] leading-snug" itemProp="name">
                   {faq.q}
@@ -302,13 +302,13 @@ function FAQAccordion() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                  className="ml-0 sm:ml-[46px] mt-1"
+                  className="ms-0 sm:ms-[46px] mt-1"
                   itemScope
                   itemProp="acceptedAnswer"
                   itemType="https://schema.org/Answer"
                 >
                   <div className="flex items-start gap-2.5 rounded-2xl border p-4 bg-[#f8fafc] border-[#0f4a9b]/15 shadow-sm">
-                    <p className="flex-1 text-gray-600 text-xs sm:text-[13px] leading-relaxed text-left mb-0" itemProp="text">
+                    <p className="flex-1 text-gray-600 text-xs sm:text-[13px] leading-relaxed text-start mb-0" itemProp="text">
                       {faq.a}
                     </p>
                     <span className="flex-shrink-0 flex items-center justify-center rounded-full bg-[#0f4a9b] text-white w-7 h-7">
@@ -333,7 +333,7 @@ export default function ExamStaminaBlog() {
   return (
     <Layout>
       <SEOHead
-        title={`${BLOG.title} | Ustaad`}
+        title="Exam Stamina: Why Your Child Can't Sit a Full Paper | Ustaad"
         description={BLOG.description}
         canonical={canonical}
         ogImage={BLOG.heroImage}
@@ -534,7 +534,7 @@ export default function ExamStaminaBlog() {
                       e.preventDefault();
                       document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     }}
-                    className="p-3 rounded-xl border border-slate-100 bg-[#f8fafd] hover:bg-[#f0f4fa] transition text-left group flex items-start gap-3"
+                    className="p-3 rounded-xl border border-slate-100 bg-[#f8fafd] hover:bg-[#f0f4fa] transition text-start group flex items-start gap-3"
                   >
                     <span className="text-xs font-black text-[#0f4a9b] shrink-0 mt-0.5">{item.n}</span>
                     <div>
@@ -615,7 +615,7 @@ export default function ExamStaminaBlog() {
                 <span className="text-[11px] font-medium text-white/80">Content Deficit vs. Stamina Deficit</span>
               </div>
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs sm:text-[13px]">
+                <table className="w-full text-start text-xs sm:text-[13px]">
                   <thead className="bg-[#f8fafd] text-[#0a1f3d] border-b border-slate-100">
                     <tr>
                       <th className="p-3 sm:p-3.5 font-bold">Paper Section</th>
@@ -805,7 +805,7 @@ export default function ExamStaminaBlog() {
                 <span className="text-[11px] font-medium text-white/80">Prepared vs. At-Risk</span>
               </div>
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs sm:text-[13px]">
+                <table className="w-full text-start text-xs sm:text-[13px]">
                   <thead className="bg-[#f8fafd] text-[#0a1f3d] border-b border-slate-100">
                     <tr>
                       <th className="p-3.5 font-bold">Observation Dimension</th>

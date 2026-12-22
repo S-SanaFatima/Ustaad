@@ -304,7 +304,7 @@ export function PhysicsCurriculumJourney3D() {
   const currentPathway = CURRICULUM_PATHWAYS[activeTab];
 
   return (
-    <section className="py-6 sm:py-8 lg:py-10 bg-gradient-to-b from-slate-50/80 via-white to-blue-50/30 relative overflow-hidden text-left">
+    <section className="py-6 sm:py-8 lg:py-10 bg-gradient-to-b from-slate-50/80 via-white to-blue-50/30 relative overflow-hidden text-start">
       {/* Background Ambient Physics Blueprint Watermarks */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
         {/* Radial Ambient Glows */}
@@ -356,7 +356,7 @@ export function PhysicsCurriculumJourney3D() {
                   key={idx}
                   type="button"
                   onClick={() => setActiveTab(idx)}
-                  className={`relative text-left p-1.5 sm:p-2.5 rounded-lg sm:rounded-xl transition-all duration-200 cursor-pointer select-none flex flex-col justify-between ${
+                  className={`relative text-start p-1.5 sm:p-2.5 rounded-lg sm:rounded-xl transition-all duration-200 cursor-pointer select-none flex flex-col justify-between ${
                     isActive
                       ? 'bg-white text-[#0a1f3d] shadow-sm border border-slate-200/90'
                       : 'text-slate-600 hover:text-[#0a1f3d] hover:bg-white/60 border border-transparent'

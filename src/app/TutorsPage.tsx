@@ -99,7 +99,7 @@ export default function TutorsPage() {
   return (
     <Layout>
       <SEOHead
-        title="Private Tutors in Dubai & UAE — IGCSE, A-Level, IB & AP | Ustaad"
+        title="Private Tutors Dubai & UAE: IGCSE, A-Level, IB, AP | Ustaad"
         description="Meet the Ustaad tutors: board specialists for British, IB and American programmes, each chosen for one exam board rather than listed in a directory."
         canonical="/tutors"
         ogImage="/UpdatedImages/tutor-page.webp"
@@ -283,7 +283,7 @@ export default function TutorsPage() {
                 <button
                   key={idx}
                   onClick={() => setActiveStepIndex(idx)}
-                  className={`flex items-center gap-2 px-3 py-2.5 rounded-xl border text-left transition-all duration-200 cursor-pointer ${
+                  className={`flex items-center gap-2 px-3 py-2.5 rounded-xl border text-start transition-all duration-200 cursor-pointer ${
                     isSelected
                       ? 'bg-[#0f4a9b] text-white border-[#0f4a9b] shadow-md shadow-[#0f4a9b]/20 font-bold'
                       : 'bg-white text-gray-700 border-gray-200 hover:border-[#0f4a9b]/40 hover:bg-blue-50/30'
@@ -378,7 +378,7 @@ export default function TutorsPage() {
 
           {/* Bottom KHDA & ADEK Verified Banner */}
           <div className="max-w-3xl mx-auto">
-            <div className="relative bg-gradient-to-r from-[#0a1f3d] via-[#0d2c58] to-[#0f4a9b] rounded-2xl p-3.5 sm:p-4 shadow-md border border-white/15 overflow-hidden flex items-center gap-3.5 text-left">
+            <div className="relative bg-gradient-to-r from-[#0a1f3d] via-[#0d2c58] to-[#0f4a9b] rounded-2xl p-3.5 sm:p-4 shadow-md border border-white/15 overflow-hidden flex items-center gap-3.5 text-start">
               <div className="flex-shrink-0 w-10 h-10 bg-gradient-to-br from-[#C7A24A] to-[#A8892A] rounded-xl flex items-center justify-center text-white shadow-xs">
                 <ShieldCheck className="h-5 w-5" />
               </div>
@@ -602,7 +602,7 @@ export default function TutorsPage() {
       <section className="py-8 sm:py-10 bg-slate-50 border-t border-slate-200/60">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-[0.85fr_1.65fr] gap-8 lg:gap-12 items-start">
-            <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
+            <div className="flex flex-col items-center lg:items-start text-center lg:text-start">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-gradient-to-r from-[#0f4a9b]/10 to-[#0a3a79]/10 text-[#0f4a9b] text-xs font-bold rounded-full mb-3 border border-[#0f4a9b]/20 shadow-xs">
                 <MessageCircle className="h-3.5 w-3.5" /> FAQ
               </div>
@@ -853,7 +853,7 @@ function MeetTutorsSection() {
               </div>
             </div>
 
-            <div className="flex flex-col gap-2 border-t md:border-t-0 md:border-l border-white/15 pt-4 md:pt-0 md:pl-5">
+            <div className="flex flex-col gap-2 border-t md:border-t-0 md:border-s border-white/15 pt-4 md:pt-0 md:ps-5">
               {[
                 "1. Send brief: Year, board, & stuck topics.",
                 "2. We shortlist a tutor from our screened pool.",

@@ -57,7 +57,7 @@ function ReviewsCarousel() {
 
   const SideCard = ({ idx }: { idx: number }) => (
     <div className="hidden sm:block w-[26%] shrink-0 opacity-45 hover:opacity-70 transition duration-300 blur-[1.5px] hover:blur-0">
-      <button className="w-full text-left cursor-pointer" onClick={() => go(idx)}>
+      <button className="w-full text-start cursor-pointer" onClick={() => go(idx)}>
         <div className="bg-white rounded-xl p-4 border border-gray-100 shadow-sm relative overflow-hidden flex flex-col gap-3">
           <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#0f4a9b] to-[#C7A24A]" />
           <div className="flex gap-0.5">
@@ -106,7 +106,7 @@ function ReviewsCarousel() {
                 </div>
                 <div>
                   <div className="font-extrabold text-[#0a1f3d] group-hover:text-[#0f4a9b] transition-colors duration-200 text-sm notranslate" translate="no">{REVIEWS[active].name}</div>
-                  <div className="text-xs text-gray-400 flex items-center gap-1.5 mt-0.5 notranslate" translate="no">
+                  <div className="text-xs text-gray-500 flex items-center gap-1.5 mt-0.5 notranslate" translate="no">
                     <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full inline-block animate-pulse" />
                     {REVIEWS[active].location}
                   </div>
@@ -124,14 +124,16 @@ function ReviewsCarousel() {
         <button onClick={() => go(active - 1)} aria-label="Previous" className="w-11 h-11 rounded-full bg-white border border-gray-200 shadow-sm flex items-center justify-center text-[#0f4a9b] hover:bg-[#0f4a9b] hover:text-white hover:border-[#0f4a9b] transition-all duration-200">
           <ChevronLeft className="h-4 w-4" />
         </button>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center">
           {dotIndices.map((idx, pos) => (
             <button
               key={idx}
               onClick={() => go(idx)}
               aria-label={`Review ${pos + 1}`}
-              className={`h-1.5 rounded-full transition-all duration-300 ${idx === active ? 'w-6 bg-[#0f4a9b]' : 'w-1.5 bg-gray-300 hover:bg-gray-400'}`}
-            />
+              className="group h-6 min-w-6 px-[1px] flex items-center justify-center"
+            >
+              <span className={`block h-1.5 rounded-full transition-all duration-300 ${idx === active ? 'w-6 bg-[#0f4a9b]' : 'w-1.5 bg-gray-300 group-hover:bg-gray-400'}`} />
+            </button>
           ))}
         </div>
         <button onClick={() => go(active + 1)} aria-label="Next" className="w-11 h-11 rounded-full bg-white border border-gray-200 shadow-sm flex items-center justify-center text-[#0f4a9b] hover:bg-[#0f4a9b] hover:text-white hover:border-[#0f4a9b] transition-all duration-200">
@@ -203,7 +205,7 @@ const FAQ_ITEMS: { q: string; a: React.ReactNode; aText: string }[] = [
 ];
 
 const homepageSEO = {
-  title: "Private Online Tutors in UAE | IGCSE, A-Level, IB & AP",
+  title: "Ustaad | Private Online Tutors in UAE | IGCSE, A-Level, IB",
   description: "Online tuition in the UAE with private 1-to-1 tutors for IGCSE, GCSE, A-Level, IB and AP, matched to your exam board. Free 15-min orientation.",
   canonical: "/",
   ogImage: "/UpdatedImages/private-tutor-student-1-to-1-session-uae.webp",
@@ -252,7 +254,7 @@ export default function App() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <div className="inline-flex items-center justify-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-white text-[#A8892A] text-xs sm:text-sm font-bold rounded-full mb-3.5 sm:mb-4 border-2 border-[#C7A24A]/60 shadow-[0_0_20px_rgba(199,162,74,0.18)]">
+              <div className="inline-flex items-center justify-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-white text-[#8A6A1F] text-xs sm:text-sm font-bold rounded-full mb-3.5 sm:mb-4 border-2 border-[#C7A24A]/60 shadow-[0_0_20px_rgba(199,162,74,0.18)]">
                 <Shield className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#C7A24A]" /> Trusted by UAE families since 2015.
               </div>
               
@@ -271,7 +273,7 @@ export default function App() {
                     <GoldButton className="w-fit px-8 py-3.5 text-sm hero-cta">
                       Book Your First Session
                     </GoldButton>
-                    <p className="text-xs text-gray-400 font-medium text-left tracking-wide">{CTA_SUBTEXT}</p>
+                    <p className="text-xs text-gray-400 font-medium text-start tracking-wide">{CTA_SUBTEXT}</p>
                   </div>
                 </div>
               </div>
@@ -397,7 +399,7 @@ export default function App() {
 
         {/* Single logo set in HTML; JS clones it for the infinite scroll (SEO/a11y: each logo appears once in DOM) */}
         <div className="flex w-full overflow-hidden group" ref={logosMarqueeRef}>
-          <div className="school-logos-set flex shrink-0 animate-marquee-slower gap-5 items-center py-4 pr-5 min-w-full">
+          <div className="school-logos-set flex shrink-0 animate-marquee-slower gap-5 items-center py-4 pe-5 min-w-full">
             {SCHOOL_LOGOS.map((logo) => (
               <div key={logo.file} title={logo.alt.split(' logo')[0]} className="shrink-0 w-[140px] sm:w-[220px] md:w-[280px] h-[80px] sm:h-[120px] md:h-[150px] flex items-center justify-center px-3 sm:px-4 cursor-default relative transition-all duration-300 hover:scale-110 hover:-translate-y-1">
                 <img src={`/school-logos/${logo.file}`} srcSet={`/school-logos/${logo.file} 280w`} sizes="(max-width: 640px) 140px, (max-width: 768px) 220px, 280px" alt={logo.alt} className="w-full h-full max-h-[64px] sm:max-h-[100px] md:max-h-[120px] object-contain filter drop-shadow-sm mix-blend-multiply" loading="lazy" />
@@ -443,7 +445,7 @@ export default function App() {
                 <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
               </svg>
               <span className="text-sm font-extrabold text-[#0a1f3d]">5.0</span>
-              <span className="inline-flex items-center gap-0.5" aria-label="5 out of 5 stars">
+              <span className="inline-flex items-center gap-0.5" role="img" aria-label="5 out of 5 stars">
                 {[1, 2, 3, 4, 5].map((n) => (
                   <Star key={n} className="h-3.5 w-3.5 fill-[#C7A24A] text-[#C7A24A]" />
                 ))}
@@ -464,7 +466,7 @@ export default function App() {
       {/* ── Insights From Editorial Team (B2) ── */}
       <section className="py-20 bg-white">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-xs font-bold uppercase tracking-widest mb-4" style={{ color: '#c17b2f', letterSpacing: '0.1em' }}>
+          <p className="text-xs font-bold uppercase tracking-widest mb-4" style={{ color: '#9A5A1A', letterSpacing: '0.1em' }}>
             FROM OUR EDITORIAL TEAM
           </p>
           <h2 className="text-3xl lg:text-4xl font-extrabold text-[#0a1f3d] mb-4">
@@ -483,7 +485,7 @@ export default function App() {
               Explore All Articles From Ustaad UAE
             </a>
           </div>
-          <p className="mt-4 text-sm text-gray-400">New articles published regularly by our editorial team.</p>
+          <p className="mt-4 text-sm text-gray-500">New articles published regularly by our editorial team.</p>
         </div>
       </section>
 
@@ -513,7 +515,7 @@ export default function App() {
                         style={{ width:40, height:40, background: isOpen ? '#0f4a9b' : 'rgba(15,74,155,0.08)', color: isOpen ? '#fff' : '#0f4a9b', borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0, fontWeight:'bold', fontSize:'18px', border:'none', cursor:'pointer' }}>?</button>
                       <button onClick={() => toggleFaq(i)}
                         aria-expanded={isOpen}
-                        className="flex-1 flex items-center gap-3 text-left rounded-full border group hover:border-[#0f4a9b]/30 hover:bg-blue-50/20 transition-all duration-200"
+                        className="flex-1 flex items-center gap-3 text-start rounded-full border group hover:border-[#0f4a9b]/30 hover:bg-blue-50/20 transition-all duration-200"
                         style={{ minHeight:'48px', padding:'8px 14px', borderColor: isOpen ? 'rgba(15,74,155,0.25)' : 'rgba(15,74,155,0.1)', background: isOpen ? 'rgba(15,74,155,0.04)' : 'transparent', cursor:'pointer' }}>
                         <span className="flex-1 font-semibold text-[#0a1f3d] group-hover:text-[#0f4a9b] text-[14px] leading-snug transition-colors duration-200">{faq.q}</span>
                         <span className="group-hover:scale-105 transition-transform duration-200" style={{ width:32, height:32, borderRadius:'50%', background: isOpen ? '#0f4a9b' : 'rgba(15,74,155,0.08)', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0, transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)', transition:'transform 0.2s' }}>
@@ -528,9 +530,9 @@ export default function App() {
                         overflow: 'hidden',
                         transition: 'max-height 0.25s ease',
                       }}
-                      aria-hidden={!isOpen}
+                      inert={!isOpen}
                     >
-                      <div className="ml-0 sm:ml-[56px] flex items-start gap-3 rounded-2xl border p-4"
+                      <div className="ms-0 sm:ms-[56px] flex items-start gap-3 rounded-2xl border p-4"
                         style={{ background:'#f8fafc', borderColor:'rgba(15,74,155,0.15)', boxShadow:'0 4px 16px rgba(15,74,155,0.06)' }}>
                         <p className="flex-1 text-gray-600 text-[13px] leading-relaxed">{faq.a}</p>
                         <span style={{ width:32, height:32, background:'#0f4a9b', color:'#fff', borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>

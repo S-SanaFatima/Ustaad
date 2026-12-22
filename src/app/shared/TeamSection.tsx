@@ -235,7 +235,7 @@ export default function TeamSection() {
             </div>
 
             {/* Founder Content */}
-            <div className="relative flex-1 min-w-0 text-center sm:text-left">
+            <div className="relative flex-1 min-w-0 text-center sm:text-start">
               <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-2">
                 <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#C7A24A] text-[#0a1f3d] text-[10px] font-extrabold uppercase tracking-[0.1em] shadow-sm">
                   <Crown className="w-3 h-3" />
@@ -258,7 +258,7 @@ export default function TeamSection() {
                 {FOUNDER.desc}
               </p>
 
-              <blockquote className="relative mb-3.5 max-w-2xl mx-auto sm:mx-0 rounded-xl border border-[#C7A24A]/30 bg-gradient-to-br from-[#fdfaf3] to-[#f8fafd] px-4 py-3 sm:px-5 sm:py-3.5 text-left">
+              <blockquote className="relative mb-3.5 max-w-2xl mx-auto sm:mx-0 rounded-xl border border-[#C7A24A]/30 bg-gradient-to-br from-[#fdfaf3] to-[#f8fafd] px-4 py-3 sm:px-5 sm:py-3.5 text-start">
                 <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#C7A24A] mb-1 flex items-center gap-1.5">
                   <Sparkles className="w-3 h-3 text-[#C7A24A]" /> Founder Message
                 </p>
@@ -387,7 +387,7 @@ export default function TeamSection() {
                   </div>
 
                   {/* Details */}
-                  <div className="flex-1 min-w-0 text-center sm:text-left">
+                  <div className="flex-1 min-w-0 text-center sm:text-start">
                     <div className="flex flex-wrap items-center justify-center sm:justify-between gap-2 mb-1.5">
                       <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#0f4a9b]/8 text-[10px] font-bold uppercase tracking-wider text-[#0f4a9b] border border-[#0f4a9b]/12">
                         {currentFaculty.tag}
@@ -414,7 +414,7 @@ export default function TeamSection() {
                       {currentFaculty.desc}
                     </p>
 
-                    <div className="p-3 bg-[#f8fafd] rounded-xl border border-slate-100 mb-3 text-left">
+                    <div className="p-3 bg-[#f8fafd] rounded-xl border border-slate-100 mb-3 text-start">
                       <p className="text-[11px] sm:text-xs text-[#0a1f3d]/90 font-medium leading-relaxed">
                         <strong className="text-[#0f4a9b]">Academic Focus:</strong> {currentFaculty.oneLiner}
                       </p>
@@ -498,7 +498,7 @@ export default function TeamSection() {
           className="mt-10 rounded-2xl p-5 sm:p-6 shadow-[0_12px_32px_rgba(15,74,155,0.18)]"
           style={{ background: 'linear-gradient(135deg, #0a1f3d 0%, #0d2c58 45%, #0f4a9b 100%)' }}
         >
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-4 divide-y sm:divide-y-0 sm:divide-x divide-white/10 text-left">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-4 divide-y sm:divide-y-0 sm:divide-x divide-white/10 text-start">
             <div className="flex items-center gap-3.5 pt-2 sm:pt-0 sm:px-3 first:pt-0">
               <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0">
                 <ShieldCheck className="w-5 h-5 text-[#f0d080]" />

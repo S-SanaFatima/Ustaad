@@ -564,7 +564,7 @@ function LeitnerSystemVisual() {
 
 function ParentTakeaway({ children }: { children: React.ReactNode }) {
   return (
-    <div className="my-6 rounded-2xl border-l-4 border-[#0f4a9b] bg-[#f0f4fa] p-4 sm:p-5 shadow-sm">
+    <div className="my-6 rounded-2xl border-s-4 border-[#0f4a9b] bg-[#f0f4fa] p-4 sm:p-5 shadow-sm">
       <div className="flex items-center gap-2 mb-1.5">
         <ShieldCheck className="h-4 w-4 text-[#0f4a9b]" />
         <span className="text-[11px] font-black uppercase tracking-widest text-[#0f4a9b]">Parent Takeaway</span>
@@ -596,7 +596,7 @@ function TOC({ open, setOpen }: { open: boolean; setOpen: (v: boolean) => void }
                 e.preventDefault();
                 document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
               }}
-              className="flex items-center gap-2.5 group py-1 text-left"
+              className="flex items-center gap-2.5 group py-1 text-start"
             >
               <span className="shrink-0 text-[10px] font-extrabold text-[#0f4a9b]/40 w-4">{String(i + 1).padStart(2, '0')}</span>
               <span className="text-[13px] text-gray-600 group-hover:text-[#0f4a9b] transition-colors leading-snug">{item.label}</span>
@@ -680,7 +680,7 @@ function FAQAccordion() {
               <button
                 onClick={() => setActive(isOpen ? null : i)}
                 aria-expanded={isOpen}
-                className="flex-1 flex items-center gap-2.5 text-left rounded-2xl border p-3.5 transition-colors bg-white hover:bg-slate-50/80 border-slate-200"
+                className="flex-1 flex items-center gap-2.5 text-start rounded-2xl border p-3.5 transition-colors bg-white hover:bg-slate-50/80 border-slate-200"
               >
                 <span className="flex-1 font-bold text-xs sm:text-sm text-[#0a1f3d] leading-snug" itemProp="name">
                   {faq.q}
@@ -695,13 +695,13 @@ function FAQAccordion() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                  className="ml-0 sm:ml-[46px] mt-1"
+                  className="ms-0 sm:ms-[46px] mt-1"
                   itemScope
                   itemProp="acceptedAnswer"
                   itemType="https://schema.org/Answer"
                 >
                   <div className="flex items-start gap-2.5 rounded-2xl border p-4 bg-[#f8fafc] border-[#0f4a9b]/15 shadow-sm">
-                    <p className="flex-1 text-gray-600 text-xs sm:text-[13px] leading-relaxed text-left mb-0" itemProp="text">
+                    <p className="flex-1 text-gray-600 text-xs sm:text-[13px] leading-relaxed text-start mb-0" itemProp="text">
                       {faq.a}
                     </p>
                     <span className="flex-shrink-0 flex items-center justify-center rounded-full bg-[#0f4a9b] text-white w-7 h-7">
@@ -805,7 +805,7 @@ export default function IllusionOfCompetenceBlog() {
               </span>
             </h1>
 
-            <p className="text-gray-600 text-sm lg:text-[15px] leading-relaxed mb-4 text-left">
+            <p className="text-gray-600 text-sm lg:text-[15px] leading-relaxed mb-4 text-start">
               {BLOG.description}
             </p>
 
@@ -878,7 +878,7 @@ export default function IllusionOfCompetenceBlog() {
           <TOC open={tocOpen} setOpen={setTocOpen} />
 
           {/* Opening Narrative */}
-          <div className="text-sm sm:text-[14.5px] text-gray-700 leading-relaxed space-y-4 mb-6 text-left">
+          <div className="text-sm sm:text-[14.5px] text-gray-700 leading-relaxed space-y-4 mb-6 text-start">
             <p className="text-base sm:text-[16.5px] font-medium text-[#0a1f3d] leading-relaxed">
               Ask a student why they feel ready after 15 hours of revision, and they will show you their colour-coded notes. Ask an examiner why that same student dropped 25 marks, and they will point to retrieval failure.
             </p>
@@ -897,7 +897,7 @@ export default function IllusionOfCompetenceBlog() {
             </h2>
           </div>
 
-          <div className="text-sm sm:text-[14.5px] text-gray-700 leading-relaxed space-y-4 text-left">
+          <div className="text-sm sm:text-[14.5px] text-gray-700 leading-relaxed space-y-4 text-start">
             <p>
               Your brain does two very different things with information:
             </p>
@@ -928,7 +928,7 @@ export default function IllusionOfCompetenceBlog() {
             The neuroscience of &quot;fluency&quot; vs &quot;mastery&quot;
           </SectionHeading>
 
-          <div className="text-sm sm:text-[14.5px] text-gray-700 leading-relaxed space-y-4 text-left">
+          <div className="text-sm sm:text-[14.5px] text-gray-700 leading-relaxed space-y-4 text-start">
             <p>
               When you re-read a chapter for the third time, it feels easy. The words flow, the diagrams look familiar, and nothing surprises you. Psychologists call this <em>fluency</em>, and the brain treats it as a signal: this feels easy, therefore I must know it.
             </p>
@@ -956,7 +956,7 @@ export default function IllusionOfCompetenceBlog() {
             </div>
 
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
+              <table className="w-full text-start text-xs">
                 <thead>
                   <tr className="bg-slate-50 text-[#0a1f3d] font-bold border-b border-slate-100">
                     <th className="py-2.5 px-3.5 w-1/4">Stage / Dimension</th>
@@ -990,7 +990,7 @@ export default function IllusionOfCompetenceBlog() {
             </div>
           </div>
 
-          <div className="text-sm sm:text-[14.5px] text-gray-700 leading-relaxed space-y-4 text-left">
+          <div className="text-sm sm:text-[14.5px] text-gray-700 leading-relaxed space-y-4 text-start">
             <p>
               The uncomfortable feeling is the point. Struggling to remember is not a sign that revision is failing. It is the exact biological mechanism by which memory is built.
             </p>
@@ -1001,7 +1001,7 @@ export default function IllusionOfCompetenceBlog() {
             Why highlighting and summarising often backfire
           </SectionHeading>
 
-          <div className="text-sm sm:text-[14.5px] text-gray-700 leading-relaxed space-y-4 text-left">
+          <div className="text-sm sm:text-[14.5px] text-gray-700 leading-relaxed space-y-4 text-start">
             <p>
               Many UAE students invest serious effort in their notes: coloured pens, neat headings, consistent layouts. The effort is real, but the return is poor, because the work is largely copying and organising rather than remembering. A favourite playlist in the background can deepen the illusion, making a session feel productive while less of it sticks, as our guide to{' '}
               <a href="/blogs/does-music-help-you-study" className="text-[#0f4a9b] font-semibold hover:underline">whether music helps you study</a>{' '}
@@ -1041,7 +1041,7 @@ export default function IllusionOfCompetenceBlog() {
             The 3 warning signs of false revision competence
           </SectionHeading>
 
-          <div className="text-sm sm:text-[14.5px] text-gray-700 leading-relaxed space-y-4 text-left">
+          <div className="text-sm sm:text-[14.5px] text-gray-700 leading-relaxed space-y-4 text-start">
             <p>
               Parents and students can catch the illusion early if they know what to look for:
             </p>
@@ -1099,7 +1099,7 @@ export default function IllusionOfCompetenceBlog() {
             The working memory breakdown in STEM and humanities
           </SectionHeading>
 
-          <div className="text-sm sm:text-[14.5px] text-gray-700 leading-relaxed space-y-4 text-left">
+          <div className="text-sm sm:text-[14.5px] text-gray-700 leading-relaxed space-y-4 text-start">
             <p>
               The illusion of competence rarely announces itself at home. It shows up in the exam hall, in different ways depending on the subject:
             </p>
@@ -1123,7 +1123,7 @@ export default function IllusionOfCompetenceBlog() {
             The &quot;retrieval practice&quot; antidote: a 4-step home protocol
           </SectionHeading>
 
-          <div className="text-sm sm:text-[14.5px] text-gray-700 leading-relaxed space-y-4 text-left">
+          <div className="text-sm sm:text-[14.5px] text-gray-700 leading-relaxed space-y-4 text-start">
             <p>
               The fix does not require more hours. It requires changing what those hours contain:
             </p>
@@ -1193,11 +1193,11 @@ export default function IllusionOfCompetenceBlog() {
             How parents can spot the illusion early
           </SectionHeading>
 
-          <div className="text-sm sm:text-[14.5px] text-gray-700 leading-relaxed space-y-4 text-left">
+          <div className="text-sm sm:text-[14.5px] text-gray-700 leading-relaxed space-y-4 text-start">
             <p>
               <em>&quot;Did you finish revising?&quot;</em> is the wrong question. A student can answer yes and still be caught in the illusion. Better questions test retrieval directly:
             </p>
-            <ul className="my-3 space-y-2 pl-1">
+            <ul className="my-3 space-y-2 ps-1">
               <li className="flex items-start gap-2.5 text-sm text-gray-700 leading-relaxed">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#0f4a9b] shrink-0 mt-2" />
                 <span><em>&quot;Can you teach me question 3 without looking at the textbook?&quot;</em></span>

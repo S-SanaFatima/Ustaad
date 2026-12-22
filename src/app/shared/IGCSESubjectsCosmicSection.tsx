@@ -614,7 +614,7 @@ export default function IGCSESubjectsCosmicSection() {
 
                 {/* Card Top: Dark Circular Number Badge, Title & 3D Vector Graphic */}
                 <div className="flex items-start justify-between gap-3 mb-3 relative z-10">
-                  <div className="flex-1 pr-1">
+                  <div className="flex-1 pe-1">
                     {/* Dark Solid Circular Number Badge (As in Reference) */}
                     <div
                       className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#0a1f3d] text-white flex items-center justify-center font-black text-[12px] sm:text-[13px] mb-2.5 shadow-[0_2px_8px_rgba(10,31,61,0.25)] ring-2 ring-white"
@@ -628,7 +628,7 @@ export default function IGCSESubjectsCosmicSection() {
                   </div>
 
                   {/* 3D Animated Vector Artifact */}
-                  <div className="shrink-0 -mr-1 -mt-1 group-hover:scale-105 transition-transform duration-300">
+                  <div className="shrink-0 -me-1 -mt-1 group-hover:scale-105 transition-transform duration-300">
                     <GraphicComponent isHovered={isHovered} />
                   </div>
                 </div>

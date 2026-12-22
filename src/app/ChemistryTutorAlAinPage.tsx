@@ -275,7 +275,7 @@ function ThreeLevels() {
               const on = i === lvl;
               return (
                 <button key={m.key} type="button" onClick={() => setLvl(i)} aria-pressed={on}
-                  className={`text-left rounded-2xl border px-3 py-2 sm:px-4 transition-all ${on ? 'bg-[#0f4a9b]/[0.06] border-[#0f4a9b]/50' : 'bg-white border-[#eef2f7] hover:border-[#0f4a9b]/30'}`}>
+                  className={`text-start rounded-2xl border px-3 py-2 sm:px-4 transition-all ${on ? 'bg-[#0f4a9b]/[0.06] border-[#0f4a9b]/50' : 'bg-white border-[#eef2f7] hover:border-[#0f4a9b]/30'}`}>
                   <span className="flex items-center gap-2">
                     <span className={`w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-extrabold ${on ? 'bg-[#0f4a9b] text-white' : 'bg-[#0f4a9b]/10 text-[#0f4a9b]'}`}>{i + 1}</span>
                     <m.Icon className="w-4 h-4 text-[#8a6a1f]" aria-hidden="true" />
@@ -308,7 +308,7 @@ function ElementTiles() {
           const a = i === on;
           return (
             <button key={x.sym} type="button" onClick={() => setOn(i)} aria-pressed={a}
-              className={`aspect-[5/6] rounded-xl sm:rounded-2xl border-2 flex flex-col p-1 sm:p-2.5 text-left transition-all ${a ? 'shadow-[0_14px_28px_rgba(10,31,61,0.16)] -translate-y-0.5' : 'hover:-translate-y-0.5'}`}
+              className={`aspect-[5/6] rounded-xl sm:rounded-2xl border-2 flex flex-col p-1 sm:p-2.5 text-start transition-all ${a ? 'shadow-[0_14px_28px_rgba(10,31,61,0.16)] -translate-y-0.5' : 'hover:-translate-y-0.5'}`}
               style={{ borderColor: a ? x.color : '#e3e9f2', background: a ? x.color : '#fff' }}>
               <span className={`text-[8px] sm:text-[10px] font-bold leading-none ${a ? 'text-white/80' : 'text-[#6b7a90]'}`}>{x.num}</span>
               <span className="flex-1 flex items-center justify-center text-[18px] sm:text-[34px] font-extrabold leading-none" style={{ color: a ? '#fff' : x.color }}>{x.sym}</span>
@@ -382,7 +382,7 @@ function MoleLadder() {
       <span className="absolute left-[15px] sm:left-[19px] top-3 bottom-3 w-[3px] rounded-full bg-[#e3e9f2]" aria-hidden="true" />
       {LADDER.map((r, i) => (
         <motion.li key={r.step} initial={{ opacity: 0, x: -10 }} animate={inView ? { opacity: 1, x: 0 } : {}} transition={{ delay: 0.15 * i, duration: 0.35 }}
-          className="relative pl-10 sm:pl-12">
+          className="relative ps-10 sm:ps-12">
           <span className="absolute left-0 top-1.5 w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-[13px] font-extrabold text-white shadow-md" style={{ background: i === LADDER.length - 1 ? GOLD : NAVY }}>{i + 1}</span>
           <div className="rounded-2xl bg-white border border-[#e3e9f2] px-3 py-1.5 sm:px-3.5 sm:py-2.5">
             <h3 className="text-[13px] sm:text-[14.5px] font-extrabold text-[#0a1f3d]">{r.step}</h3>
@@ -459,7 +459,7 @@ export default function ChemistryTutorAlAinPage() {
             </a>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-2 pt-1 text-xs text-blue-200/75">
-            {['Matched to your board', '15 min free with a paid lesson', 'Every lesson recorded'].map((t) => (
+            {['Matched to your board', 'Free 15-min orientation with a paid lesson', 'Every lesson recorded'].map((t) => (
               <span key={t} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10">
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#f0c96a]" /> {t}
               </span>
@@ -545,7 +545,7 @@ export default function ChemistryTutorAlAinPage() {
             <span className="absolute top-0 bottom-0 left-[42px] sm:left-[70px] w-[2px] bg-[#f3b4ad]" aria-hidden="true" />
             <ol className="py-1.5 sm:py-3">
               {NOTEBOOK.map((s) => (
-                <li key={s.n} className="relative pl-[52px] sm:pl-[86px] pr-3 sm:pr-6 py-1.5 sm:py-2">
+                <li key={s.n} className="relative ps-[52px] sm:ps-[86px] pe-3 sm:pe-6 py-1.5 sm:py-2">
                   <span className="absolute left-2.5 sm:left-5 top-2 text-[14px] sm:text-[17px] font-extrabold text-[#C7A24A]" style={{ fontFamily: 'Georgia, serif' }}>{s.n}</span>
                   <h3 className="text-[14.5px] sm:text-[16px] font-extrabold text-[#0a1f3d]" style={{ fontFamily: 'Georgia, serif' }}>{s.title}</h3>
                   <p className="text-[12px] sm:text-[13.5px] text-[#4a5a72] leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none">{s.text}</p>
@@ -561,7 +561,7 @@ export default function ChemistryTutorAlAinPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-12 gap-3 md:gap-5 items-center">
           <div className="md:col-span-7">
             <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] mb-2 text-[#8a6a1f]">
-              <span className="w-5 h-[2px] rounded-full" style={{ background: GOLD }} />Online and home tuition
+              <span className="w-5 h-[2px] rounded-full" style={{ background: GOLD }} />Online tuition, from home
             </span>
             <h2 className="text-[20px] sm:text-[28px] font-extrabold leading-tight mb-1.5 sm:mb-2 text-[#0a1f3d]">Chemistry lessons at home, taught online</h2>
             <p className="text-[12.5px] sm:text-[14.5px] text-[#4a5a72] leading-snug sm:leading-relaxed mb-2">
@@ -631,13 +631,13 @@ export default function ChemistryTutorAlAinPage() {
                 return (
                   <div key={faq.q} className="rounded-2xl border bg-white transition-colors" style={{ borderColor: isOpen ? NAVY : 'rgba(15,74,155,0.14)' }}>
                     <button type="button" onClick={() => setOpenFaq(isOpen ? null : i)} aria-expanded={isOpen} aria-controls={`chem-al-ain-faq-${i}`}
-                      className="w-full flex items-center gap-3 text-left px-3 py-2 sm:px-4 sm:py-2.5">
+                      className="w-full flex items-center gap-3 text-start px-3 py-2 sm:px-4 sm:py-2.5">
                       <span className="flex-shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-[11px] font-extrabold" style={{ background: isOpen ? NAVY : 'rgba(15,74,155,0.08)', color: isOpen ? '#fff' : NAVY }}>{String(i + 1).padStart(2, '0')}</span>
                       <h3 className="flex-1 font-semibold text-[#0a1f3d] text-[13px] sm:text-[14px] leading-snug">{faq.q}</h3>
                       <ChevronDown className="w-4 h-4 text-[#0f4a9b] transition-transform" style={{ transform: isOpen ? 'rotate(180deg)' : 'none' }} />
                     </button>
                     {/* Always in the HTML (indexable); shown when open */}
-                    <div id={`chem-al-ain-faq-${i}`} hidden={!isOpen} className="px-4 pb-4 pl-14">
+                    <div id={`chem-al-ain-faq-${i}`} hidden={!isOpen} className="px-4 pb-4 ps-14">
                       <p className="text-gray-600 text-[13.5px] leading-relaxed">{faq.a}</p>
                     </div>
                   </div>

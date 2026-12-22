@@ -6,7 +6,7 @@
  "GCSE Tutor Abu Dhabi,": "مدرس GCSE في أبوظبي،",
  "Online One-to-One Sessions": "جلسات فردية عبر الإنترنت",
  "Live online GCSE tutors matched to your child's board and syllabus.": "مدرسو GCSE مباشرة عبر الإنترنت، يُختارون وفق هيئة امتحان طفلك ومنهجه.",
- "Year 10": "الصف 10",
+ "Year 10": "السنة 10",
  "Foundation & Higher": "Foundation و Higher",
  "1-on-1 Online": "فردي عبر الإنترنت",
  "Trusted by Families Across Leading UAE Schools": "موضع ثقة العائلات في أبرز مدارس الإمارات",
@@ -115,7 +115,7 @@
  "Do you tutor AQA, OCR and Pearson Edexcel GCSE online?": "هل تقدمون دروس GCSE لدى AQA و OCR و Pearson Edexcel عبر الإنترنت؟",
  "Yes. All three domestic UK boards are tutored one-to-one online. The tutor is matched to your child's exact board before the free first lesson, not after. Sending the school's exam board name in the initial WhatsApp saves a step.": "نعم. ندرّس الهيئات البريطانية الثلاث دروسًا فردية عبر الإنترنت. ويُختار المدرس وفق هيئة طفلك بالضبط قبل الدرس الأول المجاني، لا بعده. وإرسال اسم هيئة الامتحان التي تعتمدها المدرسة في أول رسالة واتساب يوفّر خطوة.",
  "My child sits Year 11 mocks in November. When should we start?": "يتقدم طفلي للامتحانات التجريبية للصف 11 في نوفمبر. متى يجب أن نبدأ؟",
- "Ideally by the second week of September. Six weekly online sessions before the November mock is the shortest window most Year 11 families notice a clear grade shift from. Later starts still help; the visible gain usually shows at the February mock instead.": "الأفضل بحلول الأسبوع الثاني من سبتمبر. ست جلسات أسبوعية عبر الإنترنت قبل الامتحان التجريبي في نوفمبر هي أقصر مدة تلاحظ بعدها معظم عائلات الصف 11 تحسنًا واضحًا في الدرجة. والبدء المتأخر يفيد أيضًا؛ لكن التحسن الملحوظ يظهر عادةً في امتحان فبراير التجريبي بدلًا من ذلك.",
+ "Ideally by the second week of September. Six weekly online sessions before the November mock is the shortest window most Year 11 families notice a clear grade shift from. Later starts still help; the visible gain usually shows at the February mock instead.": "الأفضل بحلول الأسبوع الثاني من سبتمبر. ست جلسات أسبوعية عبر الإنترنت قبل الامتحان التجريبي في نوفمبر هي أقصر مدة تلاحظ بعدها معظم عائلات السنة 11 تحسنًا واضحًا في الدرجة. والبدء المتأخر يفيد أيضًا؛ لكن التحسن الملحوظ يظهر عادةً في امتحان فبراير التجريبي بدلًا من ذلك.",
  "Do you cover Combined Science online, or only Separate Sciences?": "هل تغطون Combined Science عبر الإنترنت، أم العلوم المنفصلة فقط؟",
  "Both. Combined Science students (AQA Trilogy 8464 or Edexcel 1SC0) get one or two tutors across biology, chemistry and physics. Separate Sciences students get one specialist per science. Section 5 above routes you to each subject page and the main science hub.": "الاثنين. يحصل طلاب Combined Science (AQA Trilogy 8464 أو Edexcel 1SC0) على مدرس أو اثنين للأحياء والكيمياء والفيزياء. ويحصل طلاب العلوم المنفصلة على متخصص لكل مادة علمية. ويوجّهك القسم 5 أعلاه إلى صفحة كل مادة وإلى مركز العلوم الرئيسي.",
  "Can online tutoring cover GCSE required practicals?": "هل يمكن أن تغطي الدروس عبر الإنترنت التجارب العملية المطلوبة في GCSE؟",
@@ -157,5 +157,7 @@
  "Six Places GCSE Students Lose Marks ::: Six Places GCSE": "ستة مواضع",
  "Six Places GCSE Students Lose Marks ::: Students Lose Marks": "يخسر فيها طلاب GCSE الدرجات",
  "From an Abu Dhabi Family ::: From an": "من",
- "From an Abu Dhabi Family ::: Abu Dhabi Family": "عائلة في أبوظبي"
+ "From an Abu Dhabi Family ::: Abu Dhabi Family": "عائلة في أبوظبي",
+ "__title": "مدرس GCSE في أبوظبي | AQA و OCR و Edexcel عبر الإنترنت",
+ "__description": "مدرس GCSE في أبوظبي للرياضيات والإنجليزية والعلوم: دروس فردية عبر الإنترنت وفق AQA و OCR و Edexcel، تأسيسي أو متقدم. جلسة تعريفية مجانية مدتها 15 دقيقة."
 }

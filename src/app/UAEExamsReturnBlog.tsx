@@ -140,7 +140,7 @@ function SectionHeading({ num, id, children }: { num: string; id: string; childr
 
 function BulletList({ items }: { items: React.ReactNode[] }) {
   return (
-    <ul className="my-2 space-y-1.5 pl-1">
+    <ul className="my-2 space-y-1.5 ps-1">
       {items.map((item, i) => (
         <li key={i} className="flex items-start gap-2.5 text-sm text-gray-700">
           <span className="shrink-0 mt-[7px] w-1.5 h-1.5 rounded-full bg-[#0f4a9b]/50" />
@@ -165,7 +165,7 @@ function NarrativeBox({ label, children }: { label: string; children: React.Reac
 function ParentTakeaway({ children }: { children: React.ReactNode }) {
   return (
     <div className="my-4 rounded-xl border border-[#C7A24A]/25 bg-[#fdf8ee] px-4 py-3.5 text-xs lg:text-[13px] text-[#0a1f3d] leading-relaxed">
-      <strong className="text-[#A8892A] uppercase tracking-wide text-[10px] mr-1">Parent takeaway:</strong>
+      <strong className="text-[#A8892A] uppercase tracking-wide text-[10px] me-1">Parent takeaway:</strong>
       {children}
     </div>
   );
@@ -254,7 +254,7 @@ function FAQAccordion() {
                 <span className="font-extrabold text-sm">?</span>
               </button>
               <button onClick={() => setActive(isOpen ? null : i)} aria-expanded={isOpen}
-                className="flex-1 flex items-center gap-2.5 text-left rounded-full border"
+                className="flex-1 flex items-center gap-2.5 text-start rounded-full border"
                 style={{ minHeight: 44, padding: '7px 14px', cursor: 'pointer', background: 'transparent', borderColor: isOpen ? 'rgba(15,74,155,0.25)' : 'rgba(15,74,155,0.1)' }}>
                 <span className="flex-1 font-semibold text-[#0a1f3d] text-[13px] leading-snug">{faq.q}</span>
                 <span className="flex-shrink-0 flex items-center justify-center"
@@ -265,7 +265,7 @@ function FAQAccordion() {
             </div>
             <AnimatePresence initial={false}>
               <div hidden={!isOpen}>
-                <motion.div initial={false} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }} className="ml-[48px]">
+                <motion.div initial={false} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }} className="ms-[48px]">
                   <div className="flex items-start gap-2.5 rounded-2xl border p-3.5"
                     style={{ background: '#f8fafc', borderColor: 'rgba(15,74,155,0.12)', boxShadow: '0 3px 12px rgba(15,74,155,0.05)' }}>
                     <p className="flex-1 text-gray-600 text-[13px] leading-relaxed text-justify">{faq.a}</p>
@@ -292,7 +292,7 @@ export default function UAEExamsReturnBlog() {
   return (
     <Layout>
       <SEOHead
-        title={`${BLOG.title} | Ustaad`}
+        title="UAE Exams Are Back: What Changes for Your Child | Ustaad"
         description={BLOG.description}
         canonical={canonical}
         ogImage={BLOG.heroImage}
@@ -493,7 +493,7 @@ export default function UAEExamsReturnBlog() {
                 <span className="text-[11px] font-medium text-white/75">Portfolio Model vs. Live Exam Series</span>
               </div>
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs sm:text-sm border-collapse min-w-[560px]">
+                <table className="w-full text-start text-xs sm:text-sm border-collapse min-w-[560px]">
                   <thead>
                     <tr className="bg-slate-50 text-[#0a1f3d] border-b border-slate-200">
                       <th className="p-3.5 font-extrabold uppercase text-[11px] tracking-wider w-[24%]">Dimension</th>
@@ -686,7 +686,7 @@ export default function UAEExamsReturnBlog() {
                 <span className="text-[11px] font-medium text-white/75">Year 11 (IGCSE) vs. Year 13 (A-Level/IB)</span>
               </div>
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs sm:text-sm border-collapse min-w-[560px]">
+                <table className="w-full text-start text-xs sm:text-sm border-collapse min-w-[560px]">
                   <thead>
                     <tr className="bg-slate-50 text-[#0a1f3d] border-b border-slate-200">
                       <th className="p-3.5 font-extrabold uppercase text-[11px] tracking-wider w-[22%]">Focus Area</th>
@@ -777,7 +777,7 @@ export default function UAEExamsReturnBlog() {
                 <span className="text-[11px] font-medium text-white/75">What to Observe & How to Respond</span>
               </div>
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs sm:text-sm border-collapse min-w-[620px]">
+                <table className="w-full text-start text-xs sm:text-sm border-collapse min-w-[620px]">
                   <thead>
                     <tr className="bg-slate-50 text-[#0a1f3d] border-b border-slate-200">
                       <th className="p-3.5 font-extrabold uppercase text-[11px] tracking-wider w-[18%]">Observation Area</th>

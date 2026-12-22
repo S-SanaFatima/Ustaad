@@ -183,7 +183,7 @@ function FAQAccordion() {
                 <span className="font-extrabold text-sm">?</span>
               </button>
               <button onClick={() => setActive(isOpen ? null : i)} aria-expanded={isOpen}
-                className="flex-1 flex items-center gap-2.5 text-left rounded-full border"
+                className="flex-1 flex items-center gap-2.5 text-start rounded-full border"
                 style={{ minHeight: 44, padding: '7px 14px', cursor: 'pointer', background: 'transparent', borderColor: isOpen ? 'rgba(15,74,155,0.25)' : 'rgba(15,74,155,0.1)' }}>
                 <span className="flex-1 font-semibold text-[#0a1f3d] text-[13px] leading-snug" itemProp="name">{faq.q}</span>
                 <span className="flex-shrink-0 flex items-center justify-center"
@@ -194,7 +194,7 @@ function FAQAccordion() {
             </div>
             <AnimatePresence initial={false}>
               <div hidden={!isOpen}>
-                <motion.div initial={false} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }} className="ml-[48px]">
+                <motion.div initial={false} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }} className="ms-[48px]">
                   <div className="flex items-start gap-2.5 rounded-2xl border p-3.5"
                     style={{ background: '#f8fafc', borderColor: 'rgba(15,74,155,0.12)', boxShadow: '0 3px 12px rgba(15,74,155,0.05)' }} itemScope itemProp="acceptedAnswer" itemType="https://schema.org/Answer">
                     <p className="flex-1 text-gray-600 text-[13px] leading-relaxed text-justify" itemProp="text">{faq.a}</p>
@@ -353,7 +353,7 @@ export default function ReadSchoolReportCardBlog() {
             {/* 01 */}
             <SectionHeading num="01" id="why-report-cards-are-written-more-carefully">Why Report Cards Are Written More Carefully Than Parents Realise</SectionHeading>
             <p>Teachers write comments knowing three audiences will read them:</p>
-            <ul className="my-3 space-y-2 pl-2">
+            <ul className="my-3 space-y-2 ps-2">
               <li className="flex items-start gap-2 text-sm text-gray-700">
                 <span className="shrink-0 mt-[7px] w-1.5 h-1.5 rounded-full bg-[#0f4a9b]" />
                 <span><strong className="text-[#0a1f3d]">The parent:</strong> needs enough clarity to respond, but not language that alarms.</span>
@@ -515,7 +515,7 @@ export default function ReadSchoolReportCardBlog() {
             <p>The first 48 hours after a report arrives shape whether the term ahead improves or repeats the same pattern.</p>
 
             {/* Timeline UI for Section 6 */}
-            <div className="my-6 relative pl-6 sm:pl-8 border-l-2 border-[#0f4a9b]/20 space-y-5">
+            <div className="my-6 relative ps-6 sm:ps-8 border-s-2 border-[#0f4a9b]/20 space-y-5">
               {/* Step 1 */}
               <div className="relative group">
                 <div className="absolute -left-[31px] sm:-left-[39px] top-1.5 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#0a1f3d] border-2 border-[#C7A24A] flex items-center justify-center text-[10px] font-extrabold text-[#C7A24A] shadow-md group-hover:scale-110 transition-transform">
@@ -584,7 +584,7 @@ export default function ReadSchoolReportCardBlog() {
             {/* 07 */}
             <SectionHeading num="07" id="when-to-ask-school-for-meeting">When to Ask the School for a Meeting</SectionHeading>
             <p>A meeting is worth requesting in three situations:</p>
-            <ol className="my-3 space-y-2 pl-2">
+            <ol className="my-3 space-y-2 ps-2">
               <li className="flex items-start gap-2.5 text-sm text-gray-700">
                 <span className="shrink-0 mt-0.5 w-5 h-5 rounded-full bg-[#0f4a9b]/10 text-[#0f4a9b] font-bold text-xs flex items-center justify-center">1</span>
                 <span><strong className="text-[#0a1f3d]">When a comment contains language you do not fully understand</strong> and you want the teacher to translate. Schools appreciate parents who ask rather than assume.</span>

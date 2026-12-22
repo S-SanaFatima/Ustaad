@@ -134,7 +134,7 @@ export default function AmericanCurriculumPage() {
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
-            className="max-w-2xl pr-8 sm:pr-0"
+            className="max-w-2xl pe-8 sm:pe-0"
           >
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-[#0f4a9b]/10 to-[#0a3a79]/10 text-[#0f4a9b] text-sm font-bold rounded-full mb-6 border border-[#0f4a9b]/20 shadow-[0_0_15px_rgba(15,74,155,0.15)]">
               <GraduationCap className="h-4 w-4" /> American Curriculum
@@ -290,7 +290,7 @@ export default function AmericanCurriculumPage() {
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
             {ustaadSupport.map((s, i) => (
-              <div key={i} className="bg-white border border-[#0f4a9b]/10 rounded-[24px] p-6 md:p-8 flex flex-col items-start text-left hover:shadow-[0_15px_40px_rgba(15,74,155,0.08)] transition duration-300">
+              <div key={i} className="bg-white border border-[#0f4a9b]/10 rounded-[24px] p-6 md:p-8 flex flex-col items-start text-start hover:shadow-[0_15px_40px_rgba(15,74,155,0.08)] transition duration-300">
                 <div className="w-14 h-14 bg-gradient-to-br from-[#C7A24A] to-[#A8892A] rounded-2xl flex items-center justify-center flex-shrink-0 shadow-[0_0_20px_rgba(199,162,74,0.4)] mb-4">
                   {s.icon}
                 </div>
@@ -314,7 +314,7 @@ export default function AmericanCurriculumPage() {
               American Curriculum Support{' '}
               <span className="text-[#C7A24A]">Across the UAE</span>
             </h2>
-            <p className="text-blue-100/50 text-sm leading-relaxed max-w-xs lg:text-right">
+            <p className="text-blue-100/50 text-sm leading-relaxed max-w-xs lg:text-end">
               American Curriculum tutors in every emirate, matched to your child's school district and current grade.
             </p>
           </div>
@@ -370,7 +370,7 @@ export default function AmericanCurriculumPage() {
                       >?</button>
                       <button
                         onClick={() => setOpenFaq(isOpen ? null : i)}
-                        className="flex-1 flex items-center gap-3 text-left rounded-full border"
+                        className="flex-1 flex items-center gap-3 text-start rounded-full border"
                         style={{ minHeight: '48px', padding: '8px 14px', borderColor: isOpen ? 'rgba(15,74,155,0.25)' : 'rgba(15,74,155,0.1)', background: isOpen ? 'rgba(15,74,155,0.04)' : 'transparent', cursor: 'pointer' }}
                       >
                         <span className="flex-1 font-semibold text-[#0a1f3d] text-[14px] leading-snug">{faq.q}</span>
@@ -381,7 +381,7 @@ export default function AmericanCurriculumPage() {
                     </div>
                     <div hidden={!isOpen}>
                       <div
-                        className="ml-[56px] flex items-start gap-3 rounded-2xl border p-4"
+                        className="ms-[56px] flex items-start gap-3 rounded-2xl border p-4"
                         style={{ background: '#f8fafc', borderColor: 'rgba(15,74,155,0.15)', boxShadow: '0 4px 16px rgba(15,74,155,0.06)' }}
                       >
                         <p className="flex-1 text-gray-600 text-[13px] leading-relaxed">{faq.a}</p>

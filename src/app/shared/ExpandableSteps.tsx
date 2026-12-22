@@ -85,7 +85,7 @@ export default function ExpandableSteps({
                 >
                   <button
                     onClick={() => setExpandedStep(expandedStep === i ? null : i)}
-                    className="w-full p-6 flex items-center gap-4 text-left hover:bg-gray-50/50 transition"
+                    className="w-full p-6 flex items-center gap-4 text-start hover:bg-gray-50/50 transition"
                   >
                     <div className="relative">
                       <div className="w-14 h-14 bg-[#E2E8F0] rounded-2xl flex items-center justify-center group-hover:bg-[#0f4a9b]/10 group-hover:scale-110 transition-all duration-300">
@@ -114,7 +114,7 @@ export default function ExpandableSteps({
                         transition={{ duration: 0.3 }}
                         className="overflow-hidden"
                       >
-                        <div className="px-4 pb-4 pl-16">
+                        <div className="px-4 pb-4 ps-16">
                           <p className="text-sm text-gray-600 leading-relaxed" dangerouslySetInnerHTML={{ __html: step.full }}></p>
                         </div>
                       </motion.div>

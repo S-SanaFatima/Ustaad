@@ -138,7 +138,7 @@ function SocialShare({ url, title, center }: { url: string; title: string; cente
   const enc = encodeURIComponent(url);
   const encT = encodeURIComponent(title);
   return (
-    <div className={`flex items-center gap-1.5 ${center ? 'justify-center' : 'ml-auto sm:ml-2'}`}>
+    <div className={`flex items-center gap-1.5 ${center ? 'justify-center' : 'ms-auto sm:ms-2'}`}>
       <a
         href={`https://wa.me/?text=${encT}%20${enc}`}
         target="_blank"
@@ -239,7 +239,7 @@ function FAQAccordion() {
               <button
                 onClick={() => setActive(isOpen ? null : i)}
                 aria-expanded={isOpen}
-                className="flex-1 flex items-center gap-2.5 text-left rounded-full border"
+                className="flex-1 flex items-center gap-2.5 text-start rounded-full border"
                 style={{
                   minHeight: 44,
                   padding: '7px 14px',
@@ -273,7 +273,7 @@ function FAQAccordion() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                  className="ml-[48px]"
+                  className="ms-[48px]"
                 >
                   <div
                     className="flex items-start gap-2.5 rounded-2xl border p-3.5"
@@ -509,43 +509,43 @@ export default function SleepAndMemoryBlog() {
             {/* Side-by-side Table */}
             <div className="my-5 rounded-xl border border-slate-200 overflow-hidden shadow-xs">
               <div className="overflow-x-auto">
-                <table className="w-full text-xs text-left border-collapse min-w-[500px]">
+                <table className="w-full text-xs text-start border-collapse min-w-[500px]">
                   <thead>
                     <tr className="bg-[#0f4a9b] text-white">
-                      <th className="p-3 w-1/3 font-bold border-r border-white/10">Factor</th>
-                      <th className="p-3 w-1/3 font-bold border-r border-white/10">The 2 a.m. session</th>
+                      <th className="p-3 w-1/3 font-bold border-e border-white/10">Factor</th>
+                      <th className="p-3 w-1/3 font-bold border-e border-white/10">The 2 a.m. session</th>
                       <th className="p-3 w-1/3 font-bold">Lights out at a reasonable hour</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 bg-white">
                     <tr className="hover:bg-slate-50">
-                      <td className="p-3 border-r border-slate-100 font-semibold text-slate-700">Extra study time</td>
-                      <td className="p-3 border-r border-slate-100 text-slate-600">2 to 3 more hours</td>
+                      <td className="p-3 border-e border-slate-100 font-semibold text-slate-700">Extra study time</td>
+                      <td className="p-3 border-e border-slate-100 text-slate-600">2 to 3 more hours</td>
                       <td className="p-3 text-slate-600">None</td>
                     </tr>
                     <tr className="hover:bg-slate-50 bg-[#f8fafd]">
-                      <td className="p-3 border-r border-slate-100 font-semibold text-slate-700">Quality of those hours</td>
-                      <td className="p-3 border-r border-slate-100 text-rose-600 font-medium">Low: tired brain encodes less well</td>
+                      <td className="p-3 border-e border-slate-100 font-semibold text-slate-700">Quality of those hours</td>
+                      <td className="p-3 border-e border-slate-100 text-rose-600 font-medium">Low: tired brain encodes less well</td>
                       <td className="p-3 text-slate-600">Higher: the day's study was done while alert</td>
                     </tr>
                     <tr className="hover:bg-slate-50">
-                      <td className="p-3 border-r border-slate-100 font-semibold text-slate-700">Consolidation of day's learning</td>
-                      <td className="p-3 border-r border-slate-100 text-rose-600 font-medium">Reduced</td>
+                      <td className="p-3 border-e border-slate-100 font-semibold text-slate-700">Consolidation of day's learning</td>
+                      <td className="p-3 border-e border-slate-100 text-rose-600 font-medium">Reduced</td>
                       <td className="p-3 text-emerald-700 font-semibold">Protected</td>
                     </tr>
                     <tr className="hover:bg-slate-50 bg-[#f8fafd]">
-                      <td className="p-3 border-r border-slate-100 font-semibold text-slate-700">Next-morning attention</td>
-                      <td className="p-3 border-r border-slate-100 text-rose-600 font-medium">Impaired</td>
+                      <td className="p-3 border-e border-slate-100 font-semibold text-slate-700">Next-morning attention</td>
+                      <td className="p-3 border-e border-slate-100 text-rose-600 font-medium">Impaired</td>
                       <td className="p-3 text-emerald-700 font-semibold">Sharper</td>
                     </tr>
                     <tr className="hover:bg-slate-50">
-                      <td className="p-3 border-r border-slate-100 font-semibold text-slate-700">Exam-day working memory</td>
-                      <td className="p-3 border-r border-slate-100 text-rose-600 font-medium">Under strain</td>
+                      <td className="p-3 border-e border-slate-100 font-semibold text-slate-700">Exam-day working memory</td>
+                      <td className="p-3 border-e border-slate-100 text-rose-600 font-medium">Under strain</td>
                       <td className="p-3 text-emerald-700 font-semibold">Available</td>
                     </tr>
                     <tr className="hover:bg-slate-50 bg-[#f8fafd]">
-                      <td className="p-3 border-r border-slate-100 font-semibold text-slate-700">Typical result</td>
-                      <td className="p-3 border-r border-slate-100 text-rose-700 font-bold">Familiar-feeling but shaky recall</td>
+                      <td className="p-3 border-e border-slate-100 font-semibold text-slate-700">Typical result</td>
+                      <td className="p-3 border-e border-slate-100 text-rose-700 font-bold">Familiar-feeling but shaky recall</td>
                       <td className="p-3 text-emerald-700 font-bold">Cleaner, faster recall</td>
                     </tr>
                   </tbody>
@@ -579,7 +579,7 @@ export default function SleepAndMemoryBlog() {
               In the UAE, that storm often looks like this:
             </p>
 
-            <ul className="space-y-2.5 my-3 pl-2">
+            <ul className="space-y-2.5 my-3 ps-2">
               <li className="flex items-start gap-2.5 text-xs text-gray-700">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#0f4a9b] mt-1.5 shrink-0" />
                 <span>A school day that begins early, sometimes with a long bus or car commute across Dubai, Abu Dhabi, or Sharjah.</span>
@@ -629,38 +629,38 @@ export default function SleepAndMemoryBlog() {
             {/* Revision schedule table */}
             <div className="my-5 rounded-xl border border-slate-200 overflow-hidden shadow-xs">
               <div className="overflow-x-auto">
-                <table className="w-full text-xs text-left border-collapse min-w-[500px]">
+                <table className="w-full text-xs text-start border-collapse min-w-[500px]">
                   <thead>
                     <tr className="bg-[#0f4a9b] text-white">
-                      <th className="p-3 w-1/4 font-bold border-r border-white/10">Time of day</th>
-                      <th className="p-3 w-1/3 font-bold border-r border-white/10">What to do</th>
+                      <th className="p-3 w-1/4 font-bold border-e border-white/10">Time of day</th>
+                      <th className="p-3 w-1/3 font-bold border-e border-white/10">What to do</th>
                       <th className="p-3 w-5/12 font-bold">Why</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 bg-white">
                     <tr className="hover:bg-slate-50">
-                      <td className="p-3 border-r border-slate-100 font-semibold text-slate-700">After school (fresh)</td>
-                      <td className="p-3 border-r border-slate-100 text-slate-600">The hardest retrieval work: closed-book blurting, past-paper questions</td>
+                      <td className="p-3 border-e border-slate-100 font-semibold text-slate-700">After school (fresh)</td>
+                      <td className="p-3 border-e border-slate-100 text-slate-600">The hardest retrieval work: closed-book blurting, past-paper questions</td>
                       <td className="p-3 text-slate-600 font-medium">Best attention and working memory</td>
                     </tr>
                     <tr className="hover:bg-slate-50 bg-[#f8fafd]">
-                      <td className="p-3 border-r border-slate-100 font-semibold text-slate-700">Early evening</td>
-                      <td className="p-3 border-r border-slate-100 text-slate-600">Second block on a different topic, interleaved</td>
+                      <td className="p-3 border-e border-slate-100 font-semibold text-slate-700">Early evening</td>
+                      <td className="p-3 border-e border-slate-100 text-slate-600">Second block on a different topic, interleaved</td>
                       <td className="p-3 text-slate-600 font-medium">Spacing and variety help retention</td>
                     </tr>
                     <tr className="hover:bg-slate-50">
-                      <td className="p-3 border-r border-slate-100 font-semibold text-slate-700">After dinner</td>
-                      <td className="p-3 border-r border-slate-100 text-slate-600">Lighter tasks: flashcards, formula review, tidy notes</td>
+                      <td className="p-3 border-e border-slate-100 font-semibold text-slate-700">After dinner</td>
+                      <td className="p-3 border-e border-slate-100 text-slate-600">Lighter tasks: flashcards, formula review, tidy notes</td>
                       <td className="p-3 text-slate-600 font-medium">Lower demand, easier to wind down from</td>
                     </tr>
                     <tr className="hover:bg-slate-50 bg-[#f8fafd]">
-                      <td className="p-3 border-r border-slate-100 font-semibold text-slate-700">30 to 45 mins before bed</td>
-                      <td className="p-3 border-r border-slate-100 text-slate-600">A quick, calm review of the day's key points, then screens away</td>
+                      <td className="p-3 border-e border-slate-100 font-semibold text-slate-700">30 to 45 mins before bed</td>
+                      <td className="p-3 border-e border-slate-100 text-slate-600">A quick, calm review of the day's key points, then screens away</td>
                       <td className="p-3 text-slate-600 font-medium">A short review before sleep suits consolidation, and removes "I haven't done enough" worry</td>
                     </tr>
                     <tr className="hover:bg-slate-50">
-                      <td className="p-3 border-r border-slate-100 font-semibold text-slate-700">Bedtime</td>
-                      <td className="p-3 border-r border-slate-100 text-emerald-700 font-semibold">Consistent lights-out</td>
+                      <td className="p-3 border-e border-slate-100 font-semibold text-slate-700">Bedtime</td>
+                      <td className="p-3 border-e border-slate-100 text-emerald-700 font-semibold">Consistent lights-out</td>
                       <td className="p-3 text-emerald-700 font-semibold">Gives the brain the night to store the day's work</td>
                     </tr>
                   </tbody>
@@ -746,7 +746,7 @@ export default function SleepAndMemoryBlog() {
               Some practical adjustments:
             </p>
 
-            <ul className="space-y-2.5 my-3 pl-2">
+            <ul className="space-y-2.5 my-3 ps-2">
               <li className="flex items-start gap-2.5 text-xs text-gray-700">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#0f4a9b] mt-1.5 shrink-0" />
                 <span>
@@ -806,32 +806,32 @@ export default function SleepAndMemoryBlog() {
 
             {/* Instead of / Try table */}
             <div className="my-5 rounded-xl border border-slate-200 overflow-hidden shadow-xs">
-              <table className="w-full text-xs text-left border-collapse">
+              <table className="w-full text-xs text-start border-collapse">
                 <thead>
                   <tr className="bg-[#0f4a9b] text-white">
-                    <th className="p-3 w-1/2 font-bold border-r border-white/10">Instead of…</th>
+                    <th className="p-3 w-1/2 font-bold border-e border-white/10">Instead of…</th>
                     <th className="p-3 w-1/2 font-bold">Try…</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 bg-white">
                   <tr className="hover:bg-slate-50">
-                    <td className="p-3 border-r border-slate-100 text-slate-600 font-medium">"Go to bed. It's late."</td>
+                    <td className="p-3 border-e border-slate-100 text-slate-600 font-medium">"Go to bed. It's late."</td>
                     <td className="p-3 text-emerald-800 font-semibold">"Let's agree lights-out time together and treat it as part of the plan."</td>
                   </tr>
                   <tr className="hover:bg-slate-50 bg-[#f8fafd]">
-                    <td className="p-3 border-r border-slate-100 text-slate-600 font-medium">"Why are you still awake?"</td>
+                    <td className="p-3 border-e border-slate-100 text-slate-600 font-medium">"Why are you still awake?"</td>
                     <td className="p-3 text-emerald-800 font-semibold">"What's left tonight that can wait until after school tomorrow?"</td>
                   </tr>
                   <tr className="hover:bg-slate-50">
-                    <td className="p-3 border-r border-slate-100 text-slate-600 font-medium">"You need to stop studying."</td>
+                    <td className="p-3 border-e border-slate-100 text-slate-600 font-medium">"You need to stop studying."</td>
                     <td className="p-3 text-emerald-800 font-semibold">"Do a fifteen-minute review, then close it. Your brain will file it overnight."</td>
                   </tr>
                   <tr className="hover:bg-slate-50 bg-[#f8fafd]">
-                    <td className="p-3 border-r border-slate-100 text-slate-600 font-medium">"You always leave things to the last minute."</td>
+                    <td className="p-3 border-e border-slate-100 text-slate-600 font-medium">"You always leave things to the last minute."</td>
                     <td className="p-3 text-emerald-800 font-semibold">"Which two topics should we move to tomorrow's first block?"</td>
                   </tr>
                   <tr className="hover:bg-slate-50">
-                    <td className="p-3 border-r border-slate-100 text-slate-600 font-medium">"Sleep is more important than exams."</td>
+                    <td className="p-3 border-e border-slate-100 text-slate-600 font-medium">"Sleep is more important than exams."</td>
                     <td className="p-3 text-emerald-800 font-semibold">"Sleep is how tonight's revision sticks. It's part of the plan."</td>
                   </tr>
                 </tbody>
@@ -842,7 +842,7 @@ export default function SleepAndMemoryBlog() {
               Some small things that help at home:
             </p>
 
-            <ul className="space-y-2 my-3 pl-2">
+            <ul className="space-y-2 my-3 ps-2">
               <li className="flex items-start gap-2.5 text-xs text-gray-700">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#0f4a9b] mt-1.5 shrink-0" />
                 <span><strong>Model it:</strong> Households where the whole family winds down at a similar time find it easier.</span>
@@ -880,7 +880,7 @@ export default function SleepAndMemoryBlog() {
               Most sleep problems in students come from routines, screens and schedules. Some signs suggest something more:
             </p>
 
-            <ul className="space-y-2.5 my-3 pl-2">
+            <ul className="space-y-2.5 my-3 ps-2">
               <li className="flex items-start gap-2.5 text-xs text-gray-700">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#0f4a9b] mt-1.5 shrink-0" />
                 <span>Regularly taking a long time to fall asleep, or waking repeatedly, over several weeks</span>

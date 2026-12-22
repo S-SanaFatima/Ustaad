@@ -23,7 +23,7 @@
  "One wrong step early on carries forward and costs every mark after it on multi-step titration and gas volume questions.": "خطوة خاطئة واحدة في البداية تنتقل إلى ما بعدها وتكلّف كل الدرجات التالية في أسئلة المعايرة وحجم الغاز متعددة الخطوات.",
  "Mark Schemes": "نماذج التصحيح",
  "Precise Language": "اللغة الدقيقة",
- "\"Reacts with\" and \"is oxidised by\" score differently on the mark scheme. Command words dictate exact chemical terminology.": "عبارتا \"يتفاعل مع\" و\"يتأكسد بواسطة\" تحصلان على درجات مختلفة في نموذج التصحيح. وكلمات الأمر تفرض مصطلحات كيميائية دقيقة.",
+ "\"Reacts with\" and \"is oxidised by\" score differently on the mark scheme. Command words dictate exact chemical terminology.": "عبارتا \"يتفاعل مع\" و\"يتأكسد بواسطة\" تحصلان على درجات مختلفة في نموذج التصحيح. والكلمات الإجرائية تفرض مصطلحات كيميائية دقيقة.",
  "Paper 6 & ATP": "الورقة 6 و ATP",
  "Practical Paper Pressure": "ضغط الورقة العملية",
  "Paper 6 and the planning questions catch out students who have only watched demonstrations without practicing systematic ion tests.": "توقع الورقة 6 وأسئلة التخطيط بالطلاب الذين اكتفوا بمشاهدة العروض التوضيحية دون التدرب على اختبارات الكشف عن الأيونات بشكل منهجي.",
@@ -66,7 +66,7 @@
  "Collision Theory · Le Chatelier": "نظرية التصادم · لوشاتلييه",
  "Rates & Equilibrium": "معدلات التفاعل والاتزان",
  "Graph interpretation and “explain using collision theory” answers lose marks when students miss": "تخسر إجابات تفسير الرسوم البيانية و«اشرح باستخدام نظرية التصادم» الدرجات عندما يغفل الطلاب عن",
- "what the command words actually ask for": "ما تطلبه كلمات الأمر فعلاً",
+ "what the command words actually ask for": "ما تطلبه الكلمات الإجرائية فعلاً",
  "Examiner Keywords Trained": "تدريب على كلمات المصححين المفتاحية",
  "Paper 6 · Ion Tests · Extended Logic": "الورقة 6 · اختبارات الأيونات · الإجابات المطولة",
  "Practical & 6-Mark Answers": "الإجابات العملية وإجابات الست درجات",
@@ -289,7 +289,7 @@
  "Limiting reagents, gas volumes and concentration questions fall apart when students skip the unit check or miss the maths underneath the calculations. ::: Limiting reagents, gas volumes and concentration questions fall apart when students skip the unit check or miss": "تنهار أسئلة المادة المحددة للتفاعل وحجوم الغازات والتركيز عندما يتخطى الطلاب التحقق من الوحدات أو يغفلون عن",
  "Limiting reagents, gas volumes and concentration questions fall apart when students skip the unit check or miss the maths underneath the calculations. ::: the maths underneath the calculations": "الرياضيات التي تقوم عليها الحسابات.",
  "Graph interpretation and “explain using collision theory” answers lose marks when students miss what the command words actually ask for. ::: Graph interpretation and “explain using collision theory” answers lose marks when students miss": "تخسر إجابات تفسير الرسوم البيانية و«اشرح باستخدام نظرية التصادم» الدرجات عندما يغفل الطلاب عن",
- "Graph interpretation and “explain using collision theory” answers lose marks when students miss what the command words actually ask for. ::: what the command words actually ask for": "ما تطلبه كلمات الأمر فعلاً.",
+ "Graph interpretation and “explain using collision theory” answers lose marks when students miss what the command words actually ask for. ::: what the command words actually ask for": "ما تطلبه الكلمات الإجرائية فعلاً.",
  "Calibrated to your child's exact chemistry specification ::: Calibrated to your child's": "مضبوط وفق",
  "Calibrated to your child's exact chemistry specification ::: exact chemistry specification": "منهج الكيمياء الدقيق لطفلك",
  "How a Dubai Chemistry Term Runs With Us ::: How a Dubai Chemistry Term": "كيف يسير فصل الكيمياء",
@@ -316,5 +316,7 @@
  "Thermodynamics, Born-Haber cycles, reaction mechanisms (SN1/SN2), and spectroscopic NMR/IR analysis for IB DP chemistry across Higher Level and Standard Level chemistry alongside full A-Level syllabus modules. ::: Higher Level": "العالي (Higher Level)",
  "Thermodynamics, Born-Haber cycles, reaction mechanisms (SN1/SN2), and spectroscopic NMR/IR analysis for IB DP chemistry across Higher Level and Standard Level chemistry alongside full A-Level syllabus modules. ::: and": "و",
  "Thermodynamics, Born-Haber cycles, reaction mechanisms (SN1/SN2), and spectroscopic NMR/IR analysis for IB DP chemistry across Higher Level and Standard Level chemistry alongside full A-Level syllabus modules. ::: Standard Level chemistry": "القياسي (Standard Level)",
- "Thermodynamics, Born-Haber cycles, reaction mechanisms (SN1/SN2), and spectroscopic NMR/IR analysis for IB DP chemistry across Higher Level and Standard Level chemistry alongside full A-Level syllabus modules. ::: alongside full A-Level syllabus modules.": "إلى جانب وحدات منهج A-Level كاملة."
+ "Thermodynamics, Born-Haber cycles, reaction mechanisms (SN1/SN2), and spectroscopic NMR/IR analysis for IB DP chemistry across Higher Level and Standard Level chemistry alongside full A-Level syllabus modules. ::: alongside full A-Level syllabus modules.": "إلى جانب وحدات منهج A-Level كاملة.",
+ "__title": "مدرس كيمياء في دبي | IB و A-Level و IGCSE عبر الإنترنت",
+ "__description": "مدرس كيمياء في دبي لمناهج IB و A-Level و IGCSE و GCSE: دروس فردية عبر الإنترنت تعالج المولات والحسابات والأسئلة العملية. جلسة تعريفية مجانية مدتها 15 دقيقة."
 }

@@ -10,7 +10,7 @@ import SEOHead from './shared/SEOHead';
 import { localBusinessSchema, breadcrumbSchema, articleSchema, faqSchema } from './shared/schemas';
 
 const BLOG = {
-  title: 'Private Tutoring in the UAE: A Complete Parent Guide | Ustaad',
+  title: 'Private Tutoring in the UAE: A Parent\'s Guide | Ustaad',
   titleLine1: 'Private Tutoring in the UAE:',
   titleLine2: 'A Complete Parent Guide',
   subtitle:
@@ -381,7 +381,7 @@ function InteractiveFlowchart() {
             </div>
           </div>
 
-          <p className="text-xs font-bold text-slate-700 mb-3 text-center sm:text-left">
+          <p className="text-xs font-bold text-slate-700 mb-3 text-center sm:text-start">
             Select the situation that best matches your child right now:
           </p>
 
@@ -393,7 +393,7 @@ function InteractiveFlowchart() {
                 setSelectedStruggle('single');
                 setSchoolConsulted(false);
               }}
-              className={`p-5 rounded-2xl border-2 text-left transition-all cursor-pointer relative ${
+              className={`p-5 rounded-2xl border-2 text-start transition-all cursor-pointer relative ${
                 selectedStruggle === 'single'
                   ? 'border-[#0f4a9b] bg-blue-50/80 shadow-md ring-2 ring-[#0f4a9b]/20'
                   : 'border-slate-200 bg-white hover:border-slate-300'
@@ -422,7 +422,7 @@ function InteractiveFlowchart() {
                 setSelectedStruggle('broad');
                 setSchoolConsulted(false);
               }}
-              className={`p-5 rounded-2xl border-2 text-left transition-all cursor-pointer relative ${
+              className={`p-5 rounded-2xl border-2 text-start transition-all cursor-pointer relative ${
                 selectedStruggle === 'broad'
                   ? 'border-amber-600 bg-amber-50/80 shadow-md ring-2 ring-amber-600/20'
                   : 'border-slate-200 bg-white hover:border-slate-300'
@@ -470,7 +470,7 @@ function InteractiveFlowchart() {
                 <p className="font-bold text-[#0a1f3d] uppercase tracking-wide text-[11px]">
                   Recommended 3-Step Action Plan:
                 </p>
-                <ol className="space-y-1.5 list-decimal pl-4 text-slate-700">
+                <ol className="space-y-1.5 list-decimal ps-4 text-slate-700">
                   <li><strong>Book a meeting with the Head of Year or SENCO:</strong> Ask for a combined teacher feedback report.</li>
                   <li><strong>Diagnose the bottleneck:</strong> Is it conceptual understanding, reading speed, or exam stamina?</li>
                   <li><strong>Isolate the primary priority:</strong> Once the school clarifies the root issue, introduce <em>one</em> targeted tutor for the highest-impact subject first.</li>
@@ -521,7 +521,7 @@ function InteractiveFlowchart() {
                   <button
                     type="button"
                     onClick={() => setSelectedFormat('home')}
-                    className={`p-4 rounded-2xl border-2 text-left transition-all cursor-pointer flex flex-col justify-between ${
+                    className={`p-4 rounded-2xl border-2 text-start transition-all cursor-pointer flex flex-col justify-between ${
                       selectedFormat === 'home'
                         ? 'border-[#0f4a9b] bg-blue-50/70 shadow-md ring-2 ring-[#0f4a9b]/20'
                         : 'border-slate-200 bg-[#f8fafd] hover:border-slate-300'
@@ -548,7 +548,7 @@ function InteractiveFlowchart() {
                   <button
                     type="button"
                     onClick={() => setSelectedFormat('center')}
-                    className={`p-4 rounded-2xl border-2 text-left transition-all cursor-pointer flex flex-col justify-between ${
+                    className={`p-4 rounded-2xl border-2 text-start transition-all cursor-pointer flex flex-col justify-between ${
                       selectedFormat === 'center'
                         ? 'border-[#0f4a9b] bg-blue-50/70 shadow-md ring-2 ring-[#0f4a9b]/20'
                         : 'border-slate-200 bg-[#f8fafd] hover:border-slate-300'
@@ -575,7 +575,7 @@ function InteractiveFlowchart() {
                   <button
                     type="button"
                     onClick={() => setSelectedFormat('online')}
-                    className={`p-4 rounded-2xl border-2 text-left transition-all cursor-pointer flex flex-col justify-between ${
+                    className={`p-4 rounded-2xl border-2 text-start transition-all cursor-pointer flex flex-col justify-between ${
                       selectedFormat === 'online'
                         ? 'border-[#0f4a9b] bg-blue-50/70 shadow-md ring-2 ring-[#0f4a9b]/20'
                         : 'border-slate-200 bg-[#f8fafd] hover:border-slate-300'
@@ -706,7 +706,7 @@ function InteractiveFlowchart() {
         </AnimatePresence>
 
         {/* Action Bar */}
-        <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left text-xs text-slate-500">
+        <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-start text-xs text-slate-500">
           <p>
             Ustaad UAE · Premium private tutoring across the UAE since 2015 · ustaad.ae · 800 9005 (USTAAD)
           </p>
@@ -751,7 +751,7 @@ function FAQAccordion() {
               <button
                 onClick={() => setActive(isOpen ? null : i)}
                 aria-expanded={isOpen}
-                className="flex-1 flex items-center gap-2.5 text-left rounded-full border"
+                className="flex-1 flex items-center gap-2.5 text-start rounded-full border"
                 style={{
                   minHeight: 44,
                   padding: '7px 14px',
@@ -783,7 +783,7 @@ function FAQAccordion() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.24 }}
-                  className="ml-[48px]"
+                  className="ms-[48px]"
                 >
                   <div
                     className="flex items-start gap-2.5 rounded-2xl border p-3.5"
@@ -904,7 +904,7 @@ export default function PrivateTutoringParentGuideBlog() {
             </h1>
 
             {/* Subtitle / Description */}
-            <p className="text-gray-500 text-sm lg:text-[15px] leading-relaxed mb-3 text-left">
+            <p className="text-gray-500 text-sm lg:text-[15px] leading-relaxed mb-3 text-start">
               {BLOG.subtitle}
             </p>
 
@@ -1182,7 +1182,7 @@ export default function PrivateTutoringParentGuideBlog() {
               There is no single right answer here, only a right answer for a specific child, subject, and stage of preparation.
             </p>
 
-            <ul className="space-y-3 pl-2 my-4 text-sm sm:text-[15px]">
+            <ul className="space-y-3 ps-2 my-4 text-sm sm:text-[15px]">
               <li className="flex items-start gap-2.5">
                 <span className="shrink-0 mt-2 w-2 h-2 rounded-full bg-[#0f4a9b]" />
                 <div>
@@ -1395,7 +1395,7 @@ export default function PrivateTutoringParentGuideBlog() {
               <p className="font-bold text-[#0a1f3d]">
                 This guide synthesises public regulatory frameworks and peer-reviewed educational research, checked at the time of publication:
               </p>
-              <ul className="space-y-2.5 list-disc pl-4 text-slate-700 leading-relaxed">
+              <ul className="space-y-2.5 list-disc ps-4 text-slate-700 leading-relaxed">
                 <li>
                   <a href="https://www.mohre.gov.ae/" target="_blank" rel="noopener noreferrer" className="text-[#0f4a9b] font-bold hover:underline">
                     Ministry of Human Resources and Emiratisation (MOHRE)
@@ -1474,7 +1474,7 @@ export default function PrivateTutoringParentGuideBlog() {
               <div className="absolute top-3 right-3">
                 <span className="inline-block px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-widest text-[#0f4a9b] border border-[#0f4a9b]/15 bg-[#0f4a9b]/5">About the Author</span>
               </div>
-              <p className="font-extrabold text-[#0a1f3d] text-sm mb-1 pr-28 mt-4">
+              <p className="font-extrabold text-[#0a1f3d] text-sm mb-1 pe-28 mt-4">
                 <a href={BLOG.authorUrl} className="text-[#0f4a9b] hover:underline">{BLOG.author}</a>
               </p>
               <p className="text-[10px] text-[#0f4a9b] font-semibold mb-2">{BLOG.authorRole}</p>
@@ -1484,7 +1484,7 @@ export default function PrivateTutoringParentGuideBlog() {
               <div className="absolute top-3 right-3">
                 <span className="inline-block px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-widest text-[#A8892A] border border-[#C7A24A]/20 bg-[#C7A24A]/6">Reviewed By</span>
               </div>
-              <p className="font-extrabold text-[#0a1f3d] text-sm mb-1 pr-24 mt-4">
+              <p className="font-extrabold text-[#0a1f3d] text-sm mb-1 pe-24 mt-4">
                 <a href={BLOG.reviewerUrl} className="text-[#0f4a9b] hover:underline">{BLOG.reviewer}</a>
               </p>
               <p className="text-[10px] text-[#0f4a9b] font-semibold mb-2">{BLOG.reviewerTitle}</p>

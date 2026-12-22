@@ -161,7 +161,7 @@ function ReviewsScroller() {
     <button
       type="button"
       onClick={() => go(idx)}
-      className="hidden md:block w-[22%] shrink-0 text-left opacity-40 hover:opacity-70 transition duration-300"
+      className="hidden md:block w-[22%] shrink-0 text-start opacity-40 hover:opacity-70 transition duration-300"
       aria-label={`Show review by ${PARENT_REVIEWS[idx].name}`}
     >
       <div className="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm relative overflow-hidden h-full">
@@ -984,7 +984,7 @@ function DubaiYear11SqueezeSection() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="text-left"
+            className="text-start"
           >
             <div className="inline-flex items-center gap-1.5 px-3 py-1 sm:px-4 sm:py-2 bg-gradient-to-r from-[#0f4a9b]/5 to-transparent border border-[#0f4a9b]/10 text-[#0f4a9b] rounded-full mb-2 sm:mb-5">
               <Clock className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
@@ -1054,7 +1054,7 @@ function DubaiYear11SqueezeSection() {
                     className="cursor-pointer relative rounded-2xl bg-white border border-slate-200/90 p-4.5 shadow-[0_4px_24px_rgba(15,74,155,0.06)] overflow-hidden"
                   >
                     <div className="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-amber-400 to-orange-400" />
-                    <div className="flex items-start gap-3 pl-1">
+                    <div className="flex items-start gap-3 ps-1">
                       <div className="flex-shrink-0 w-9 h-9 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center">
                         <Timer className="w-4 h-4 text-amber-600" />
                       </div>
@@ -1138,7 +1138,7 @@ function DubaiYear11SqueezeSection() {
                 className="relative rounded-2xl bg-white border border-slate-200/90 p-6 lg:p-7 shadow-[0_4px_24px_rgba(15,74,155,0.06)] overflow-hidden"
               >
                 <div className="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-amber-400 to-orange-400" />
-                <div className="flex items-start gap-4 pl-2">
+                <div className="flex items-start gap-4 ps-2">
                   <div className="flex-shrink-0 w-11 h-11 rounded-2xl bg-amber-50 border border-amber-100 flex items-center justify-center">
                     <Timer className="w-5 h-5 text-amber-600" />
                   </div>
@@ -1584,7 +1584,7 @@ export default function GCSETutorDubaiPage() {
                   transition: { staggerChildren: 0.1 },
                 },
               }}
-              className="text-left"
+              className="text-start"
             >
               {/* Badge with animated beacon */}
               <motion.div 
@@ -1605,7 +1605,7 @@ export default function GCSETutorDubaiPage() {
                     hidden: { opacity: 0, y: 14 },
                     visible: { opacity: 1, y: 0, transition: { duration: 0.45 } },
                   }}
-                  className="inline-block mr-2"
+                  className="inline-block me-2"
                 >
                   We teach families
                 </motion.span>
@@ -1807,7 +1807,7 @@ export default function GCSETutorDubaiPage() {
             <div className="absolute inset-0 pointer-events-none opacity-40" style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px)', backgroundSize: '22px 22px' }} />
             <div className="absolute -top-20 -right-16 w-56 h-56 rounded-full bg-[#25D366]/15 blur-3xl pointer-events-none" />
 
-            <div className="relative z-10 p-8 sm:p-10 lg:p-12 text-center sm:text-left grid sm:grid-cols-[1fr_auto] gap-8 items-center">
+            <div className="relative z-10 p-8 sm:p-10 lg:p-12 text-center sm:text-start grid sm:grid-cols-[1fr_auto] gap-8 items-center">
               <div>
                 <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-blue-100 text-[11px] font-semibold uppercase tracking-[0.12em] mb-4">
                   <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366]" />
@@ -1869,7 +1869,7 @@ export default function GCSETutorDubaiPage() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="lg:col-span-5 flex flex-col items-start text-left lg:sticky lg:top-24"
+              className="lg:col-span-5 flex flex-col items-start text-start lg:sticky lg:top-24"
             >
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0f4a9b]/5 border border-[#0f4a9b]/12 text-[#0f4a9b] text-xs font-bold mb-4">
                 <span className="flex items-center justify-center w-4 h-4 rounded-full bg-[#0f4a9b]/10 text-[10px]">?</span>
@@ -1915,7 +1915,7 @@ export default function GCSETutorDubaiPage() {
                         type="button"
                         onClick={() => setOpenFaq(isOpen ? null : i)}
                         aria-expanded={isOpen}
-                        className="flex-1 flex items-center gap-3 text-left rounded-full border bg-white shadow-sm"
+                        className="flex-1 flex items-center gap-3 text-start rounded-full border bg-white shadow-sm"
                         style={{ minHeight: '52px', padding: '10px 16px', cursor: 'pointer', borderColor: isOpen ? '#0f4a9b' : 'rgba(15,74,155,0.12)' }}
                       >
                         <span className="flex-1 font-semibold text-[#0a1f3d] text-[14px] leading-snug">{f.q}</span>
@@ -1941,7 +1941,7 @@ export default function GCSETutorDubaiPage() {
                           animate={{ opacity: 1, height: 'auto' }}
                           exit={{ opacity: 0, height: 0 }}
                           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                          className="ml-[52px] overflow-hidden"
+                          className="ms-[52px] overflow-hidden"
                         >
                           <div className="flex items-start gap-3 rounded-2xl border p-4.5 bg-[#f8fafc]" style={{ borderColor: 'rgba(15,74,155,0.15)', boxShadow: '0 4px 16px rgba(15,74,155,0.06)' }}>
                             <p className="flex-1 text-gray-600 text-[13.5px] leading-relaxed">{f.a}</p>

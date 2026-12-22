@@ -694,7 +694,7 @@ function AlAinAlevelReviewsScroller() {
     <button
       type="button"
       onClick={() => go(idx)}
-      className="hidden md:block w-[22%] shrink-0 text-left opacity-40 hover:opacity-70 transition duration-300 cursor-pointer"
+      className="hidden md:block w-[22%] shrink-0 text-start opacity-40 hover:opacity-70 transition duration-300 cursor-pointer"
       aria-label={`Show review by ${AL_AIN_A_LEVEL_REVIEWS[idx].name}`}
     >
       <div className="bg-white rounded-2xl p-4 border border-slate-100 shadow-xs relative overflow-hidden h-full">
@@ -942,7 +942,7 @@ export default function ALevelTutorAlAinPage() {
   const [selectedTrack, setSelectedTrack] = useState<'medicine' | 'engineering' | 'business'>('medicine');
   const [selectedBoard, setSelectedBoard] = useState<'cambridge' | 'edexcel'>('cambridge');
 
-  // Build LocalBusiness schema matching Ustaad's registered Abu Dhabi address, removing geo & priceRange
+  // City Service schema (online only, no city address)
   const rawCitySchema = cityLocalBusinessSchema({
     city: 'Al Ain',
     url: '/a-level-tutor-al-ain',
@@ -955,11 +955,7 @@ export default function ALevelTutorAlAinPage() {
       addressCountry: 'AE'
     }
   });
-  const { priceRange: _unusedPrice, geo: _unusedGeo, ...citySchemaRest } = rawCitySchema as Record<string, any>;
-  const alAinLocalBusinessSchema = {
-    ...citySchemaRest,
-    paymentAccepted: 'Credit Card, Bank Transfer'
-  };
+  const alAinLocalBusinessSchema = rawCitySchema;
 
   const alAinCourseSchema = {
     '@context': 'https://schema.org',
@@ -1351,7 +1347,7 @@ export default function ALevelTutorAlAinPage() {
 
           {/* Category Track Selector */}
           <div className="flex flex-wrap items-center justify-center gap-2 mb-4 sm:mb-6">
-            <span className="text-xs font-bold text-gray-500 mr-1.5">A-Level Pathway:</span>
+            <span className="text-xs font-bold text-gray-500 me-1.5">A-Level Pathway:</span>
             {[
               { id: 'medicine', label: 'Medicine Track (Chem, Bio, Maths)' },
               { id: 'engineering', label: 'Engineering Track (Maths, FM, Phys)' },
@@ -1443,7 +1439,7 @@ export default function ALevelTutorAlAinPage() {
           {/* Visual 2-Stage Track: AS to A2 */}
           <div className="max-w-3xl mx-auto mb-12 p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-blue-50 via-slate-50 to-amber-50 border border-slate-200/90 shadow-2xs">
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div className="flex items-center gap-3 text-left">
+              <div className="flex items-center gap-3 text-start">
                 <div className="w-10 h-10 rounded-xl bg-[#0f4a9b] text-white flex items-center justify-center font-bold text-sm shrink-0">
                   AS
                 </div>
@@ -1455,7 +1451,7 @@ export default function ALevelTutorAlAinPage() {
               <div className="hidden sm:flex items-center justify-center px-4">
                 <div className="w-8 h-[2px] bg-blue-200/80 rounded-full" />
               </div>
-              <div className="flex items-center gap-3 text-left">
+              <div className="flex items-center gap-3 text-start">
                 <div className="w-10 h-10 rounded-xl bg-[#C7A24A] text-white flex items-center justify-center font-bold text-sm shrink-0">
                   A2
                 </div>
@@ -1683,7 +1679,7 @@ export default function ALevelTutorAlAinPage() {
                     }}
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
-                    className={`relative p-4 rounded-2xl text-left transition-all duration-200 cursor-pointer overflow-hidden border ${
+                    className={`relative p-4 rounded-2xl text-start transition-all duration-200 cursor-pointer overflow-hidden border ${
                       isSelected
                         ? 'bg-white border-[#0f4a9b] shadow-[0_8px_24px_rgba(15,74,155,0.12)] ring-2 ring-[#0f4a9b]/20'
                         : 'bg-[#f8fafc] border-slate-200 hover:border-slate-300 hover:bg-white shadow-2xs'
@@ -2036,7 +2032,7 @@ export default function ALevelTutorAlAinPage() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="lg:col-span-5 flex flex-col items-start text-left lg:sticky lg:top-24"
+              className="lg:col-span-5 flex flex-col items-start text-start lg:sticky lg:top-24"
             >
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0f4a9b]/5 border border-[#0f4a9b]/12 text-[#0f4a9b] text-xs font-bold mb-4">
                 <span className="flex items-center justify-center w-4 h-4 rounded-full bg-[#0f4a9b]/10 text-[10px]">?</span>
@@ -2089,7 +2085,7 @@ export default function ALevelTutorAlAinPage() {
                         type="button"
                         onClick={() => setOpenFaq(isOpen ? null : i)}
                         aria-expanded={isOpen}
-                        className="flex-1 flex items-center gap-3 text-left rounded-full border bg-white shadow-xs transition-colors hover:border-[#0f4a9b]/50"
+                        className="flex-1 flex items-center gap-3 text-start rounded-full border bg-white shadow-xs transition-colors hover:border-[#0f4a9b]/50"
                         style={{
                           minHeight: '52px',
                           padding: '10px 18px',
@@ -2126,7 +2122,7 @@ export default function ALevelTutorAlAinPage() {
                           animate={{ opacity: 1, height: 'auto' }}
                           exit={{ opacity: 0, height: 0 }}
                           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                          className="ml-[52px] overflow-hidden"
+                          className="ms-[52px] overflow-hidden"
                         >
                           <div
                             className="flex items-start gap-3 rounded-2xl border p-4 sm:p-4.5 bg-[#f8fafc]"

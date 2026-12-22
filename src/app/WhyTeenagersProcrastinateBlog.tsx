@@ -140,7 +140,7 @@ function SocialShare({ url, title, center }: { url: string; title: string; cente
   const enc = encodeURIComponent(url);
   const encT = encodeURIComponent(title);
   return (
-    <div className={`flex items-center gap-1.5 ${center ? 'justify-center' : 'ml-auto sm:ml-2'}`}>
+    <div className={`flex items-center gap-1.5 ${center ? 'justify-center' : 'ms-auto sm:ms-2'}`}>
       <a
         href={`https://wa.me/?text=${encT}%20${enc}`}
         target="_blank"
@@ -241,7 +241,7 @@ function FAQAccordion() {
               <button
                 onClick={() => setActive(isOpen ? null : i)}
                 aria-expanded={isOpen}
-                className="flex-1 flex items-center gap-2.5 text-left rounded-full border"
+                className="flex-1 flex items-center gap-2.5 text-start rounded-full border"
                 style={{
                   minHeight: 44,
                   padding: '7px 14px',
@@ -275,7 +275,7 @@ function FAQAccordion() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                  className="ml-[48px]"
+                  className="ms-[48px]"
                 >
                   <div
                     className="flex items-start gap-2.5 rounded-2xl border p-3.5"
@@ -334,7 +334,7 @@ function MotivationFormulaGraphic() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-left text-xs">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-start text-xs">
         <div className="bg-white/5 border border-emerald-400/25 rounded-lg p-2.5 flex items-start gap-2">
           <span className="w-5 h-5 rounded bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-bold shrink-0 text-xs">↑</span>
           <div>
@@ -625,7 +625,7 @@ export default function WhyTeenagersProcrastinateBlog() {
           </div>
 
           <div className="overflow-x-auto my-5 rounded-xl border border-slate-200 text-xs">
-            <table className="w-full text-left border-collapse">
+            <table className="w-full text-start border-collapse">
               <thead>
                 <tr className="bg-slate-50 border-b border-slate-200 text-[#0a1f3d]">
                   <th className="p-3 font-bold">What you see</th>
@@ -694,7 +694,7 @@ export default function WhyTeenagersProcrastinateBlog() {
             <p>
               "Just try harder" does not move any of them. It only adds pressure, which can lower confidence and raise dread. More helpful is to work on the four parts directly:
             </p>
-            <ul className="list-disc pl-5 space-y-1.5 text-gray-700">
+            <ul className="list-disc ps-5 space-y-1.5 text-gray-700">
               <li><strong>Raise confidence</strong> with small, winnable first tasks.</li>
               <li><strong>Raise value</strong> by linking a task to a real goal or by making it more interesting.</li>
               <li><strong>Lower distraction</strong> by changing the setting.</li>
@@ -729,7 +729,7 @@ export default function WhyTeenagersProcrastinateBlog() {
             <p>
               The psychology is universal, but some features of life for many UAE students make starting harder:
             </p>
-            <ul className="list-disc pl-5 space-y-2 text-gray-700">
+            <ul className="list-disc ps-5 space-y-2 text-gray-700">
               <li><strong>A heavy subject load:</strong> IGCSE students often study eight to ten subjects. "Revise" is not one task but a dozen, and choosing where to begin can be paralysing.</li>
               <li><strong>Several systems at once:</strong> Families are often navigating Cambridge, Edexcel, IB or American requirements, each with its own papers and deadlines.</li>
               <li><strong>A packed evening:</strong> Early starts, long commutes, sport, music and tutoring can leave a short window, which makes the pressure to "use it well" even heavier. Pressure to perform in a short window can increase the urge to avoid.</li>
@@ -773,7 +773,7 @@ export default function WhyTeenagersProcrastinateBlog() {
               </p>
 
               <div className="overflow-x-auto my-4 rounded-xl border border-slate-200 text-xs">
-                <table className="w-full text-left border-collapse">
+                <table className="w-full text-start border-collapse">
                   <thead>
                     <tr className="bg-slate-50 border-b border-slate-200 text-[#0a1f3d]">
                       <th className="p-3 font-bold w-1/3">Vague intention</th>
@@ -814,7 +814,7 @@ export default function WhyTeenagersProcrastinateBlog() {
               <p>
                 Willpower is a poor plan against a phone. Make the right thing the easy thing:
               </p>
-              <ul className="list-disc pl-5 space-y-1 text-gray-700 mt-2">
+              <ul className="list-disc ps-5 space-y-1 text-gray-700 mt-2">
                 <li>The same desk, at the same time, most days</li>
                 <li>Phone out of the room, not on silent beside the book (see the research in our <a href="/blogs/exam-stamina-uae-students" className="text-[#0f4a9b] underline hover:text-[#0a3a79]">Exam Stamina</a> guide, and our guide to <a href="/blogs/phone-distraction-while-studying-uae" className="text-[#0f4a9b] underline hover:text-[#0a3a79]">phone distraction while studying</a>)</li>
                 <li>Books and materials laid out the night before, so starting needs no setup</li>
@@ -879,7 +879,7 @@ export default function WhyTeenagersProcrastinateBlog() {
               <Target className="w-4 h-4 text-[#0f4a9b]" />
               <span>The 4-Step Restart Routine</span>
             </div>
-            <ol className="list-decimal pl-5 space-y-2 text-xs sm:text-sm text-gray-700 leading-relaxed">
+            <ol className="list-decimal ps-5 space-y-2 text-xs sm:text-sm text-gray-700 leading-relaxed">
               <li><strong>Choose one overdue thing, not the whole backlog:</strong> Pick the smallest meaningful task.</li>
               <li><strong>Set a 15-minute timer and give yourself permission to do it badly:</strong> A rough first attempt beats a perfect plan that never begins.</li>
               <li><strong>Write two lines afterwards:</strong> what I did, and what I found hard. The hard part is the useful information, not a failure.</li>
@@ -913,7 +913,7 @@ export default function WhyTeenagersProcrastinateBlog() {
           </div>
 
           <div className="overflow-x-auto my-5 rounded-xl border border-slate-200 text-xs">
-            <table className="w-full text-left border-collapse">
+            <table className="w-full text-start border-collapse">
               <thead>
                 <tr className="bg-slate-50 border-b border-slate-200 text-[#0a1f3d]">
                   <th className="p-3 font-bold w-1/2">Instead of…</th>
@@ -949,7 +949,7 @@ export default function WhyTeenagersProcrastinateBlog() {
             <p>
               Some small things that help at home:
             </p>
-            <ul className="list-disc pl-5 space-y-1.5 text-gray-700">
+            <ul className="list-disc ps-5 space-y-1.5 text-gray-700">
               <li><strong>Sit nearby for the start:</strong> Many students find it easier to begin when someone is quietly present, such as a parent reading at the same table. Staying for ten minutes is different from supervising the whole session.</li>
               <li><strong>Praise the start, not just the result:</strong> "You sat down when you didn't feel like it" reinforces exactly the skill you want.</li>
               <li><strong>Keep the plan collaborative:</strong> A timetable the student helped design is one they are far more likely to follow.</li>
@@ -977,7 +977,7 @@ export default function WhyTeenagersProcrastinateBlog() {
             <p>
               Most procrastination is ordinary and responds well to the strategies above. Some signs suggest that a student needs more than study skills:
             </p>
-            <ul className="list-disc pl-5 space-y-2 text-gray-700">
+            <ul className="list-disc ps-5 space-y-2 text-gray-700">
               <li>Difficulty focusing, organising or starting tasks across all areas of life, not only revision, lasting for months</li>
               <li>Persistent low mood, loss of interest in things they used to enjoy, or withdrawal from friends</li>
               <li>Anxiety so strong that sitting down to work brings tears, panic or physical symptoms (in subjects like mathematics, this often presents as <a href="/blogs/maths-anxiety-teenagers-signs-causes-help" className="text-[#0f4a9b] font-semibold underline hover:text-[#0a3a79]">maths anxiety</a>)</li>

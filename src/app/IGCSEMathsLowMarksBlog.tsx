@@ -125,7 +125,7 @@ function StepCard({ title, children }: { title: string; children: React.ReactNod
 // ── Bullet list ───────────────────────────────────────────────────
 function BulletList({ items }: { items: React.ReactNode[] }) {
   return (
-    <ul className="my-2 space-y-1.5 pl-1">
+    <ul className="my-2 space-y-1.5 ps-1">
       {items.map((item, i) => (
         <li key={i} className="flex items-start gap-2.5 text-sm text-gray-700">
           <span className="shrink-0 mt-[7px] w-1.5 h-1.5 rounded-full bg-[#0f4a9b]/50" />
@@ -139,7 +139,7 @@ function BulletList({ items }: { items: React.ReactNode[] }) {
 // ── Blockquote ────────────────────────────────────────────────────
 function Blockquote({ children }: { children: React.ReactNode }) {
   return (
-    <blockquote className="border-l-4 border-[#C7A24A] pl-4 pr-4 py-3 italic text-base text-[#0a1f3d] my-4 bg-[#C7A24A]/[0.05] rounded-r-xl">
+    <blockquote className="border-s-4 border-[#C7A24A] ps-4 pe-4 py-3 italic text-base text-[#0a1f3d] my-4 bg-[#C7A24A]/[0.05] rounded-e-xl">
       {children}
     </blockquote>
   );
@@ -223,7 +223,7 @@ function FAQAccordion() {
                 <span className="font-extrabold text-sm">?</span>
               </button>
               <button onClick={() => setActive(isOpen ? null : i)} aria-expanded={isOpen}
-                className="flex-1 flex items-center gap-2.5 text-left rounded-full border"
+                className="flex-1 flex items-center gap-2.5 text-start rounded-full border"
                 style={{ minHeight: 44, padding: '7px 14px', cursor: 'pointer', background: 'transparent', borderColor: isOpen ? 'rgba(15,74,155,0.25)' : 'rgba(15,74,155,0.1)' }}>
                 <span className="flex-1 font-semibold text-[#0a1f3d] text-[13px] leading-snug">{faq.q}</span>
                 <span className="flex-shrink-0 flex items-center justify-center"
@@ -234,7 +234,7 @@ function FAQAccordion() {
             </div>
             <AnimatePresence initial={false}>
               <div hidden={!isOpen}>
-                <motion.div initial={false} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }} className="ml-[48px]">
+                <motion.div initial={false} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }} className="ms-[48px]">
                   <div className="flex items-start gap-2.5 rounded-2xl border p-3.5"
                     style={{ background: '#f8fafc', borderColor: 'rgba(15,74,155,0.12)', boxShadow: '0 3px 12px rgba(15,74,155,0.05)' }}>
                     <p className="flex-1 text-gray-600 text-[13px] leading-relaxed text-justify">{faq.a}</p>
@@ -603,14 +603,14 @@ export default function IGCSEMathsLowMarksBlog() {
               <div className="absolute top-3 right-3">
                 <span className="inline-block px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-widest text-[#0f4a9b] border border-[#0f4a9b]/15 bg-[#0f4a9b]/5">About the Author</span>
               </div>
-              <p className="font-extrabold text-[#0a1f3d] text-sm mb-1 pr-28 mt-4">IGCSE Maths Specialist | Ustaad UAE (name withheld on request)</p>
+              <p className="font-extrabold text-[#0a1f3d] text-sm mb-1 pe-28 mt-4">IGCSE Maths Specialist | Ustaad UAE (name withheld on request)</p>
               <p className="text-xs text-gray-500 leading-relaxed text-justify">This article was written by a senior IGCSE Mathematics specialist at Ustaad UAE with classroom experience across Cambridge IGCSE (0580) and Edexcel IGCSE (4MA1). The author works closely with Year 10 and Year 11 students in Dubai and Abu Dhabi, with a focus on diagnostic teaching, conceptual fluency, and exam technique. The author's name has been withheld on request.</p>
             </div>
             <div className="relative rounded-2xl border border-[#C7A24A]/15 bg-gradient-to-br from-white to-[#fdf9f0] p-4 overflow-hidden">
               <div className="absolute top-3 right-3">
                 <span className="inline-block px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-widest text-[#A8892A] border border-[#C7A24A]/20 bg-[#C7A24A]/6">Reviewed By</span>
               </div>
-              <p className="font-extrabold text-[#0a1f3d] text-sm mb-1 pr-24 mt-4">Nida Iqbal | MPhil in Education Leadership and Management</p>
+              <p className="font-extrabold text-[#0a1f3d] text-sm mb-1 pe-24 mt-4">Nida Iqbal | MPhil in Education Leadership and Management</p>
               <p className="text-xs text-gray-500 leading-relaxed text-justify">Nida Iqbal holds an MPhil in Education Leadership and Management. She reviewed this article for educational accuracy and parent relevance, ensuring the guidance reflects sound IGCSE classroom practice for UAE families.</p>
             </div>
           </div>

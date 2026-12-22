@@ -122,7 +122,7 @@ export default function PrivacyPage() {
               Privacy Policy &amp; <GradientHeadingText text="Data Protection" />
             </h1>
 
-            <p className="text-slate-600 text-sm sm:text-base leading-relaxed text-left">
+            <p className="text-slate-600 text-sm sm:text-base leading-relaxed text-start">
               At Ustaad, safeguarding your family's personal information and protecting student privacy during private 1-to-1 tutoring is fundamental to how we operate. This policy details our data collection, security measures, and full compliance with <strong>UAE Federal Decree Law No. 45 of 2021 on the Protection of Personal Data (PDPL)</strong>.
             </p>
 
@@ -213,7 +213,7 @@ export default function PrivacyPage() {
                   <button
                     type="button"
                     onClick={() => setMobileTocOpen(!mobileTocOpen)}
-                    className="w-full flex items-center justify-between text-left"
+                    className="w-full flex items-center justify-between text-start"
                     aria-expanded={mobileTocOpen}
                   >
                     <div className="flex items-center gap-2 min-w-0">
@@ -222,7 +222,7 @@ export default function PrivacyPage() {
                         Table of Contents ({SECTIONS.length} Sections)
                       </span>
                     </div>
-                    <span className="text-xs font-bold text-[#0f4a9b] px-2.5 py-1 rounded-md bg-[#0f4a9b]/10 shrink-0 ml-2">
+                    <span className="text-xs font-bold text-[#0f4a9b] px-2.5 py-1 rounded-md bg-[#0f4a9b]/10 shrink-0 ms-2">
                       {mobileTocOpen ? 'Close' : 'View'}
                     </span>
                   </button>
@@ -349,7 +349,7 @@ export default function PrivacyPage() {
                   <p>
                     We collect only the minimum necessary information required to evaluate student learning requirements, match subject-specialist tutors, and deliver safe educational sessions:
                   </p>
-                  <ul className="space-y-2 pl-4 list-disc text-slate-700">
+                  <ul className="space-y-2 ps-4 list-disc text-slate-700">
                     <li><strong>Parent/Guardian Contact Details:</strong> Full name, verified mobile phone number, WhatsApp contact handle, and email address.</li>
                     <li><strong>Student Academic Information:</strong> Year group/grade level, school attended in the UAE, curriculum studied (e.g. British IGCSE/A-Level, IB MYP/DP, American AP/Common Core), examination board syllabus codes, target grades, and specific topic bottlenecks.</li>
                     <li><strong>Assessment &amp; Feedback Records:</strong> Notes recorded during orientation and lessons, diagnostic test scores, homework progress logs, and parental feedback discussions.</li>
@@ -374,7 +374,7 @@ export default function PrivacyPage() {
                   <p>
                     Under UAE data protection regulations, we process your personal data under legitimate educational interests and with your explicit consent for the following specific purposes:
                   </p>
-                  <ol className="space-y-1.5 pl-4 list-decimal text-slate-700">
+                  <ol className="space-y-1.5 ps-4 list-decimal text-slate-700">
                     <li>Matching students with qualified, curriculum-specific tutors based on academic need.</li>
                     <li>Coordinating session timetables, schedule reminders, and exam revision milestones.</li>
                     <li>Sharing post-lesson diagnostic reports, homework assignments, and teacher notes with parents.</li>
@@ -400,7 +400,7 @@ export default function PrivacyPage() {
                   <p>
                     Our website interacts with a limited number of trusted service providers to ensure security, translation, and communication:
                   </p>
-                  <ul className="space-y-2 pl-4 list-disc text-slate-700">
+                  <ul className="space-y-2 ps-4 list-disc text-slate-700">
                     <li><strong>Google Translate:</strong> Provides optional instantaneous Arabic language translation of page content for Arabic-speaking families. Google's standard privacy policies apply.</li>
                     <li><strong>Google Analytics:</strong> Analyzes aggregated, anonymized web traffic to optimize site performance and article readability. IP addresses are anonymized.</li>
                     <li><strong>WhatsApp (Meta):</strong> Clicking our direct WhatsApp links opens your local WhatsApp client. Inquiries sent via WhatsApp are subject to WhatsApp end-to-end encryption and terms.</li>
@@ -477,7 +477,7 @@ export default function PrivacyPage() {
                   <p>
                     Because our tutoring services involve school-aged children, safeguarding and child protection are non-negotiable pillars of our operations:
                   </p>
-                  <ul className="space-y-2 pl-4 list-disc text-slate-700">
+                  <ul className="space-y-2 ps-4 list-disc text-slate-700">
                     <li><strong>Rigorous Educator Vetting:</strong> All tutors undergo identity verification, academic credential audits, and teaching background checks.</li>
                     <li><strong>Parental Supervision:</strong> Parents are welcome to attend online lessons and receive session summaries. Direct 1-to-1 chat between tutors and minor students outside of official study materials is discouraged.</li>
                     <li><strong>Protected Virtual Classrooms:</strong> Interactive whiteboard sessions occur within secure, encrypted virtual rooms accessible only by authorized participants.</li>
@@ -499,7 +499,7 @@ export default function PrivacyPage() {
                   <p>
                     We maintain enterprise-grade administrative and technological safeguards to prevent unauthorized access, accidental alteration, or data disclosure:
                   </p>
-                  <ul className="space-y-1.5 pl-4 list-disc text-slate-700">
+                  <ul className="space-y-1.5 ps-4 list-disc text-slate-700">
                     <li>256-bit SSL/TLS encryption for all website communications and form transmissions.</li>
                     <li>Role-based access control ensuring only assigned academic coordinators and teachers access student diagnostic reports.</li>
                     <li>Regular security audits and encrypted cloud storage protocols.</li>
@@ -541,7 +541,7 @@ export default function PrivacyPage() {
                   <p>
                     As a parent, guardian, or client residing in the UAE, you possess statutory rights regarding your personal information:
                   </p>
-                  <ul className="space-y-1.5 pl-4 list-disc text-slate-700">
+                  <ul className="space-y-1.5 ps-4 list-disc text-slate-700">
                     <li><strong>Right to Access:</strong> Obtain a copy of all personal data held concerning your family.</li>
                     <li><strong>Right to Rectification:</strong> Request prompt correction of outdated or inaccurate academic information.</li>
                     <li><strong>Right to Restrict Processing:</strong> Pause communication or limit data sharing to specific subjects.</li>

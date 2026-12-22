@@ -162,7 +162,7 @@ function HeaderMobileSwitcher({
                 }}
                 whileHover={{ x: 2 }}
                 whileTap={{ scale: 0.98 }}
-                className={`relative w-full px-3 py-2.5 text-xs font-extrabold text-left rounded-xl transition-colors duration-200 ${
+                className={`relative w-full px-3 py-2.5 text-xs font-extrabold text-start rounded-xl transition-colors duration-200 ${
                   lang === code
                     ? 'text-white'
                     : 'text-slate-600 hover:text-[#0f4a9b]'

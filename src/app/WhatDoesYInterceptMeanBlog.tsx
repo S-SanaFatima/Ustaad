@@ -583,7 +583,7 @@ function FAQAccordion() {
               <button
                 onClick={() => setActive(isOpen ? null : i)}
                 aria-expanded={isOpen}
-                className="flex-1 flex items-center gap-2.5 text-left rounded-full border"
+                className="flex-1 flex items-center gap-2.5 text-start rounded-full border"
                 style={{
                   minHeight: 44,
                   padding: '7px 14px',
@@ -617,7 +617,7 @@ function FAQAccordion() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                  className="ml-[48px]"
+                  className="ms-[48px]"
                 >
                   <div
                     className="flex items-start gap-2.5 rounded-2xl border p-4"
@@ -1000,7 +1000,7 @@ export default function WhatDoesYInterceptMeanBlog() {
               <br />
               Say a line of best fit, built from students aged 11 to 16, gives:
               <br />
-              <span className="font-mono font-bold text-[#0a1f3d] block my-1.5 pl-3 border-l-2 border-[#0f4a9b]">
+              <span className="font-mono font-bold text-[#0a1f3d] block my-1.5 ps-3 border-s-2 border-[#0f4a9b]">
                 height = 5 × age + 90 (height in cm)
               </span>
               At age 0, this line says a baby is 90 cm tall. A newborn is about 50 cm. The line is simply wrong there, because it was never built from babies. It was built from 11 to 16 year olds, and it only describes that range safely.
@@ -1169,7 +1169,7 @@ export default function WhatDoesYInterceptMeanBlog() {
                   About the Author
                 </span>
               </div>
-              <p className="font-extrabold text-[#0a1f3d] text-sm mb-0.5 pr-24 mt-2">
+              <p className="font-extrabold text-[#0a1f3d] text-sm mb-0.5 pe-24 mt-2">
                 <a href="/tutors/fahad-khan" className="hover:text-[#0f4a9b] hover:underline">
                   Fahad Khan
                 </a>
@@ -1188,7 +1188,7 @@ export default function WhatDoesYInterceptMeanBlog() {
                   Reviewed By
                 </span>
               </div>
-              <p className="font-extrabold text-[#0a1f3d] text-sm mb-0.5 pr-24 mt-2">
+              <p className="font-extrabold text-[#0a1f3d] text-sm mb-0.5 pe-24 mt-2">
                 <a href="/editorial" className="hover:text-[#0f4a9b] hover:underline">
                   Ustaad Editorial Team
                 </a>

@@ -122,7 +122,7 @@ export default function SchoolsMarquee({
           <div className="absolute right-0 top-0 bottom-0 w-12 sm:w-20 bg-gradient-to-l from-slate-50 to-transparent z-10 pointer-events-none" />
 
           <div className="flex w-full overflow-hidden py-2">
-            <div className="flex shrink-0 ustaad-logo-marquee gap-4 sm:gap-5 items-center pr-4 sm:pr-5 w-max">
+            <div className="flex shrink-0 ustaad-logo-marquee gap-4 sm:gap-5 items-center pe-4 sm:pe-5 w-max">
               {[...logoList, ...logoList, ...logoList, ...logoList].map((logo, idx) => (
                 <SchoolLogoCard
                   key={`${logo.file}-${idx}`}

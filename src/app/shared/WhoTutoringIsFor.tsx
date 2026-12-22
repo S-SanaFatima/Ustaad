@@ -56,7 +56,7 @@ export default function WhoTutoringIsFor({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
-              className="group bg-white rounded-[20px] border border-[#E5E7EB] p-6 flex flex-col items-start text-left shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_50px_rgba(15,74,155,0.15)] hover:-translate-y-1 hover:ring-2 hover:ring-inset hover:ring-[#0f4a9b]/50 transition-all duration-300 relative overflow-hidden"
+              className="group bg-white rounded-[20px] border border-[#E5E7EB] p-6 flex flex-col items-start text-start shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_50px_rgba(15,74,155,0.15)] hover:-translate-y-1 hover:ring-2 hover:ring-inset hover:ring-[#0f4a9b]/50 transition-all duration-300 relative overflow-hidden"
             >
               {/* Watermark */}
               <div className="absolute right-3 bottom-3 w-20 h-20 opacity-[0.05] pointer-events-none text-[#0f4a9b]">

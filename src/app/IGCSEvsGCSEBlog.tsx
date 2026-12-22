@@ -6,7 +6,7 @@ import SEOHead from './shared/SEOHead';
 import { faqSchema } from './shared/schemas';
 
 const BLOG = {
-  title: 'IGCSE vs GCSE: Curriculum Differences for UAE Parents | Ustaad',
+  title: 'IGCSE vs GCSE: Key Differences for UAE Parents | Ustaad',
   titleLine1: 'USTAAD UAE · BRITISH CURRICULUM GUIDE',
   titleLine2: 'IGCSE vs GCSE: Curriculum Differences UAE Parents Should Know',
   slug: 'igcse-vs-gcse-curriculum-differences-uae',
@@ -119,7 +119,7 @@ function InlineImage({ src, alt, caption }: { src: string; alt: string; caption?
 
 function Blockquote({ children }: { children: React.ReactNode }) {
   return (
-    <blockquote className="border-l-4 border-[#C7A24A] pl-4 pr-4 py-3 italic text-sm sm:text-base text-[#0a1f3d] my-4 bg-[#C7A24A]/[0.05] rounded-r-xl leading-relaxed">
+    <blockquote className="border-s-4 border-[#C7A24A] ps-4 pe-4 py-3 italic text-sm sm:text-base text-[#0a1f3d] my-4 bg-[#C7A24A]/[0.05] rounded-e-xl leading-relaxed">
       {children}
     </blockquote>
   );
@@ -189,7 +189,7 @@ function FAQAccordion() {
                 <span className="font-extrabold text-sm">?</span>
               </button>
               <button onClick={() => setActive(isOpen ? null : i)} aria-expanded={isOpen}
-                className="flex-1 flex items-center gap-2.5 text-left rounded-full border"
+                className="flex-1 flex items-center gap-2.5 text-start rounded-full border"
                 style={{ minHeight: 44, padding: '7px 14px', cursor: 'pointer', background: 'transparent', borderColor: isOpen ? 'rgba(15,74,155,0.25)' : 'rgba(15,74,155,0.1)' }}>
                 <span className="flex-1 font-semibold text-[#0a1f3d] text-[13px] leading-snug" itemProp="name">{faq.q}</span>
                 <span className="flex-shrink-0 flex items-center justify-center"
@@ -200,10 +200,10 @@ function FAQAccordion() {
             </div>
             <AnimatePresence initial={false}>
               <div hidden={!isOpen}>
-                <motion.div initial={false} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }} className="ml-0 sm:ml-[48px] mt-1" itemScope itemProp="acceptedAnswer" itemType="https://schema.org/Answer">
+                <motion.div initial={false} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }} className="ms-0 sm:ms-[48px] mt-1" itemScope itemProp="acceptedAnswer" itemType="https://schema.org/Answer">
                   <div className="flex items-start gap-2.5 rounded-2xl border p-3.5"
                     style={{ background: '#f8fafc', borderColor: 'rgba(15,74,155,0.12)', boxShadow: '0 3px 12px rgba(15,74,155,0.05)' }}>
-                    <p className="flex-1 text-gray-600 text-[13px] leading-relaxed text-left" itemProp="text">{faq.a}</p>
+                    <p className="flex-1 text-gray-600 text-[13px] leading-relaxed text-start" itemProp="text">{faq.a}</p>
                     <span className="flex-shrink-0 flex items-center justify-center rounded-full"
                       style={{ width: 28, height: 28, minWidth: 28, background: '#0f4a9b', color: '#fff' }}>
                       <MessageCircle className="h-3.5 w-3.5" />
@@ -312,7 +312,7 @@ export default function IGCSEvsGCSEBlog() {
             </h1>
 
             {/* Description */}
-            <p className="text-gray-500 text-sm lg:text-[15px] leading-relaxed mb-3 text-left sm:text-justify">{BLOG.description}</p>
+            <p className="text-gray-500 text-sm lg:text-[15px] leading-relaxed mb-3 text-start sm:text-justify">{BLOG.description}</p>
 
             {/* Meta Byline */}
             <div className="mb-4 mt-2 space-y-2">
@@ -362,7 +362,7 @@ export default function IGCSEvsGCSEBlog() {
       {/* Main Article Body */}
       <article className="pb-12 bg-white">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-gray-700 text-sm lg:text-[15px] leading-[1.8] [&_p]:text-left sm:[&_p]:text-justify [&_p]:mb-3.5">
+          <div className="text-gray-700 text-sm lg:text-[15px] leading-[1.8] [&_p]:text-start sm:[&_p]:text-justify [&_p]:mb-3.5">
             
             {/* Trust Box Card */}
             <div className="my-6 p-4 sm:p-5 bg-[#f8fafd] border border-slate-200 rounded-2xl">
@@ -370,7 +370,7 @@ export default function IGCSEvsGCSEBlog() {
                 <ShieldCheck className="w-4 h-4 text-[#0f4a9b] shrink-0" />
                 <h3 className="font-extrabold text-[#0a1f3d] text-xs uppercase tracking-wider">Why you can trust this guide</h3>
               </div>
-              <p className="text-xs sm:text-sm text-gray-600 leading-relaxed mb-0 text-left">
+              <p className="text-xs sm:text-sm text-gray-600 leading-relaxed mb-0 text-start">
                 It is written by a UAE educationist who works with students day to day, and the exam-board facts (series dates, grading and tiering) are checked against official Cambridge, Pearson Edexcel and Ofqual guidance. Ustaad has supported more than 2,500 UAE students since 2015. We help parents choose the right curriculum for their child with clear, practical advice, not sales pressure.
               </p>
             </div>
@@ -397,7 +397,7 @@ export default function IGCSEvsGCSEBlog() {
             <p>Here is the full picture in one table. Keep it next to any school brochure you are reading.</p>
 
             <div className="my-6 overflow-x-auto rounded-2xl border border-[#0f4a9b]/20 bg-white shadow-sm">
-              <table className="w-full text-left text-xs sm:text-sm border-collapse min-w-[540px]">
+              <table className="w-full text-start text-xs sm:text-sm border-collapse min-w-[540px]">
                 <thead>
                   <tr className="bg-[#0f4a9b] text-white">
                     <th className="p-3 sm:p-4 font-extrabold text-xs tracking-wider uppercase border-b border-[#0f4a9b]/20 w-1/4">Feature</th>
@@ -474,7 +474,7 @@ export default function IGCSEvsGCSEBlog() {
             <p>For years, the big split was coursework. GCSE had more of it. IGCSE leaned on final exams. That gap has now mostly closed. Here is where things stand today.</p>
 
             <div className="my-6 overflow-x-auto rounded-2xl border border-[#0f4a9b]/20 bg-white shadow-sm">
-              <table className="w-full text-left text-xs sm:text-sm border-collapse min-w-[540px]">
+              <table className="w-full text-start text-xs sm:text-sm border-collapse min-w-[540px]">
                 <thead>
                   <tr className="bg-[#0f4a9b] text-white">
                     <th className="p-3 sm:p-4 font-extrabold text-xs tracking-wider uppercase border-b border-[#0f4a9b]/20 w-1/4">How it is tested</th>
@@ -628,7 +628,7 @@ export default function IGCSEvsGCSEBlog() {
 
             {/* Tags */}
             <div className="my-6 flex flex-wrap items-center gap-1.5">
-              <span className="text-xs font-bold text-gray-400 mr-1">Article tags:</span>
+              <span className="text-xs font-bold text-gray-400 me-1">Article tags:</span>
               {BLOG.tags.map((tag, i) => (
                 <span key={i} className="text-[11px] font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md">
                   {tag}

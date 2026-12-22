@@ -69,7 +69,7 @@ export default function IGCSEPage() {
         <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/85 to-white/50 sm:via-white/60 sm:to-black/40" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-14 w-full">
-          <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }} className="max-w-2xl pr-8 sm:pr-0">
+          <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }} className="max-w-2xl pe-8 sm:pe-0">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-gradient-to-r from-[#0f4a9b]/10 to-[#0a3a79]/10 text-[#0f4a9b] text-xs sm:text-sm font-bold rounded-full mb-3 border border-[#0f4a9b]/20 shadow-[0_0_15px_rgba(15,74,155,0.15)]">
               <Landmark className="h-3.5 w-3.5" /> IGCSE
             </div>
@@ -243,7 +243,7 @@ export default function IGCSEPage() {
           {/* Desktop Comparison Table Blue Card */}
           <div className="hidden md:block bg-gradient-to-br from-[#0a1f3d] via-[#0f4a9b] to-[#0a2756] border-2 border-[#0f4a9b]/30 rounded-3xl overflow-hidden shadow-[0_16px_45px_rgba(15,74,155,0.16)] mb-8">
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
+              <table className="w-full text-start border-collapse">
                 <thead>
                   <tr className="border-b border-white/15 bg-white/10">
                     <th className="py-4 px-6 text-xs font-black text-white/70 uppercase tracking-wider w-1/4">Feature</th>
@@ -270,7 +270,7 @@ export default function IGCSEPage() {
           {/* Mobile Dedicated Board Comparison Cards (Clean & High Readability) */}
           <div className="block md:hidden space-y-4 mb-6">
             {/* Cambridge Card */}
-            <div className="bg-gradient-to-br from-[#0a1f3d] via-[#0f4a9b] to-[#0a2756] border-2 border-[#0f4a9b]/30 rounded-2xl p-5 shadow-[0_10px_30px_rgba(15,74,155,0.14)] text-left">
+            <div className="bg-gradient-to-br from-[#0a1f3d] via-[#0f4a9b] to-[#0a2756] border-2 border-[#0f4a9b]/30 rounded-2xl p-5 shadow-[0_10px_30px_rgba(15,74,155,0.14)] text-start">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/10 border border-white/20 rounded-full text-xs font-extrabold text-[#f0d080] mb-3">
                 <GraduationCap className="h-3.5 w-3.5 text-[#f0d080]" />
                 Cambridge IGCSE
@@ -288,7 +288,7 @@ export default function IGCSEPage() {
             </div>
 
             {/* Pearson Edexcel Card */}
-            <div className="bg-gradient-to-br from-[#0a1f3d] via-[#0f4a9b] to-[#0a2756] border-2 border-[#0f4a9b]/30 rounded-2xl p-5 shadow-[0_10px_30px_rgba(15,74,155,0.14)] text-left">
+            <div className="bg-gradient-to-br from-[#0a1f3d] via-[#0f4a9b] to-[#0a2756] border-2 border-[#0f4a9b]/30 rounded-2xl p-5 shadow-[0_10px_30px_rgba(15,74,155,0.14)] text-start">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/10 border border-white/20 rounded-full text-xs font-extrabold text-[#f0d080] mb-3">
                 <GraduationCap className="h-3.5 w-3.5 text-[#f0d080]" />
                 Pearson Edexcel International GCSE
@@ -309,7 +309,7 @@ export default function IGCSEPage() {
           {/* Core and Extended Pathways Side by Side (Blue Cards) */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
             {/* Core Card */}
-            <div className="bg-gradient-to-br from-[#0a1f3d] via-[#0f4a9b] to-[#0a2756] border-2 border-[#0f4a9b]/30 rounded-2xl sm:rounded-3xl p-5 sm:p-7 md:p-8 flex flex-col justify-between shadow-[0_12px_35px_rgba(15,74,155,0.14)] hover:border-[#f0d080]/50 hover:-translate-y-1 transition-all duration-300 group text-left">
+            <div className="bg-gradient-to-br from-[#0a1f3d] via-[#0f4a9b] to-[#0a2756] border-2 border-[#0f4a9b]/30 rounded-2xl sm:rounded-3xl p-5 sm:p-7 md:p-8 flex flex-col justify-between shadow-[0_12px_35px_rgba(15,74,155,0.14)] hover:border-[#f0d080]/50 hover:-translate-y-1 transition-all duration-300 group text-start">
               <div>
                 <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/15 border border-white/20 rounded-full text-xs font-bold text-[#f0d080] uppercase tracking-wider mb-3 sm:mb-4">
                   <Layers className="h-3.5 w-3.5 text-[#f0d080]" />
@@ -323,7 +323,7 @@ export default function IGCSEPage() {
             </div>
 
             {/* Extended Card */}
-            <div className="bg-gradient-to-br from-[#0a1f3d] via-[#0f4a9b] to-[#0a2756] border-2 border-[#0f4a9b]/30 rounded-2xl sm:rounded-3xl p-5 sm:p-7 md:p-8 flex flex-col justify-between shadow-[0_12px_35px_rgba(15,74,155,0.14)] hover:border-[#f0d080]/50 hover:-translate-y-1 transition-all duration-300 group text-left">
+            <div className="bg-gradient-to-br from-[#0a1f3d] via-[#0f4a9b] to-[#0a2756] border-2 border-[#0f4a9b]/30 rounded-2xl sm:rounded-3xl p-5 sm:p-7 md:p-8 flex flex-col justify-between shadow-[0_12px_35px_rgba(15,74,155,0.14)] hover:border-[#f0d080]/50 hover:-translate-y-1 transition-all duration-300 group text-start">
               <div>
                 <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#C7A24A]/25 border border-[#C7A24A]/40 rounded-full text-xs font-bold text-[#f0d080] uppercase tracking-wider mb-3 sm:mb-4">
                   <TrendingUp className="h-3.5 w-3.5 text-[#f0d080]" />
@@ -380,7 +380,7 @@ export default function IGCSEPage() {
                   transition: { staggerChildren: 0.08, delayChildren: 0.1 },
                 },
               }}
-              className="lg:w-[360px] xl:w-[400px] flex-shrink-0 text-left"
+              className="lg:w-[360px] xl:w-[400px] flex-shrink-0 text-start"
             >
               {/* Animated Eyebrow Badge */}
               <motion.div
@@ -396,7 +396,7 @@ export default function IGCSEPage() {
               
               {/* Animated Heading */}
               <h2 className="text-3xl lg:text-4xl xl:text-[40px] font-extrabold text-[#0a1f3d] mb-3 leading-[1.15] tracking-tight">
-                <span className="inline-block overflow-hidden mr-2">
+                <span className="inline-block overflow-hidden me-2">
                   <motion.span
                     variants={{
                       hidden: { y: "100%", opacity: 0 },
@@ -407,7 +407,7 @@ export default function IGCSEPage() {
                     IGCSE
                   </motion.span>
                 </span>{' '}
-                <span className="inline-block overflow-hidden mr-2">
+                <span className="inline-block overflow-hidden me-2">
                   <motion.span
                     variants={{
                       hidden: { y: "100%", opacity: 0 },
@@ -527,7 +527,7 @@ export default function IGCSEPage() {
               </h2>
             </div>
 
-            <p className="text-gray-600 text-sm sm:text-base font-medium max-w-lg md:text-right leading-relaxed">
+            <p className="text-gray-600 text-sm sm:text-base font-medium max-w-lg md:text-end leading-relaxed">
               Online IGCSE lessons in all seven emirates, for Cambridge and Edexcel.
             </p>
           </div>
@@ -657,7 +657,7 @@ export default function IGCSEPage() {
           <div className="grid lg:grid-cols-[0.9fr_1.6fr] gap-12 lg:gap-16 items-start">
 
             {/* Left: Heading */}
-            <div className="flex flex-col items-start text-left">
+            <div className="flex flex-col items-start text-start">
               <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-[#0f4a9b]/10 to-[#0a3a79]/10 text-[#0f4a9b] text-sm font-bold rounded-full mb-6 border border-[#0f4a9b]/20 shadow-[0_0_15px_rgba(15,74,155,0.15)]">
                 <HelpCircle className="h-3.5 w-3.5" />
                 <span className="text-xs uppercase tracking-wider">Common Questions</span>
@@ -715,7 +715,7 @@ export default function IGCSEPage() {
                       <button
                         onClick={() => setOpenFaq(isOpen ? null : i)}
                         aria-expanded={isOpen}
-                        className="flex-1 flex items-center gap-3 text-left rounded-full border"
+                        className="flex-1 flex items-center gap-3 text-start rounded-full border"
                         style={{
                           minHeight: '48px', padding: '8px 14px', cursor: 'pointer',
                           background: 'transparent', borderColor: 'rgba(15,74,155,0.1)',
@@ -739,7 +739,7 @@ export default function IGCSEPage() {
                     </div>
                     <div hidden={!isOpen}>
                       <div
-                        className="ml-[56px] flex items-start gap-3 rounded-2xl border p-4"
+                        className="ms-[56px] flex items-start gap-3 rounded-2xl border p-4"
                         style={{
                           background: '#f8fafc',
                           borderColor: 'rgba(15,74,155,0.15)',

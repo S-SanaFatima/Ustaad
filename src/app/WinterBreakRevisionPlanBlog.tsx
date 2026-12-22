@@ -230,7 +230,7 @@ function SocialShare({ url, title }: { url: string; title: string }) {
   const enc = encodeURIComponent(url);
   const encT = encodeURIComponent(title);
   return (
-    <div className="flex items-center gap-1.5 ml-auto">
+    <div className="flex items-center gap-1.5 ms-auto">
       <a
         href={`https://twitter.com/intent/tweet?url=${enc}&text=${encT}`}
         target="_blank"
@@ -281,7 +281,7 @@ function SocialShare({ url, title }: { url: string; title: string }) {
 function TOC({ open, setOpen }: { open: boolean; setOpen: (v: boolean) => void }) {
   return (
     <div className="my-6 rounded-2xl border border-[#0f4a9b]/10 bg-[#f8fafd] overflow-hidden">
-      <button onClick={() => setOpen(!open)} className="w-full flex items-center justify-between px-5 py-3.5 text-left">
+      <button onClick={() => setOpen(!open)} className="w-full flex items-center justify-between px-5 py-3.5 text-start">
         <div className="flex items-center gap-2">
           <BookOpen className="h-3.5 w-3.5 text-[#0f4a9b] shrink-0" />
           <span className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#0f4a9b]">In This Guide</span>
@@ -343,7 +343,7 @@ function RedAmberGreenTriageGraphic() {
 
   return (
     <figure
-      className="my-7 text-left"
+      className="my-7 text-start"
       role="img"
       aria-label="Three columns sorting revision topics into red, amber and green"
     >
@@ -573,8 +573,8 @@ export default function WinterBreakRevisionPlanBlog() {
               Most private schools follow this calendar, but private schools in Sharjah and some Indian and Pakistani curriculum schools set their own dates, so check your school&apos;s calendar.
             </p>
 
-            <div className="my-5 overflow-hidden rounded-2xl border border-slate-200 shadow-xs text-left">
-              <table className="block sm:table w-full text-left text-xs border-collapse">
+            <div className="my-5 overflow-hidden rounded-2xl border border-slate-200 shadow-xs text-start">
+              <table className="block sm:table w-full text-start text-xs border-collapse">
                 <thead className="hidden sm:table-header-group">
                   <tr className="bg-[#0a1f3d] text-white">
                     <th className="p-3.5 font-bold border-b border-slate-700 align-top w-[24%]">When</th>
@@ -734,8 +734,8 @@ export default function WinterBreakRevisionPlanBlog() {
               Think of the break as three weeks, each with a different job.
             </p>
 
-            <div className="my-5 overflow-hidden rounded-2xl border border-slate-200 shadow-xs text-left">
-              <table className="block sm:table w-full text-left text-xs border-collapse">
+            <div className="my-5 overflow-hidden rounded-2xl border border-slate-200 shadow-xs text-start">
+              <table className="block sm:table w-full text-start text-xs border-collapse">
                 <thead className="hidden sm:table-header-group">
                   <tr className="bg-[#0a1f3d] text-white">
                     <th className="p-3.5 font-bold border-b border-slate-700 align-top w-[22%]">Week</th>
@@ -834,8 +834,8 @@ export default function WinterBreakRevisionPlanBlog() {
               <strong className="text-[#0a1f3d]">How much, by year group.</strong> These are starting points, not rules. If your school has set holiday work, do that first.
             </p>
 
-            <div className="my-5 overflow-hidden rounded-2xl border border-slate-200 shadow-xs text-left">
-              <table className="block sm:table w-full text-left text-xs border-collapse">
+            <div className="my-5 overflow-hidden rounded-2xl border border-slate-200 shadow-xs text-start">
+              <table className="block sm:table w-full text-start text-xs border-collapse">
                 <thead className="hidden sm:table-header-group">
                   <tr className="bg-[#0a1f3d] text-white">
                     <th className="p-3.5 font-bold border-b border-slate-700 align-top w-[24%]">Year group</th>
@@ -962,7 +962,7 @@ export default function WinterBreakRevisionPlanBlog() {
               Revising &ldquo;everything&rdquo; is how a break turns into nothing. Pick based on evidence, not mood.
             </p>
             <p className="font-bold text-[#0a1f3d]">Gather the evidence:</p>
-            <ul className="space-y-2 my-3 pl-1">
+            <ul className="space-y-2 my-3 ps-1">
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="h-4 w-4 text-[#0f4a9b] shrink-0 mt-1" />
                 <span>The last marked papers and mock results</span>
@@ -1054,8 +1054,8 @@ export default function WinterBreakRevisionPlanBlog() {
               Most UAE families travel at least part of the break. Plan around it, rather than pretending it will not happen.
             </p>
 
-            <div className="my-5 overflow-hidden rounded-2xl border border-slate-200 shadow-xs text-left">
-              <table className="block sm:table w-full text-left text-xs border-collapse">
+            <div className="my-5 overflow-hidden rounded-2xl border border-slate-200 shadow-xs text-start">
+              <table className="block sm:table w-full text-start text-xs border-collapse">
                 <thead className="hidden sm:table-header-group">
                   <tr className="bg-[#0a1f3d] text-white">
                     <th className="p-3.5 font-bold border-b border-slate-700 align-top w-[30%]">Your situation</th>
@@ -1144,8 +1144,8 @@ export default function WinterBreakRevisionPlanBlog() {
               The best break plans are agreed together, not imposed. A five-minute conversation before the break saves a fortnight of arguments.
             </p>
 
-            <div className="my-5 overflow-hidden rounded-2xl border border-slate-200 shadow-xs text-left">
-              <table className="block sm:table w-full text-left text-xs border-collapse">
+            <div className="my-5 overflow-hidden rounded-2xl border border-slate-200 shadow-xs text-start">
+              <table className="block sm:table w-full text-start text-xs border-collapse">
                 <thead className="hidden sm:table-header-group">
                   <tr className="bg-[#0a1f3d] text-white">
                     <th className="p-3.5 font-bold border-b border-slate-700 align-top w-[28%]">Agree on...</th>
@@ -1237,8 +1237,8 @@ export default function WinterBreakRevisionPlanBlog() {
 
             <p className="font-bold text-[#0a1f3d]">What to say:</p>
 
-            <div className="my-5 overflow-hidden rounded-2xl border border-slate-200 shadow-xs text-left">
-              <table className="block sm:table w-full text-left text-xs border-collapse">
+            <div className="my-5 overflow-hidden rounded-2xl border border-slate-200 shadow-xs text-start">
+              <table className="block sm:table w-full text-start text-xs border-collapse">
                 <thead className="hidden sm:table-header-group">
                   <tr className="bg-[#0a1f3d] text-white">
                     <th className="p-3.5 font-bold border-b border-slate-700 align-top w-[45%]">Instead of...</th>
@@ -1312,7 +1312,7 @@ export default function WinterBreakRevisionPlanBlog() {
             <p>
               The break ends on Sunday 3 January, and school restarts on Monday 4 January. A rough first week can undo some of the break&apos;s value, so plan the landing.
             </p>
-            <ul className="space-y-2.5 my-3 pl-1">
+            <ul className="space-y-2.5 my-3 ps-1">
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="h-4 w-4 text-[#0f4a9b] shrink-0 mt-1" />
                 <span>
@@ -1355,7 +1355,7 @@ export default function WinterBreakRevisionPlanBlog() {
             <p>
               A holiday sometimes makes a problem visible. Signs worth acting on:
             </p>
-            <ul className="space-y-2.5 my-3 pl-1">
+            <ul className="space-y-2.5 my-3 ps-1">
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="h-4 w-4 text-[#0f4a9b] shrink-0 mt-1" />
                 <span>A student cannot do the &ldquo;red&rdquo; topics even with notes open</span>
@@ -1408,7 +1408,7 @@ export default function WinterBreakRevisionPlanBlog() {
                 >
                   <button
                     onClick={() => toggleFaq(index)}
-                    className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4 font-bold text-[#0a1f3d] text-sm sm:text-base hover:bg-slate-50 transition cursor-pointer"
+                    className="w-full text-start p-4 sm:p-5 flex items-center justify-between gap-4 font-bold text-[#0a1f3d] text-sm sm:text-base hover:bg-slate-50 transition cursor-pointer"
                     aria-expanded={isOpen}
                   >
                     <span>{faq.q}</span>

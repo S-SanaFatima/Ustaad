@@ -102,10 +102,10 @@ export default function SubjectPageTemplate(p: SubjectPageProps) {
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
               {p.topics.map((t, i) => (
-                <div key={i} className="relative bg-white rounded-[24px] p-8 shadow-[0_4px_20px_rgba(15,74,155,0.05)] border border-[#0f4a9b]/10 hover:shadow-[0_15px_40px_rgba(15,74,155,0.1)] transition-all flex flex-col items-start text-left group" style={{ minHeight: 180 }}>
+                <div key={i} className="relative bg-white rounded-[24px] p-8 shadow-[0_4px_20px_rgba(15,74,155,0.05)] border border-[#0f4a9b]/10 hover:shadow-[0_15px_40px_rgba(15,74,155,0.1)] transition-all flex flex-col items-start text-start group" style={{ minHeight: 180 }}>
                   <div className="w-12 h-12 bg-gradient-to-br from-[#0f4a9b] to-[#0a3a79] rounded-2xl flex items-center justify-center mb-5 shadow-[0_0_15px_rgba(15,74,155,0.4)] z-10 flex-shrink-0">{t.icon}</div>
-                  <h3 className="text-lg font-extrabold text-[#0a1f3d] mb-1 z-10 text-left">{t.title}</h3>
-                  <div className="text-gray-500 font-medium text-sm z-10 text-left">{t.desc}</div>
+                  <h3 className="text-lg font-extrabold text-[#0a1f3d] mb-1 z-10 text-start">{t.title}</h3>
+                  <div className="text-gray-500 font-medium text-sm z-10 text-start">{t.desc}</div>
                   <div className="absolute right-4 bottom-4 pointer-events-none select-none">{t.wm}</div>
                 </div>
               ))}
@@ -126,7 +126,7 @@ export default function SubjectPageTemplate(p: SubjectPageProps) {
             </div>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
               {p.struggles.map((s, i) => (
-                <div key={i} className="bg-gray-50 border border-gray-200 rounded-[24px] p-8 flex flex-col items-start text-left hover:shadow-[0_10px_30px_rgba(0,0,0,0.05)] transition duration-300">
+                <div key={i} className="bg-gray-50 border border-gray-200 rounded-[24px] p-8 flex flex-col items-start text-start hover:shadow-[0_10px_30px_rgba(0,0,0,0.05)] transition duration-300">
                   <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center mb-6 shadow-sm border border-gray-100">{s.icon}</div>
                   <h3 className="text-xl font-extrabold text-[#0a1f3d] mb-2">{s.title}</h3>
                   <p className="text-gray-500 text-sm font-medium">{s.desc}</p>
@@ -149,7 +149,7 @@ export default function SubjectPageTemplate(p: SubjectPageProps) {
             </div>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto mb-16">
               {p.methods.map((m, i) => (
-                <div key={i} className="bg-white border border-[#0f4a9b]/10 rounded-[24px] p-8 flex flex-col items-start text-left hover:shadow-[0_15px_40px_rgba(15,74,155,0.08)] transition duration-300 relative overflow-hidden group">
+                <div key={i} className="bg-white border border-[#0f4a9b]/10 rounded-[24px] p-8 flex flex-col items-start text-start hover:shadow-[0_15px_40px_rgba(15,74,155,0.08)] transition duration-300 relative overflow-hidden group">
                   <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#C7A24A] to-[#A8892A] scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300" />
                   <div className="w-14 h-14 bg-gradient-to-br from-[#0f4a9b] to-[#0a3a79] rounded-2xl flex items-center justify-center mb-6 shadow-[0_0_20px_rgba(15,74,155,0.4)] text-white">{m.icon}</div>
                   <h3 className="text-xl font-extrabold text-[#0a1f3d] mb-2">{m.title}</h3>
@@ -181,7 +181,7 @@ export default function SubjectPageTemplate(p: SubjectPageProps) {
             </div>
             <div className="grid md:grid-cols-3 lg:grid-cols-5 gap-6 max-w-6xl mx-auto">
               {p.curricula.map((c, i) => (
-                <div key={i} className="bg-gray-50 border border-gray-200 rounded-[20px] p-6 flex flex-col items-start text-left hover:border-[#0f4a9b]/30 transition-colors">
+                <div key={i} className="bg-gray-50 border border-gray-200 rounded-[20px] p-6 flex flex-col items-start text-start hover:border-[#0f4a9b]/30 transition-colors">
                   <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center mb-4 shadow-sm border border-gray-100">{c.icon}</div>
                   <h3 className="text-lg font-extrabold text-[#0a1f3d] mb-1">{c.title}</h3>
                   <p className="text-gray-500 text-sm font-medium">{c.desc}</p>
@@ -204,7 +204,7 @@ export default function SubjectPageTemplate(p: SubjectPageProps) {
             </div>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
               {p.practices.map((pr, i) => (
-                <div key={i} className="bg-white border border-[#0f4a9b]/10 rounded-[24px] p-8 flex flex-col items-start text-left hover:shadow-[0_15px_40px_rgba(15,74,155,0.08)] transition duration-300">
+                <div key={i} className="bg-white border border-[#0f4a9b]/10 rounded-[24px] p-8 flex flex-col items-start text-start hover:shadow-[0_15px_40px_rgba(15,74,155,0.08)] transition duration-300">
                   <div className="w-14 h-14 bg-gradient-to-br from-[#C7A24A] to-[#A8892A] rounded-2xl flex items-center justify-center flex-shrink-0 text-white shadow-[0_0_20px_rgba(199,162,74,0.4)] mb-6">{pr.icon}</div>
                   <h3 className="text-xl font-extrabold text-[#0a1f3d] mb-2">{pr.title}</h3>
                   <p className="text-gray-500 text-sm font-medium">{pr.desc}</p>
@@ -226,7 +226,7 @@ export default function SubjectPageTemplate(p: SubjectPageProps) {
             </div>
             <div className="grid sm:grid-cols-3 gap-4 lg:gap-6 max-w-5xl mx-auto">
               {p.results.map((r, i) => (
-                <div key={i} className="bg-white/5 border border-white/10 rounded-[20px] p-6 flex flex-col items-start text-left backdrop-blur-sm hover:bg-white/10 transition-colors">
+                <div key={i} className="bg-white/5 border border-white/10 rounded-[20px] p-6 flex flex-col items-start text-start backdrop-blur-sm hover:bg-white/10 transition-colors">
                   <div className="w-12 h-12 bg-gradient-to-br from-[#C7A24A] to-[#A8892A] rounded-xl flex items-center justify-center text-white mb-4 shadow-[0_0_15px_rgba(199,162,74,0.4)]">{r.icon}</div>
                   <div className="text-xl font-extrabold text-white mb-1">{r.title}</div>
                   <p className="text-blue-100 text-sm font-medium">{r.desc}</p>
@@ -264,7 +264,7 @@ export default function SubjectPageTemplate(p: SubjectPageProps) {
                         <button onClick={() => setOpenFaq(isOpen ? null : i)}
                           style={{ width:40, height:40, background: isOpen ? '#0f4a9b' : 'rgba(15,74,155,0.08)', color: isOpen ? '#fff' : '#0f4a9b', borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0, fontWeight:'bold', fontSize:'18px', border:'none', cursor:'pointer' }}>?</button>
                         <button onClick={() => setOpenFaq(isOpen ? null : i)}
-                          className="flex-1 flex items-center gap-3 text-left rounded-full border"
+                          className="flex-1 flex items-center gap-3 text-start rounded-full border"
                           style={{ minHeight:'48px', padding:'8px 14px', borderColor: isOpen ? 'rgba(15,74,155,0.25)' : 'rgba(15,74,155,0.1)', background: isOpen ? 'rgba(15,74,155,0.04)' : 'transparent', cursor:'pointer' }}>
                           <span className="flex-1 font-semibold text-[#0a1f3d] text-[14px] leading-snug">{faq.q}</span>
                           <span style={{ width:32, height:32, borderRadius:'50%', background: isOpen ? '#0f4a9b' : 'rgba(15,74,155,0.08)', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0, transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)', transition:'transform 0.2s' }}>
@@ -273,7 +273,7 @@ export default function SubjectPageTemplate(p: SubjectPageProps) {
                         </button>
                       </div>
                       {isOpen && (
-                        <div className="ml-[56px] flex items-start gap-3 rounded-2xl border p-4"
+                        <div className="ms-[56px] flex items-start gap-3 rounded-2xl border p-4"
                           style={{ background:'#f8fafc', borderColor:'rgba(15,74,155,0.15)', boxShadow:'0 4px 16px rgba(15,74,155,0.06)' }}>
                           <p className="flex-1 text-gray-600 text-[13px] leading-relaxed">{faq.a}</p>
                           <span style={{ width:32, height:32, background:'#0f4a9b', color:'#fff', borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>

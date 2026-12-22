@@ -61,7 +61,7 @@ function ChallengesAccordion({ challenges }: { challenges: Challenge[] }) {
                 <button
                   onClick={() => setActive(isOpen ? -1 : i)}
                   aria-expanded={isOpen}
-                  className="flex-1 flex items-center gap-3 text-left rounded-full border"
+                  className="flex-1 flex items-center gap-3 text-start rounded-full border"
                   style={{
                     minHeight: '48px', padding: '8px 14px', cursor: 'pointer',
                     background: 'transparent', borderColor: 'rgba(15,74,155,0.15)'
@@ -91,7 +91,7 @@ function ChallengesAccordion({ challenges }: { challenges: Challenge[] }) {
                     transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}
                     className="overflow-hidden"
                   >
-                    <div className="ml-[52px] mt-1">
+                    <div className="ms-[52px] mt-1">
                       <div className="rounded-2xl px-4 py-3" style={{ background: 'linear-gradient(135deg, rgba(15,74,155,0.06) 0%, rgba(15,74,155,0.02) 100%)', border: '1px solid rgba(15,74,155,0.12)', backdropFilter: 'blur(8px)' }}>
                         <p className="text-[13px] text-[#3a4f6e] leading-relaxed">{c.problem}</p>
                       </div>
@@ -1442,7 +1442,7 @@ export default function BiologyLanding() {
             </div>
 
             {/* Mobile Vertical Timeline */}
-            <div className="lg:hidden relative pl-8 py-4">
+            <div className="lg:hidden relative ps-8 py-4">
               <div className="absolute top-4 bottom-4 left-3 w-[2px] bg-[#e2e6ec]" />
               <div className="absolute top-4 bottom-4 left-3 w-[2px] bg-[#0f4a9b] stroke-dasharray" style={{ height: '80%' }} />
 
@@ -1458,7 +1458,7 @@ export default function BiologyLanding() {
                     <div className="absolute -left-[27px] w-6 h-6 rounded-full bg-[#0f4a9b] text-white text-xs font-bold flex items-center justify-center">
                       {s.stage}
                     </div>
-                    <div className="ml-3">
+                    <div className="ms-3">
                       <h4 className="text-[14px] font-bold text-[#0a1f3d]">{s.title}</h4>
                       <p className="text-[12px] text-[#6b7c93]">{s.sub}</p>
                     </div>
@@ -1481,7 +1481,7 @@ export default function BiologyLanding() {
 
           <div className="bg-[#f8f9fb] rounded-2xl border border-[#e2e6ec] overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
             <div className="grid grid-cols-1 md:grid-cols-2">
-              <div className="p-8 border-b md:border-b-0 md:border-r border-[#e2e6ec] flex flex-col justify-start">
+              <div className="p-8 border-b md:border-b-0 md:border-e border-[#e2e6ec] flex flex-col justify-start">
                 <div className="w-10 h-10 rounded-full bg-[#0f4a9b]/8 flex items-center justify-center text-[#0f4a9b] mb-4">
                   <BookOpen className="h-5 w-5" />
                 </div>
@@ -1497,7 +1497,7 @@ export default function BiologyLanding() {
                 <p className="text-[15px] text-[#3a4f6e] leading-[1.55]">One-page written summary after the diagnostic.</p>
               </div>
 
-              <div className="p-8 border-r border-[#e2e6ec] flex flex-col justify-start">
+              <div className="p-8 border-e border-[#e2e6ec] flex flex-col justify-start">
                 <div className="w-10 h-10 rounded-full bg-[#0f4a9b]/8 flex items-center justify-center text-[#0f4a9b] mb-4">
                   <Timer className="h-5 w-5" />
                 </div>
@@ -1671,7 +1671,7 @@ export default function BiologyLanding() {
                   <Star key={si} className="h-3 w-3 fill-[#f0c96a] text-[#f0c96a]" />
                 ))}
               </div>
-              <span className="text-[11px] font-bold ml-1" style={{ color: '#f0c96a' }}>5.0 · Verified Google Review</span>
+              <span className="text-[11px] font-bold ms-1" style={{ color: '#f0c96a' }}>5.0 · Verified Google Review</span>
             </div>
           </div>
           <ParentsSlider />
@@ -1778,7 +1778,7 @@ export default function BiologyLanding() {
                     <button
                       onClick={() => setOpenFaq(isOpen ? null : i)}
                       aria-expanded={isOpen}
-                      className="flex-1 flex items-center gap-3 text-left rounded-full border"
+                      className="flex-1 flex items-center gap-3 text-start rounded-full border"
                       style={{
                         minHeight: '48px', padding: '8px 14px',
                         borderColor: isOpen ? 'rgba(15,74,155,0.25)' : 'rgba(15,74,155,0.1)',
@@ -1796,8 +1796,8 @@ export default function BiologyLanding() {
                       </span>
                     </button>
                   </div>
-                  <div style={{ maxHeight: isOpen ? '400px' : '0', overflow: 'hidden', transition: 'max-height 0.25s ease' }} aria-hidden={!isOpen}>
-                    <div className="ml-[56px] flex items-start gap-3 rounded-2xl border p-4" style={{ background: '#ffffff', borderColor: 'rgba(15,74,155,0.15)', boxShadow: '0 4px 16px rgba(15,74,155,0.06)' }}>
+                  <div style={{ maxHeight: isOpen ? '400px' : '0', overflow: 'hidden', transition: 'max-height 0.25s ease' }} inert={!isOpen}>
+                    <div className="ms-[56px] flex items-start gap-3 rounded-2xl border p-4" style={{ background: '#ffffff', borderColor: 'rgba(15,74,155,0.15)', boxShadow: '0 4px 16px rgba(15,74,155,0.06)' }}>
                       <p className="flex-1 text-[#3a4f6e] text-[13px] leading-relaxed">{faq.a}</p>
                       <span style={{ width: 32, height: 32, background: '#0f4a9b', color: '#fff', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                         <MessageCircle className="h-4 w-4" />
@@ -1820,7 +1820,7 @@ export default function BiologyLanding() {
           <div className="rounded-3xl p-8 sm:p-10 text-center" style={{ background: 'linear-gradient(135deg, #0a1f3d 0%, #071833 100%)' }}>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white mb-3">Start Biology Progress</h2>
             <p className="text-[#f8f9fb]/80 text-[15px] mb-6 max-w-lg mx-auto">Two ways to begin, both free. No commitment.</p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto mb-8 text-left">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto mb-8 text-start">
               <div className="p-5 rounded-2xl bg-white/5 border border-white/10">
                 <h4 className="font-bold text-white mb-1.5 text-[15px]">Free Diagnostic</h4>
                 <p className="text-[13px] text-blue-200/80 leading-relaxed">Thirty focused minutes with a biology tutor, plus a written summary of your child's exam-readiness.</p>

@@ -334,7 +334,7 @@ function ChatHelpPreview() {
               key="student"
               initial={{ opacity: 0, x: 16 }}
               animate={{ opacity: 1, x: 0 }}
-              className="self-end bg-[#d9fdd3] text-slate-800 p-2 rounded-lg rounded-tr-none shadow-xs max-w-[85%] text-left leading-relaxed"
+              className="self-end bg-[#d9fdd3] text-slate-800 p-2 rounded-lg rounded-se-none shadow-xs max-w-[85%] text-start leading-relaxed"
             >
               Can someone check my step on this IB Chemistry IA? [Photo]
             </motion.div>
@@ -349,10 +349,10 @@ function ChatHelpPreview() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
               transition={{ duration: 0.2 }}
-              className="self-start bg-white text-slate-400 py-1.5 px-3 rounded-lg rounded-tl-none shadow-xs text-[9px] italic flex items-center gap-1"
+              className="self-start bg-white text-slate-400 py-1.5 px-3 rounded-lg rounded-ss-none shadow-xs text-[9px] italic flex items-center gap-1"
             >
               Tutor is writing
-              <span className="inline-flex gap-0.5 ml-0.5">
+              <span className="inline-flex gap-0.5 ms-0.5">
                 <span className="w-1 h-1 rounded-full bg-slate-400 animate-pulse" />
                 <span className="w-1 h-1 rounded-full bg-slate-400 animate-pulse [animation-delay:120ms]" />
                 <span className="w-1 h-1 rounded-full bg-slate-400 animate-pulse [animation-delay:240ms]" />
@@ -366,7 +366,7 @@ function ChatHelpPreview() {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25 }}
-              className="self-start bg-white text-slate-800 p-2 rounded-lg rounded-tl-none shadow-xs max-w-[85%] text-left leading-relaxed"
+              className="self-start bg-white text-slate-800 p-2 rounded-lg rounded-ss-none shadow-xs max-w-[85%] text-start leading-relaxed"
             >
               Yes, the oxidation states in step 3 are balanced correctly, but check the coefficient in step 4.
             </motion.div>
@@ -634,8 +634,8 @@ export default function IBTutorAbuDhabiPage() {
             {/* 1 HOW YOUR CHILD'S IB HOUR IS SPENT */}
       <section className="py-20 bg-[#f8fafc] relative overflow-hidden">
         {/* Subtle background decoration */}
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#0f4a9b]/5 rounded-full blur-[100px] pointer-events-none -mt-48 -mr-48" />
-        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-[#C7A24A]/5 rounded-full blur-[100px] pointer-events-none -mb-48 -ml-48" />
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#0f4a9b]/5 rounded-full blur-[100px] pointer-events-none -mt-48 -me-48" />
+        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-[#C7A24A]/5 rounded-full blur-[100px] pointer-events-none -mb-48 -ms-48" />
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-10 max-w-2xl mx-auto">
@@ -877,7 +877,7 @@ export default function IBTutorAbuDhabiPage() {
                       animate={{ opacity: 1, x: 0 }}
                       exit={{ opacity: 0, x: -15 }}
                       transition={{ duration: 0.15 }}
-                      className="bg-slate-50/70 border border-slate-100 rounded-3xl p-8 sm:p-10 text-left w-full shadow-[0_2px_4px_rgba(0,0,0,0.01),0_15px_30px_rgba(15,74,155,0.02)] relative overflow-hidden"
+                      className="bg-slate-50/70 border border-slate-100 rounded-3xl p-8 sm:p-10 text-start w-full shadow-[0_2px_4px_rgba(0,0,0,0.01),0_15px_30px_rgba(15,74,155,0.02)] relative overflow-hidden"
                     >
                       {/* Inside gradient blur for aesthetic depth */}
                       <div className="absolute -top-12 -right-12 w-32 h-32 bg-[#0f4a9b]/5 rounded-full blur-2xl pointer-events-none" />
@@ -892,7 +892,7 @@ export default function IBTutorAbuDhabiPage() {
                         </div>
                       </div>
 
-                      <p className="text-slate-600 text-sm sm:text-base leading-relaxed antialiased font-semibold pl-2">
+                      <p className="text-slate-600 text-sm sm:text-base leading-relaxed antialiased font-semibold ps-2">
                         {activeHabit.desc}
                       </p>
                     </motion.div>
@@ -955,7 +955,7 @@ export default function IBTutorAbuDhabiPage() {
                   }
                 ].map((row, rIdx) => (
                   <div key={rIdx} className={`grid grid-cols-12 gap-2 sm:gap-4 p-2.5 sm:p-3.5 rounded-2xl items-center ${rIdx % 2 === 1 ? 'bg-slate-50/70' : 'bg-white'}`}>
-                    <div className="col-span-4 sm:col-span-3 flex items-center gap-2 text-left">
+                    <div className="col-span-4 sm:col-span-3 flex items-center gap-2 text-start">
                       <div className="hidden sm:flex w-7 h-7 rounded-lg bg-slate-100 items-center justify-center shrink-0">
                         {row.icon}
                       </div>
@@ -976,7 +976,7 @@ export default function IBTutorAbuDhabiPage() {
                 <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#E4C069] to-[#C9A24C] text-[#0A1F3C] flex items-center justify-center shrink-0 font-bold shadow-md">
                   <Star className="w-5 h-5 fill-current" />
                 </div>
-                <p className="text-sm sm:text-[15px] text-slate-100 leading-relaxed text-center sm:text-left">
+                <p className="text-sm sm:text-[15px] text-slate-100 leading-relaxed text-center sm:text-start">
                   Scored <strong className="text-[#E4C069] font-bold">7+ at IGCSE</strong>? HL is the honest answer. Scraped a 6? <strong className="text-[#E4C069] font-bold">SL protects the overall Diploma score</strong>.
                 </p>
               </div>
@@ -992,12 +992,12 @@ export default function IBTutorAbuDhabiPage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="bg-white rounded-3xl p-8 sm:p-12 lg:p-14 border border-slate-200/80 shadow-[0_24px_60px_rgba(10,31,60,0.06)] relative overflow-hidden">
             {/* Background ambient glow */}
-            <div className="absolute top-0 right-0 w-96 h-96 bg-[#C7A24A]/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
-            <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#0f4a9b]/5 rounded-full blur-3xl pointer-events-none -ml-20 -mb-20" />
+            <div className="absolute top-0 right-0 w-96 h-96 bg-[#C7A24A]/10 rounded-full blur-3xl pointer-events-none -me-20 -mt-20" />
+            <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#0f4a9b]/5 rounded-full blur-3xl pointer-events-none -ms-20 -mb-20" />
 
             <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center relative z-10">
               {/* Left Column: Copy & Value Proposition */}
-              <div className="lg:col-span-6 text-left">
+              <div className="lg:col-span-6 text-start">
                 <div className="inline-flex items-center gap-2 text-xs font-extrabold text-[#C7A24A] uppercase tracking-widest mb-4">
                   <span className="w-2 h-2 rounded-full bg-[#C7A24A]" />
                   Ustaad · IB Advantage
@@ -1126,7 +1126,7 @@ export default function IBTutorAbuDhabiPage() {
               </div>
 
               {/* Signed Off Banner */}
-              <div className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-[#C7A24A]/25 backdrop-blur-xs text-left">
+              <div className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-[#C7A24A]/25 backdrop-blur-xs text-start">
                 <div className="flex -space-x-2">
                   <span className="w-7 h-7 rounded-full bg-gradient-to-br from-[#E4C069] to-[#C9A24C] text-[#0A1F3C] font-bold text-[10px] flex items-center justify-center border-2 border-[#0A1F3C]">
                     FZ
@@ -1142,7 +1142,7 @@ export default function IBTutorAbuDhabiPage() {
             </div>
 
             {/* Right Column (Details & Subject Bridge) */}
-            <div className="md:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between text-left gap-6">
+            <div className="md:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between text-start gap-6">
               <div>
                 <h3 className="text-2xl sm:text-3xl font-serif font-bold text-[#0a1f3d] leading-tight">
                   Tabraiz Khan
@@ -1203,7 +1203,7 @@ export default function IBTutorAbuDhabiPage() {
               <div className="flex items-center justify-between gap-4 pt-1 flex-wrap">
                 <div>
                   <div className="text-2xl font-serif font-bold text-[#C7A24A] leading-none">
-                    9<span className="text-sm font-sans font-semibold text-slate-500 ml-1">yrs</span>
+                    9<span className="text-sm font-sans font-semibold text-slate-500 ms-1">yrs</span>
                   </div>
                   <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mt-0.5">IB Teaching</div>
                 </div>
@@ -1406,7 +1406,7 @@ export default function IBTutorAbuDhabiPage() {
                     className="bg-white rounded-3xl border border-slate-100 shadow-[0_4px_25px_rgba(15,74,155,0.03)] p-6 sm:p-8"
                   >
                     {/* Scenario header */}
-                    <div className="flex items-center gap-3 border-b border-slate-100 pb-5 mb-6 text-left">
+                    <div className="flex items-center gap-3 border-b border-slate-100 pb-5 mb-6 text-start">
                       <div className="w-10 h-10 rounded-xl bg-[#0f4a9b]/5 text-[#0f4a9b] flex items-center justify-center font-bold">
                         {current.icon}
                       </div>
@@ -1416,10 +1416,10 @@ export default function IBTutorAbuDhabiPage() {
                       </div>
                     </div>
 
-                    <div className="grid md:grid-cols-2 gap-8 text-left">
+                    <div className="grid md:grid-cols-2 gap-8 text-start">
                       {/* Left: Rigid School Calendar (Problem) */}
                       <div className="bg-slate-50 rounded-2xl p-5 border border-dashed border-slate-200 relative overflow-hidden flex flex-col justify-between">
-                        <div className="absolute top-0 right-0 px-3 py-1 bg-slate-200/60 rounded-bl-xl text-[10px] font-bold text-slate-500 uppercase tracking-wider">
+                        <div className="absolute top-0 right-0 px-3 py-1 bg-slate-200/60 rounded-es-xl text-[10px] font-bold text-slate-500 uppercase tracking-wider">
                           Rigid Pace
                         </div>
                         <div>
@@ -1434,7 +1434,7 @@ export default function IBTutorAbuDhabiPage() {
 
                       {/* Right: Ustaad's Flexible Schedule (Solution) */}
                       <div className="bg-[#0f4a9b]/[0.02] rounded-2xl p-5 border border-[#0f4a9b]/10 relative overflow-hidden flex flex-col justify-between shadow-[0_4px_15px_rgba(15,74,155,0.01)]">
-                        <div className="absolute top-0 right-0 px-3 py-1 bg-[#C7A24A] text-white rounded-bl-xl text-[10px] font-bold uppercase tracking-wider">
+                        <div className="absolute top-0 right-0 px-3 py-1 bg-[#C7A24A] text-white rounded-es-xl text-[10px] font-bold uppercase tracking-wider">
                           Ustaad Flex
                         </div>
                         <div>
@@ -1462,10 +1462,10 @@ export default function IBTutorAbuDhabiPage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="bg-white rounded-3xl p-6 sm:p-10 lg:p-12 border border-slate-200/80 shadow-[0_24px_60px_rgba(10,31,60,0.06)] relative overflow-hidden">
             {/* Ambient Background glow */}
-            <div className="absolute top-0 left-0 w-80 h-80 bg-[#C7A24A]/10 rounded-full blur-3xl pointer-events-none -ml-20 -mt-20" />
+            <div className="absolute top-0 left-0 w-80 h-80 bg-[#C7A24A]/10 rounded-full blur-3xl pointer-events-none -ms-20 -mt-20" />
 
             {/* Header */}
-            <div className="text-left mb-10 max-w-2xl">
+            <div className="text-start mb-10 max-w-2xl">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C7A24A]/10 border border-[#C7A24A]/25 text-[#9E7B24] text-[11px] font-extrabold uppercase tracking-widest mb-3">
                 TIMELINE · IBDP MAY SESSION
               </div>
@@ -1559,7 +1559,7 @@ export default function IBTutorAbuDhabiPage() {
 
             {/* Peak Window Banner */}
             <div className="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-[#061530] via-[#0A1F3C] to-[#12305A] text-white flex flex-col md:flex-row items-center justify-between gap-5 shadow-xl">
-              <div className="flex items-center gap-4 text-left">
+              <div className="flex items-center gap-4 text-start">
                 <div className="w-11 h-11 rounded-xl bg-[#E4C069]/20 text-[#E4C069] flex items-center justify-center shrink-0 border border-[#E4C069]/30">
                   <Calendar className="w-5 h-5" />
                 </div>
@@ -1578,7 +1578,7 @@ export default function IBTutorAbuDhabiPage() {
             </div>
 
             {/* November Session Footnote */}
-            <div className="mt-4 p-4 rounded-xl bg-[#F8F5EF] border-l-4 border-[#C7A24A] text-left text-xs text-slate-600">
+            <div className="mt-4 p-4 rounded-xl bg-[#F8F5EF] border-s-4 border-[#C7A24A] text-start text-xs text-slate-600">
               <strong className="text-[#0a1f3d]">November-session schools:</strong> a few Aldar-network schools sit November. We shift the plan back six months.
             </div>
           </div>
@@ -1627,7 +1627,7 @@ export default function IBTutorAbuDhabiPage() {
                 className="bg-[#f8fafc] rounded-3xl border border-slate-100 shadow-[0_4px_20px_rgba(15,74,155,0.02)] p-6 sm:p-8 grid md:grid-cols-12 gap-6 md:gap-8 items-start"
               >
                 {/* Left detailed info and CTA */}
-                <div className="md:col-span-6 flex flex-col justify-between h-full text-left">
+                <div className="md:col-span-6 flex flex-col justify-between h-full text-start">
                   <div>
                     <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0f4a9b]/5 border border-[#0f4a9b]/12 text-[#0f4a9b] text-[11px] font-bold mb-3">
                       {SUBJECT_TABS[activeSubjectTab].icon} SPECIALIZED IB SUPPORT
@@ -1646,7 +1646,7 @@ export default function IBTutorAbuDhabiPage() {
                 </div>
 
                 {/* Right list items with checklist */}
-                <div className="md:col-span-6 border-t md:border-t-0 md:border-l border-slate-100 pt-6 md:pt-0 md:pl-8 text-left">
+                <div className="md:col-span-6 border-t md:border-t-0 md:border-s border-slate-100 pt-6 md:pt-0 md:ps-8 text-start">
                   <h4 className="text-[#0a1f3d] font-bold text-xs uppercase tracking-wider mb-4">Focus Areas:</h4>
                   <ul className="space-y-3">
                     {SUBJECT_TABS[activeSubjectTab].bullets.map((bullet, bIdx) => (
@@ -1695,7 +1695,7 @@ export default function IBTutorAbuDhabiPage() {
                 >
                   <button 
                     onClick={() => setActiveOrigamiIndex(isOpen ? null : idx)}
-                    className="w-full flex items-center justify-between p-5 text-left focus:outline-none select-none"
+                    className="w-full flex items-center justify-between p-5 text-start focus:outline-none select-none"
                     aria-expanded={isOpen}
                   >
                     <div className="flex items-center gap-4">
@@ -1729,7 +1729,7 @@ export default function IBTutorAbuDhabiPage() {
                         <div className="absolute top-0 inset-x-0 h-4 bg-gradient-to-b from-black/[0.03] to-transparent pointer-events-none" />
                         
                         <div className="p-6 pt-5 bg-[#f8fafc] border-t border-slate-100/80">
-                          <p className="text-slate-600 text-sm sm:text-base leading-relaxed pl-14">
+                          <p className="text-slate-600 text-sm sm:text-base leading-relaxed ps-14">
                             {sig.desc}
                           </p>
                         </div>
@@ -1768,7 +1768,7 @@ export default function IBTutorAbuDhabiPage() {
             <div className="grid md:grid-cols-12 gap-8 items-center">
               
               {/* Left text column */}
-              <div className="md:col-span-7 text-left relative z-10">
+              <div className="md:col-span-7 text-start relative z-10">
                 <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0f4a9b]/5 border border-[#0f4a9b]/12 text-[#0f4a9b] text-[11px] sm:text-xs font-bold mb-4">
                   <MessageCircle className="h-3.5 w-3.5" /> STUCK ON TONIGHT'S QUESTION?
                 </div>
@@ -1815,13 +1815,13 @@ export default function IBTutorAbuDhabiPage() {
         <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           
-          <div className="mb-8 text-left">
+          <div className="mb-8 text-start">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
               What <span style={{ color: '#f0c96a' }}>Parents Say</span>
             </h2>
           </div>
 
-          <div className="rounded-3xl border border-white/15 bg-white/5 backdrop-blur-md p-6 sm:p-10 shadow-2xl relative text-left">
+          <div className="rounded-3xl border border-white/15 bg-white/5 backdrop-blur-md p-6 sm:p-10 shadow-2xl relative text-start">
             <div className="text-6xl font-serif text-white/20 absolute top-3 left-6 select-none pointer-events-none">“</div>
             
             <p className="relative z-10 text-white text-base sm:text-lg lg:text-xl font-medium leading-relaxed mb-8 pt-2">
@@ -1858,7 +1858,7 @@ export default function IBTutorAbuDhabiPage() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="lg:col-span-5 flex flex-col items-start text-left lg:sticky lg:top-24"
+              className="lg:col-span-5 flex flex-col items-start text-start lg:sticky lg:top-24"
             >
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0f4a9b]/5 border border-[#0f4a9b]/12 text-[#0f4a9b] text-xs font-bold mb-4">
                 <span className="flex items-center justify-center w-4 h-4 rounded-full bg-[#0f4a9b]/10 text-[10px]">?</span>
@@ -1903,7 +1903,7 @@ export default function IBTutorAbuDhabiPage() {
                       <button
                         onClick={() => setOpenFaq(isOpen ? null : i)}
                         aria-expanded={isOpen}
-                        className="flex-1 flex items-center gap-3 text-left rounded-full border bg-white shadow-sm"
+                        className="flex-1 flex items-center gap-3 text-start rounded-full border bg-white shadow-sm"
                         style={{ minHeight: '52px', padding: '10px 16px', cursor: 'pointer', borderColor: isOpen ? '#0f4a9b' : 'rgba(15,74,155,0.12)' }}
                       >
                         <span className="flex-1 font-semibold text-[#0a1f3d] text-[14px] leading-snug">{f.q}</span>
@@ -1929,7 +1929,7 @@ export default function IBTutorAbuDhabiPage() {
                           animate={{ opacity: 1, height: 'auto' }}
                           exit={{ opacity: 0, height: 0 }}
                           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                          className="ml-[52px] overflow-hidden"
+                          className="ms-[52px] overflow-hidden"
                         >
                           <div className="flex items-start gap-3 rounded-2xl border p-4.5 bg-[#f8fafc]" style={{ borderColor: 'rgba(15,74,155,0.15)', boxShadow: '0 4px 16px rgba(15,74,155,0.06)' }}>
                             <p className="flex-1 text-gray-600 text-[13.5px] leading-relaxed">{f.a}</p>

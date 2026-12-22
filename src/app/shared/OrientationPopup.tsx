@@ -123,7 +123,7 @@ export default function OrientationPopup() {
             </div>
 
             {/* ── RIGHT / BOTTOM CONTENT PANEL ── */}
-            <div className="relative w-full md:w-[51%] p-5 sm:p-6 md:p-8 flex flex-col justify-center text-center md:text-left bg-white">
+            <div className="relative w-full md:w-[51%] p-5 sm:p-6 md:p-8 flex flex-col justify-center text-center md:text-start bg-white">
               {/* Desktop Close Button */}
               <button
                 ref={closeBtnRef}

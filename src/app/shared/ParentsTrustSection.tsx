@@ -71,7 +71,7 @@ export default function ParentsTrustSection({
                   >
                     <button
                       onClick={() => setExpandedFeature(isOpen ? null : i)}
-                      className="w-full flex items-center gap-4 px-5 py-4 text-left"
+                      className="w-full flex items-center gap-4 px-5 py-4 text-start"
                     >
                       {/* Numbered circle */}
                       <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 transition-all duration-300 ${isOpen ? 'bg-gradient-to-br from-[#0f4a9b] to-[#0a3a79] shadow-lg shadow-blue-900/20' : 'bg-[#E2E8F0]'}`}>
@@ -99,7 +99,7 @@ export default function ParentsTrustSection({
                           transition={{ duration: 0.25 }}
                           className="overflow-hidden"
                         >
-                          <div className="px-5 pb-5 pl-[72px]">
+                          <div className="px-5 pb-5 ps-[72px]">
                             <div className="w-8 h-[2px] bg-[#C7A24A] mb-3"></div>
                             <p className="text-sm text-[#6B7280] leading-relaxed" dangerouslySetInnerHTML={{ __html: item.desc }}></p>
                           </div>

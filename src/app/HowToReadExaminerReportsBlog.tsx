@@ -22,7 +22,7 @@ import { breadcrumbSchema, articleSchema } from './shared/schemas';
 import { WhatsAppIcon } from './shared/WhatsAppIcon';
 
 const BLOG = {
-  title: 'How to Read an Examiner Report: IGCSE, A-Level and IB | Ustaad',
+  title: 'How to Read an Examiner Report: IGCSE, A-Level, IB | Ustaad',
   titleLine1: 'How to Read an Examiner Report',
   titleLine2: 'for IGCSE, A-Level and IB',
   h1: 'How to Read an Examiner Report for IGCSE, A-Level and IB',
@@ -173,7 +173,7 @@ function SocialShare({ url, title, center }: { url: string; title: string; cente
   const enc = encodeURIComponent(url);
   const encT = encodeURIComponent(title);
   return (
-    <div className={`flex items-center gap-1.5 ${center ? 'justify-center' : 'ml-auto sm:ml-2'}`}>
+    <div className={`flex items-center gap-1.5 ${center ? 'justify-center' : 'ms-auto sm:ms-2'}`}>
       <a
         href={`https://wa.me/?text=${encT}%20${enc}`}
         target="_blank"
@@ -334,7 +334,7 @@ export default function HowToReadExaminerReportsBlog() {
             </h1>
 
             {/* Description / Subtitle */}
-            <p className="text-gray-500 text-sm lg:text-[15px] leading-relaxed mb-3 text-left">
+            <p className="text-gray-500 text-sm lg:text-[15px] leading-relaxed mb-3 text-start">
               {BLOG.subtitle}
             </p>
 
@@ -406,7 +406,7 @@ export default function HowToReadExaminerReportsBlog() {
           <TOC open={tocOpen} setOpen={setTocOpen} />
 
           {/* ── PROSE CONTENT ── */}
-          <div className="space-y-4 text-sm lg:text-[15px] text-gray-700 leading-[1.8] text-left">
+          <div className="space-y-4 text-sm lg:text-[15px] text-gray-700 leading-[1.8] text-start">
 
             {/* SECTION 01 */}
             <SectionHeading num="01" id="the-document-top-students-read">
@@ -435,7 +435,7 @@ export default function HowToReadExaminerReportsBlog() {
               <div className="px-4 py-2 border-b border-[#0f4a9b]/10 bg-[#0f4a9b]/5 flex items-center">
                 <span className="text-[10px] font-extrabold text-[#0f4a9b] uppercase tracking-[0.13em]">EXAMINER REALITY CHECK</span>
               </div>
-              <div className="px-4 py-3.5 text-sm text-gray-700 leading-[1.75] text-left space-y-2">
+              <div className="px-4 py-3.5 text-sm text-gray-700 leading-[1.75] text-start space-y-2">
                 <p>
                   Examiners do not mark to catch students out, but they must apply the mark scheme in the same way to every script. If many candidates write that concentrations at equilibrium are <em>"equal"</em> rather than <em>"constant"</em>, the examiner cannot give the mark, and the report is where that pattern is explained.
                 </p>
@@ -452,7 +452,7 @@ export default function HowToReadExaminerReportsBlog() {
             </p>
 
             <div className="overflow-x-auto my-6 border border-slate-200 rounded-xl">
-              <table className="w-full text-left text-xs sm:text-sm border-collapse">
+              <table className="w-full text-start text-xs sm:text-sm border-collapse">
                 <thead>
                   <tr className="bg-[#0f4a9b]/5 text-[#0a1f3d] font-bold border-b border-slate-200">
                     <th className="p-3">Feature</th>
@@ -829,7 +829,7 @@ export default function HowToReadExaminerReportsBlog() {
                       <button
                         onClick={() => setActiveFaq(isOpen ? null : i)}
                         aria-expanded={isOpen}
-                        className="flex-1 flex items-center gap-2.5 text-left rounded-full border"
+                        className="flex-1 flex items-center gap-2.5 text-start rounded-full border"
                         style={{
                           minHeight: 44,
                           padding: '7px 14px',
@@ -863,7 +863,7 @@ export default function HowToReadExaminerReportsBlog() {
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: -6 }}
                           transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                          className="ml-[28px]"
+                          className="ms-[28px]"
                         >
                           <div
                             className="flex items-start gap-2.5 rounded-2xl border p-3.5"
@@ -873,7 +873,7 @@ export default function HowToReadExaminerReportsBlog() {
                               boxShadow: '0 3px 12px rgba(15,74,155,0.05)'
                             }}
                           >
-                            <p className="flex-1 text-gray-600 text-[13px] leading-relaxed text-left">{faq.a}</p>
+                            <p className="flex-1 text-gray-600 text-[13px] leading-relaxed text-start">{faq.a}</p>
                             <span
                               className="flex-shrink-0 flex items-center justify-center rounded-full"
                               style={{ width: 28, height: 28, minWidth: 28, background: '#0f4a9b', color: '#fff' }}

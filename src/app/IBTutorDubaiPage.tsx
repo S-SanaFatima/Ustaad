@@ -1004,7 +1004,7 @@ export default function IBTutorDubaiPage() {
                       </div>
 
                       {/* 3D Target with Magnifying Glass & Blueprint Graphic */}
-                      <div className="w-14 h-14 shrink-0 -mt-1 -mr-1">
+                      <div className="w-14 h-14 shrink-0 -mt-1 -me-1">
                         <svg viewBox="0 0 70 70" className="w-full h-full drop-shadow-xs" aria-hidden="true">
                           <defs>
                             <linearGradient id="targGlassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -1065,7 +1065,7 @@ export default function IBTutorDubaiPage() {
                       </div>
 
                       {/* 3D Stacked Papers + Graduation Cap + Golden Seal */}
-                      <div className="w-14 h-14 shrink-0 -mt-1 -mr-1">
+                      <div className="w-14 h-14 shrink-0 -mt-1 -me-1">
                         <svg viewBox="0 0 70 70" className="w-full h-full drop-shadow-xs" aria-hidden="true">
                           <defs>
                             <linearGradient id="cwPaperGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -1110,7 +1110,7 @@ export default function IBTutorDubaiPage() {
                       2. Coursework Matters
                     </h3>
                     <p className="text-slate-600 text-[11.5px] sm:text-xs leading-relaxed">
-                      The Internal Assessment (IA), Extended Essay (EE), and Theory of Knowledge (TOK) carry real weight across both years. A poor IA draft locks in lower marks before students ever walk into the final exam hall.
+                      The Internal Assessment (IA), Extended Essay (EE), and Theory of Knowledge (TOK) carry real weight across both years. A poor IA draft locks in lower marks before students ever walk into the final exam hall. Biology students can start with our guide to <a href="/blogs/ib-biology-ia-research-question" className="font-semibold text-[#0f4a9b] underline">choosing an IB Biology IA research question</a>.
                     </p>
                   </div>
 
@@ -1129,7 +1129,7 @@ export default function IBTutorDubaiPage() {
                       </div>
 
                       {/* 3D Compass Dial + Magnifier Decoder Graphic */}
-                      <div className="w-14 h-14 shrink-0 -mt-1 -mr-1">
+                      <div className="w-14 h-14 shrink-0 -mt-1 -me-1">
                         <svg viewBox="0 0 70 70" className="w-full h-full drop-shadow-xs" aria-hidden="true">
                           <defs>
                             <linearGradient id="cmdMintGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -1591,7 +1591,7 @@ export default function IBTutorDubaiPage() {
 
                     {/* Downward indicator triangle caret in Ustaad blue tone */}
                     {isActive && (
-                      <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[6px] border-t-[#082a5c] z-20 pointer-events-none" />
+                      <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-0 h-0 border-s-[6px] border-s-transparent border-e-[6px] border-e-transparent border-t-[6px] border-t-[#082a5c] z-20 pointer-events-none" />
                     )}
                   </button>
                 </Fragment>
@@ -1606,7 +1606,7 @@ export default function IBTutorDubaiPage() {
               {activeGrade > 0 ? (
                 <div
                   onClick={() => setActiveGrade(activeGrade - 1)}
-                  className="hidden md:block w-36 lg:w-48 shrink-0 rounded-3xl border border-blue-200/70 bg-white/80 backdrop-blur-xs p-4 lg:p-5 opacity-50 hover:opacity-85 transition-all cursor-pointer scale-95 select-none text-left shadow-xs hover:border-[#0f4a9b]/50 hover:shadow-sm"
+                  className="hidden md:block w-36 lg:w-48 shrink-0 rounded-3xl border border-blue-200/70 bg-white/80 backdrop-blur-xs p-4 lg:p-5 opacity-50 hover:opacity-85 transition-all cursor-pointer scale-95 select-none text-start shadow-xs hover:border-[#0f4a9b]/50 hover:shadow-sm"
                 >
                   <span className="text-[10px] font-bold text-[#0f4a9b] uppercase tracking-wider block mb-1">
                     IB Level {IB_GRADE_LEVELS[activeGrade - 1].grade}
@@ -1627,7 +1627,7 @@ export default function IBTutorDubaiPage() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -8, scale: 0.98 }}
                   transition={{ duration: 0.22, ease: 'easeOut' }}
-                  className="w-full max-w-xl rounded-3xl border-2 border-[#0f4a9b] bg-white p-5 sm:p-7 shadow-[0_16px_44px_rgba(15,74,155,0.14)] relative z-10 text-left overflow-hidden"
+                  className="w-full max-w-xl rounded-3xl border-2 border-[#0f4a9b] bg-white p-5 sm:p-7 shadow-[0_16px_44px_rgba(15,74,155,0.14)] relative z-10 text-start overflow-hidden"
                 >
                   {/* Top Glowing Gradient Bar */}
                   <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0f4a9b] via-[#38bdf8] to-[#0f4a9b]" />
@@ -1655,7 +1655,7 @@ export default function IBTutorDubaiPage() {
               {activeGrade < IB_GRADE_LEVELS.length - 1 ? (
                 <div
                   onClick={() => setActiveGrade(activeGrade + 1)}
-                  className="hidden md:block w-36 lg:w-48 shrink-0 rounded-3xl border border-blue-200/70 bg-white/80 backdrop-blur-xs p-4 lg:p-5 opacity-50 hover:opacity-85 transition-all cursor-pointer scale-95 select-none text-left shadow-xs hover:border-[#0f4a9b]/50 hover:shadow-sm"
+                  className="hidden md:block w-36 lg:w-48 shrink-0 rounded-3xl border border-blue-200/70 bg-white/80 backdrop-blur-xs p-4 lg:p-5 opacity-50 hover:opacity-85 transition-all cursor-pointer scale-95 select-none text-start shadow-xs hover:border-[#0f4a9b]/50 hover:shadow-sm"
                 >
                   <span className="text-[10px] font-bold text-[#0f4a9b] uppercase tracking-wider block mb-1">
                     IB Level {IB_GRADE_LEVELS[activeGrade + 1].grade}
@@ -2455,7 +2455,7 @@ export default function IBTutorDubaiPage() {
 
             <div className="grid md:grid-cols-[210px_1fr] gap-6 lg:gap-8 items-center relative z-10">
               {/* DESKTOP Tutor Photo with Vibrant Green Border (hidden on mobile, replaced by lockup above) */}
-              <div className="hidden md:flex text-center md:text-left flex-col items-center md:items-start">
+              <div className="hidden md:flex text-center md:text-start flex-col items-center md:items-start">
                 <div className="relative inline-block rounded-[26px] p-1 border-[3px] border-[#38a169] bg-white shadow-md">
                   <div className="w-40 h-40 sm:w-44 sm:h-44 rounded-[20px] overflow-hidden bg-slate-100">
                     <img
@@ -2531,7 +2531,7 @@ export default function IBTutorDubaiPage() {
               <span>Verified</span>
             </div>
           </div>
-          <div className="rounded-3xl border border-white/15 bg-white/5 backdrop-blur-md p-6 sm:p-8 shadow-2xl relative text-left">
+          <div className="rounded-3xl border border-white/15 bg-white/5 backdrop-blur-md p-6 sm:p-8 shadow-2xl relative text-start">
             <div className="text-6xl font-serif text-white/15 absolute top-3 left-6 select-none pointer-events-none">“</div>
             <p className="relative z-10 text-white text-base sm:text-lg lg:text-xl font-medium leading-relaxed mb-6 pt-2">
               &ldquo;Sincere, encouraging, and passionate for his work. He put sufficient effort to elevate the education and knowledge of my son significantly.&rdquo;
@@ -2591,7 +2591,7 @@ export default function IBTutorDubaiPage() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="lg:col-span-5 flex flex-col items-start text-left lg:sticky lg:top-24"
+              className="lg:col-span-5 flex flex-col items-start text-start lg:sticky lg:top-24"
             >
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0f4a9b]/5 border border-[#0f4a9b]/12 text-[#0f4a9b] text-xs font-bold mb-4">
                 <span className="flex items-center justify-center w-4 h-4 rounded-full bg-[#0f4a9b]/10 text-[10px]">?</span>
@@ -2643,7 +2643,7 @@ export default function IBTutorDubaiPage() {
                         type="button"
                         onClick={() => toggleFaq(i)}
                         aria-expanded={isOpen}
-                        className="flex-1 flex items-center gap-3 text-left rounded-full border bg-white shadow-xs"
+                        className="flex-1 flex items-center gap-3 text-start rounded-full border bg-white shadow-xs"
                         style={{
                           minHeight: '52px',
                           padding: '10px 16px',
@@ -2674,7 +2674,7 @@ export default function IBTutorDubaiPage() {
                     </div>
 
                     {/* Always in the HTML (indexable); shown when open */}
-                    <div hidden={!isOpen} className="ml-[52px]">
+                    <div hidden={!isOpen} className="ms-[52px]">
                           <div
                             className="flex items-start gap-3 rounded-2xl border p-4.5 bg-[#f8fafc]"
                             style={{

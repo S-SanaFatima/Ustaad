@@ -67,7 +67,7 @@ export default function GCSEPage() {
         <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/85 to-white/50 sm:via-white/60 sm:to-black/40" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-12 w-full">
-          <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }} className="max-w-3xl pr-4 sm:pr-0">
+          <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }} className="max-w-3xl pe-4 sm:pe-0">
             <div className="inline-flex items-center gap-1.5 px-3.5 py-1 bg-gradient-to-r from-[#0f4a9b]/10 to-[#0a3a79]/10 text-[#0f4a9b] text-xs sm:text-sm font-bold rounded-full mb-3 sm:mb-4 border border-[#0f4a9b]/20 shadow-sm">
               <Landmark className="h-3.5 w-3.5" /> GCSE
             </div>
@@ -411,7 +411,7 @@ export default function GCSEPage() {
                     onClick={() => setActiveChallenge(idx)}
                     whileHover={{ y: -2 }}
                     whileTap={{ scale: 0.98 }}
-                    className={`relative text-left p-4 sm:p-5 rounded-2xl transition-all duration-300 flex flex-col justify-between overflow-hidden cursor-pointer ${
+                    className={`relative text-start p-4 sm:p-5 rounded-2xl transition-all duration-300 flex flex-col justify-between overflow-hidden cursor-pointer ${
                       isActive
                         ? 'bg-white border-2 border-[#0f4a9b] shadow-[0_12px_30px_rgba(15,74,155,0.14)] ring-4 ring-[#0f4a9b]/10'
                         : 'bg-white/80 hover:bg-white border border-gray-200 hover:border-[#0f4a9b]/30 shadow-sm hover:shadow-md'
@@ -584,9 +584,9 @@ export default function GCSEPage() {
                               setActiveFramework(idx);
                             }
                           }}
-                          className="w-full text-left p-3 sm:p-4 flex items-center justify-between cursor-pointer"
+                          className="w-full text-start p-3 sm:p-4 flex items-center justify-between cursor-pointer"
                         >
-                          <div className="flex items-center gap-3 sm:gap-3.5 min-w-0 pl-1">
+                          <div className="flex items-center gap-3 sm:gap-3.5 min-w-0 ps-1">
                             <div
                               className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0 transition-all duration-300 ${
                                 isActive
@@ -632,7 +632,7 @@ export default function GCSEPage() {
                               transition={{ duration: 0.25, ease: "easeInOut" }}
                               className="lg:hidden overflow-hidden"
                             >
-                              <div className="px-4 pb-3.5 pt-1 pl-4 sm:pl-14 border-t border-slate-100 bg-blue-50/20 text-xs sm:text-sm text-gray-600 leading-relaxed font-normal">
+                              <div className="px-4 pb-3.5 pt-1 ps-4 sm:ps-14 border-t border-slate-100 bg-blue-50/20 text-xs sm:text-sm text-gray-600 leading-relaxed font-normal">
                                 {item.desc}
                               </div>
                             </motion.div>
@@ -1041,7 +1041,7 @@ export default function GCSEPage() {
                         transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
                       },
                     }}
-                    className="inline-block mr-2"
+                    className="inline-block me-2"
                   >
                     {word}
                   </motion.span>
@@ -1140,7 +1140,7 @@ export default function GCSEPage() {
                 </span>
               </h2>
             </div>
-            <p className="text-gray-600 text-sm sm:text-base font-medium max-w-xs lg:text-right leading-relaxed">
+            <p className="text-gray-600 text-sm sm:text-base font-medium max-w-xs lg:text-end leading-relaxed">
               GCSE is widely studied across every emirate in the UAE.
             </p>
           </div>
@@ -1206,7 +1206,7 @@ export default function GCSEPage() {
             <div className="flex-shrink-0 w-11 h-11 rounded-xl bg-gradient-to-br from-[#0f4a9b] to-[#0a3a79] flex items-center justify-center shadow-md shadow-[#0f4a9b]/25 text-white">
               <MapPin className="h-5 w-5" />
             </div>
-            <p className="text-gray-600 text-sm sm:text-[14px] leading-relaxed text-left flex-1 font-normal">
+            <p className="text-gray-600 text-sm sm:text-[14px] leading-relaxed text-start flex-1 font-normal">
               For many families in the UAE, GCSE is part of a longer plan that traces back to the United Kingdom or follows a{' '}
               <a href="/british-curriculum" className="text-[#0f4a9b] font-bold underline hover:text-[#0a3a79] transition-colors">
                 British system school
@@ -1259,7 +1259,7 @@ export default function GCSEPage() {
                       <button
                         onClick={() => setOpenFaq(isOpen ? null : i)}
                         aria-expanded={isOpen}
-                        className="flex-1 flex items-center gap-3 text-left rounded-full border"
+                        className="flex-1 flex items-center gap-3 text-start rounded-full border"
                         style={{
                           minHeight: '48px', padding: '8px 14px', cursor: 'pointer',
                           background: 'transparent', borderColor: 'rgba(15,74,155,0.1)',
@@ -1283,7 +1283,7 @@ export default function GCSEPage() {
                     </div>
                     <div hidden={!isOpen}>
                       <div
-                        className="ml-[56px] flex items-start gap-3 rounded-2xl border p-4"
+                        className="ms-[56px] flex items-start gap-3 rounded-2xl border p-4"
                         style={{
                           background: '#f8fafc',
                           borderColor: 'rgba(15,74,155,0.15)',

@@ -18,7 +18,7 @@
  "The 4-step \"fading support\" protocol": "بروتوكول «التخفيف التدريجي للدعم» في 4 خطوات",
  "Five question prompts UAE parents can use at home": "خمسة أسئلة توجيهية يمكن لأولياء الأمور في الإمارات استخدامها في المنزل",
  "How 1-to-1 mentorship restores exam independence": "كيف يعيد التوجيه الفردي للطالب استقلاليته في الامتحان",
- "A Year 11 student in Dubai sits down at her revision desk, completes eight chemistry problems from the end-of-chapter review, and gets seven of them correct. Her notes are beautifully arranged in highlighters, and she feels ready.": "طالبة في الصف الحادي عشر (Year 11) في دبي تجلس إلى مكتب المراجعة، وتحلّ ثماني مسائل كيمياء من مراجعة نهاية الفصل، وتصيب في سبع منها. ملاحظاتها مرتّبة بشكل جميل بأقلام التظليل، وتشعر بأنها مستعدة.",
+ "A Year 11 student in Dubai sits down at her revision desk, completes eight chemistry problems from the end-of-chapter review, and gets seven of them correct. Her notes are beautifully arranged in highlighters, and she feels ready.": "طالبة في السنة 11 (السنة 11) في دبي تجلس إلى مكتب المراجعة، وتحلّ ثماني مسائل كيمياء من مراجعة نهاية الفصل، وتصيب في سبع منها. ملاحظاتها مرتّبة بشكل جميل بأقلام التظليل، وتشعر بأنها مستعدة.",
  "Two weeks later, during mock examinations, she opens Paper 4. On question three, she stares at the page for six minutes in total silence. Her mind feels completely blank. She writes down a stray formula, crosses it out, and moves on with a racing heart.": "بعد أسبوعين، وخلال الامتحانات التجريبية، تفتح الورقة 4. وعند السؤال الثالث، تحدّق في الصفحة ست دقائق كاملة في صمت تام. تشعر بأن ذهنها فارغ تمامًا. تكتب معادلة عشوائية، ثم تشطبها، وتنتقل إلى غيره وقلبها يخفق بسرعة.",
  "When the graded papers are returned, her parents ask the inevitable question:": "عندما تعود الأوراق مصحّحة، يطرح والداها السؤال الذي لا مفرّ منه:",
  "“You did questions like this on Tuesday evening. Why couldn’t you do this one?”": "«حللتِ أسئلة مثل هذا مساء الثلاثاء. لماذا لم تستطيعي حلّ هذا السؤال؟»",
@@ -130,7 +130,7 @@
  "Unstructured Exam Drills:": "تدريبات امتحانية غير منظّمة:",
  "Moving early from topical worksheets to mixed, multi-topic past papers so the student masters topic diagnosis.": "الانتقال مبكرًا من أوراق العمل المصنّفة حسب الموضوع إلى أوراق امتحانات سابقة مختلطة متعددة المواضيع، ليتقن الطالب تشخيص الموضوع.",
  "After each mixed past paper, the examiner report shows which questions most candidates found hard and why. See our guide to": "بعد كل ورقة امتحان سابقة مختلطة، يُظهر تقرير الممتحنين الأسئلة التي وجدها معظم المرشحين صعبة وسبب ذلك. اطّلع على دليلنا حول",
- "reading examiner reports": "قراءة تقارير المصححين",
+ "reading examiner reports": "قراءة تقارير الممتحنين",
  "Why does my child understand maths and science in class but fail tests?": "لماذا يفهم طفلي الرياضيات والعلوم في الفصل لكنه يرسب في الاختبارات؟",
  "In class, the teacher provides the starting schema, cues, and sequence, meaning the student only needs to evaluate individual steps. In an exam, all cues are removed, and the student must diagnose which topic is being tested and initiate the entry step entirely alone. Understanding is passive recognition; exam performance is unassisted production.": "في الفصل، يقدّم المعلم مخطط البداية والإشارات والتسلسل، بحيث لا يحتاج الطالب إلا إلى تقييم الخطوات منفردة. أما في الامتحان، فتُزال كل الإشارات، ويجب على الطالب أن يشخّص الموضوع الذي يُختبر فيه وأن يبدأ خطوة الدخول وحده تمامًا. الفهم تعرّف سلبي، والأداء في الامتحان إنتاج دون مساعدة.",
  "What is the \"scaffolding trap\"?": "ما هو «فخ السقالات التعليمية»؟",
@@ -230,5 +230,7 @@
  "Unstructured Exam Drills: Moving early from topical worksheets to mixed, multi-topic past papers so the student masters topic diagnosis. ::: Unstructured Exam Drills:": "تدريبات امتحانية غير منظّمة:",
  "Unstructured Exam Drills: Moving early from topical worksheets to mixed, multi-topic past papers so the student masters topic diagnosis. ::: Moving early from topical worksheets to mixed, multi-topic past papers so the student masters topic diagnosis.": "الانتقال مبكرًا من أوراق العمل المصنّفة حسب الموضوع إلى أوراق امتحانات سابقة مختلطة متعددة المواضيع، ليتقن الطالب تشخيص الموضوع.",
  "After each mixed past paper, the examiner report shows which questions most candidates found hard and why. See our guide to reading examiner reports. ::: After each mixed past paper, the examiner report shows which questions most candidates found hard and why. See our guide to": "بعد كل ورقة امتحان سابقة مختلطة، يُظهر تقرير الممتحنين الأسئلة التي وجدها معظم المرشحين صعبة وسبب ذلك. اطّلع على دليلنا حول",
- "After each mixed past paper, the examiner report shows which questions most candidates found hard and why. See our guide to reading examiner reports. ::: reading examiner reports": "قراءة تقارير الممتحنين."
+ "After each mixed past paper, the examiner report shows which questions most candidates found hard and why. See our guide to reading examiner reports. ::: reading examiner reports": "قراءة تقارير الممتحنين.",
+ "__title": "فخ السقالات التعليمية: لماذا يتجمد الطلاب؟ | Ustaad",
+ "__description": "يتابع طفلك كل درس لكنه يتجمد أمام أسئلة الامتحان؟ اعرف كيف يعمل فخ السقالات التعليمية، وكيف يبني الأهل في الإمارات استقلالية أبنائهم في الامتحان."
 }

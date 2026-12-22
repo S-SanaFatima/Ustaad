@@ -1,9 +1,9 @@
 export const BritishLandmarkWatermark = ({ className = "" }: { className?: string }) => (
-  <img src="/british.png" alt="British Curriculum Big Ben Landmark" aria-hidden="true" className={className} style={{ objectFit: 'contain' }} />
+  <img src="/british.webp" width={383} height={640} loading="lazy" decoding="async" alt="British Curriculum Big Ben Landmark" aria-hidden="true" className={className} style={{ objectFit: 'contain' }} />
 );
 
 export const AmericanLandmarkWatermark = ({ className = "" }: { className?: string }) => (
-  <img src="/american.png" alt="American Curriculum Statue of Liberty Landmark" aria-hidden="true" className={className} style={{ objectFit: 'contain' }} />
+  <img src="/american.webp" width={205} height={640} loading="lazy" decoding="async" alt="American Curriculum Statue of Liberty Landmark" aria-hidden="true" className={className} style={{ objectFit: 'contain' }} />
 );
 
 export const IBWorldWatermark = ({ className = "" }: { className?: string }) => (

@@ -114,7 +114,7 @@ function ReviewsScroller() {
     <button
       type="button"
       onClick={() => go(idx)}
-      className="hidden md:block w-[22%] shrink-0 text-left opacity-40 hover:opacity-70 transition duration-300"
+      className="hidden md:block w-[22%] shrink-0 text-start opacity-40 hover:opacity-70 transition duration-300"
       aria-label={`Show review by ${PARENT_REVIEWS[idx].name}`}
     >
       <div className="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm relative overflow-hidden h-full">
@@ -518,7 +518,7 @@ export default function MathsTutorDubaiPage() {
             variants={{ hidden: { opacity: 0, y: 8 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } } }}
             className="text-blue-100/80 text-sm sm:text-base md:text-[17px] leading-relaxed max-w-2xl mb-6 md:mb-8 px-2 italic"
           >
-            One-to-one Maths tutoring for GCSE, IGCSE and <a href="/a-level-tutor-dubai" className="underline font-bold text-amber-300 hover:text-white">A-Level Maths tuition in Dubai</a>, matched to your child&apos;s exact exam board and school syllabus.
+            Online one-to-one maths tutoring for GCSE, IGCSE and <a href="/a-level-tutor-dubai" className="underline font-bold text-amber-300 hover:text-white">A-Level Maths tuition in Dubai</a>, matched to your child&apos;s exact exam board and school syllabus.
           </motion.p>
 
           {/* Hero CTAs */}
@@ -806,7 +806,7 @@ export default function MathsTutorDubaiPage() {
 
                     {/* Floating 3D Mathematical Blueprint in Background */}
                     <motion.div
-                      className="absolute -right-4 -bottom-4 sm:-right-2 sm:-bottom-2 w-52 h-52 sm:w-64 sm:h-64 pointer-events-none opacity-25 sm:opacity-30 group-hover:opacity-40 transition-opacity duration-500 overflow-visible"
+                      className="card-art absolute -end-4 -bottom-4 sm:-end-2 sm:-bottom-2 w-52 h-52 sm:w-64 sm:h-64 pointer-events-none opacity-25 sm:opacity-30 group-hover:opacity-40 transition-opacity duration-500 overflow-visible"
                       animate={{
                         x: [0, 8, -6, 0],
                         y: [0, -7, 5, 0],
@@ -837,7 +837,7 @@ export default function MathsTutorDubaiPage() {
                       <h3 className="text-base sm:text-lg font-black text-[#0a1f3d] mb-1.5 leading-snug">
                         {step.title}
                       </h3>
-                      <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed mb-3 pr-6 sm:pr-10">
+                      <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed mb-3 pe-6 sm:pe-10">
                         {step.desc}
                       </p>
 
@@ -1417,7 +1417,7 @@ export default function MathsTutorDubaiPage() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="lg:col-span-5 flex flex-col items-start text-left lg:sticky lg:top-24"
+              className="lg:col-span-5 flex flex-col items-start text-start lg:sticky lg:top-24"
             >
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0f4a9b]/5 border border-[#0f4a9b]/12 text-[#0f4a9b] text-xs font-bold mb-4">
                 <span className="flex items-center justify-center w-4 h-4 rounded-full bg-[#0f4a9b]/10 text-[10px]">?</span>
@@ -1463,7 +1463,7 @@ export default function MathsTutorDubaiPage() {
                         type="button"
                         onClick={() => setOpenFaq(isOpen ? null : i)}
                         aria-expanded={isOpen}
-                        className="flex-1 flex items-center gap-3 text-left rounded-full border bg-white shadow-sm"
+                        className="flex-1 flex items-center gap-3 text-start rounded-full border bg-white shadow-sm"
                         style={{ minHeight: '52px', padding: '10px 16px', cursor: 'pointer', borderColor: isOpen ? '#0f4a9b' : 'rgba(15,74,155,0.12)' }}
                       >
                         <span className="flex-1 font-semibold text-[#0a1f3d] text-[14px] leading-snug">{f.q}</span>
@@ -1489,7 +1489,7 @@ export default function MathsTutorDubaiPage() {
                           animate={{ opacity: 1, height: 'auto' }}
                           exit={{ opacity: 0, height: 0 }}
                           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                          className="ml-[52px] overflow-hidden"
+                          className="ms-[52px] overflow-hidden"
                         >
                           <div className="flex items-start gap-3 rounded-2xl border p-4.5 bg-[#f8fafc]" style={{ borderColor: 'rgba(15,74,155,0.15)', boxShadow: '0 4px 16px rgba(15,74,155,0.06)' }}>
                             <p className="flex-1 text-gray-600 text-[13.5px] leading-relaxed">{f.a}</p>

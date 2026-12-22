@@ -6,7 +6,7 @@ import SEOHead from './shared/SEOHead';
 import { localBusinessSchema, breadcrumbSchema, articleSchema, faqSchema } from './shared/schemas';
 
 const BLOG = {
-  title: 'Exam Panic in UAE Students: What Parents Notice Too Late | Ustaad',
+  title: 'Exam Panic: What UAE Parents Notice Too Late | Ustaad',
   titleLine1: '"My Child Only Panics Right Before Exams"',
   titleLine2: 'What UAE Parents Often Notice Too Late',
   slug: 'exam-panic-before-exams-uae',
@@ -92,7 +92,7 @@ function SectionHeading({ num, id, children }: { num: string; id: string; childr
 // ── Bullet list ───────────────────────────────────────────────────
 function BulletList({ items }: { items: React.ReactNode[] }) {
   return (
-    <ul className="my-2 space-y-1.5 pl-1">
+    <ul className="my-2 space-y-1.5 ps-1">
       {items.map((item, i) => (
         <li key={i} className="flex items-start gap-2.5 text-sm text-gray-700">
           <span className="shrink-0 mt-[7px] w-1.5 h-1.5 rounded-full bg-[#0f4a9b]/50" />
@@ -120,7 +120,7 @@ function MisconceptionCard({ num, title, children }: { num: string; title: strin
   return (
     <div className="p-4 bg-[#f8fafd] rounded-xl border border-slate-100 mb-2">
       <p className="font-bold text-[#0a1f3d] text-sm mb-1.5">
-        <span className="text-[#0f4a9b]/50 mr-1">Misconception {num}:</span>
+        <span className="text-[#0f4a9b]/50 me-1">Misconception {num}:</span>
         <span className="italic">{title}</span>
       </p>
       <div className="text-sm text-gray-600 leading-relaxed text-justify">{children}</div>
@@ -209,7 +209,7 @@ function FAQAccordion() {
                 <span className="font-extrabold text-sm">?</span>
               </button>
               <button onClick={() => setActive(isOpen ? null : i)} aria-expanded={isOpen}
-                className="flex-1 flex items-center gap-2.5 text-left rounded-full border"
+                className="flex-1 flex items-center gap-2.5 text-start rounded-full border"
                 style={{ minHeight: 44, padding: '7px 14px', cursor: 'pointer', background: 'transparent', borderColor: isOpen ? 'rgba(15,74,155,0.25)' : 'rgba(15,74,155,0.1)' }}>
                 <span className="flex-1 font-semibold text-[#0a1f3d] text-[13px] leading-snug">{faq.q}</span>
                 <span className="flex-shrink-0 flex items-center justify-center"
@@ -220,7 +220,7 @@ function FAQAccordion() {
             </div>
             <AnimatePresence initial={false}>
               <div hidden={!isOpen}>
-                <motion.div initial={false} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }} className="ml-[48px]">
+                <motion.div initial={false} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }} className="ms-[48px]">
                   <div className="flex items-start gap-2.5 rounded-2xl border p-3.5"
                     style={{ background: '#f8fafc', borderColor: 'rgba(15,74,155,0.12)', boxShadow: '0 3px 12px rgba(15,74,155,0.05)' }}>
                     <p className="flex-1 text-gray-600 text-[13px] leading-relaxed text-justify">{faq.a}</p>
@@ -248,7 +248,7 @@ export default function ExamPanicBlog() {
   return (
     <Layout>
       <SEOHead
-        title="Exam Panic in UAE Students: What Parents Notice Too Late | Ustaad"
+        title="Exam Panic: What UAE Parents Notice Too Late | Ustaad"
         description={BLOG.description}
         canonical={canonical}
         ogImage={BLOG.heroImage}
@@ -559,14 +559,14 @@ export default function ExamPanicBlog() {
               <div className="absolute top-3 right-3">
                 <span className="inline-block px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-widest text-[#0f4a9b] border border-[#0f4a9b]/15 bg-[#0f4a9b]/5">About the Author</span>
               </div>
-              <p className="font-extrabold text-[#0a1f3d] text-sm mb-1 pr-28 mt-4">Nimra Shahzada | Education Counsellor &amp; Student Support Specialist</p>
+              <p className="font-extrabold text-[#0a1f3d] text-sm mb-1 pe-28 mt-4">Nimra Shahzada | Education Counsellor &amp; Student Support Specialist</p>
               <p className="text-xs text-gray-500 leading-relaxed text-justify">Nimra Shahzada holds a Bachelor's degree in Psychology and works as an Education Counsellor with children across different school settings and age groups. Her work focuses on student wellbeing, academic confidence, and emotional support during high-pressure learning periods. She helps families build calmer, more consistent routines before pressure starts affecting their child's performance and wellbeing.</p>
             </div>
             <div className="relative rounded-2xl border border-[#C7A24A]/15 bg-gradient-to-br from-white to-[#fdf9f0] p-4 overflow-hidden">
               <div className="absolute top-3 right-3">
                 <span className="inline-block px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-widest text-[#A8892A] border border-[#C7A24A]/20 bg-[#C7A24A]/6">Reviewed By</span>
               </div>
-              <p className="font-extrabold text-[#0a1f3d] text-sm mb-1 pr-24 mt-4">Nida Iqbal | MPhil in Education Leadership and Management</p>
+              <p className="font-extrabold text-[#0a1f3d] text-sm mb-1 pe-24 mt-4">Nida Iqbal | MPhil in Education Leadership and Management</p>
               <p className="text-xs text-gray-500 leading-relaxed text-justify">Nida Iqbal holds an MPhil in Education Leadership and Management. She reviewed this article for educational accuracy and parent relevance, ensuring the guidance reflects sound practice for UAE families navigating exam-related stress.</p>
             </div>
           </div>

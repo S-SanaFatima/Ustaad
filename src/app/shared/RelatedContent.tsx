@@ -106,7 +106,7 @@ export default function RelatedContent({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         {/* Section Header */}
-        <div className="mb-8 sm:mb-10 text-left">
+        <div className="mb-8 sm:mb-10 text-start">
           <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#0a1f3d] tracking-tight">
             {title}
           </h2>
@@ -143,7 +143,7 @@ export default function RelatedContent({
                       <a
                         key={s.href + s.label}
                         href={s.href}
-                        className="group relative block p-3.5 sm:p-4 rounded-xl bg-slate-50/70 hover:bg-blue-50/50 border border-slate-200/70 hover:border-blue-200 hover:shadow-xs transition-all duration-200 text-left overflow-hidden"
+                        className="group relative block p-3.5 sm:p-4 rounded-xl bg-slate-50/70 hover:bg-blue-50/50 border border-slate-200/70 hover:border-blue-200 hover:shadow-xs transition-all duration-200 text-start overflow-hidden"
                       >
                         {/* Continuously Animated Floating Background Icon */}
                         <FloatingBackgroundIcon
@@ -152,7 +152,7 @@ export default function RelatedContent({
                           index={idx}
                         />
 
-                        <div className="relative z-10 pr-6">
+                        <div className="relative z-10 pe-6">
                           <div className="text-xs sm:text-[13.5px] font-bold text-[#0a1f3d] group-hover:text-[#0f4a9b] transition-colors leading-snug">
                             {s.label}
                           </div>
@@ -196,7 +196,7 @@ export default function RelatedContent({
                       <a
                         key={c.href + c.label}
                         href={c.href}
-                        className="group relative block p-3.5 sm:p-4 rounded-xl bg-slate-50/70 hover:bg-amber-50/50 border border-slate-200/70 hover:border-[#C7A24A]/40 hover:shadow-xs transition-all duration-200 text-left overflow-hidden"
+                        className="group relative block p-3.5 sm:p-4 rounded-xl bg-slate-50/70 hover:bg-amber-50/50 border border-slate-200/70 hover:border-[#C7A24A]/40 hover:shadow-xs transition-all duration-200 text-start overflow-hidden"
                       >
                         {/* Continuously Animated Floating Background Icon */}
                         <FloatingBackgroundIcon
@@ -205,7 +205,7 @@ export default function RelatedContent({
                           index={idx}
                         />
 
-                        <div className="relative z-10 pr-6">
+                        <div className="relative z-10 pe-6">
                           <div className="text-xs sm:text-[13.5px] font-bold text-[#0a1f3d] group-hover:text-[#0f4a9b] transition-colors leading-snug">
                             {c.label}
                           </div>

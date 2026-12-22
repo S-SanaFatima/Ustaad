@@ -185,7 +185,7 @@ export function MathsWhiteboard3DSection() {
                         Question 18: Algebraic Fractions &amp; Quadratic Roots
                       </h4>
                     </div>
-                    <div className="text-right">
+                    <div className="text-end">
                       <span className="text-[11px] font-black text-emerald-600 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-md">
                         [5 Marks]
                       </span>
@@ -323,7 +323,7 @@ export function MathsWhiteboard3DSection() {
                   key={card.id}
                   onClick={() => setActiveReason(idx)}
                   onMouseEnter={() => setActiveReason(idx)}
-                  className={`relative rounded-2xl p-4 sm:p-4.5 cursor-pointer transition-all duration-300 border text-left overflow-hidden group ${
+                  className={`relative rounded-2xl p-4 sm:p-4.5 cursor-pointer transition-all duration-300 border text-start overflow-hidden group ${
                     isActive
                       ? 'bg-white border-[#0f4a9b] shadow-[0_10px_28px_rgba(15,74,155,0.12)] -translate-x-1 sm:-translate-x-1.5'
                       : 'bg-white/80 border-slate-200/90 shadow-xs hover:border-slate-300 hover:bg-white'
@@ -336,7 +336,7 @@ export function MathsWhiteboard3DSection() {
                     }`}
                   />
 
-                  <div className="flex items-start gap-3.5 pl-1">
+                  <div className="flex items-start gap-3.5 ps-1">
                     {/* Icon Box */}
                     <div
                       className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-all duration-300 ${

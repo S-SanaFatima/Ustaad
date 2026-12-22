@@ -145,7 +145,7 @@ function SocialShare({ url, title }: { url: string; title: string }) {
   const enc = encodeURIComponent(url);
   const encT = encodeURIComponent(title);
   return (
-    <div className="flex items-center gap-1.5 ml-auto">
+    <div className="flex items-center gap-1.5 ms-auto">
       <a
         href={`https://twitter.com/intent/tweet?url=${enc}&text=${encT}`}
         target="_blank"
@@ -255,7 +255,7 @@ function FAQAccordion() {
               <button
                 onClick={() => setActive(isOpen ? null : i)}
                 aria-expanded={isOpen}
-                className="flex-1 flex items-center gap-2.5 text-left rounded-full border"
+                className="flex-1 flex items-center gap-2.5 text-start rounded-full border"
                 style={{
                   minHeight: 44,
                   padding: '7px 14px',
@@ -285,7 +285,7 @@ function FAQAccordion() {
                   className="overflow-hidden"
                 >
                   <div
-                    className="ml-11 mr-2 p-3.5 rounded-xl border text-xs text-gray-600 leading-relaxed bg-slate-50"
+                    className="ms-11 me-2 p-3.5 rounded-xl border text-xs text-gray-600 leading-relaxed bg-slate-50"
                     style={{ borderColor: 'rgba(15,74,155,0.1)' }}
                   >
                     {faq.a}
@@ -529,38 +529,38 @@ export default function HomeworkHelpBalanceBlog() {
             {/* Comparison Table */}
             <div className="my-5 rounded-xl border border-slate-200 overflow-hidden shadow-xs">
               <div className="overflow-x-auto">
-                <table className="w-full text-xs text-left border-collapse min-w-[500px]">
+                <table className="w-full text-xs text-start border-collapse min-w-[500px]">
                   <thead>
                     <tr className="bg-[#0f4a9b] text-white">
-                      <th className="p-3 w-1/3 font-bold border-r border-white/10">Scenario</th>
-                      <th className="p-3 w-1/3 font-bold border-r border-white/10">Appropriate Help</th>
+                      <th className="p-3 w-1/3 font-bold border-e border-white/10">Scenario</th>
+                      <th className="p-3 w-1/3 font-bold border-e border-white/10">Appropriate Help</th>
                       <th className="p-3 w-1/3 font-bold">Over-Helping</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 bg-white">
                     <tr className="hover:bg-slate-50">
-                      <td className="p-3 border-r border-slate-100 font-semibold text-slate-700">Starting a stuck problem</td>
-                      <td className="p-3 border-r border-slate-100 text-emerald-700 font-medium">"What's the first thing you know for certain here?"</td>
+                      <td className="p-3 border-e border-slate-100 font-semibold text-slate-700">Starting a stuck problem</td>
+                      <td className="p-3 border-e border-slate-100 text-emerald-700 font-medium">"What's the first thing you know for certain here?"</td>
                       <td className="p-3 text-rose-600">Working through the first two steps for them</td>
                     </tr>
                     <tr className="hover:bg-slate-50 bg-[#f8fafd]">
-                      <td className="p-3 border-r border-slate-100 font-semibold text-slate-700">A wrong answer</td>
-                      <td className="p-3 border-r border-slate-100 text-emerald-700 font-medium">Pointing to which line it went wrong, letting them fix it</td>
+                      <td className="p-3 border-e border-slate-100 font-semibold text-slate-700">A wrong answer</td>
+                      <td className="p-3 border-e border-slate-100 text-emerald-700 font-medium">Pointing to which line it went wrong, letting them fix it</td>
                       <td className="p-3 text-rose-600">Correcting it and explaining why</td>
                     </tr>
                     <tr className="hover:bg-slate-50">
-                      <td className="p-3 border-r border-slate-100 font-semibold text-slate-700">An unfamiliar word</td>
-                      <td className="p-3 border-r border-slate-100 text-emerald-700 font-medium">Asking them to guess from context first, then confirming</td>
+                      <td className="p-3 border-e border-slate-100 font-semibold text-slate-700">An unfamiliar word</td>
+                      <td className="p-3 border-e border-slate-100 text-emerald-700 font-medium">Asking them to guess from context first, then confirming</td>
                       <td className="p-3 text-rose-600">Defining it immediately</td>
                     </tr>
                     <tr className="hover:bg-slate-50 bg-[#f8fafd]">
-                      <td className="p-3 border-r border-slate-100 font-semibold text-slate-700">Running out of time</td>
-                      <td className="p-3 border-r border-slate-100 text-emerald-700 font-medium">Stopping and telling the teacher honestly</td>
+                      <td className="p-3 border-e border-slate-100 font-semibold text-slate-700">Running out of time</td>
+                      <td className="p-3 border-e border-slate-100 text-emerald-700 font-medium">Stopping and telling the teacher honestly</td>
                       <td className="p-3 text-rose-600">Finishing it so it looks complete</td>
                     </tr>
                     <tr className="hover:bg-slate-50">
-                      <td className="p-3 border-r border-slate-100 font-semibold text-slate-700">A whole essay or project</td>
-                      <td className="p-3 border-r border-slate-100 text-emerald-700 font-medium">Reading a draft and asking questions about it</td>
+                      <td className="p-3 border-e border-slate-100 font-semibold text-slate-700">A whole essay or project</td>
+                      <td className="p-3 border-e border-slate-100 text-emerald-700 font-medium">Reading a draft and asking questions about it</td>
                       <td className="p-3 text-rose-600">Rewriting sentences or paragraphs</td>
                     </tr>
                   </tbody>
@@ -639,7 +639,7 @@ export default function HomeworkHelpBalanceBlog() {
               A short list of prompts covers most situations where the instinct is to simply explain:
             </p>
 
-            <ul className="space-y-2.5 my-3 pl-2">
+            <ul className="space-y-2.5 my-3 ps-2">
               <li className="flex items-start gap-2.5 text-xs text-gray-700">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#0f4a9b] mt-1.5 shrink-0" />
                 <span><em>"What do you already know that might help here?"</em></span>
@@ -731,7 +731,7 @@ export default function HomeworkHelpBalanceBlog() {
               Most homework friction is ordinary and improves with a clearer approach. Some signs are worth taking more seriously:
             </p>
 
-            <ul className="space-y-2.5 my-3 pl-2">
+            <ul className="space-y-2.5 my-3 ps-2">
               <li className="flex items-start gap-2.5 text-xs text-gray-700">
                 <span className="w-1.5 h-1.5 rounded-full bg-rose-500 mt-1.5 shrink-0" />
                 <span>Tears, shutdowns or refusal most evenings, not just occasionally</span>

@@ -47,7 +47,7 @@ export default function StatsBar({ customText }: StatsBarProps = {}) {
               <div
                 key={i}
                 className={`flex flex-col items-center justify-center text-center px-1.5 sm:px-5 py-3 ${
-                  i === 1 ? 'border-r sm:border-r-0 lg:border-r-0 border-slate-100' : ''
+                  i === 1 ? 'border-e sm:border-e-0 lg:border-e-0 border-slate-100' : ''
                 }`}
               >
                 {/* Permanent Blue Icon Pod from UAE Logo (No Hover) */}

@@ -105,7 +105,7 @@ export function InteractiveComparisonBook3D({
 
                   {/* Layered Book Pages (Stacked Paper Effect on Right Edge) */}
                   <div 
-                    className="absolute top-2 bottom-2 right-[-12px] sm:right-[-15px] w-5 sm:w-6 bg-gradient-to-r from-amber-100 via-amber-50 to-[#fdfbf7] rounded-r-md border-r border-y border-amber-200/80 shadow-md flex flex-col justify-evenly py-3"
+                    className="absolute top-2 bottom-2 right-[-12px] sm:right-[-15px] w-5 sm:w-6 bg-gradient-to-r from-amber-100 via-amber-50 to-[#fdfbf7] rounded-e-md border-e border-y border-amber-200/80 shadow-md flex flex-col justify-evenly py-3"
                     style={{ transform: 'translateZ(-10px)' }}
                   >
                     {[...Array(12)].map((_, i) => (
@@ -128,17 +128,17 @@ export function InteractiveComparisonBook3D({
                     }}
                   >
                     {/* Spine Left Edge Crease Highlight */}
-                    <div className="absolute top-0 bottom-0 left-0 w-4 bg-gradient-to-r from-black/50 via-white/10 to-transparent pointer-events-none border-r border-white/5" />
+                    <div className="absolute top-0 bottom-0 left-0 w-4 bg-gradient-to-r from-black/50 via-white/10 to-transparent pointer-events-none border-e border-white/5" />
 
                     {/* Book Cover Gilded Border Inset */}
                     <div className="absolute inset-2.5 sm:inset-3 rounded-xl border border-[#C7A24A]/40 pointer-events-none" />
                     <div className="absolute inset-3.5 sm:inset-4 rounded-lg border border-[#C7A24A]/20 pointer-events-none" />
 
                     {/* 4 Brass Corner Protectors */}
-                    <div className="absolute top-2.5 left-2.5 w-3.5 h-3.5 border-t-2 border-l-2 border-[#C7A24A] rounded-tl pointer-events-none" />
-                    <div className="absolute top-2.5 right-2.5 w-3.5 h-3.5 border-t-2 border-r-2 border-[#C7A24A] rounded-tr pointer-events-none" />
-                    <div className="absolute bottom-2.5 left-2.5 w-3.5 h-3.5 border-b-2 border-l-2 border-[#C7A24A] rounded-bl pointer-events-none" />
-                    <div className="absolute bottom-2.5 right-2.5 w-3.5 h-3.5 border-b-2 border-r-2 border-[#C7A24A] rounded-br pointer-events-none" />
+                    <div className="absolute top-2.5 left-2.5 w-3.5 h-3.5 border-t-2 border-s-2 border-[#C7A24A] rounded-tl pointer-events-none" />
+                    <div className="absolute top-2.5 right-2.5 w-3.5 h-3.5 border-t-2 border-e-2 border-[#C7A24A] rounded-tr pointer-events-none" />
+                    <div className="absolute bottom-2.5 left-2.5 w-3.5 h-3.5 border-b-2 border-s-2 border-[#C7A24A] rounded-bl pointer-events-none" />
+                    <div className="absolute bottom-2.5 right-2.5 w-3.5 h-3.5 border-b-2 border-e-2 border-[#C7A24A] rounded-br pointer-events-none" />
 
                     {/* Top Cover Header */}
                     <div className="relative z-10 text-center pt-1">
@@ -173,7 +173,7 @@ export function InteractiveComparisonBook3D({
 
                     {/* Hanging Silk Bookmark Ribbon */}
                     <div className="absolute bottom-[-14px] left-1/2 -translate-x-1/2 w-5 h-6 bg-gradient-to-b from-[#C7A24A] to-[#854d0e] rounded-b shadow-md flex items-end justify-center pb-0.5">
-                      <div className="w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-b-[6px] border-b-[#07162c]" />
+                      <div className="w-0 h-0 border-s-[10px] border-s-transparent border-e-[10px] border-e-transparent border-b-[6px] border-b-[#07162c]" />
                     </div>
 
                     {/* Bottom Prompt Bar */}
@@ -248,7 +248,7 @@ export function InteractiveComparisonBook3D({
                 <div className="relative rounded-3xl overflow-hidden border border-[#0f4a9b]/15 shadow-[0_20px_60px_rgba(15,74,155,0.18)] bg-white grid lg:grid-cols-2 gap-0">
                   
                   {/* ── LEFT PAGE: BEFORE (The Usual Grind) ── */}
-                  <div className={`relative p-4 sm:p-5 lg:p-6 bg-gradient-to-br from-[#ffffff] via-[#fcfdff] to-[#f8fafd] border-b lg:border-b-0 lg:border-r border-slate-200/80 flex flex-col justify-between ${
+                  <div className={`relative p-4 sm:p-5 lg:p-6 bg-gradient-to-br from-[#ffffff] via-[#fcfdff] to-[#f8fafd] border-b lg:border-b-0 lg:border-e border-slate-200/80 flex flex-col justify-between ${
                     mobilePage === 0 ? 'flex' : 'hidden lg:flex'
                   }`}>
                     {/* Spine Shadow on Right Edge */}

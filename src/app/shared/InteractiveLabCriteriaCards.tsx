@@ -109,7 +109,7 @@ function UncertaintyEngineWidget() {
           <div className="text-[8.5px] font-mono text-slate-500 font-medium mb-0.5">PROPAGATION:</div>
           <div className="text-[11px] font-mono font-bold text-[#b45309]">{curr.calc}</div>
         </div>
-        <div className="text-right">
+        <div className="text-end">
           <div className="text-[8.5px] font-mono text-slate-500 font-medium mb-0.5">RESULT:</div>
           <div className="text-[11px] font-mono font-bold text-emerald-700">{curr.val}</div>
         </div>
@@ -250,7 +250,7 @@ function EvaluationAuditorWidget() {
         </div>
 
         {/* Random Error Spread */}
-        <div className="text-right">
+        <div className="text-end">
           <div className="text-[8.5px] font-mono text-slate-500 font-medium">RANDOM ERR:</div>
           <div className="text-[10px] font-mono font-bold text-emerald-700">5 Repeats Avg</div>
         </div>
@@ -320,7 +320,7 @@ export function InteractiveLabCriteriaCards() {
               key={i}
               whileHover={{ y: -4 }}
               transition={{ duration: 0.2 }}
-              className={`w-[82vw] max-w-[310px] shrink-0 snap-center sm:w-auto sm:max-w-none group rounded-2xl p-4 text-left relative overflow-hidden bg-white border border-slate-200/90 shadow-2xs hover:shadow-lg ${card.accentGlow} hover:border-[#0f4a9b]/35 transition-all duration-300 flex flex-col justify-between h-full`}
+              className={`w-[82vw] max-w-[310px] shrink-0 snap-center sm:w-auto sm:max-w-none group rounded-2xl p-4 text-start relative overflow-hidden bg-white border border-slate-200/90 shadow-2xs hover:shadow-lg ${card.accentGlow} hover:border-[#0f4a9b]/35 transition-all duration-300 flex flex-col justify-between h-full`}
             >
               <div>
                 {/* Live Animated Laboratory Experiment Simulation */}
@@ -330,7 +330,7 @@ export function InteractiveLabCriteriaCards() {
                 <h3 className="text-[13.5px] sm:text-[14px] font-extrabold text-[#0a1f3d] mb-1.5 leading-tight group-hover:text-[#0f4a9b] transition-colors">
                   {card.title}
                 </h3>
-                <p className="text-slate-600 text-xs leading-relaxed font-normal text-left">
+                <p className="text-slate-600 text-xs leading-relaxed font-normal text-start">
                   {card.desc}
                 </p>
               </div>

@@ -605,7 +605,7 @@ export function CurriculumExpectations3D() {
                 href={c.href}
                 onMouseEnter={() => setHoveredCurriculum(c.id)}
                 onMouseLeave={() => setHoveredCurriculum(null)}
-                className="w-[80vw] max-w-[300px] sm:w-full flex-shrink-0 sm:flex-shrink snap-center text-left relative bg-white border border-slate-200/90 rounded-[22px] p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 overflow-hidden group shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:border-[#0f4a9b]/50 hover:shadow-[0_16px_36px_rgba(15,74,155,0.14)] hover:-translate-y-1 hover:ring-2 hover:ring-inset hover:ring-[#0f4a9b]/20"
+                className="w-[80vw] max-w-[300px] sm:w-full flex-shrink-0 sm:flex-shrink snap-center text-start relative bg-white border border-slate-200/90 rounded-[22px] p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 overflow-hidden group shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:border-[#0f4a9b]/50 hover:shadow-[0_16px_36px_rgba(15,74,155,0.14)] hover:-translate-y-1 hover:ring-2 hover:ring-inset hover:ring-[#0f4a9b]/20"
                 style={{ minHeight: 210 }}
               >
                 {/* Top Ambient Gold / Navy Accent Line */}
@@ -651,8 +651,8 @@ export function CurriculumExpectations3D() {
           <div className="relative overflow-hidden rounded-2xl bg-white/70 backdrop-blur-xl border border-[#0f4a9b]/10 shadow-[0_8px_30px_rgba(15,74,155,0.06)]">
             <div className="absolute -left-16 -top-16 w-48 h-48 bg-[#0f4a9b]/8 rounded-full blur-3xl pointer-events-none" />
             <div className="absolute -right-16 -bottom-16 w-48 h-48 bg-[#C7A24A]/8 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-[#C7A24A] to-[#A8892A] rounded-l-2xl" />
-            <div className="relative px-6 py-5 sm:px-8 sm:py-6 pl-8 flex items-center gap-4">
+            <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-[#C7A24A] to-[#A8892A] rounded-s-2xl" />
+            <div className="relative px-6 py-5 sm:px-8 sm:py-6 ps-8 flex items-center gap-4">
               <div className="w-10 h-10 bg-gradient-to-br from-[#C7A24A] to-[#A8892A] rounded-xl flex items-center justify-center shadow-[0_4px_14px_rgba(199,162,74,0.35)] flex-shrink-0">
                 <BadgeCheck className="h-5 w-5 text-white" />
               </div>

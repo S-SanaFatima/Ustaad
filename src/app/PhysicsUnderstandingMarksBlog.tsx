@@ -79,7 +79,7 @@ function SectionHeading({ num, id, children }: { num: string; id: string; childr
 
 function BulletList({ items }: { items: React.ReactNode[] }) {
   return (
-    <ul className="my-2 space-y-1.5 pl-1">
+    <ul className="my-2 space-y-1.5 ps-1">
       {items.map((item, i) => (
         <li key={i} className="flex items-start gap-2.5 text-sm text-gray-700">
           <span className="shrink-0 mt-[7px] w-1.5 h-1.5 rounded-full bg-[#0f4a9b]/50" />
@@ -178,7 +178,7 @@ function FAQAccordion() {
                 <span className="font-extrabold text-sm">?</span>
               </button>
               <button onClick={() => setActive(isOpen ? null : i)} aria-expanded={isOpen} aria-controls={`pu-faq-${i}`}
-                className="flex-1 flex items-center gap-2.5 text-left rounded-full border"
+                className="flex-1 flex items-center gap-2.5 text-start rounded-full border"
                 style={{ minHeight: 44, padding: '7px 14px', cursor: 'pointer', background: 'transparent', borderColor: isOpen ? 'rgba(15,74,155,0.25)' : 'rgba(15,74,155,0.1)' }}>
                 <span className="flex-1 font-semibold text-[#0a1f3d] text-[13px] leading-snug">{faq.q}</span>
                 <span className="flex-shrink-0 flex items-center justify-center"
@@ -188,7 +188,7 @@ function FAQAccordion() {
               </button>
             </div>
             {/* Always in the HTML (indexable); shown when open */}
-            <div id={`pu-faq-${i}`} hidden={!isOpen} className="ml-[48px]">
+            <div id={`pu-faq-${i}`} hidden={!isOpen} className="ms-[48px]">
               <div className="flex items-start gap-2.5 rounded-2xl border p-3.5"
                 style={{ background: '#f8fafc', borderColor: 'rgba(15,74,155,0.12)', boxShadow: '0 3px 12px rgba(15,74,155,0.05)' }}>
                 <p className="flex-1 text-gray-600 text-[13px] leading-relaxed text-justify">{faq.a}</p>
@@ -405,7 +405,7 @@ export default function PhysicsUnderstandingMarksBlog() {
             <SectionHeading num="06" id="where-physics-marks-go">Where Physics Marks Actually Go</SectionHeading>
             <p>Psychology explains why a capable student underperforms. The mark scheme shows where the marks are actually lost. In IGCSE, A-Level and IB physics papers, the same small set of losses turns up again and again, and almost none of them are about understanding the physics.</p>
             <div className="my-5 rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
-              <table className="w-full text-left text-xs sm:text-[13px] border-collapse">
+              <table className="w-full text-start text-xs sm:text-[13px] border-collapse">
                 <thead className="hidden sm:table-header-group bg-[#0a1f3d] text-white">
                   <tr>
                     <th className="px-3.5 py-3 font-bold w-[26%]">Where marks go</th>
@@ -437,7 +437,7 @@ export default function PhysicsUnderstandingMarksBlog() {
             {/* 07 */}
             <SectionHeading num="07" id="four-week-plan">A 4-Week Plan to Turn Understanding Into Marks</SectionHeading>
             <p>Because the gap is about habits rather than knowledge, it closes faster than most families expect. A realistic plan before a mock or a final exam looks like this:</p>
-            <ol className="my-3 space-y-2.5 pl-1">
+            <ol className="my-3 space-y-2.5 ps-1">
               {[
                 ['Week 1', 'Find the leak. Mark one recent past paper against the mark scheme and sort every lost mark into the six categories above. Most students find two or three categories account for most of the losses.'],
                 ['Week 2', 'Fix the top habit. Do short sets of five to eight questions a day aimed only at that habit, such as writing equation, substitution, answer and unit for every calculation.'],
@@ -515,14 +515,14 @@ export default function PhysicsUnderstandingMarksBlog() {
               <div className="absolute top-3 right-3">
                 <span className="inline-block px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-widest text-[#0f4a9b] border border-[#0f4a9b]/15 bg-[#0f4a9b]/5">About the Author</span>
               </div>
-              <p className="font-extrabold text-[#0a1f3d] text-sm mb-1 pr-28 mt-4">Nimra Shahzada | Content Lead at Ustaad</p>
+              <p className="font-extrabold text-[#0a1f3d] text-sm mb-1 pe-28 mt-4">Nimra Shahzada | Content Lead at Ustaad</p>
               <p className="text-xs text-gray-500 leading-relaxed text-justify">Nimra Shahzada holds a Bachelor's degree in Psychology. She assesses students and writes about the academic issues they face.</p>
             </div>
             <div className="relative rounded-2xl border border-[#C7A24A]/15 bg-gradient-to-br from-white to-[#fdf9f0] p-4 overflow-hidden">
               <div className="absolute top-3 right-3">
                 <span className="inline-block px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-widest text-[#A8892A] border border-[#C7A24A]/20 bg-[#C7A24A]/6">Reviewed By</span>
               </div>
-              <p className="font-extrabold text-[#0a1f3d] text-sm mb-1 pr-24 mt-4">Nida Iqbal | MPhil in Education Leadership and Management</p>
+              <p className="font-extrabold text-[#0a1f3d] text-sm mb-1 pe-24 mt-4">Nida Iqbal | MPhil in Education Leadership and Management</p>
               <p className="text-xs text-gray-500 leading-relaxed text-justify">Nida Iqbal reviewed this article for educational accuracy and parent relevance, ensuring the psychology and learning science discussed reflects sound practice for UAE families navigating exam performance gaps.</p>
             </div>
           </div>

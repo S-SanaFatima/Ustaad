@@ -77,7 +77,7 @@ function CustomSelect({ id, name, value, onChange, options, placeholder, icon }:
         aria-expanded={open}
         aria-controls={`${id}-listbox`}
         onClick={() => setOpen(!open)}
-        className={`w-full ${icon ? 'pl-9' : 'pl-4'} pr-8 py-3 bg-gray-50 border rounded-xl text-sm text-left transition-all ${
+        className={`w-full ${icon ? 'ps-9' : 'ps-4'} pe-8 py-3 bg-gray-50 border rounded-xl text-sm text-start transition-all ${
           open ? 'border-[#0f4a9b] ring-2 ring-[#0f4a9b]/10 bg-white' : 'border-gray-200 hover:border-gray-300'
         }`}
       >
@@ -93,14 +93,14 @@ function CustomSelect({ id, name, value, onChange, options, placeholder, icon }:
                 key={opt}
                 type="button"
                 onClick={() => { onChange(opt); setOpen(false); }}
-                className={`w-full text-left px-4 py-2.5 text-sm transition-colors flex items-center gap-2.5 ${
+                className={`w-full text-start px-4 py-2.5 text-sm transition-colors flex items-center gap-2.5 ${
                   value === opt
                     ? 'bg-[#eff5ff] text-[#0f4a9b] font-semibold'
                     : 'text-[#0a1f3d] hover:bg-[#f5f8ff] hover:text-[#0f4a9b]'
                 }`}
               >
                 {value === opt && <div className="w-1.5 h-1.5 rounded-full bg-[#0f4a9b] flex-shrink-0" />}
-                <span className={value === opt ? '' : 'pl-4'}>{opt}</span>
+                <span className={value === opt ? '' : 'ps-4'}>{opt}</span>
               </button>
             ))}
           </div>
@@ -156,7 +156,7 @@ function PhoneInput({ id, name, selectedCountry, setSelectedCountry, showDropdow
           aria-haspopup="listbox"
           aria-expanded={showDropdown}
           onClick={() => setShowDropdown(!showDropdown)}
-          className={`flex items-center gap-1 px-3 py-3 bg-gray-50 border border-r-0 rounded-l-xl hover:bg-gray-100 transition-colors whitespace-nowrap ${showDropdown ? 'border-[#0f4a9b]' : 'border-gray-200'}`}
+          className={`flex items-center gap-1 px-3 py-3 bg-gray-50 border border-e-0 rounded-s-xl hover:bg-gray-100 transition-colors whitespace-nowrap ${showDropdown ? 'border-[#0f4a9b]' : 'border-gray-200'}`}
         >
           <span className="text-sm">{selectedCountry.flag}</span>
           <span className="text-xs font-semibold text-[#0a1f3d]">{selectedCountry.code}</span>
@@ -168,7 +168,7 @@ function PhoneInput({ id, name, selectedCountry, setSelectedCountry, showDropdow
               {countryCodes.map((c) => (
                 <button key={c.code} type="button"
                   onClick={() => { setSelectedCountry(c); setShowDropdown(false); }}
-                  className={`w-full flex items-center gap-2 px-3 py-2.5 text-left transition-colors ${selectedCountry.code === c.code ? 'bg-[#eff5ff] text-[#0f4a9b]' : 'hover:bg-[#f5f8ff] text-[#0a1f3d]'}`}
+                  className={`w-full flex items-center gap-2 px-3 py-2.5 text-start transition-colors ${selectedCountry.code === c.code ? 'bg-[#eff5ff] text-[#0f4a9b]' : 'hover:bg-[#f5f8ff] text-[#0a1f3d]'}`}
                 >
                   <span className="text-sm">{c.flag}</span>
                   <span className="text-xs font-semibold">{c.code}</span>
@@ -187,7 +187,7 @@ function PhoneInput({ id, name, selectedCountry, setSelectedCountry, showDropdow
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder="50 123 4567"
-        className="flex-1 min-w-0 px-4 py-3 bg-gray-50 border border-l-0 border-gray-200 rounded-r-xl text-sm text-[#0a1f3d] placeholder:text-gray-400 focus:outline-none focus:border-[#0f4a9b] focus:ring-2 focus:ring-[#0f4a9b]/10 transition-all"
+        className="flex-1 min-w-0 px-4 py-3 bg-gray-50 border border-s-0 border-gray-200 rounded-e-xl text-sm text-[#0a1f3d] placeholder:text-gray-400 focus:outline-none focus:border-[#0f4a9b] focus:ring-2 focus:ring-[#0f4a9b]/10 transition-all"
       />
     </div>
   );
@@ -493,7 +493,7 @@ Discount: ${hasBackToSchoolDiscount ? '10% Back to School (claimed via popup)' :
                   <motion.div
                     animate={{ rotate: [-8, -14, -8], y: [0, -2, 0] }}
                     transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
-                    className="relative z-10 -mr-1"
+                    className="relative z-10 -me-1"
                   >
                     <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0f4a9b] to-[#0a1f3d] shadow-[0_10px_24px_rgba(15,74,155,0.35)] ring-2 ring-[#C7A24A]/30">
                       <PartyPopper className="h-7 w-7 text-[#f0d080]" strokeWidth={2} />
@@ -502,7 +502,7 @@ Discount: ${hasBackToSchoolDiscount ? '10% Back to School (claimed via popup)' :
                   <motion.div
                     animate={{ rotate: [8, 14, 8], y: [0, -2, 0] }}
                     transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut', delay: 0.35 }}
-                    className="relative z-10 -ml-1"
+                    className="relative z-10 -ms-1"
                   >
                     <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#C7A24A] to-[#9E7C20] shadow-[0_10px_24px_rgba(199,162,74,0.35)] ring-2 ring-white/50">
                       <PartyPopper className="h-6 w-6 text-white" strokeWidth={2} />
@@ -570,7 +570,7 @@ Discount: ${hasBackToSchoolDiscount ? '10% Back to School (claimed via popup)' :
       <div className="text-center mb-1.5 sm:mb-6">
         <div className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 py-0.5 sm:px-4 sm:py-1.5 rounded-full border border-[#C7A24A]/30 bg-[#C7A24A]/5 mb-1 sm:mb-3">
           <span className="text-[#C7A24A] text-[9px] sm:text-[10px] font-extrabold uppercase tracking-widest flex items-center">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#C7A24A] inline-block mr-1.5 sm:mr-2" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#C7A24A] inline-block me-1.5 sm:me-2" />
             USTAAD · FIND A TUTOR
           </span>
         </div>
@@ -618,7 +618,7 @@ Discount: ${hasBackToSchoolDiscount ? '10% Back to School (claimed via popup)' :
                 <button
                   type="button"
                   onClick={() => setUserType('parent')}
-                  className={`text-left p-2.5 sm:p-6 rounded-xl sm:rounded-2xl border-2 transition-all group ${
+                  className={`text-start p-2.5 sm:p-6 rounded-xl sm:rounded-2xl border-2 transition-all group ${
                     userType === 'parent' 
                       ? 'border-[#C7A24A] bg-white shadow-[0_8px_20px_rgba(199,162,74,0.12)]' 
                       : 'border-gray-100 bg-white hover:border-gray-200 hover:bg-gray-50'
@@ -637,7 +637,7 @@ Discount: ${hasBackToSchoolDiscount ? '10% Back to School (claimed via popup)' :
                 <button
                   type="button"
                   onClick={() => setUserType('student')}
-                  className={`text-left p-2.5 sm:p-6 rounded-xl sm:rounded-2xl border-2 transition-all group ${
+                  className={`text-start p-2.5 sm:p-6 rounded-xl sm:rounded-2xl border-2 transition-all group ${
                     userType === 'student' 
                       ? 'border-[#C7A24A] bg-white shadow-[0_8px_20px_rgba(199,162,74,0.12)]' 
                       : 'border-gray-100 bg-white hover:border-gray-200 hover:bg-gray-50'
@@ -1178,7 +1178,7 @@ function Support3DFlipPodCard({
             backfaceVisibility: 'hidden',
             transform: 'rotateY(180deg)',
           }}
-          className={`absolute inset-0 rounded-2xl sm:rounded-[24px] p-2.5 sm:p-6 flex flex-col justify-between shadow-[0_18px_45px_-15px_rgba(0,0,0,0.5)] border transition-all duration-300 overflow-hidden text-left ${backBorderClass}`}
+          className={`absolute inset-0 rounded-2xl sm:rounded-[24px] p-2.5 sm:p-6 flex flex-col justify-between shadow-[0_18px_45px_-15px_rgba(0,0,0,0.5)] border transition-all duration-300 overflow-hidden text-start ${backBorderClass}`}
         >
           {/* Top Neon Accent Line */}
           <div
@@ -1251,8 +1251,8 @@ function AudioWaveVisualizer() {
   const bars = [16, 32, 48, 24, 40, 56, 28, 44, 20, 36, 52, 26, 18];
   return (
     <div className="flex items-center gap-1 sm:gap-1.5 h-6 sm:h-7 px-1.5 sm:px-2.5 py-0.5 rounded-lg bg-black/40 border border-[#C7A24A]/30 backdrop-blur-md shadow-[0_4px_15px_rgba(199,162,74,0.15)]">
-      <span className="w-1.5 h-1.5 rounded-full bg-[#C7A24A] mr-0.5 shrink-0" />
-      <span className="text-[8px] sm:text-[10px] font-mono font-black text-[#F5D77F] uppercase tracking-wider mr-0.5 hidden sm:inline-block">LIVE VOX</span>
+      <span className="w-1.5 h-1.5 rounded-full bg-[#C7A24A] me-0.5 shrink-0" />
+      <span className="text-[8px] sm:text-[10px] font-mono font-black text-[#F5D77F] uppercase tracking-wider me-0.5 hidden sm:inline-block">LIVE VOX</span>
       <div className="flex items-center gap-[2px] h-full">
         {bars.slice(0, 6).map((h, i) => (
           <motion.span
@@ -1280,8 +1280,8 @@ function AudioWaveVisualizer() {
 function QuantumParticleRays() {
   return (
     <div className="flex items-center gap-1 sm:gap-1.5 h-6 sm:h-7 px-1.5 sm:px-2.5 py-0.5 rounded-lg bg-black/40 border border-emerald-400/35 backdrop-blur-md shadow-[0_4px_15px_rgba(16,185,129,0.15)]">
-      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 mr-0.5 shrink-0" />
-      <span className="text-[8px] sm:text-[10px] font-mono font-black text-emerald-300 uppercase tracking-wider mr-0.5 hidden sm:inline-block">OPTIC 10G</span>
+      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 me-0.5 shrink-0" />
+      <span className="text-[8px] sm:text-[10px] font-mono font-black text-emerald-300 uppercase tracking-wider me-0.5 hidden sm:inline-block">OPTIC 10G</span>
       <div className="relative w-8 sm:w-16 h-1.5 bg-emerald-950/70 rounded-full overflow-hidden border border-emerald-500/30">
         <motion.div
           animate={{ x: ['-100%', '200%'] }}
@@ -1672,7 +1672,7 @@ export default function ContactPage() {
             </h2>
 
             {/* 3D Glass Blue Container */}
-            <div className="relative rounded-2xl sm:rounded-3xl p-6 sm:p-9 bg-gradient-to-br from-[#0a1f3d] via-[#0b3d80] to-[#0a1f3d] text-white shadow-[0_20px_50px_-15px_rgba(11,61,128,0.3)] border border-white/20 text-left sm:text-center transition-all duration-300">
+            <div className="relative rounded-2xl sm:rounded-3xl p-6 sm:p-9 bg-gradient-to-br from-[#0a1f3d] via-[#0b3d80] to-[#0a1f3d] text-white shadow-[0_20px_50px_-15px_rgba(11,61,128,0.3)] border border-white/20 text-start sm:text-center transition-all duration-300">
               <div className="absolute -top-px left-8 sm:left-12 right-8 sm:right-12 h-[2px] bg-gradient-to-r from-transparent via-[#C7A24A]/70 to-transparent" />
               
               <p className="text-white/90 text-xs sm:text-[15px] leading-relaxed">
@@ -1778,7 +1778,7 @@ export default function ContactPage() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -12, scale: 0.98 }}
                 transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                className="w-full bg-white/95 backdrop-blur-xl rounded-2xl p-5 sm:p-6 border border-slate-200/90 shadow-[0_12px_35px_rgba(11,61,128,0.08)] text-left min-h-[175px] flex flex-col justify-between"
+                className="w-full bg-white/95 backdrop-blur-xl rounded-2xl p-5 sm:p-6 border border-slate-200/90 shadow-[0_12px_35px_rgba(11,61,128,0.08)] text-start min-h-[175px] flex flex-col justify-between"
               >
                 {/* Auto-cycle Progress Line across top of card */}
                 <div className="w-full h-0.5 bg-slate-100 rounded-full mb-4 overflow-hidden">

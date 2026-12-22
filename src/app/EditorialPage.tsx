@@ -569,7 +569,7 @@ export default function EditorialPage() {
                     </div>
                   </div>
 
-                  <div className="flex flex-col flex-1 px-6 pb-6 pt-1 text-center sm:text-left">
+                  <div className="flex flex-col flex-1 px-6 pb-6 pt-1 text-center sm:text-start">
                     <h3 className="text-xl font-extrabold text-[#0a1f3d] leading-snug mb-1">
                       <a href={member.href} className="hover:text-[#0f4a9b] transition">
                         {member.name}

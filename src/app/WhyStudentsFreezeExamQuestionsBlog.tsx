@@ -140,7 +140,7 @@ function SocialShare({ url, title, center }: { url: string; title: string; cente
   const enc = encodeURIComponent(url);
   const encT = encodeURIComponent(title);
   return (
-    <div className={`flex items-center gap-1.5 ${center ? 'justify-center' : 'ml-auto sm:ml-2'}`}>
+    <div className={`flex items-center gap-1.5 ${center ? 'justify-center' : 'ms-auto sm:ms-2'}`}>
       <a
         href={`https://wa.me/?text=${encT}%20${enc}`}
         target="_blank"
@@ -241,7 +241,7 @@ function FAQAccordion() {
               <button
                 onClick={() => setActive(isOpen ? null : i)}
                 aria-expanded={isOpen}
-                className="flex-1 flex items-center gap-2.5 text-left rounded-full border"
+                className="flex-1 flex items-center gap-2.5 text-start rounded-full border"
                 style={{
                   minHeight: 44,
                   padding: '7px 14px',
@@ -275,7 +275,7 @@ function FAQAccordion() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                  className="ml-[48px]"
+                  className="ms-[48px]"
                 >
                   <div
                     className="flex items-start gap-2.5 rounded-2xl border p-3.5"
@@ -483,7 +483,7 @@ export default function WhyStudentsFreezeExamQuestionsBlog() {
             To understand why students freeze, we must look at what actually happens during classroom instruction. When a teacher or tutor presents a multi-step problem, whether in <a href="/maths" className="text-[#0f4a9b] font-semibold underline">IGCSE Mathematics</a>, <a href="/physics-tutor-dubai" className="text-[#0f4a9b] font-semibold underline">IB Physics</a>, or <a href="/chemistry" className="text-[#0f4a9b] font-semibold underline">A-Level Chemistry</a>, they provide three invisible cognitive supports that the student does not notice:
           </p>
 
-          <ul className="space-y-3 pl-2">
+          <ul className="space-y-3 ps-2">
             <li className="flex items-start gap-2.5">
               <CheckCircle2 className="w-4 h-4 text-[#0f4a9b] shrink-0 mt-1" />
               <span>
@@ -522,7 +522,7 @@ export default function WhyStudentsFreezeExamQuestionsBlog() {
           </p>
 
           <div className="my-6 rounded-2xl border border-slate-200 overflow-hidden shadow-xs bg-white text-xs sm:text-[13px]">
-            <table className="w-full text-left border-collapse">
+            <table className="w-full text-start border-collapse">
               <thead>
                 <tr className="bg-[#0a1f3d] text-white font-bold">
                   <th className="p-3 sm:p-3.5">Study Habit</th>
@@ -609,7 +609,7 @@ export default function WhyStudentsFreezeExamQuestionsBlog() {
             However, when a student is caught in the scaffolding trap, their working memory must simultaneously juggle:
           </p>
 
-          <ul className="space-y-2 pl-2 text-sm text-gray-600">
+          <ul className="space-y-2 ps-2 text-sm text-gray-600">
             <li className="flex items-start gap-2">
               <span>Scanning the paragraphs for keywords they might recognise.</span>
             </li>
@@ -762,7 +762,7 @@ export default function WhyStudentsFreezeExamQuestionsBlog() {
             Our <a href="/maths-tutor-dubai" className="text-[#0f4a9b] font-semibold underline">Maths</a>, <a href="/physics-tutor-dubai" className="text-[#0f4a9b] font-semibold underline">Physics</a>, <a href="/chemistry-tutor-dubai" className="text-[#0f4a9b] font-semibold underline">Chemistry</a> and <a href="/biology-tutor-dubai" className="text-[#0f4a9b] font-semibold underline">Biology</a> tutors work this way in lessons:
           </p>
 
-          <ul className="space-y-3 pl-2">
+          <ul className="space-y-3 ps-2">
             <li className="flex items-start gap-2.5">
               <CheckCircle2 className="w-4 h-4 text-[#0f4a9b] shrink-0 mt-1" />
               <span>

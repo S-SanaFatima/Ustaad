@@ -79,13 +79,13 @@ function ClosedJourneyBook({
         >
           {/* Back Cover */}
           <div
-            className="absolute inset-0 rounded-r-lg sm:rounded-r-2xl shadow-xl origin-left"
+            className="absolute inset-0 rounded-e-lg sm:rounded-e-2xl shadow-xl origin-left"
             style={{ backgroundColor: stage.color, transform: 'translateZ(-10px)' }}
           />
 
           {/* Pages block for realistic thickness */}
           <div
-            className="absolute inset-y-0.5 sm:inset-y-1 right-0.5 sm:right-1 left-0 bg-[#f4f4f4] rounded-r-md sm:rounded-r-xl border border-gray-200/50"
+            className="absolute inset-y-0.5 sm:inset-y-1 right-0.5 sm:right-1 left-0 bg-[#f4f4f4] rounded-e-md sm:rounded-e-xl border border-gray-200/50"
             style={{ transform: 'translateZ(-5px)' }}
           />
 
@@ -105,12 +105,12 @@ function ClosedJourneyBook({
 
           {/* Front Cover */}
           <motion.div
-            className="absolute inset-0 rounded-r-lg sm:rounded-r-2xl shadow-lg origin-left flex flex-col p-0.5 sm:p-1.5 border-l-2 sm:border-l-4 border-black/30"
+            className="absolute inset-0 rounded-e-lg sm:rounded-e-2xl shadow-lg origin-left flex flex-col p-0.5 sm:p-1.5 border-s-2 sm:border-s-4 border-black/30"
             style={{ backgroundColor: stage.color, transformStyle: 'preserve-3d' }}
             animate={{ rotateY: isHovered ? -18 : 0 }}
           >
             <div
-              className="w-full h-full p-1 sm:p-3 flex flex-col items-center justify-center text-center backface-hidden bg-gradient-to-br from-white/20 to-transparent rounded-r-md sm:rounded-r-xl border border-white/20 relative overflow-hidden"
+              className="w-full h-full p-1 sm:p-3 flex flex-col items-center justify-center text-center backface-hidden bg-gradient-to-br from-white/20 to-transparent rounded-e-md sm:rounded-e-xl border border-white/20 relative overflow-hidden"
               style={{ backfaceVisibility: 'hidden' }}
             >
               {/* Inner Decorative Border */}
@@ -136,7 +136,7 @@ function ClosedJourneyBook({
 
             {/* Inside Front Cover */}
             <div
-              className="absolute inset-0 bg-[#fdfdfc] rounded-r-lg sm:rounded-r-2xl border border-gray-200"
+              className="absolute inset-0 bg-[#fdfdfc] rounded-e-lg sm:rounded-e-2xl border border-gray-200"
               style={{ transform: 'rotateY(180deg)', backfaceVisibility: 'hidden' }}
             >
               <div className="absolute inset-0 opacity-5 bg-[linear-gradient(rgba(0,0,0,0.1)_1px,transparent_1px)] bg-[size:100%_20px]" />
@@ -218,7 +218,7 @@ function ExpandedJourneyModal({
         </div>
 
         {/* Right Page (Content) */}
-        <div className="w-1/2 bg-[#fdfdfc] flex flex-col justify-center p-10 lg:p-12 relative border-l border-gray-200/50">
+        <div className="w-1/2 bg-[#fdfdfc] flex flex-col justify-center p-10 lg:p-12 relative border-s border-gray-200/50">
           {/* Inner spine shadow */}
           <div className="absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-black/5 to-transparent pointer-events-none mix-blend-multiply" />
 

@@ -17,7 +17,7 @@ const IB_ASKS_FOR_ITEMS = [
 
 export function CurriculumTransitionClipboard3D() {
   return (
-    <section className="py-5 sm:py-8 lg:py-10 bg-white relative overflow-hidden text-left">
+    <section className="py-5 sm:py-8 lg:py-10 bg-white relative overflow-hidden text-start">
       <div className="max-w-5xl mx-auto px-3 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
@@ -67,7 +67,7 @@ export function CurriculumTransitionClipboard3D() {
                       {USED_TO_ITEMS.map((item, idx) => (
                         <li
                           key={idx}
-                          className="min-h-[46px] sm:min-h-[48px] p-1.5 sm:p-2.5 rounded-md sm:rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-1.5 sm:gap-2 text-left"
+                          className="min-h-[46px] sm:min-h-[48px] p-1.5 sm:p-2.5 rounded-md sm:rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-1.5 sm:gap-2 text-start"
                         >
                           <span className="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-slate-400 shrink-0" />
                           <span className="text-[10px] sm:text-xs text-slate-700 font-medium leading-tight sm:leading-snug">
@@ -115,7 +115,7 @@ export function CurriculumTransitionClipboard3D() {
                       {IB_ASKS_FOR_ITEMS.map((item, idx) => (
                         <li
                           key={idx}
-                          className="min-h-[46px] sm:min-h-[48px] p-1.5 sm:p-2.5 rounded-md sm:rounded-xl bg-white border border-[#0f4a9b]/20 shadow-2xs flex items-center gap-1.5 sm:gap-2 text-left"
+                          className="min-h-[46px] sm:min-h-[48px] p-1.5 sm:p-2.5 rounded-md sm:rounded-xl bg-white border border-[#0f4a9b]/20 shadow-2xs flex items-center gap-1.5 sm:gap-2 text-start"
                         >
                           <span className="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-[#0f4a9b] shrink-0" />
                           <span className="text-[10px] sm:text-xs text-[#0a1f3d] font-semibold leading-tight sm:leading-snug">

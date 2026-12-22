@@ -458,7 +458,7 @@ function TopicLab() {
         {TOPICS.map((t, i) => (
           <span key={t.key} className={`h-1.5 rounded-full transition-all duration-300 ${i === active ? 'w-5 bg-[#C7A24A]' : 'w-1.5 bg-[#0f4a9b]/25'}`} />
         ))}
-        <span className="ml-2 text-[11px] font-semibold text-[#6b7a90]">Swipe for all 6 topics</span>
+        <span className="ms-2 text-[11px] font-semibold text-[#6b7a90]">Swipe for all 6 topics</span>
       </div>
     </div>
   );
@@ -476,8 +476,8 @@ function CalculatorPapers() {
         </div>
         <div className="rounded-xl px-3 py-2.5 mb-3 font-mono text-[#0a2a12] shadow-inner" style={{ background: 'linear-gradient(180deg,#c9dcb6,#b2c99c)' }}>
           <div className="text-[10px] opacity-60 flex justify-between"><span>MATH</span><span>DEG</span></div>
-          <div className="text-[14px] font-bold leading-tight text-right"><span className="mta-type" style={{ '--w': '16ch' } as CSSProperties}>PAPER 1: NO CALC</span><span className="mta-cursor">▌</span></div>
-          <div className="text-[11px] text-right opacity-70">show every step</div>
+          <div className="text-[14px] font-bold leading-tight text-end"><span className="mta-type" style={{ '--w': '16ch' } as CSSProperties}>PAPER 1: NO CALC</span><span className="mta-cursor">▌</span></div>
+          <div className="text-[11px] text-end opacity-70">show every step</div>
         </div>
         <div className="grid grid-cols-4 gap-2">
           {keys.map((k) => (
@@ -511,7 +511,7 @@ function WorkedLesson() {
   return (
     <div className="relative rounded-2xl bg-[#fffdf7] border border-[#e9dfc4] shadow-[0_20px_44px_-30px_rgba(10,31,61,0.55)] overflow-hidden">
       <div className="absolute left-[46px] sm:left-[64px] top-0 bottom-0 w-[2px] bg-[#e8a0a0]/70" aria-hidden="true" />
-      <div className="mta-paper relative pl-[60px] sm:pl-[84px] pr-4 sm:pr-8 py-5">
+      <div className="mta-paper relative ps-[60px] sm:ps-[84px] pe-4 sm:pe-8 py-5">
         <p className="text-[13px] sm:text-[14px] text-[#2c3e5c] leading-8"><span className="font-mono font-bold text-[#0f4a9b]">Given:</span> a recent test, homework or past paper from your child’s course.</p>
         <ol className="mt-1">
           {LESSON.map((l, i) => (
@@ -527,8 +527,8 @@ function WorkedLesson() {
           ))}
         </ol>
         <p className="mt-1 text-[13px] sm:text-[14px] leading-8 text-[#0a1f3d] font-bold">
-          <span className="font-mono text-[#b4432f] mr-1">∴</span>Every lesson ends with one clear target for the week.
-          <span className="ml-2 inline-block align-middle rounded-md border-2 border-[#0f4a9b] px-1.5 leading-5 text-[11px] font-black text-[#0f4a9b]">60 min</span>
+          <span className="font-mono text-[#b4432f] me-1">∴</span>Every lesson ends with one clear target for the week.
+          <span className="ms-2 inline-block align-middle rounded-md border-2 border-[#0f4a9b] px-1.5 leading-5 text-[11px] font-black text-[#0f4a9b]">60 min</span>
         </p>
         <p className="text-[12.5px] text-[#4a5a72] leading-8">The first lesson starts with a free 15-minute orientation.</p>
       </div>
@@ -708,7 +708,7 @@ export default function MathsTutorAlAinPage() {
       <section id="faqs" className="py-8 sm:py-10 bg-white border-b border-gray-100">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-            <div className="lg:col-span-4 flex flex-col items-start text-left lg:sticky lg:top-20">
+            <div className="lg:col-span-4 flex flex-col items-start text-start lg:sticky lg:top-20">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0f4a9b]/5 border border-[#0f4a9b]/12 text-[#0f4a9b] text-xs font-bold mb-2.5">
                 <span className="flex items-center justify-center w-4 h-4 rounded-full bg-[#0f4a9b]/10 text-[10px]">?</span>
                 COMMON QUESTIONS
@@ -734,7 +734,7 @@ export default function MathsTutorAlAinPage() {
                         ?
                       </button>
                       <button type="button" onClick={() => setOpenFaq(isOpen ? null : i)} aria-expanded={isOpen} aria-controls={`maths-al-ain-faq-${i}`}
-                        className="flex-1 flex items-center gap-3 text-left rounded-full border bg-white shadow-xs transition-colors hover:border-[#0f4a9b]/50"
+                        className="flex-1 flex items-center gap-3 text-start rounded-full border bg-white shadow-xs transition-colors hover:border-[#0f4a9b]/50"
                         style={{ minHeight: '44px', padding: '7px 16px', cursor: 'pointer', borderColor: isOpen ? '#0f4a9b' : 'rgba(15,74,155,0.12)' }}>
                         <h3 className="flex-1 font-semibold text-[#0a1f3d] text-[13.5px] sm:text-[14px] leading-snug">{faq.q}</h3>
                         <span className="flex-shrink-0 flex items-center justify-center"
@@ -744,7 +744,7 @@ export default function MathsTutorAlAinPage() {
                       </button>
                     </div>
                     {/* Always in the HTML (indexable); shown when open */}
-                    <div id={`maths-al-ain-faq-${i}`} hidden={!isOpen} className="ml-[52px]">
+                    <div id={`maths-al-ain-faq-${i}`} hidden={!isOpen} className="ms-[52px]">
                       <div className="flex items-start gap-3 rounded-2xl border p-4 lg:px-4 lg:py-3 bg-[#f8fafc]" style={{ borderColor: 'rgba(15,74,155,0.15)', boxShadow: '0 4px 16px rgba(15,74,155,0.06)' }}>
                         <p className="flex-1 text-gray-600 text-[13px] sm:text-[13.5px] leading-relaxed">{faq.a}</p>
                         <span className="flex-shrink-0 flex items-center justify-center rounded-full" style={{ width: 32, height: 32, minWidth: 32, minHeight: 32, background: '#0f4a9b', color: '#fff' }}>

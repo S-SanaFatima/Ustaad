@@ -46,7 +46,7 @@ export default function DPSLPage() {
         <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/85 to-white/50 sm:via-white/60 sm:to-black/40" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-32 lg:pt-32 lg:pb-40">
-          <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }} className="max-w-2xl pr-8 sm:pr-0">
+          <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }} className="max-w-2xl pe-8 sm:pe-0">
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-[#0f4a9b]/10 to-[#0a3a79]/10 text-[#0f4a9b] text-sm font-bold rounded-full mb-6 border border-[#0f4a9b]/20 shadow-[0_0_15px_rgba(15,74,155,0.15)]">
               <Award className="h-4 w-4" /> DP Standard Level
             </div>
@@ -186,7 +186,7 @@ export default function DPSLPage() {
               { title: "Internal Assessment Support", desc: "Planning, research, analysis, and academic writing guided across every IA from start.", icon: <PenTool className="h-6 w-6 text-white" />, wm: <PenTool className="h-28 w-28 text-[#0f4a9b]/10" strokeWidth={0.8} /> },
               { title: "Exam Preparation", desc: "Structured revision, past paper practice, and exam technique for the final papers.", icon: <FileText className="h-6 w-6 text-white" />, wm: <FileText className="h-28 w-28 text-[#0f4a9b]/10" strokeWidth={0.8} /> },
             ].map((m, i) => (
-              <div key={i} className="relative bg-white border border-[#0f4a9b]/10 rounded-2xl p-8 pt-10 flex flex-col items-start text-left hover:shadow-[0_15px_40px_rgba(15,74,155,0.08)] hover:border-[#0f4a9b]/40 hover:ring-2 hover:ring-[#0f4a9b]/15 transition-all duration-300 overflow-hidden">
+              <div key={i} className="relative bg-white border border-[#0f4a9b]/10 rounded-2xl p-8 pt-10 flex flex-col items-start text-start hover:shadow-[0_15px_40px_rgba(15,74,155,0.08)] hover:border-[#0f4a9b]/40 hover:ring-2 hover:ring-[#0f4a9b]/15 transition-all duration-300 overflow-hidden">
                 <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-[#0f4a9b]/50 to-transparent" />
                 <div className="w-12 h-12 bg-gradient-to-br from-[#0f4a9b] to-[#0a3a79] rounded-2xl flex items-center justify-center mb-5 shadow-[0_0_15px_rgba(15,74,155,0.4)] flex-shrink-0">{m.icon}</div>
                 <h3 className="text-lg font-extrabold text-[#0a1f3d] mb-2">{m.title}</h3>
@@ -258,7 +258,7 @@ export default function DPSLPage() {
                 <span className="bg-gradient-to-r from-[#C7A24A] to-[#f0d080] bg-clip-text text-transparent">Across the UAE</span>
               </h2>
             </div>
-            <p className="text-blue-100/50 text-sm leading-relaxed max-w-xs lg:text-right">DP SL students across every emirate.</p>
+            <p className="text-blue-100/50 text-sm leading-relaxed max-w-xs lg:text-end">DP SL students across every emirate.</p>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-12">
@@ -313,7 +313,7 @@ export default function DPSLPage() {
                       <button onClick={() => setOpenFaq(isOpen ? null : i)}
                         style={{ width:40, height:40, background: isOpen ? '#0f4a9b' : 'rgba(15,74,155,0.08)', color: isOpen ? '#fff' : '#0f4a9b', borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0, fontWeight:'bold', fontSize:'18px', border:'none', cursor:'pointer' }}>?</button>
                       <button onClick={() => setOpenFaq(isOpen ? null : i)}
-                        className="flex-1 flex items-center gap-3 text-left rounded-full border"
+                        className="flex-1 flex items-center gap-3 text-start rounded-full border"
                         style={{ minHeight:'48px', padding:'8px 14px', borderColor: isOpen ? 'rgba(15,74,155,0.25)' : 'rgba(15,74,155,0.1)', background: isOpen ? 'rgba(15,74,155,0.04)' : 'transparent', cursor:'pointer' }}>
                         <span className="flex-1 font-semibold text-[#0a1f3d] text-[14px] leading-snug">{faq.q}</span>
                         <span style={{ width:32, height:32, borderRadius:'50%', background: isOpen ? '#0f4a9b' : 'rgba(15,74,155,0.08)', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0, transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)', transition:'transform 0.2s' }}>
@@ -322,7 +322,7 @@ export default function DPSLPage() {
                       </button>
                     </div>
                     <div hidden={!isOpen}>
-                      <div className="ml-[56px] flex items-start gap-3 rounded-2xl border p-4"
+                      <div className="ms-[56px] flex items-start gap-3 rounded-2xl border p-4"
                         style={{ background:'#f8fafc', borderColor:'rgba(15,74,155,0.15)', boxShadow:'0 4px 16px rgba(15,74,155,0.06)' }}>
                         <p className="flex-1 text-gray-600 text-[13px] leading-relaxed">{faq.a}</p>
                         <span style={{ width:32, height:32, background:'#0f4a9b', color:'#fff', borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>

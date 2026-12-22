@@ -63,7 +63,7 @@ const data: SubjectPageProps = {
   badgeIcon:    <Calculator className="h-4 w-4" />,
   heroBadgeLabel: "Mathematics Specialist",
   heroTitle:    "Maths Tutors for Every Curriculum, From Algebra to Calculus",
-  heroSubtitle: "One-to-one mathematics tutoring for IGCSE, A-Level, IB, and AP students.",
+  heroSubtitle: "Online one-to-one maths tutoring for IGCSE, A-Level, IB and AP students anywhere in the UAE.",
   heroDesc:     "",
   heroCTAText:  "Book Your First Session",
   heroCTAMicrocopy: "Stronger maths starts here.",
@@ -194,7 +194,7 @@ const challenges = [
 ];
 
 const ChallengeCard = ({ challenge }: { challenge: typeof challenges[0] }) => (
-  <div className="group relative flex flex-col gap-2 p-5 bg-white hover:bg-[#f7f9ff] transition-colors duration-200 overflow-hidden h-full border-b border-r border-gray-200">
+  <div className="group relative flex flex-col gap-2 p-5 bg-white hover:bg-[#f7f9ff] transition-colors duration-200 overflow-hidden h-full border-b border-e border-gray-200">
     <div className="flex items-center gap-2 mb-1">
       {challenge.icon}
     </div>
@@ -223,7 +223,7 @@ const customTopicsSection = (
         </p>
       </div>
       <div className="max-w-7xl mx-auto border border-gray-200 rounded-2xl overflow-hidden">
-        <div className="grid grid-cols-1 sm:grid-cols-3 [grid-auto-rows:1fr] [&>*:nth-child(3n)]:border-r-0 [&>*:nth-last-child(-n+3)]:border-b-0">
+        <div className="grid grid-cols-1 sm:grid-cols-3 [grid-auto-rows:1fr] [&>*:nth-child(3n)]:border-e-0 [&>*:nth-last-child(-n+3)]:border-b-0">
           {challenges.map((c, i) => <ChallengeCard key={i} challenge={c} />)}
         </div>
       </div>
@@ -495,7 +495,7 @@ const assessmentSkills = [
 ];
 
 const AssessmentCard = ({ skill }: { skill: typeof assessmentSkills[0] }) => (
-  <div className="bg-white border border-[#0f4a9b]/10 rounded-[24px] p-8 flex flex-col items-start text-left hover:shadow-[0_15px_40px_rgba(15,74,155,0.08)] transition duration-300">
+  <div className="bg-white border border-[#0f4a9b]/10 rounded-[24px] p-8 flex flex-col items-start text-start hover:shadow-[0_15px_40px_rgba(15,74,155,0.08)] transition duration-300">
     <div className="w-14 h-14 bg-gradient-to-br from-[#C7A24A] to-[#A8892A] rounded-2xl flex items-center justify-center flex-shrink-0 text-white shadow-[0_0_20px_rgba(199,162,74,0.4)] mb-6">
       {skill.icon}
     </div>
@@ -646,7 +646,7 @@ const FAQSection = () => {
                     <button
                       onClick={() => setOpenFaq(isOpen ? null : i)}
                       aria-expanded={isOpen}
-                      className="flex-1 flex items-center gap-3 text-left rounded-full border"
+                      className="flex-1 flex items-center gap-3 text-start rounded-full border"
                       style={{
                         minHeight: '48px',
                         padding: '8px 14px',
@@ -678,7 +678,7 @@ const FAQSection = () => {
                   {/* Answer panel - completely independent/separate view */}
                   <div hidden={!isOpen}>
                     <div
-                      className="ml-[56px] flex items-start gap-3 rounded-2xl border p-4"
+                      className="ms-[56px] flex items-start gap-3 rounded-2xl border p-4"
                       style={{
                         background: '#f8fafc',
                         borderColor: 'rgba(15,74,155,0.15)',

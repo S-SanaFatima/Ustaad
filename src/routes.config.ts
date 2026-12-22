@@ -22,7 +22,7 @@ export const ROUTES: RouteConfig[] = [
     path: '/',
     component: 'App',
     seo: {
-      title: 'Private Online Tutors in UAE | IGCSE, A-Level, IB & AP',
+      title: 'Ustaad | Private Online Tutors in UAE | IGCSE, A-Level, IB',
       description: 'Online tuition in the UAE with private 1-to-1 tutors for IGCSE, GCSE, A-Level, IB and AP, matched to your exam board. Free 15-min orientation.',
       priority: 1.0,
       changefreq: 'weekly'
@@ -66,7 +66,7 @@ export const ROUTES: RouteConfig[] = [
     path: '/tutors/tabraiz-khan',
     component: 'TutorProfilePage',
     seo: {
-      title: 'Tabraiz Khan · Maths, Physics & Statistics Tutor Dubai | Ustaad',
+      title: 'Tabraiz Khan: Maths, Physics & Stats Tutor Dubai | Ustaad',
       description: 'Tabraiz Khan teaches Maths, Physics and Statistics at Ustaad: Cambridge certified, 9 years across IGCSE, GCSE, A-Level and IB. Book a first session.',
       priority: 0.8,
       changefreq: 'monthly'
@@ -501,7 +501,7 @@ export const ROUTES: RouteConfig[] = [
     path: '/blogs/exam-stamina-uae-students',
     component: 'ExamStaminaBlog',
     seo: {
-      title: "Exam Stamina: Why Your Child Can't Sit the Full Paper | Ustaad",
+      title: "Exam Stamina: Why Your Child Can't Sit a Full Paper | Ustaad",
       description: 'Your child revises for hours but fades halfway through a paper. Exam stamina is the missing skill, and here is how to build it before exams start.',
       priority: 0.9,
       changefreq: 'monthly',
@@ -518,7 +518,7 @@ export const ROUTES: RouteConfig[] = [
     path: '/blogs/uae-exams-return-students-never-sat-one',
     component: 'UAEExamsReturnBlog',
     seo: {
-      title: 'Exams Are Back in the UAE. What Changes for Your Child | Ustaad',
+      title: 'UAE Exams Are Back: What Changes for Your Child | Ustaad',
       description: 'UAE exams are returning after a year of portfolio grading. Here is what changes for students who have never sat a real paper, and how parents can help.',
       priority: 0.9,
       changefreq: 'monthly',
@@ -535,7 +535,7 @@ export const ROUTES: RouteConfig[] = [
     path: '/blogs/igcse-vs-gcse-curriculum-differences-uae',
     component: 'IGCSEvsGCSEBlog',
     seo: {
-      title: 'IGCSE vs GCSE: Curriculum Differences for UAE Parents | Ustaad',
+      title: 'IGCSE vs GCSE: Key Differences for UAE Parents | Ustaad',
       description: 'IGCSE vs GCSE explained for UAE parents: the curriculum, assessment and recognition differences, and how to pick the right fit for your child.',
       priority: 0.9,
       changefreq: 'monthly',
@@ -547,7 +547,7 @@ export const ROUTES: RouteConfig[] = [
     path: '/blogs/a-level-tutoring-uae-independent-thinking',
     component: 'ALevelIndependentThinkingBlog',
     seo: {
-      title: 'A-Level Tutoring in the UAE and Independent Thinking | Ustaad',
+      title: 'A-Level Tutoring in the UAE & Independent Thinking | Ustaad',
       description: 'UAE A-Level exams move to portfolios and coursework in 2026, so more past papers are not enough. See how independent thinking lifts your teen\'s grades.',
       priority: 0.9,
       changefreq: 'monthly',
@@ -832,7 +832,7 @@ export const ROUTES: RouteConfig[] = [
     path: '/a-level-tutor-abu-dhabi',
     component: 'ALevelTutorLanding',
     seo: {
-      title: "A-Level Tutor Abu Dhabi | Online Cambridge & Edexcel | Ustaad",
+      title: "Online A-Level Tutor Abu Dhabi: Cambridge & Edexcel | Ustaad",
       description: "A-Level tutor in Abu Dhabi for Years 12 and 13: live online 1-to-1 A-Level tuition on Cambridge, Edexcel, OxfordAQA and OCR. Free 15-min orientation.",
       priority: 0.90,
       changefreq: 'monthly'
@@ -1059,7 +1059,7 @@ export const ROUTES: RouteConfig[] = [
     path: '/blogs/10-questions-hiring-private-tutor-abu-dhabi',
     component: 'HirePrivateTutorAbuDhabiBlog',
     seo: {
-      title: '10 Questions Before Hiring a Private Tutor in Abu Dhabi | Ustaad',
+      title: '10 Questions Before Hiring a Tutor in Abu Dhabi | Ustaad',
       description: 'Ten practical questions UAE parents should ask before hiring a private tutor in Abu Dhabi, plus a free interview worksheet to compare tutors side by side.',
       priority: 0.9,
       changefreq: 'monthly',
@@ -1071,7 +1071,7 @@ export const ROUTES: RouteConfig[] = [
     path: '/blogs/private-tutoring-uae-parent-guide',
     component: 'PrivateTutoringParentGuideBlog',
     seo: {
-      title: 'Private Tutoring in the UAE: A Complete Parent Guide | Ustaad',
+      title: 'Private Tutoring in the UAE: A Parent\'s Guide | Ustaad',
       description: 'Is private tutoring legal in the UAE? What does it cost, and how do you choose the right tutor? Complete parent guide covering KHDA and ADEK rules, 2026 pricing, and vetting checklist.',
       priority: 0.9,
       changefreq: 'monthly',
@@ -1180,7 +1180,7 @@ export const ROUTES: RouteConfig[] = [
     path: '/blogs/how-to-read-examiner-reports-igcse-a-level',
     component: 'HowToReadExaminerReportsBlog',
     seo: {
-      title: 'How to Read an Examiner Report: IGCSE, A-Level and IB | Ustaad',
+      title: 'How to Read an Examiner Report: IGCSE, A-Level, IB | Ustaad',
       description: 'Learn where to find Cambridge, Edexcel and IB examiner reports and how to use them after each past paper. Includes a free printable error log.',
       priority: 0.9,
       changefreq: 'monthly',
@@ -1423,7 +1423,7 @@ export const ROUTES: RouteConfig[] = [
     path: '/terms',
     component: 'TermsPage',
     seo: {
-      title: 'Terms of Use | Ustaad UAE · Tutoring Agreement & Service Terms',
+      title: 'Terms of Use | Tutoring Service Terms | Ustaad',
       description: 'Ustaad UAE Terms of Use: tutoring sessions and orientations, 24-hour rescheduling, tutor replacement, and the UAE law that governs them.',
       priority: 0.3,
       changefreq: 'monthly',

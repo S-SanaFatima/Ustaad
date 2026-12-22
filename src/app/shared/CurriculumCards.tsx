@@ -70,7 +70,7 @@ export default function CurriculumCards({
                   <>
                     <button
                       onClick={() => setExpandedCard(expandedCard === i ? null : i)}
-                      className="w-full p-6 text-left"
+                      className="w-full p-6 text-start"
                     >
                       <div className="flex items-center gap-4">
                         {/* Icon */}

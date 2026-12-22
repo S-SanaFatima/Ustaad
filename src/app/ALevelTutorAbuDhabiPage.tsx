@@ -115,7 +115,7 @@ function RebuildAccordion({ items }: { items: RebuildTechnique[] }) {
                 <button
                   onClick={() => setActive(isOpen ? -1 : i)}
                   aria-expanded={isOpen}
-                  className="flex-1 flex items-center gap-3 text-left rounded-full border"
+                  className="flex-1 flex items-center gap-3 text-start rounded-full border"
                   style={{ minHeight: '48px', padding: '8px 14px', cursor: 'pointer', background: 'transparent', borderColor: 'rgba(15,74,155,0.1)' }}
                 >
                   <span className="flex-1 font-semibold text-[#0a1f3d] text-[14px] leading-snug">{item.title}</span>
@@ -144,7 +144,7 @@ function RebuildAccordion({ items }: { items: RebuildTechnique[] }) {
                     transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}
                     className="overflow-hidden"
                   >
-                    <div className="ml-[52px] mt-1">
+                    <div className="ms-[52px] mt-1">
                       <div className="rounded-2xl px-4 py-3" style={{ background: 'linear-gradient(135deg, rgba(15,74,155,0.06) 0%, rgba(30,91,168,0.03) 100%)', border: '1px solid rgba(15,74,155,0.12)', backdropFilter: 'blur(8px)' }}>
                         <p className="text-[13px] text-[#3a4f6e] leading-relaxed">{item.desc}</p>
                       </div>
@@ -271,7 +271,7 @@ export default function ALevelTutorAbuDhabiPage() {
   return (
     <Layout>
       <SEOHead
-        title="A-Level Tutor Abu Dhabi | Online Cambridge & Edexcel | Ustaad"
+        title="Online A-Level Tutor Abu Dhabi: Cambridge & Edexcel | Ustaad"
         description="A-Level tutor in Abu Dhabi for Years 12 and 13: live online 1-to-1 A-Level tuition on Cambridge, Edexcel, OxfordAQA and OCR. Free 15-min orientation."
         canonical="/a-level-tutor-abu-dhabi"
         ogImage="/UpdatedImages/a-level-tutor-abu-dhabi-online-year-13-session.webp"
@@ -501,7 +501,7 @@ export default function ALevelTutorAbuDhabiPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Header */}
-          <div className="text-left mb-10">
+          <div className="text-start mb-10">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1e5ba8]/5 border border-[#1e5ba8]/10 text-[#1e5ba8] text-xs font-bold mb-3.5">
               <GraduationCap className="h-3.5 w-3.5" /> Proven University Destinations
             </div>
@@ -570,7 +570,7 @@ export default function ALevelTutorAbuDhabiPage() {
             </article>
 
             {/* Index List */}
-            <nav ref={uniListRef} className="relative pl-5 flex flex-col justify-center border-l border-slate-200 py-1" aria-label="All universities">
+            <nav ref={uniListRef} className="relative ps-5 flex flex-col justify-center border-s border-slate-200 py-1" aria-label="All universities">
               {/* Sliding Marker */}
               <div 
                 className="absolute left-[-1.5px] w-[3px] h-[28px] bg-[#1e5ba8] rounded-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] pointer-events-none"
@@ -752,7 +752,7 @@ export default function ALevelTutorAbuDhabiPage() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              className="text-left rounded-3xl p-6 sm:p-8 bg-white border border-gray-100 shadow-[0_12px_40px_rgba(15,74,155,0.08)] relative overflow-hidden"
+              className="text-start rounded-3xl p-6 sm:p-8 bg-white border border-gray-100 shadow-[0_12px_40px_rgba(15,74,155,0.08)] relative overflow-hidden"
               style={{ borderLeft: '4px solid #C7A24A' }}
             >
               <div className="text-xs font-black uppercase tracking-widest text-[#0f4a9b] mb-4">
@@ -886,7 +886,7 @@ export default function ALevelTutorAbuDhabiPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Header */}
-          <div className="text-left mb-10">
+          <div className="text-start mb-10">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1e5ba8]/5 border border-[#1e5ba8]/10 text-[#1e5ba8] text-xs font-bold mb-3.5">
               <Clock className="h-3.5 w-3.5" /> A week with Ustaad
             </div>
@@ -902,7 +902,7 @@ export default function ALevelTutorAbuDhabiPage() {
           <div className="bg-white rounded-[18px] border border-slate-200/90 p-6 sm:p-7 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 min-h-[108px] relative overflow-hidden mb-6">
             {/* Left Color Accent Bar */}
             <div 
-              className="w-2 absolute left-0 top-0 bottom-0 transition-colors duration-500 rounded-l-full" 
+              className="w-2 absolute left-0 top-0 bottom-0 transition-colors duration-500 rounded-s-full" 
               style={{ backgroundColor: SAMPLE_WEEK_EVENTS[activeWeekEvent].accentColor }}
             />
 
@@ -913,7 +913,7 @@ export default function ALevelTutorAbuDhabiPage() {
                 animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                 exit={{ opacity: 0, y: -4, filter: 'blur(4px)' }}
                 transition={{ duration: 0.35 }}
-                className="pl-2"
+                className="ps-2"
               >
                 <span className="block font-semibold text-[11px] tracking-[0.12em] uppercase text-slate-500 mb-1">
                   {SAMPLE_WEEK_EVENTS[activeWeekEvent].type}
@@ -1377,7 +1377,7 @@ export default function ALevelTutorAbuDhabiPage() {
             </h2>
           </div>
 
-          <div className="rounded-3xl border border-white/15 bg-white/5 backdrop-blur-md p-6 sm:p-10 shadow-2xl relative text-left">
+          <div className="rounded-3xl border border-white/15 bg-white/5 backdrop-blur-md p-6 sm:p-10 shadow-2xl relative text-start">
             <div className="text-6xl font-serif text-white/20 absolute top-3 left-6 select-none pointer-events-none">“</div>
             
             <p className="relative z-10 text-white text-base sm:text-lg lg:text-xl font-medium leading-relaxed mb-8 pt-2">
@@ -1414,7 +1414,7 @@ export default function ALevelTutorAbuDhabiPage() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="lg:col-span-5 flex flex-col items-start text-left lg:sticky lg:top-24"
+              className="lg:col-span-5 flex flex-col items-start text-start lg:sticky lg:top-24"
             >
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0f4a9b]/5 border border-[#0f4a9b]/12 text-[#0f4a9b] text-xs font-bold mb-4">
                 <span className="flex items-center justify-center w-4 h-4 rounded-full bg-[#0f4a9b]/10 text-[10px]">?</span>
@@ -1459,7 +1459,7 @@ export default function ALevelTutorAbuDhabiPage() {
                       <button
                         onClick={() => setOpenFaq(isOpen ? null : i)}
                         aria-expanded={isOpen}
-                        className="flex-1 flex items-center gap-3 text-left rounded-full border bg-white shadow-sm"
+                        className="flex-1 flex items-center gap-3 text-start rounded-full border bg-white shadow-sm"
                         style={{ minHeight: '52px', padding: '10px 16px', cursor: 'pointer', borderColor: isOpen ? '#0f4a9b' : 'rgba(15,74,155,0.12)' }}
                       >
                         <span className="flex-1 font-semibold text-[#0a1f3d] text-[14px] leading-snug">{f.q}</span>
@@ -1485,7 +1485,7 @@ export default function ALevelTutorAbuDhabiPage() {
                           animate={{ opacity: 1, height: 'auto' }}
                           exit={{ opacity: 0, height: 0 }}
                           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                          className="ml-[52px] overflow-hidden"
+                          className="ms-[52px] overflow-hidden"
                         >
                           <div className="flex items-start gap-3 rounded-2xl border p-4.5 bg-[#f8fafc]" style={{ borderColor: 'rgba(15,74,155,0.15)', boxShadow: '0 4px 16px rgba(15,74,155,0.06)' }}>
                             <p className="flex-1 text-gray-600 text-[13.5px] leading-relaxed">{f.a}</p>
@@ -1515,7 +1515,7 @@ export default function ALevelTutorAbuDhabiPage() {
             Also for Abu Dhabi Families
           </h2>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-left">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-start">
             {[
               { title: "IGCSE Tutor Abu Dhabi", desc: "For Year 10 and 11 support ahead of Cambridge or Edexcel IGCSE.", href: "/igcse-tutor-abu-dhabi" },
               { title: "Physics Tutor Abu Dhabi", desc: "For mechanics, electricity, waves, and practical endorsed papers.", href: "/physics-tutor-abu-dhabi" },

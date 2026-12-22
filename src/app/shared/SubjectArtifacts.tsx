@@ -174,7 +174,7 @@ export function ChemistryArtifact() {
       {/* Flask Outline & Liquid */}
       <div className="relative w-11 h-15 flex flex-col items-center justify-end z-10">
         {/* Flask Neck */}
-        <div className="w-3 h-4.5 border-l-2 border-r-2 border-[#0d9488]/70 bg-transparent -mb-0.5 z-10" />
+        <div className="w-3 h-4.5 border-s-2 border-e-2 border-[#0d9488]/70 bg-transparent -mb-0.5 z-10" />
         {/* Flask Body */}
         <div className="w-11 h-9 border-2 border-[#0d9488] rounded-b-2xl rounded-t-xs relative overflow-hidden bg-white/40 shadow-sm flex items-end">
           {/* Animated Liquid Level */}

@@ -7,9 +7,9 @@
  "Three IB stages, each with its own assessment style and academic demands.": "ثلاث مراحل في IB، لكل منها أسلوب تقييم ومتطلبات أكاديمية خاصة.",
  "GRADES 6 TO 10": "من GRADE 6 إلى GRADE 10",
  "Inquiry-based study across eight subject groups, assessed against four criteria per subject.": "دراسة قائمة على الاستقصاء في ثماني مجموعات مواد، تُقيَّم وفق أربعة معايير لكل مادة.",
- "YEARS 11 TO 12": "من YEAR 11 إلى YEAR 12",
+ "YEARS 11 TO 12": "من السنة 11 إلى السنة 12",
  "DP Standard Level": "DP المستوى القياسي",
- "Six SL subjects combining coursework, Internal Assessments, and final May exam papers.": "ست مواد بالمستوى العادي (SL) تجمع بين الأعمال الدراسية والتقييمات الداخلية وأوراق الامتحانات النهائية في مايو.",
+ "Six SL subjects combining coursework, Internal Assessments, and final May exam papers.": "ست مواد بالمستوى العادي (SL) تجمع بين الأعمال الفصلية والتقييمات الداخلية وأوراق الامتحانات النهائية في مايو.",
  "DP Higher Level": "DP المستوى العالي",
  "Higher Level subjects with deeper content, longer essays, and demanding analytical evaluation.": "مواد المستوى العالي (Higher Level) بمحتوى أعمق ومقالات أطول وتقييم تحليلي أكثر تطلبًا.",
  "Academic Challenges Across the IB": "التحديات الأكاديمية عبر مراحل",
@@ -65,7 +65,7 @@
  "Theory of Knowledge": "نظرية المعرفة (TOK)",
  "A 1,600-word essay and the TOK exhibition; tutors sharpen argument structure and reasoning skills.": "مقال من 1,600 كلمة ومعرض TOK، ويعمل المدرسون على صقل بنية الحجة ومهارات الاستدلال.",
  "Extended Essay": "المقال الموسّع (EE)",
- "A 4,000-word independent research project in Year 13; we guide planning, drafts, and references.": "مشروع بحثي مستقل من 4,000 كلمة في Year 13، ونرشد الطالب في التخطيط والمسودات والمراجع.",
+ "A 4,000-word independent research project in Year 13; we guide planning, drafts, and references.": "مشروع بحثي مستقل من 4,000 كلمة في السنة 13، ونرشد الطالب في التخطيط والمسودات والمراجع.",
  "Creativity, Activity, Service": "الإبداع والنشاط والخدمة (CAS)",
  "A two-year portfolio across the seven CAS outcomes; Ustaad keeps reflection deadlines on schedule.": "ملف إنجاز على مدى عامين يغطي مخرجات CAS السبعة، وتحرص Ustaad على الالتزام بمواعيد تسليم التأملات.",
  "IB Subjects We": "مواد IB التي",
@@ -168,5 +168,7 @@
  "Yes. Lessons are online and 1-to-1, so students in all seven emirates are supported. Looking for dedicated tuition in Dubai? See our specialist IB tutors in Dubai. ::: Yes. Lessons are online and 1-to-1, so students in all seven emirates are supported. Looking for dedicated tuition in Dubai? See our specialist": "نعم. الدروس عبر الإنترنت وفردية، لذا ندعم الطلاب في الإمارات السبع جميعها. هل تبحث عن دروس مخصصة في دبي؟ اطّلع على صفحة",
  "Yes. Lessons are online and 1-to-1, so students in all seven emirates are supported. Looking for dedicated tuition in Dubai? See our specialist IB tutors in Dubai. ::: IB tutors in Dubai": "مدرسي IB المتخصصين في دبي",
  "Book an IB Tutor ::: Book an IB": "احجز",
- "Book an IB Tutor ::: Tutor": "مدرس IB"
+ "Book an IB Tutor ::: Tutor": "مدرس IB",
+ "__title": "مدرسو منهج IB في الإمارات | دروس MYP و DP | Ustaad",
+ "__description": "دروس في MYP وبرنامج الدبلوما تركز على معايير التقييم والكتابة الأكاديمية والتعلم المستقل. احجز درسك الأول في IB."
 }

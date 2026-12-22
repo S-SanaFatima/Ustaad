@@ -1,7 +1,7 @@
 {
  "IGCSE Tutors Across the UAE": "مدرسو IGCSE في جميع أنحاء الإمارات",
- "Online IGCSE tuition for Cambridge and Edexcel, Years 9 to 11.": "دروس IGCSE عبر الإنترنت لمنهجي Cambridge و Edexcel، من الصف 9 إلى الصف 11.",
- "Each lesson is one-to-one and built around the papers your child will sit in Year 11.": "كل درس فردي ومبني حول أوراق الامتحان التي سيقدّمها طفلك في الصف 11.",
+ "Online IGCSE tuition for Cambridge and Edexcel, Years 9 to 11.": "دروس IGCSE عبر الإنترنت لمنهجي Cambridge و Edexcel، من السنة 9 إلى السنة 11.",
+ "Each lesson is one-to-one and built around the papers your child will sit in Year 11.": "كل درس فردي ومبني حول أوراق الامتحان التي سيقدّمها طفلك في السنة 11.",
  "Studying GCSE instead?": "هل يدرس طفلك GCSE بدلًا من ذلك؟",
  "Read about Ustaad's GCSE tutoring across AQA, OCR, and Pearson Edexcel.": "اقرأ عن دروس GCSE في Ustaad لمناهج AQA و OCR و Pearson Edexcel.",
  "Based in Dubai, Abu Dhabi or Al Ain? See our": "هل تقيم في دبي أو أبوظبي أو العين؟ اطّلع على صفحات",
@@ -32,7 +32,7 @@
  "Our Support": "دعمنا",
  "How Ustaad Tutors": "كيف تدرّس Ustaad",
  "IGCSE Students": "طلاب IGCSE",
- "What tutoring covers between Year 9 and the Year 11 exams.": "ما تغطيه الدروس من الصف 9 حتى امتحانات الصف 11.",
+ "What tutoring covers between Year 9 and the Year 11 exams.": "ما تغطيه الدروس من السنة 9 حتى امتحانات السنة 11.",
  "Subject Planning": "التخطيط للمواد",
  "A clear plan for revision, coursework, mock exams, and final exams across every IGCSE subject.": "خطة واضحة للمراجعة والأعمال الفصلية والامتحانات التجريبية والنهائية في كل مادة من مواد IGCSE.",
  "Full Syllabus Coverage": "تغطية كاملة للمنهج",
@@ -101,8 +101,8 @@
  "Next Steps": "الخطوات التالية",
  "A-Level Transition": "الانتقال إلى A-Level",
  "How IGCSE results shape the A-Level choices and university options that follow.": "كيف تؤثر نتائج IGCSE في اختيارات A-Level والخيارات الجامعية التي تليها.",
- "At the end of Year 11, your child narrows from eight or more IGCSE subjects to three or four A-Levels. That choice shapes which university courses stay open. Strong IGCSE grades keep the right": "في نهاية الصف 11، ينتقل طفلك من ثماني مواد IGCSE أو أكثر إلى ثلاث أو أربع مواد A-Level. ويحدد هذا الاختيار التخصصات الجامعية التي تبقى متاحة. والدرجات القوية في IGCSE تُبقي المجموعة المناسبة من مواد",
- "combination in reach, and our tutors help families plan the mix with the chosen course in view. The groundwork starts in Year 9, when families": "في المتناول، ويساعد مدرسونا العائلات على التخطيط لهذه المجموعة مع وضع التخصص المختار في الاعتبار. ويبدأ التمهيد لذلك في الصف 9، حين يحين وقت",
+ "At the end of Year 11, your child narrows from eight or more IGCSE subjects to three or four A-Levels. That choice shapes which university courses stay open. Strong IGCSE grades keep the right": "في نهاية السنة 11، ينتقل طفلك من ثماني مواد IGCSE أو أكثر إلى ثلاث أو أربع مواد A-Level. ويحدد هذا الاختيار التخصصات الجامعية التي تبقى متاحة. والدرجات القوية في IGCSE تُبقي المجموعة المناسبة من مواد",
+ "combination in reach, and our tutors help families plan the mix with the chosen course in view. The groundwork starts in Year 9, when families": "في المتناول، ويساعد مدرسونا العائلات على التخطيط لهذه المجموعة مع وضع التخصص المختار في الاعتبار. ويبدأ التمهيد لذلك في السنة 9، حين يحين وقت",
  "choose IGCSE subjects": "اختيار مواد IGCSE",
  ", the science route and the Maths tier.": "، ومسار العلوم، ومستوى الرياضيات.",
  "IGCSE Tutors": "مدرسو IGCSE",
@@ -163,5 +163,7 @@
  "GCSE is the qualification taught in schools in England. IGCSE is the international version, set by Cambridge and Pearson Edexcel and common in British-curriculum schools in the UAE. Our IGCSE vs GCSE guide compares the two. ::: IGCSE vs GCSE guide": "دليلنا للمقارنة بين IGCSE و GCSE",
  "GCSE is the qualification taught in schools in England. IGCSE is the international version, set by Cambridge and Pearson Edexcel and common in British-curriculum schools in the UAE. Our IGCSE vs GCSE guide compares the two. ::: compares the two.": "بين الشهادتين.",
  "Book an IGCSE Tutor ::: Book an IGCSE": "احجز",
- "Book an IGCSE Tutor ::: Tutor": "مدرس IGCSE"
+ "Book an IGCSE Tutor ::: Tutor": "مدرس IGCSE",
+ "__title": "مدرسو ودروس IGCSE في الإمارات | Cambridge و Edexcel | Ustaad",
+ "__description": "من السنة 9 إلى السنة 11 تتحدد درجات IGCSE التي ترسم مسار المرحلة التالية. دروس Cambridge و Edexcel في الرياضيات والعلوم والإنجليزية والأعمال عبر الإنترنت."
 }

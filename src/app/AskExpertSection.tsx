@@ -119,7 +119,7 @@ function ChatMockup() {
             <div
               className="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm notranslate"
               translate="no"
-              style={{ background: 'rgba(193,123,47,0.15)', color: '#c17b2f' }}
+              style={{ background: 'rgba(193,123,47,0.15)', color: '#8A4F14' }}
             >
               {ex.initials}
             </div>
@@ -137,7 +137,7 @@ function ChatMockup() {
         <div className="flex flex-col gap-3 p-5 min-h-[200px]">
           {/* Student question bubble */}
           <div
-            className="self-end max-w-[85%] px-3.5 py-2.5 rounded-xl rounded-br-sm text-sm bg-[#F4F8FD] text-[#0b1f3a]"
+            className="self-end max-w-[85%] px-3.5 py-2.5 rounded-xl rounded-ee-sm text-sm bg-[#F4F8FD] text-[#0b1f3a]"
             style={{
               transform: showQuestion ? 'translateX(0)' : 'translateX(20px)',
               opacity: showQuestion ? 1 : 0,
@@ -166,7 +166,7 @@ function ChatMockup() {
           {/* Specialist reply */}
           {showAnswer && (
             <div
-              className="max-w-[85%] px-3.5 py-2.5 rounded-xl rounded-bl-sm text-sm text-[#0b1f3a] bg-[#EAF2FB] border border-[#0f4a9b]/20"
+              className="max-w-[85%] px-3.5 py-2.5 rounded-xl rounded-es-sm text-sm text-[#0b1f3a] bg-[#EAF2FB] border border-[#0f4a9b]/20"
               style={{ animation: 'ask-chat-in 200ms ease-in' }}
             >
               {ex.answer}
@@ -252,7 +252,7 @@ export default function AskExpertSection() {
 
           {/* ── Left: copy ── */}
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#c17b2f] mb-3">
+            <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#9A5A1A] mb-3">
               STUCK ON A QUESTION? ASK US
             </p>
 
@@ -302,12 +302,12 @@ export default function AskExpertSection() {
                 href={WA_URL}
                 target="_blank"
                 rel="noopener"
-                aria-label="Ask an expert on WhatsApp — opens WhatsApp with your message pre-filled"
+                aria-label="Ask on WhatsApp (opens WhatsApp with your message pre-filled)"
                 onClick={() => { if ((window as any).gtag) (window as any).gtag('event', 'ask_expert_whatsapp_click'); }}
                 className="inline-flex w-full sm:w-auto justify-center items-center gap-2 font-semibold rounded-xl px-6 py-3.5 text-base text-white transition-all hover:scale-[1.02] active:scale-[0.98]"
-                style={{ background: '#25d366' }}
-                onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = '#128c7e'; }}
-                onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = '#25d366'; }}
+                style={{ background: '#0a6e62' }}
+                onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = '#075e54'; }}
+                onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = '#0a6e62'; }}
               >
                 <WhatsappIcon />
                 Ask on WhatsApp

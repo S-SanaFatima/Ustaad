@@ -57,15 +57,6 @@ const OPENING_HOURS = [
   },
 ];
 
-const CITY_GEO: Record<string, { lat: string; lng: string; region: string }> = {
-  "Abu Dhabi": { lat: "24.4539", lng: "54.3773", region: "Abu Dhabi" },
-  Dubai: { lat: "25.2048", lng: "55.2708", region: "Dubai" },
-  Sharjah: { lat: "25.3463", lng: "55.4209", region: "Sharjah" },
-  Ajman: { lat: "25.4052", lng: "55.5136", region: "Ajman" },
-  "Al Ain": { lat: "24.2075", lng: "55.7447", region: "Abu Dhabi" },
-  "Ras Al Khaimah": { lat: "25.7895", lng: "55.9432", region: "Ras Al Khaimah" },
-  Fujairah: { lat: "25.1288", lng: "56.3265", region: "Fujairah" },
-};
 
 const reviewsNodes = [
   { name: "Fares Al Kindi",   date: "2024-03-01", body: "I had a great experience with Ustaad. They truly provide some of the Best Tutors in Abu Dhabi. The teaching style is clear, professional, and very supportive." },
@@ -140,57 +131,35 @@ export const localBusinessSchema = {
   },
 };
 
-/** Explicit LocalBusiness for city×subject landings (Rich Results–friendly). */
+/**
+ * City landing pages: a Service with the city as areaServed.
+ * Ustaad teaches online only and has no premises in any city, so these pages carry
+ * no address, geo or opening hours. Those stay only on the single Organization.
+ */
 export const cityLocalBusinessSchema = ({
   city,
   url,
   name,
   description,
-  address,
 }: {
   city: string;
   url: string;
   name?: string;
   description?: string;
   address?: object;
-}) => {
-  const geo = CITY_GEO[city] ?? CITY_GEO["Abu Dhabi"];
-  return {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "@id": `${BASE_URL}${url}#localbusiness`,
-    name: name ?? `Ustaad — Private Tutors ${city}`,
-    url: `${BASE_URL}${url}`,
-    image: `${BASE_URL}/UpdatedImages/private-tutor-student-1-to-1-session-uae.webp`,
-    description:
-      description ??
-      `Premium private 1-to-1 tutoring in ${city}, UAE for IGCSE, GCSE, A-Level, IB, and American curriculum students.`,
-    telephone: "+971561249005",
-    email: "support@ustaad.ae",
-    priceRange: "AED 150–350 per session",
-    currenciesAccepted: "AED",
-    paymentAccepted: "Credit Card, Bank Transfer, Cash",
-    address: address ?? {
-      "@type": "PostalAddress",
-      addressLocality: city,
-      addressRegion: geo.region,
-      addressCountry: "AE",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: geo.lat,
-      longitude: geo.lng,
-    },
-    openingHoursSpecification: OPENING_HOURS,
-    areaServed: "United Arab Emirates",
-    parentOrganization: {
-      "@type": "EducationalOrganization",
-      "@id": `${BASE_URL}/#organization`,
-      name: "Ustaad",
-      url: BASE_URL,
-    },
-  };
-};
+}) => ({
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": `${BASE_URL}${url}#service`,
+  name: name ?? `Ustaad: Private Tutors ${city}`,
+  url: `${BASE_URL}${url}`,
+  description:
+    description ??
+    `Online 1-to-1 private tutoring for students in ${city}, UAE: IGCSE, GCSE, A-Level, IB and American curriculum.`,
+  serviceType: "Online private tutoring",
+  areaServed: { "@type": "City", name: city },
+  provider: { "@id": `${BASE_URL}/#organization` },
+});
 
 export const breadcrumbSchema = (items: { name: string; url: string }[]) => ({
   "@context": "https://schema.org",

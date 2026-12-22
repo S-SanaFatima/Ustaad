@@ -31,6 +31,8 @@ const toTemplate = (t: string) => t.replace(DIGITS, '#');
 /** The English each translated text node had, so a block's full English text can still be read. */
 const original = new WeakMap<Text, string>();
 const loadedFiles = new Set<string>();
+/** Arabic title and description per page file, from its "__title" / "__description" keys. */
+const heads = new Map<string, { title?: string; description?: string }>();
 let observer: MutationObserver | null = null;
 const missing = new Set<string>();
 
@@ -77,6 +79,12 @@ async function loadFile(name: string): Promise<void> {
     if (!res.ok) return;
     const data = (await res.json()) as Record<string, string>;
     for (const [en, ar] of Object.entries(data)) {
+      if (en === '__title' || en === '__description') {
+        const h = heads.get(name) ?? {};
+        if (en === '__title') h.title = ar; else h.description = ar;
+        heads.set(name, h);
+        continue;
+      }
       const [ctx, frag] = en.split(CONTEXT_SEP);
       dict.set(frag === undefined ? normalize(en) : normalize(ctx) + CONTEXT_SEP + normalize(frag), ar);
       if (frag === undefined && DIGITS.test(en)) {
@@ -144,6 +152,49 @@ function translateText(node: Text): void {
   // A right-to-left mark first, so a line that opens with a Latin word ("Ustaad ...")
   // is still laid out right to left.
   node.nodeValue = lead + (ar.startsWith(RLM) ? ar : RLM + ar) + trail;
+  joinNeighbours(node);
+}
+
+/* A one-letter prefix (و ف ب ل ك) is part of the next word in Arabic. When a block is
+   split into fragments (a link or bold word inside a sentence), a fragment can end in
+   that letter, so it is joined to the next Arabic fragment with no space, and the
+   tatweel some fragments carry ("لـ") is dropped. "ل" + "ال..." is written "لل...".
+   A space stays before a Latin word ("و IGCSE"). */
+const PREFIX_END = /(^|[\s\u200F])([\u0648\u0641\u0628\u0644\u0643])\u0640?\s*$/;
+const ARABIC_START = /^\s*\u200F?(?=[\u0621-\u064A])/;
+
+/** The next (or previous) text node with words in the same block, and the space-only nodes in between. */
+function textNeighbour(node: Text, dir: 1 | -1): { node: Text; gap: Text[] } | null {
+  const block = node.parentElement?.closest(BLOCK_SELECTOR);
+  if (!block) return null;
+  const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+  walker.currentNode = node;
+  const gap: Text[] = [];
+  let n = (dir === 1 ? walker.nextNode() : walker.previousNode()) as Text | null;
+  while (n && !(n.nodeValue ?? '').trim()) {
+    gap.push(n);
+    n = (dir === 1 ? walker.nextNode() : walker.previousNode()) as Text | null;
+  }
+  return n ? { node: n, gap } : null;
+}
+
+function joinPair(a: Text, b: Text, gap: Text[]): void {
+  const av = a.nodeValue ?? '';
+  const bv = b.nodeValue ?? '';
+  const m = av.match(PREFIX_END);
+  if (!m || !ARABIC_START.test(bv) || !/[\u0600-\u06FF]/.test(bv)) return;
+  a.nodeValue = av.replace(/\u0640?\s*$/, '');
+  for (const g of gap) g.nodeValue = '';
+  let rest = bv.replace(ARABIC_START, '');
+  if (m[2] === '\u0644' && rest.startsWith('\u0627\u0644')) rest = rest.slice(1);
+  b.nodeValue = rest;
+}
+
+function joinNeighbours(node: Text): void {
+  const prev = textNeighbour(node, -1);
+  if (prev) joinPair(prev.node, node, prev.gap);
+  const next = textNeighbour(node, 1);
+  if (next) joinPair(node, next.node, next.gap);
 }
 
 function translateAttrs(el: Element): void {
@@ -153,6 +204,33 @@ function translateAttrs(el: Element): void {
     if (!value || !LATIN.test(value)) continue;
     const ar = dict.get(normalize(value));
     if (ar !== undefined) el.setAttribute(attr, ar);
+  }
+}
+
+/** Arabic page title and meta description from the page file's "__title" / "__description" keys. */
+let arTitle: string | undefined;
+let titleObserver: MutationObserver | null = null;
+
+function translateHead(head: { title?: string; description?: string } | undefined): void {
+  arTitle = head?.title;
+  if (!head) return;
+  const { title, description: desc } = head;
+  if (title) document.title = title;
+  if (!titleObserver) {
+    titleObserver = new MutationObserver(() => {
+      if (arTitle && document.title !== arTitle) document.title = arTitle;
+    });
+    titleObserver.observe(document.head, { childList: true, subtree: true, characterData: true });
+  }
+  if (desc) {
+    for (const sel of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {
+      document.querySelector(sel)?.setAttribute('content', desc);
+    }
+  }
+  if (title) {
+    for (const sel of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) {
+      document.querySelector(sel)?.setAttribute('content', title);
+    }
   }
 }
 
@@ -192,12 +270,14 @@ function reveal(): void {
 export function applyArabic(pathname: string): () => void {
   const html = document.documentElement;
   html.lang = 'ar';
+  html.dir = 'rtl';
   html.classList.add('lang-ar');
   addArabicFont();
 
   let cancelled = false;
   Promise.all([loadFile('shared'), loadFile(`pages/${pageKey(pathname)}`)]).then(() => {
     if (cancelled) return;
+    translateHead(heads.get(`pages/${pageKey(pathname)}`));
     translateTree(document.body);
     reveal();
     if (!observer) {

@@ -56,9 +56,9 @@
  "Reading Each": "قراءة كل",
  "Question": "السؤال",
  "Half of lost marks come from reading too fast. We slow that step so your child answers correctly.": "نصف الدرجات الضائعة سببها القراءة السريعة. نبطّئ هذه الخطوة ليجيب طفلك إجابة صحيحة.",
- "Command Words": "كلمات الأمر",
- "Ignores command words like compare or evaluate": "يتجاهل كلمات الأمر مثل قارن أو قيّم",
- "We highlight command words in every question": "نبرز كلمات الأمر في كل سؤال",
+ "Command Words": "الكلمات الإجرائية",
+ "Ignores command words like compare or evaluate": "يتجاهل الكلمات الإجرائية مثل قارن أو قيّم",
+ "We highlight command words in every question": "نبرز الكلمات الإجرائية في كل سؤال",
  "Mark Counts": "عدد الدرجات",
  "Underestimates the marks each part is worth": "يستهين بالدرجات المخصصة لكل جزء",
  "We check each part by its mark value": "نراجع كل جزء وفق درجته",
@@ -160,5 +160,7 @@
  "Yes. Many strong students lose marks to nerves rather than knowledge. We share simple breathing, sleep, and morning routines that work in the lead-up to exam day. If mocks fall in Ramadan, read how to study while fasting. ::: Yes. Many strong students lose marks to nerves rather than knowledge. We share simple breathing, sleep, and morning routines that work in the lead-up to exam day.": "نعم. كثير من الطلاب المتفوقين يفقدون درجات بسبب التوتر لا بسبب نقص المعرفة. نشارك روتينًا بسيطًا للتنفس والنوم والصباح يفيد في الفترة التي تسبق يوم الامتحان.",
  "Yes. Many strong students lose marks to nerves rather than knowledge. We share simple breathing, sleep, and morning routines that work in the lead-up to exam day. If mocks fall in Ramadan, read how to study while fasting. ::: If mocks fall in Ramadan, read how to study while fasting": "إذا صادفت الامتحانات التجريبية شهر رمضان، فاقرأ كيف تذاكر وأنت صائم",
  "Reveal What Holds the Mark ::: Reveal What Holds the": "اكشف ما يحجب",
- "Reveal What Holds the Mark ::: Mark": "الدرجة"
+ "Reveal What Holds the Mark ::: Mark": "الدرجة",
+ "__title": "التحضير للامتحانات | IGCSE و A-Level و IB بالإمارات | Ustaad",
+ "__description": "دروس مكثفة للتحضير للامتحانات في دبي وأبوظبي. مراجعة امتحانات IGCSE و A-Level و IB و AP: الأوراق السابقة ومخططات التصحيح وأسلوب الإجابة."
 }

@@ -51,7 +51,7 @@ export default function IGCSETutoringTreeSection() {
           <div className="relative z-10 grid grid-cols-12 gap-1.5 sm:gap-4 items-center min-h-[250px] sm:min-h-[300px]">
             
             {/* ── LEFT COLUMN: 01 & 03 CONTENT ── */}
-            <div className="col-span-4 flex flex-col justify-between h-full py-1 space-y-6 sm:space-y-10 text-right">
+            <div className="col-span-4 flex flex-col justify-between h-full py-1 space-y-6 sm:space-y-10 text-end">
               
               {/* TOP-LEFT: 01 SUBJECT PLANNING */}
               <motion.div
@@ -64,7 +64,7 @@ export default function IGCSETutoringTreeSection() {
                 <h3 className="text-xs sm:text-base md:text-lg font-extrabold text-[#0a1f3d] group-hover:text-[#0f4a9b] transition-colors mb-0.5 sm:mb-1 leading-snug">
                   Subject Planning
                 </h3>
-                <p className="text-gray-600 text-[10px] sm:text-xs leading-tight sm:leading-relaxed font-medium max-w-[240px] ml-auto">
+                <p className="text-gray-600 text-[10px] sm:text-xs leading-tight sm:leading-relaxed font-medium max-w-[240px] ms-auto">
                   A clear plan for revision, coursework, mock exams, and final exams across every IGCSE subject.
                 </p>
               </motion.div>
@@ -80,7 +80,7 @@ export default function IGCSETutoringTreeSection() {
                 <h3 className="text-xs sm:text-base md:text-lg font-extrabold text-[#0a1f3d] group-hover:text-[#0f4a9b] transition-colors mb-0.5 sm:mb-1 leading-snug">
                   Full Syllabus Coverage
                 </h3>
-                <p className="text-gray-600 text-[10px] sm:text-xs leading-tight sm:leading-relaxed font-medium max-w-[240px] ml-auto">
+                <p className="text-gray-600 text-[10px] sm:text-xs leading-tight sm:leading-relaxed font-medium max-w-[240px] ms-auto">
                   Every chapter of the IGCSE syllabus covered in full, with no exceptions or skipped earlier topics.
                 </p>
               </motion.div>
@@ -242,7 +242,7 @@ export default function IGCSETutoringTreeSection() {
             </div>
 
             {/* ── RIGHT COLUMN: 02 & 04 CONTENT ── */}
-            <div className="col-span-4 flex flex-col justify-between h-full py-1 space-y-6 sm:space-y-10 text-left">
+            <div className="col-span-4 flex flex-col justify-between h-full py-1 space-y-6 sm:space-y-10 text-start">
               
               {/* TOP-RIGHT: 02 BOARD QUESTION STYLES */}
               <motion.div

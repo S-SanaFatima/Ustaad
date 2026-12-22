@@ -123,7 +123,7 @@ export function PhysicsTwoYearTimeline() {
   };
 
   return (
-    <section className="py-10 sm:py-14 lg:py-16 bg-white relative overflow-hidden text-left border-t border-slate-100">
+    <section className="py-10 sm:py-14 lg:py-16 bg-white relative overflow-hidden text-start border-t border-slate-100">
       
       {/* Ambient background glows */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">

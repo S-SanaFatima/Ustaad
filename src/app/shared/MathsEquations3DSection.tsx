@@ -851,7 +851,7 @@ export function MathsEquations3DSection() {
                   <div
                     key={item.id}
                     onClick={() => handleCardClick(idx)}
-                    className={`p-3 sm:p-3.5 rounded-xl border transition-all duration-200 cursor-pointer text-left relative overflow-hidden group flex flex-col justify-between ${
+                    className={`p-3 sm:p-3.5 rounded-xl border transition-all duration-200 cursor-pointer text-start relative overflow-hidden group flex flex-col justify-between ${
                       isActive
                         ? `bg-gradient-to-r ${item.activeBgGradient} ${item.activeBorder} ${item.activeRing} -translate-x-1`
                         : `bg-gradient-to-r ${item.bgGradient} border-slate-200/90 hover:border-slate-300 shadow-2xs hover:shadow-xs`

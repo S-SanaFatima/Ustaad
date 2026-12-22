@@ -294,7 +294,7 @@ function GradeBoundarySimulator() {
                 <span className="text-xs text-blue-100/90 leading-relaxed">{current.keyLever}</span>
               </div>
             </div>
-            <div className="shrink-0 bg-white/10 px-3.5 py-2 rounded-xl text-center sm:text-right border border-white/10">
+            <div className="shrink-0 bg-white/10 px-3.5 py-2 rounded-xl text-center sm:text-end border border-white/10">
               <span className="text-[10px] text-amber-300 font-semibold block">Ustaad Target Impact:</span>
               <span className="text-xs font-bold text-white">{current.marksWon}</span>
             </div>
@@ -491,7 +491,7 @@ function SixMarkQuestionDecoder() {
               <button
                 key={i}
                 onClick={() => setActiveStep(i)}
-                className={`p-3 rounded-xl text-left transition-all border ${
+                className={`p-3 rounded-xl text-start transition-all border ${
                   activeStep === i
                     ? 'bg-[#0f4a9b] text-white border-[#0f4a9b] shadow-md shadow-[#0f4a9b]/20 font-bold'
                     : 'bg-[#f8fafe] text-[#334155] border-slate-200 hover:border-slate-300'
@@ -558,7 +558,7 @@ function ChallengesAccordion({ challenges }: { challenges: Challenge[] }) {
                 <button
                   onClick={() => setActive(isOpen ? -1 : i)}
                   aria-expanded={isOpen}
-                  className="flex-1 flex items-center gap-3 text-left rounded-full border"
+                  className="flex-1 flex items-center gap-3 text-start rounded-full border"
                   style={{ minHeight: '48px', padding: '8px 14px', cursor: 'pointer', background: 'transparent', borderColor: 'rgba(15,74,155,0.1)' }}
                 >
                   <span className="flex-1 font-semibold text-[#0a1f3d] text-[14px] leading-snug">{c.title}</span>
@@ -587,7 +587,7 @@ function ChallengesAccordion({ challenges }: { challenges: Challenge[] }) {
                     transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}
                     className="overflow-hidden"
                   >
-                    <div className="ml-[52px] mt-1">
+                    <div className="ms-[52px] mt-1">
                       <div className="rounded-2xl px-4 py-3" style={{ background: 'linear-gradient(135deg, rgba(15,74,155,0.06) 0%, rgba(30,91,168,0.03) 100%)', border: '1px solid rgba(15,74,155,0.12)', backdropFilter: 'blur(8px)' }}>
                         <p className="text-[13px] text-[#3a4f6e] leading-relaxed">{c.problem}</p>
                       </div>
@@ -715,7 +715,7 @@ function StepsCarousel({ steps }: { steps: Step[] }) {
         </div>
 
         {/* Mobile Vertical Spine */}
-        <div className="lg:hidden relative pl-[52px]">
+        <div className="lg:hidden relative ps-[52px]">
           <div className="absolute top-3 bottom-3 w-[2px] rounded-full" style={{ left: '17px', background: 'linear-gradient(180deg, rgba(30,91,168,0.3), #0f4a9b 50%, rgba(30,91,168,0.3))' }} />
           <div className="flex flex-col gap-4">
             {steps.map((s, i) => (
@@ -1027,15 +1027,15 @@ export default function IGCSETutorAbuDhabiPage() {
                   </div>
 
                   {/* Speech bubble with classy gold border & soft ivory-blue background */}
-                  <div className="relative flex-1 min-w-0 rounded-xl rounded-tl-xs border border-[#c9a24c]/30"
+                  <div className="relative flex-1 min-w-0 rounded-xl rounded-ss-xs border border-[#c9a24c]/30"
                     style={{ background: 'linear-gradient(135deg,#fefdfa 0%,#f4f7fc 100%)', padding: '8px 12px', boxShadow: '0 2px 10px rgba(10,31,60,0.04)' }}>
                     {/* CSS tail */}
-                    <span className="absolute border-l border-b border-[#c9a24c]/30 rounded-bl-xs"
+                    <span className="absolute border-s border-b border-[#c9a24c]/30 rounded-es-xs"
                       style={{ top: 22, left: -6, width: 11, height: 11, background: 'linear-gradient(135deg,#fefdfa 0%,#f4f7fc 100%)', transform: 'rotate(45deg)' }} />
                     {/* gold open-quote */}
                     <span className="absolute select-none pointer-events-none"
                       style={{ top: -5, left: 6, fontFamily: 'var(--font-serif,"Fraunces",Georgia,serif)', fontWeight: 700, fontSize: '1.6rem', color: 'rgba(201,162,76,0.55)', lineHeight: 1 }}>"</span>
-                    <p className="leading-snug pl-3 text-[#0a1f3d]"
+                    <p className="leading-snug ps-3 text-[#0a1f3d]"
                       style={{ fontFamily: 'var(--font-serif,"Fraunces",Georgia,serif)', fontStyle: 'italic', fontWeight: 500, fontSize: '.80rem' }}>
                       I start every IGCSE student on a diagnostic paper before we plan the term. It tells us exactly which topics need daylight.
                     </p>
@@ -1132,13 +1132,13 @@ export default function IGCSETutorAbuDhabiPage() {
                     <div className="absolute rounded-full border border-[#c9a24c]/35 pointer-events-none" style={{ inset: -3 }} />
                   </div>
 
-                  <div className="relative flex-1 min-w-0 rounded-xl rounded-tl-xs border border-[#c9a24c]/30"
+                  <div className="relative flex-1 min-w-0 rounded-xl rounded-ss-xs border border-[#c9a24c]/30"
                     style={{ background: 'linear-gradient(135deg,#fefdfa 0%,#f4f7fc 100%)', padding: '8px 12px', boxShadow: '0 2px 10px rgba(10,31,60,0.04)' }}>
-                    <span className="absolute border-l border-b border-[#c9a24c]/30 rounded-bl-xs"
+                    <span className="absolute border-s border-b border-[#c9a24c]/30 rounded-es-xs"
                       style={{ top: 22, left: -6, width: 11, height: 11, background: 'linear-gradient(135deg,#fefdfa 0%,#f4f7fc 100%)', transform: 'rotate(45deg)' }} />
                     <span className="absolute select-none pointer-events-none"
                       style={{ top: -5, left: 6, fontFamily: 'var(--font-serif,"Fraunces",Georgia,serif)', fontWeight: 700, fontSize: '1.6rem', color: 'rgba(201,162,76,0.55)', lineHeight: 1 }}>"</span>
-                    <p className="leading-snug pl-3 text-[#0a1f3d]"
+                    <p className="leading-snug ps-3 text-[#0a1f3d]"
                       style={{ fontFamily: 'var(--font-serif,"Fraunces",Georgia,serif)', fontStyle: 'italic', fontWeight: 500, fontSize: '.80rem' }}>
                       IGCSE mark schemes reward structure. My job is to make that structure automatic before the exam room.
                     </p>
@@ -1394,7 +1394,7 @@ export default function IGCSETutorAbuDhabiPage() {
           </div>
 
           <div className="overflow-x-auto bg-white rounded-2xl border border-slate-200/80 shadow-sm max-w-4xl mx-auto">
-            <table className="w-full text-left text-xs sm:text-sm border-collapse">
+            <table className="w-full text-start text-xs sm:text-sm border-collapse">
               <thead>
                 <tr className="bg-[#0f4a9b]/5 border-b border-slate-200/80 text-[#0a1f3d] font-extrabold">
                   <th className="p-3.5 sm:p-4">District</th>
@@ -1438,7 +1438,7 @@ export default function IGCSETutorAbuDhabiPage() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="lg:col-span-5 flex flex-col items-start text-left lg:sticky lg:top-24"
+              className="lg:col-span-5 flex flex-col items-start text-start lg:sticky lg:top-24"
             >
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0f4a9b]/5 border border-[#0f4a9b]/12 text-[#0f4a9b] text-xs font-bold mb-4">
                 <span className="flex items-center justify-center w-4 h-4 rounded-full bg-[#0f4a9b]/10 text-[10px]">?</span>
@@ -1483,7 +1483,7 @@ export default function IGCSETutorAbuDhabiPage() {
                       <button
                         onClick={() => setOpenFaq(isOpen ? null : i)}
                         aria-expanded={isOpen}
-                        className="flex-1 flex items-center gap-3 text-left rounded-full border bg-white shadow-sm"
+                        className="flex-1 flex items-center gap-3 text-start rounded-full border bg-white shadow-sm"
                         style={{ minHeight: '52px', padding: '10px 16px', cursor: 'pointer', borderColor: isOpen ? '#0f4a9b' : 'rgba(15,74,155,0.12)' }}
                       >
                         <span className="flex-1 font-semibold text-[#0a1f3d] text-[14px] leading-snug">{f.q}</span>
@@ -1509,7 +1509,7 @@ export default function IGCSETutorAbuDhabiPage() {
                           animate={{ opacity: 1, height: 'auto' }}
                           exit={{ opacity: 0, height: 0 }}
                           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                          className="ml-[52px] overflow-hidden"
+                          className="ms-[52px] overflow-hidden"
                         >
                           <div className="flex items-start gap-3 rounded-2xl border p-4.5 bg-[#f8fafc]" style={{ borderColor: 'rgba(15,74,155,0.15)', boxShadow: '0 4px 16px rgba(15,74,155,0.06)' }}>
                             <p className="flex-1 text-gray-600 text-[13.5px] leading-relaxed">{f.a}</p>
@@ -1534,7 +1534,7 @@ export default function IGCSETutorAbuDhabiPage() {
       <section className="py-10 sm:py-12 bg-[#f8fafc] border-t border-slate-200/80 relative overflow-hidden">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="text-center sm:text-left mb-6 sm:mb-8">
+          <div className="text-center sm:text-start mb-6 sm:mb-8">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold mb-2 uppercase tracking-widest text-[#0f4a9b] bg-[#0f4a9b]/06 border border-[#0f4a9b]/15">
               <Sparkles className="w-3 h-3 text-[#c9a24c]" />
               Subject Hubs
@@ -1654,7 +1654,7 @@ export default function IGCSETutorAbuDhabiPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-start">
             <div className="rounded-3xl border border-white/15 bg-white/5 backdrop-blur-md p-6 flex flex-col justify-between shadow-xl">
               <p className="text-white text-xs sm:text-sm font-medium leading-relaxed mb-6 italic">
                 "Very good site if you want a good teacher for your studies. The tutors really know how to make difficult topics easy to understand."

@@ -164,7 +164,7 @@ function BritishPathwaySection() {
                   <button
                     key={s.key}
                     onClick={() => handleSelect(idx)}
-                    className={`relative flex flex-col items-center sm:items-start p-2 sm:p-3.5 rounded-xl text-left transition-all duration-300 cursor-pointer overflow-hidden group ${
+                    className={`relative flex flex-col items-center sm:items-start p-2 sm:p-3.5 rounded-xl text-start transition-all duration-300 cursor-pointer overflow-hidden group ${
                       isActive
                         ? 'bg-gradient-to-br from-[#0a1f3d] to-[#0f4a9b] text-white shadow-[0_6px_18px_rgba(15,74,155,0.22)]'
                         : isPast
@@ -714,7 +714,7 @@ export default function BritishCurriculumPage() {
                       <button
                         onClick={() => setOpenFaq(isOpen ? null : i)}
                         aria-expanded={isOpen}
-                        className="flex-1 flex items-center gap-3 text-left rounded-full border"
+                        className="flex-1 flex items-center gap-3 text-start rounded-full border"
                         style={{
                           minHeight: '48px', padding: '8px 14px', cursor: 'pointer',
                           background: 'transparent', borderColor: 'rgba(15,74,155,0.1)',
@@ -740,7 +740,7 @@ export default function BritishCurriculumPage() {
                     {/* Answer panel */}
                     <div hidden={!isOpen}>
                       <div
-                        className="ml-[56px] flex items-start gap-3 rounded-2xl border p-4"
+                        className="ms-[56px] flex items-start gap-3 rounded-2xl border p-4"
                         style={{
                           background: '#f8fafc',
                           borderColor: 'rgba(15,74,155,0.15)',

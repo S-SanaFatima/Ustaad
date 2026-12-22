@@ -50,7 +50,7 @@ export function BiologyDiagnosticApproach() {
   };
 
   return (
-    <section className="py-12 sm:py-16 lg:py-20 bg-slate-50/60 relative overflow-hidden text-left border-t border-slate-100">
+    <section className="py-12 sm:py-16 lg:py-20 bg-slate-50/60 relative overflow-hidden text-start border-t border-slate-100">
       {/* Soft Ambient Radial Background Accent */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
         <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[700px] h-[300px] bg-gradient-to-r from-blue-100/30 via-slate-100/40 to-blue-100/30 rounded-full blur-3xl opacity-60" />

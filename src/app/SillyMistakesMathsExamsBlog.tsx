@@ -169,7 +169,7 @@ function SocialShare({ url, title, center }: { url: string; title: string; cente
   const enc = encodeURIComponent(url);
   const encT = encodeURIComponent(title);
   return (
-    <div className={`flex items-center gap-1.5 ${center ? 'justify-center' : 'ml-auto sm:ml-2'}`}>
+    <div className={`flex items-center gap-1.5 ${center ? 'justify-center' : 'ms-auto sm:ms-2'}`}>
       <a
         href={`https://wa.me/?text=${encT}%20${enc}`}
         target="_blank"
@@ -270,7 +270,7 @@ function FAQAccordion() {
               <button
                 onClick={() => setActive(isOpen ? null : i)}
                 aria-expanded={isOpen}
-                className="flex-1 flex items-center gap-2.5 text-left rounded-full border"
+                className="flex-1 flex items-center gap-2.5 text-start rounded-full border"
                 style={{
                   minHeight: 44,
                   padding: '7px 14px',
@@ -304,7 +304,7 @@ function FAQAccordion() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                  className="ml-[48px]"
+                  className="ms-[48px]"
                 >
                   <div
                     className="flex items-start gap-2.5 rounded-2xl border p-3.5"
@@ -617,7 +617,7 @@ export default function SillyMistakesMathsExamsBlog() {
             </p>
 
             <h3 className="text-base font-bold text-[#0a1f3d] pt-2">Minute 1: Trace the working</h3>
-            <ul className="space-y-2 pl-2">
+            <ul className="space-y-2 ps-2">
               <li className="flex items-start gap-2.5 text-xs sm:text-sm text-gray-700">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#0f4a9b] mt-2 shrink-0" />
                 <span>Check copied values, signs and brackets against the question.</span>
@@ -639,7 +639,7 @@ export default function SillyMistakesMathsExamsBlog() {
             </ul>
 
             <h3 className="text-base font-bold text-[#0a1f3d] pt-2">Minute 2: Test the vulnerable step</h3>
-            <ul className="space-y-2 pl-2">
+            <ul className="space-y-2 ps-2">
               <li className="flex items-start gap-2.5 text-xs sm:text-sm text-gray-700">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#0f4a9b] mt-2 shrink-0" />
                 <span>Recalculate the suspicious operation.</span>
@@ -655,7 +655,7 @@ export default function SillyMistakesMathsExamsBlog() {
             </ul>
 
             <h3 className="text-base font-bold text-[#0a1f3d] pt-2">Minute 3: Verify the final answer</h3>
-            <ul className="space-y-2 pl-2">
+            <ul className="space-y-2 ps-2">
               <li className="flex items-start gap-2.5 text-xs sm:text-sm text-gray-700">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#0f4a9b] mt-2 shrink-0" />
                 <span>Substitute the result into the original equation.</span>
@@ -768,7 +768,7 @@ export default function SillyMistakesMathsExamsBlog() {
             <p>
               An error log helps you tell the two apart. For each mistake, record:
             </p>
-            <ul className="space-y-1.5 pl-2">
+            <ul className="space-y-1.5 ps-2">
               <li className="flex items-start gap-2.5 text-xs sm:text-sm text-gray-700">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#0f4a9b] mt-2 shrink-0" />
                 <span>the original question</span>
@@ -789,7 +789,7 @@ export default function SillyMistakesMathsExamsBlog() {
 
             {/* Error Log Table */}
             <div className="my-6 overflow-x-auto rounded-xl border border-slate-200 bg-white">
-              <table className="w-full text-left border-collapse text-xs">
+              <table className="w-full text-start border-collapse text-xs">
                 <thead>
                   <tr className="bg-slate-50 border-b border-slate-200 text-[#0a1f3d] font-bold">
                     <th className="py-2.5 px-3">Question</th>

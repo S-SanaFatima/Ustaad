@@ -988,7 +988,7 @@ export default function IGCSETutorAlAinPage() {
   const [activeHackIdx, setActiveHackIdx] = useState<number>(0);
   const [activeSubjectSlide, setActiveSubjectSlide] = useState<number>(0);
 
-  // Build LocalBusiness schema matching Ustaad's registered Abu Dhabi address
+  // City Service schema (online only, no city address)
   const rawCitySchema = cityLocalBusinessSchema({
     city: 'Al Ain',
     url: '/igcse-tutor-al-ain',
@@ -1001,11 +1001,7 @@ export default function IGCSETutorAlAinPage() {
       addressCountry: 'AE'
     }
   });
-  const { priceRange: _unusedPrice, geo: _unusedGeo, ...citySchemaRest } = rawCitySchema as Record<string, any>;
-  const alAinLocalBusinessSchema = {
-    ...citySchemaRest,
-    paymentAccepted: 'Credit Card, Bank Transfer'
-  };
+  const alAinLocalBusinessSchema = rawCitySchema;
 
   const alAinCourseSchema = {
     '@context': 'https://schema.org',
@@ -1218,7 +1214,7 @@ export default function IGCSETutorAlAinPage() {
                 Moving from Year 9 with Confidence
               </h4>
             </div>
-            <p className="text-xs sm:text-[13px] text-gray-700 leading-relaxed text-center sm:text-left flex-1 font-normal">
+            <p className="text-xs sm:text-[13px] text-gray-700 leading-relaxed text-center sm:text-start flex-1 font-normal">
               Students rarely struggle because they lack ability. They struggle because the pace and exam style change. A few focused sessions can make Year 10 feel far more manageable.
             </p>
           </div>
@@ -1286,7 +1282,7 @@ export default function IGCSETutorAlAinPage() {
                       <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-800 border border-slate-200 shrink-0">
                         Highest grade: C (Edexcel Foundation: 5)
                       </span>
-                      <span className="text-[11px] font-bold text-slate-500 text-right">
+                      <span className="text-[11px] font-bold text-slate-500 text-end">
                         Foundational Route
                       </span>
                     </div>
@@ -1339,7 +1335,7 @@ export default function IGCSETutorAlAinPage() {
                       <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-[#0f4a9b] text-white shadow-2xs shrink-0">
                         Highest grade: A* (Edexcel Higher: 9)
                       </span>
-                      <span className="text-[11px] font-bold text-[#0f4a9b] text-right">
+                      <span className="text-[11px] font-bold text-[#0f4a9b] text-end">
                         A-Level &amp; IB Pathway
                       </span>
                     </div>
@@ -1918,7 +1914,7 @@ export default function IGCSETutorAlAinPage() {
                 </a>
               </div>
 
-              <div className="flex-1 text-center sm:text-left">
+              <div className="flex-1 text-center sm:text-start">
                 {/* Header Badges */}
                 <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1.5">
                   <h3 className="text-xl sm:text-2xl font-extrabold text-[#0a1f3d] group-hover:text-[#0f4a9b] transition-colors">
@@ -2200,7 +2196,7 @@ export default function IGCSETutorAlAinPage() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="lg:col-span-5 flex flex-col items-start text-left lg:sticky lg:top-24"
+              className="lg:col-span-5 flex flex-col items-start text-start lg:sticky lg:top-24"
             >
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0f4a9b]/5 border border-[#0f4a9b]/12 text-[#0f4a9b] text-xs font-bold mb-4">
                 <span className="flex items-center justify-center w-4 h-4 rounded-full bg-[#0f4a9b]/10 text-[10px]">?</span>
@@ -2253,7 +2249,7 @@ export default function IGCSETutorAlAinPage() {
                         type="button"
                         onClick={() => setOpenFaq(isOpen ? null : i)}
                         aria-expanded={isOpen}
-                        className="flex-1 flex items-center gap-3 text-left rounded-full border bg-white shadow-xs transition-colors hover:border-[#0f4a9b]/50"
+                        className="flex-1 flex items-center gap-3 text-start rounded-full border bg-white shadow-xs transition-colors hover:border-[#0f4a9b]/50"
                         style={{
                           minHeight: '52px',
                           padding: '10px 18px',
@@ -2290,7 +2286,7 @@ export default function IGCSETutorAlAinPage() {
                           animate={{ opacity: 1, height: 'auto' }}
                           exit={{ opacity: 0, height: 0 }}
                           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                          className="ml-[52px] overflow-hidden"
+                          className="ms-[52px] overflow-hidden"
                         >
                           <div
                             className="flex items-start gap-3 rounded-2xl border p-4 sm:p-4.5 bg-[#f8fafc]"

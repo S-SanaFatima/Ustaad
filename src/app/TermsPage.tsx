@@ -71,7 +71,7 @@ export default function TermsPage() {
   return (
     <Layout>
       <SEOHead
-        title="Terms of Use | Ustaad UAE · Tutoring Agreement & Service Terms"
+        title="Terms of Use | Tutoring Service Terms | Ustaad"
         description="Ustaad UAE Terms of Use: tutoring sessions and orientations, 24-hour rescheduling, tutor replacement, and the UAE law that governs them."
         canonical="/terms"
         placename="United Arab Emirates"
@@ -121,7 +121,7 @@ export default function TermsPage() {
               Terms of Use &amp; <GradientHeadingText text="Tutoring Agreement" />
             </h1>
 
-            <p className="text-gray-600 text-sm sm:text-base leading-relaxed text-left">
+            <p className="text-gray-600 text-sm sm:text-base leading-relaxed text-start">
               Welcome to Ustaad. These Terms of Use govern all academic 1-to-1 tutoring sessions, diagnostic assessments, lessons, orientations, and digital study materials provided to families across the United Arab Emirates (Dubai, Abu Dhabi, Sharjah, and all Northern Emirates).
             </p>
 
@@ -212,7 +212,7 @@ export default function TermsPage() {
                   <button
                     type="button"
                     onClick={() => setMobileTocOpen(!mobileTocOpen)}
-                    className="w-full flex items-center justify-between text-left"
+                    className="w-full flex items-center justify-between text-start"
                     aria-expanded={mobileTocOpen}
                   >
                     <div className="flex items-center gap-2 min-w-0">
@@ -221,7 +221,7 @@ export default function TermsPage() {
                         Table of Contents ({SECTIONS.length} Sections)
                       </span>
                     </div>
-                    <span className="text-xs font-bold text-[#0f4a9b] px-2.5 py-1 rounded-md bg-[#0f4a9b]/10 shrink-0 ml-2">
+                    <span className="text-xs font-bold text-[#0f4a9b] px-2.5 py-1 rounded-md bg-[#0f4a9b]/10 shrink-0 ms-2">
                       {mobileTocOpen ? 'Close' : 'View'}
                     </span>
                   </button>
@@ -348,7 +348,7 @@ export default function TermsPage() {
                   <p>
                     Ustaad provides individualized 1-to-1 private academic tutoring and exam coaching tailored to international curricula taught in UAE schools:
                   </p>
-                  <ul className="space-y-2 pl-4 list-disc text-slate-700">
+                  <ul className="space-y-2 ps-4 list-disc text-slate-700">
                     <li><strong>British Curriculum:</strong> Cambridge Assessment International Education (CAIE), Pearson Edexcel, AQA, and OCR for <a href="/igcse" className="text-[#0f4a9b] font-semibold hover:underline">IGCSE</a>, <a href="/gcse" className="text-[#0f4a9b] font-semibold hover:underline">GCSE</a>, and <a href="/a-level" className="text-[#0f4a9b] font-semibold hover:underline">A-Level</a>.</li>
                     <li><strong>International Baccalaureate (IB):</strong> Primary Years Programme (PYP), Middle Years Programme (<a href="/myp" className="text-[#0f4a9b] font-semibold hover:underline">MYP</a>), and Diploma Programme (<a href="/dp-sl" className="text-[#0f4a9b] font-semibold hover:underline">DP SL</a> &amp; <a href="/dp-hl" className="text-[#0f4a9b] font-semibold hover:underline">DP HL</a>).</li>
                     <li><strong>American Curriculum &amp; AP:</strong> US Common Core standards and Advanced Placement (<a href="/ap" className="text-[#0f4a9b] font-semibold hover:underline">AP</a>) subject exams.</li>
@@ -393,7 +393,7 @@ export default function TermsPage() {
                   <p>
                     Consistency is critical to academic progress. Lesson slots are reserved exclusively for the enrolled student:
                   </p>
-                  <ul className="space-y-2 pl-4 list-disc text-slate-700">
+                  <ul className="space-y-2 ps-4 list-disc text-slate-700">
                     <li><strong>Punctuality:</strong> Students are requested to enter the virtual classroom 2 to 3 minutes prior to the scheduled start time with microphones, webcams, and study notes ready.</li>
                     <li><strong>Late Arrival:</strong> If a student arrives late, the session will conclude at the regularly scheduled finish time so as not to disrupt subsequent students.</li>
                     <li><strong>Technical Readiness:</strong> Families are responsible for maintaining stable high-speed broadband internet and compatible computing hardware during online tuition.</li>
@@ -466,7 +466,7 @@ export default function TermsPage() {
                   <p>
                     Ustaad maintains 100% pricing transparency. All hourly rates or lesson bundle fees are agreed upon in writing prior to commencing tuition:
                   </p>
-                  <ul className="space-y-2 pl-4 list-disc text-slate-700">
+                  <ul className="space-y-2 ps-4 list-disc text-slate-700">
                     <li><strong>No Registration Fees:</strong> We do not charge registration fees, placement fees, or diagnostic assessment surcharges.</li>
                     <li><strong>Payment Methods:</strong> Invoices are issued in UAE Dirhams (AED) and can be settled securely via bank transfer or approved payment gateways.</li>
                     <li><strong>Package Validity:</strong> Block packages remain valid across the academic school year and can be paused during official school breaks or family holidays.</li>
@@ -488,7 +488,7 @@ export default function TermsPage() {
                   <p>
                     We maintain a zero-tolerance policy for disruptive or inappropriate behavior in physical and virtual learning spaces:
                   </p>
-                  <ul className="space-y-2 pl-4 list-disc text-slate-700">
+                  <ul className="space-y-2 ps-4 list-disc text-slate-700">
                     <li>Mutual respect, professional communication, and constructive engagement are mandatory between students and educators.</li>
                     <li>Unauthorised recording, screen-capturing, or public posting of classroom video feeds without written permission is strictly prohibited.</li>
                     <li>Tutors are instructed to terminate any session immediately if a participant exhibits abusive language or conduct.</li>

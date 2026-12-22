@@ -60,7 +60,7 @@
  "Check copied values, signs and brackets against the question.": "قارن القيم المنسوخة والإشارات والأقواس بالسؤال.",
  "Compare consecutive lines to find the first questionable step.": "قارن الأسطر المتتالية لإيجاد أول خطوة مشكوك فيها.",
  "Make sure you have interpreted the question correctly. Our guide to": "تأكد من أنك فهمت السؤال بشكل صحيح. يشرح دليلنا حول",
- "command words": "أفعال الأمر في الأسئلة",
+ "command words": "الكلمات الإجرائية في الأسئلة",
  "explains how to read what a question is asking.": "كيف تقرأ ما يطلبه السؤال.",
  "Minute 2: Test the vulnerable step": "الدقيقة 2: اختبر الخطوة الحساسة",
  "Recalculate the suspicious operation.": "أعد حساب العملية المشكوك فيها.",
@@ -144,7 +144,7 @@
  "Both sides are equal, so x = 7 is correct. ::: Both sides are equal, so": "الطرفان متساويان، إذن",
  "Both sides are equal, so x = 7 is correct. ::: is correct.": "صحيحة.",
  "Make sure you have interpreted the question correctly. Our guide to command words explains how to read what a question is asking. ::: Make sure you have interpreted the question correctly. Our guide to": "تأكد من أنك فهمت السؤال بشكل صحيح. يشرح دليلنا حول",
- "Make sure you have interpreted the question correctly. Our guide to command words explains how to read what a question is asking. ::: command words": "الكلمات الأمرية",
+ "Make sure you have interpreted the question correctly. Our guide to command words explains how to read what a question is asking. ::: command words": "الالكلمات الإجرائيةية",
  "Make sure you have interpreted the question correctly. Our guide to command words explains how to read what a question is asking. ::: explains how to read what a question is asking.": "كيف تقرأ ما يطلبه السؤال.",
  "Review your log before attempting similar questions, and aim to fix the pattern, not just memorise the right answer. If you are already working through past papers, the log is where those mistakes become useful. ::: Review your log before attempting similar questions, and aim to fix the pattern, not just memorise the right answer. If you are already working through": "راجع سجلك قبل محاولة أسئلة مشابهة، واهدف إلى إصلاح النمط، لا مجرد حفظ الإجابة الصحيحة. وإذا كنت تعمل بالفعل على حل",
  "Review your log before attempting similar questions, and aim to fix the pattern, not just memorise the right answer. If you are already working through past papers, the log is where those mistakes become useful. ::: past papers": "أوراق الامتحانات السابقة",
@@ -158,5 +158,7 @@
  "If your child keeps running into trouble with particular skills, such as negative signs, fractions or brackets, or experiences freezing and maths anxiety on multi-step questions, 1-to-1 maths tutoring can help pinpoint the first incorrect step and build the habit of checking. ::: can help pinpoint the first incorrect step and build the habit of checking.": "يمكن أن تساعد في تحديد أول خطوة خاطئة وبناء عادة التحقق.",
  "Fahad Khan, Maths Tutor, IGCSE, GCSE & A-Level. 10+ years of teaching experience, BS Mathematics & B.Ed, working with Cambridge and Edexcel Maths. ::: , Maths Tutor, IGCSE, GCSE & A-Level. 10+ years of teaching experience, BS Mathematics & B.Ed, working with Cambridge and Edexcel Maths.": "، مدرس رياضيات، IGCSE و GCSE و A-Level. أكثر من 10 سنوات من الخبرة في التدريس، بكالوريوس العلوم في الرياضيات (BS) وبكالوريوس التربية (B.Ed)، ويعمل مع رياضيات Cambridge و Edexcel.",
  "Ustaad Editorial Team. Every guide is checked for accuracy, educational validity and parent clarity before it is published. ::: Ustaad Editorial Team": "فريق التحرير في Ustaad",
- "Ustaad Editorial Team. Every guide is checked for accuracy, educational validity and parent clarity before it is published. ::: . Every guide is checked for accuracy, educational validity and parent clarity before it is published.": ". يُراجَع كل دليل من حيث الدقة والصحة التربوية ووضوحه لأولياء الأمور قبل نشره."
+ "Ustaad Editorial Team. Every guide is checked for accuracy, educational validity and parent clarity before it is published. ::: . Every guide is checked for accuracy, educational validity and parent clarity before it is published.": ". يُراجَع كل دليل من حيث الدقة والصحة التربوية ووضوحه لأولياء الأمور قبل نشره.",
+ "__title": "الأخطاء البسيطة في امتحانات الرياضيات: كيف تكتشفها | Ustaad",
+ "__description": "لماذا تحدث الأخطاء البسيطة في امتحانات الرياضيات؟ مدرس رياضيات يوضح كيف تجد أول خطوة خاطئة وتستخدم مراجعة من 3 دقائق للتحقق من إجاباتك."
 }

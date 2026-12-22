@@ -63,7 +63,7 @@ export function PhysicsHlSlFourQuestionsScroll() {
   const verticalDistance = 26; // Stacks straight above behind
 
   return (
-    <section className="py-12 sm:py-16 lg:py-20 bg-gradient-to-b from-slate-50/80 via-white to-blue-50/30 relative overflow-hidden text-left border-t border-slate-100">
+    <section className="py-12 sm:py-16 lg:py-20 bg-gradient-to-b from-slate-50/80 via-white to-blue-50/30 relative overflow-hidden text-start border-t border-slate-100">
       
       {/* Background Ambient Glows */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
@@ -105,7 +105,7 @@ export function PhysicsHlSlFourQuestionsScroll() {
             {QUESTIONS.map((item, idx) => (
               <Card
                 key={item.num}
-                className="p-5 sm:p-6 select-none cursor-pointer text-left flex flex-col justify-between overflow-hidden transition-shadow hover:shadow-[0_25px_60px_-15px_rgba(15,74,155,0.25)]"
+                className="p-5 sm:p-6 select-none cursor-pointer text-start flex flex-col justify-between overflow-hidden transition-shadow hover:shadow-[0_25px_60px_-15px_rgba(15,74,155,0.25)]"
                 title="Click to swap card"
               >
                 {/* Top Accent Gradient Bar */}

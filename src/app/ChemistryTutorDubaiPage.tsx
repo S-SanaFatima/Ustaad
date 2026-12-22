@@ -186,7 +186,7 @@ function EquationBalancerVisual() {
   const [isBalanced, setIsBalanced] = useState<boolean>(true);
 
   return (
-    <div className="w-full max-w-2xl mx-auto rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200/90 p-4 sm:p-5 shadow-[0_15px_35px_rgba(15,74,155,0.06)] relative overflow-hidden text-left">
+    <div className="w-full max-w-2xl mx-auto rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200/90 p-4 sm:p-5 shadow-[0_15px_35px_rgba(15,74,155,0.06)] relative overflow-hidden text-start">
       {/* Top Accent Gradient Line */}
       <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0f4a9b] via-[#C7A24A] to-[#0f4a9b]" />
       
@@ -574,7 +574,7 @@ function BoardAlignmentConsole() {
                 key={b.code}
                 type="button"
                 onClick={() => setActiveCode(b.code)}
-                className={`relative flex items-center justify-between p-2.5 sm:p-3 rounded-xl border text-left transition-all cursor-pointer flex-shrink-0 sm:flex-shrink ${
+                className={`relative flex items-center justify-between p-2.5 sm:p-3 rounded-xl border text-start transition-all cursor-pointer flex-shrink-0 sm:flex-shrink ${
                   isSelected
                     ? 'bg-gradient-to-r from-[#0f4a9b] to-[#1559b5] text-white border-[#0f4a9b] shadow-md shadow-[#0f4a9b]/20'
                     : 'bg-white/90 hover:bg-white text-slate-700 border-slate-200/90 hover:border-[#0f4a9b]/35 shadow-2xs'
@@ -599,7 +599,7 @@ function BoardAlignmentConsole() {
                 </div>
 
                 {isSelected && (
-                  <ChevronRight className="w-4 h-4 text-[#f0c96a] flex-shrink-0 hidden lg:block ml-1" />
+                  <ChevronRight className="w-4 h-4 text-[#f0c96a] flex-shrink-0 hidden lg:block ms-1" />
                 )}
               </button>
             );
@@ -608,7 +608,7 @@ function BoardAlignmentConsole() {
 
         {/* Right Side: Active Specification Dossier */}
         <div className="lg:col-span-7">
-          <div className="h-full rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200/90 p-4 sm:p-5 shadow-[0_12px_32px_rgba(15,74,155,0.06)] relative overflow-hidden flex flex-col justify-between text-left">
+          <div className="h-full rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200/90 p-4 sm:p-5 shadow-[0_12px_32px_rgba(15,74,155,0.06)] relative overflow-hidden flex flex-col justify-between text-start">
             {/* Top Accent Gradient Line */}
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0f4a9b] via-[#C7A24A] to-[#0f4a9b]" />
 
@@ -998,12 +998,12 @@ function MiniCardVisualizer({ index }: { index: number }) {
           <motion.div
             animate={{ y: [5, 0, 5] }}
             transition={{ duration: 3.5, repeat: Infinity }}
-            className="w-1.5 h-1.5 rounded-full bg-rose-500 ml-1"
+            className="w-1.5 h-1.5 rounded-full bg-rose-500 ms-1"
           />
           <motion.div
             animate={{ y: [8, 0, 8] }}
             transition={{ duration: 3.5, repeat: Infinity, delay: 0.3 }}
-            className="w-1.5 h-1.5 rounded-full bg-[#0f4a9b] ml-4"
+            className="w-1.5 h-1.5 rounded-full bg-[#0f4a9b] ms-4"
           />
         </div>
         <div className="border-t border-slate-300 text-[4.5px] font-mono text-slate-500">
@@ -1118,7 +1118,7 @@ function ReviewsScroller() {
     <button
       type="button"
       onClick={() => go(idx)}
-      className="hidden md:block w-[22%] shrink-0 text-left opacity-40 hover:opacity-70 transition duration-300 cursor-pointer"
+      className="hidden md:block w-[22%] shrink-0 text-start opacity-40 hover:opacity-70 transition duration-300 cursor-pointer"
       aria-label={`Show review by ${CHEMISTRY_REVIEWS[idx].name}`}
     >
       <div className="bg-white rounded-2xl p-4 border border-slate-100 shadow-xs relative overflow-hidden h-full">
@@ -1159,7 +1159,7 @@ function ReviewsScroller() {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -28 }}
               transition={{ duration: 0.28, ease: 'easeInOut' }}
-              className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/90 shadow-[0_8px_32px_rgba(15,74,155,0.08)] relative overflow-hidden text-left"
+              className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/90 shadow-[0_8px_32px_rgba(15,74,155,0.08)] relative overflow-hidden text-start"
             >
               <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#0f4a9b] via-[#1e5ba8] to-[#C7A24A]" />
               <div className="flex items-center justify-between mb-4">
@@ -1256,7 +1256,7 @@ function GradeTransitionInteractive() {
   ];
 
   return (
-    <div className="relative p-3.5 sm:p-5 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-[0_8px_24px_rgba(15,74,155,0.06)] overflow-hidden text-left">
+    <div className="relative p-3.5 sm:p-5 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-[0_8px_24px_rgba(15,74,155,0.06)] overflow-hidden text-start">
       {/* Top glowing accent line */}
       <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-rose-500 via-[#f0c96a] to-[#0f4a9b]" />
 
@@ -1316,7 +1316,7 @@ function GradeTransitionInteractive() {
                 scale: isActive ? 1.02 : 0.98,
               }}
               transition={{ duration: 0.2 }}
-              className={`p-3 sm:p-3.5 rounded-xl text-left flex flex-col justify-between transition-all duration-300 relative overflow-hidden cursor-pointer ${
+              className={`p-3 sm:p-3.5 rounded-xl text-start flex flex-col justify-between transition-all duration-300 relative overflow-hidden cursor-pointer ${
                 isActive
                   ? `bg-white border-2 ${st.borderLight} ${st.activeShadow}`
                   : 'bg-slate-50/70 border border-slate-200/80 hover:bg-slate-100/60'
@@ -2301,7 +2301,7 @@ export default function ChemistryTutorDubaiPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.35, delay: idx * 0.05 }}
-                  className="group relative rounded-xl bg-white/95 backdrop-blur-md border border-slate-200/90 p-3.5 sm:p-4 shadow-[0_4px_16px_rgba(15,74,155,0.04)] hover:shadow-[0_12px_28px_rgba(15,74,155,0.09)] hover:border-[#0f4a9b]/35 hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between text-left overflow-hidden w-[86vw] max-w-[330px] sm:w-auto sm:max-w-none snap-center flex-shrink-0 sm:flex-shrink"
+                  className="group relative rounded-xl bg-white/95 backdrop-blur-md border border-slate-200/90 p-3.5 sm:p-4 shadow-[0_4px_16px_rgba(15,74,155,0.04)] hover:shadow-[0_12px_28px_rgba(15,74,155,0.09)] hover:border-[#0f4a9b]/35 hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between text-start overflow-hidden w-[86vw] max-w-[330px] sm:w-auto sm:max-w-none snap-center flex-shrink-0 sm:flex-shrink"
                 >
                   {/* Top Color Accent Line on Hover */}
                   <div
@@ -2324,7 +2324,7 @@ export default function ChemistryTutorDubaiPage() {
                         </div>
                       </div>
 
-                      <span className="px-2 py-0.5 rounded text-[9.5px] sm:text-[10px] font-mono font-bold uppercase bg-slate-100/90 text-slate-600 border border-slate-200/70 group-hover:border-[#0f4a9b]/20 group-hover:bg-[#0f4a9b]/5 group-hover:text-[#0f4a9b] transition-all text-right truncate">
+                      <span className="px-2 py-0.5 rounded text-[9.5px] sm:text-[10px] font-mono font-bold uppercase bg-slate-100/90 text-slate-600 border border-slate-200/70 group-hover:border-[#0f4a9b]/20 group-hover:bg-[#0f4a9b]/5 group-hover:text-[#0f4a9b] transition-all text-end truncate">
                         {item.spec}
                       </span>
                     </div>
@@ -2441,7 +2441,7 @@ export default function ChemistryTutorDubaiPage() {
                 return (
                   <div
                     key={p.phase}
-                    className="relative rounded-3xl rounded-tr-[38px] rounded-bl-[38px] bg-gradient-to-b from-white/[0.12] via-white/[0.07] to-white/[0.03] backdrop-blur-xl border border-white/20 p-4 sm:p-4.5 text-left flex flex-col justify-between shadow-[0_14px_32px_rgba(0,0,0,0.18)] overflow-hidden w-[82vw] max-w-[290px] sm:w-auto sm:max-w-none snap-center flex-shrink-0 sm:flex-shrink h-full"
+                    className="relative rounded-3xl rounded-se-[38px] rounded-es-[38px] bg-gradient-to-b from-white/[0.12] via-white/[0.07] to-white/[0.03] backdrop-blur-xl border border-white/20 p-4 sm:p-4.5 text-start flex flex-col justify-between shadow-[0_14px_32px_rgba(0,0,0,0.18)] overflow-hidden w-[82vw] max-w-[290px] sm:w-auto sm:max-w-none snap-center flex-shrink-0 sm:flex-shrink h-full"
                   >
                     {/* Top Accent Gradient Rim */}
                     <div className="absolute top-0 left-0 right-10 h-[3px] bg-gradient-to-r from-[#f0c96a] via-[#f0c96a]/60 to-transparent pointer-events-none" />
@@ -2464,7 +2464,7 @@ export default function ChemistryTutorDubaiPage() {
                         </div>
 
                         {/* Sculpted Corner Milestone Disc */}
-                        <div className="w-8 h-8 -mr-1 -mt-1 rounded-full bg-gradient-to-br from-[#f0c96a] to-[#d4af37] text-[#0a2f64] flex items-center justify-center font-bold shadow-[0_3px_10px_rgba(240,201,106,0.30)] flex-shrink-0">
+                        <div className="w-8 h-8 -me-1 -mt-1 rounded-full bg-gradient-to-br from-[#f0c96a] to-[#d4af37] text-[#0a2f64] flex items-center justify-center font-bold shadow-[0_3px_10px_rgba(240,201,106,0.30)] flex-shrink-0">
                           <Icon className="w-4 h-4 text-[#0a2f64]" />
                         </div>
                       </div>
@@ -2524,7 +2524,7 @@ export default function ChemistryTutorDubaiPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.3, delay: idx * 0.03 }}
-                className="relative rounded-2xl bg-white border border-slate-200/90 hover:border-[#0f4a9b] p-3 sm:p-3.5 text-left flex flex-col justify-between shadow-[0_6px_20px_rgba(15,74,155,0.05)] hover:shadow-[0_12px_28px_rgba(15,74,155,0.10)] transition-all duration-300 w-[82vw] max-w-[280px] sm:w-auto sm:max-w-none snap-center flex-shrink-0 sm:flex-shrink group overflow-hidden"
+                className="relative rounded-2xl bg-white border border-slate-200/90 hover:border-[#0f4a9b] p-3 sm:p-3.5 text-start flex flex-col justify-between shadow-[0_6px_20px_rgba(15,74,155,0.05)] hover:shadow-[0_12px_28px_rgba(15,74,155,0.10)] transition-all duration-300 w-[82vw] max-w-[280px] sm:w-auto sm:max-w-none snap-center flex-shrink-0 sm:flex-shrink group overflow-hidden"
               >
                 {/* Top Accent Gradient Rim on Hover */}
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0f4a9b] via-[#C7A24A] to-[#0f4a9b] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -2565,7 +2565,7 @@ export default function ChemistryTutorDubaiPage() {
           </div>
 
           {/* Exam Preparation High-Impact Plaque */}
-          <div className="rounded-xl bg-gradient-to-r from-[#0a1f3d] via-[#0f4a9b] to-[#0a1f3d] p-3.5 sm:p-4 text-white text-left flex flex-col md:flex-row items-center justify-between gap-3 shadow-md border border-white/10">
+          <div className="rounded-xl bg-gradient-to-r from-[#0a1f3d] via-[#0f4a9b] to-[#0a1f3d] p-3.5 sm:p-4 text-white text-start flex flex-col md:flex-row items-center justify-between gap-3 shadow-md border border-white/10">
             <div className="space-y-0.5">
               <div className="inline-flex items-center gap-1.5 text-[10.5px] font-mono uppercase tracking-wider text-[#f0c96a]">
                 <span>EXAM PREPARATION &amp; HIGH IMPACT REVISION</span>
@@ -2640,7 +2640,7 @@ export default function ChemistryTutorDubaiPage() {
               ].map((s) => (
                 <div
                   key={s.step}
-                  className="group relative p-4 sm:p-5 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/90 hover:border-[#0f4a9b]/35 text-left flex flex-col justify-between shadow-[0_4px_16px_rgba(15,74,155,0.04)] hover:shadow-[0_8px_24px_rgba(15,74,155,0.09)] hover:-translate-y-0.5 transition-all duration-300 overflow-hidden"
+                  className="group relative p-4 sm:p-5 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/90 hover:border-[#0f4a9b]/35 text-start flex flex-col justify-between shadow-[0_4px_16px_rgba(15,74,155,0.04)] hover:shadow-[0_8px_24px_rgba(15,74,155,0.09)] hover:-translate-y-0.5 transition-all duration-300 overflow-hidden"
                 >
                   <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-[#0f4a9b] via-[#f0c96a] to-[#0f4a9b] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   <div>
@@ -2735,7 +2735,7 @@ export default function ChemistryTutorDubaiPage() {
           {/* 3 Interactive Cards (Swipeable Carousel on Mobile, 3-Col Grid on Desktop) */}
           <div className="flex md:grid md:grid-cols-3 gap-3 sm:gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory py-1 pb-3 md:pb-0 scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0">
             {/* CARD 1: Live 1-to-1 Sessions */}
-            <div className="w-[84vw] max-w-[340px] md:w-auto md:max-w-none snap-center flex-shrink-0 md:flex-shrink p-3.5 sm:p-4 rounded-xl bg-white/95 backdrop-blur-md border border-slate-200/90 hover:border-[#0f4a9b]/40 text-left shadow-[0_4px_16px_rgba(15,74,155,0.04)] hover:shadow-[0_8px_24px_rgba(15,74,155,0.08)] hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between overflow-hidden group">
+            <div className="w-[84vw] max-w-[340px] md:w-auto md:max-w-none snap-center flex-shrink-0 md:flex-shrink p-3.5 sm:p-4 rounded-xl bg-white/95 backdrop-blur-md border border-slate-200/90 hover:border-[#0f4a9b]/40 text-start shadow-[0_4px_16px_rgba(15,74,155,0.04)] hover:shadow-[0_8px_24px_rgba(15,74,155,0.08)] hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between overflow-hidden group">
               <div>
                 {/* Chemistry Badge 1: Benzene Molecular Whiteboard */}
                 <LiveWhiteboardMoleculeBadge />
@@ -2766,7 +2766,7 @@ export default function ChemistryTutorDubaiPage() {
             </div>
 
             {/* CARD 2: Recorded for Revision */}
-            <div className="w-[84vw] max-w-[340px] md:w-auto md:max-w-none snap-center flex-shrink-0 md:flex-shrink p-3.5 sm:p-4 rounded-xl bg-white/95 backdrop-blur-md border border-slate-200/90 hover:border-[#0f4a9b]/40 text-left shadow-[0_4px_16px_rgba(15,74,155,0.04)] hover:shadow-[0_8px_24px_rgba(15,74,155,0.08)] hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between overflow-hidden group">
+            <div className="w-[84vw] max-w-[340px] md:w-auto md:max-w-none snap-center flex-shrink-0 md:flex-shrink p-3.5 sm:p-4 rounded-xl bg-white/95 backdrop-blur-md border border-slate-200/90 hover:border-[#0f4a9b]/40 text-start shadow-[0_4px_16px_rgba(15,74,155,0.04)] hover:shadow-[0_8px_24px_rgba(15,74,155,0.08)] hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between overflow-hidden group">
               <div>
                 {/* Chemistry Badge 2: Distillation & Kinetic Replay Flask */}
                 <RecordedDistillationBadge />
@@ -2797,7 +2797,7 @@ export default function ChemistryTutorDubaiPage() {
             </div>
 
             {/* CARD 3: Ramadan-Friendly Timing */}
-            <div className="w-[84vw] max-w-[340px] md:w-auto md:max-w-none snap-center flex-shrink-0 md:flex-shrink p-3.5 sm:p-4 rounded-xl bg-white/95 backdrop-blur-md border border-slate-200/90 hover:border-[#0f4a9b]/40 text-left shadow-[0_4px_16px_rgba(15,74,155,0.04)] hover:shadow-[0_8px_24px_rgba(15,74,155,0.08)] hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between overflow-hidden group">
+            <div className="w-[84vw] max-w-[340px] md:w-auto md:max-w-none snap-center flex-shrink-0 md:flex-shrink p-3.5 sm:p-4 rounded-xl bg-white/95 backdrop-blur-md border border-slate-200/90 hover:border-[#0f4a9b]/40 text-start shadow-[0_4px_16px_rgba(15,74,155,0.04)] hover:shadow-[0_8px_24px_rgba(15,74,155,0.08)] hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between overflow-hidden group">
               <div>
                 {/* Chemistry Badge 3: Celestial Crescent & Atomic Orbital Mechanism */}
                 <RamadanAtomicClockBadge />
@@ -2863,7 +2863,7 @@ export default function ChemistryTutorDubaiPage() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="lg:col-span-5 flex flex-col items-start text-left lg:sticky lg:top-24"
+              className="lg:col-span-5 flex flex-col items-start text-start lg:sticky lg:top-24"
             >
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0f4a9b]/5 border border-[#0f4a9b]/12 text-[#0f4a9b] text-xs font-bold mb-4">
                 <span className="flex items-center justify-center w-4 h-4 rounded-full bg-[#0f4a9b]/10 text-[10px]">?</span>
@@ -2914,7 +2914,7 @@ export default function ChemistryTutorDubaiPage() {
                         type="button"
                         onClick={() => setOpenFaq(isOpen ? null : i)}
                         aria-expanded={isOpen}
-                        className="flex-1 flex items-center gap-3 text-left rounded-full border bg-white shadow-xs"
+                        className="flex-1 flex items-center gap-3 text-start rounded-full border bg-white shadow-xs"
                         style={{
                           minHeight: '52px',
                           padding: '10px 16px',
@@ -2949,7 +2949,7 @@ export default function ChemistryTutorDubaiPage() {
                           animate={{ opacity: 1, height: 'auto' }}
                           exit={{ opacity: 0, height: 0 }}
                           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                          className="ml-[52px] overflow-hidden"
+                          className="ms-[52px] overflow-hidden"
                         >
                           <div
                             className="flex items-start gap-3 rounded-2xl border p-4 bg-[#f8fafc]"

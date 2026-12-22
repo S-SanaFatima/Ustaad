@@ -54,7 +54,7 @@
  "In Physics": "في الفيزياء",
  "The axes carry physical units, and the gradient inherits them. It transforms into a physical quantity: a speed, an acceleration, or a rate of change.": "تحمل المحاور وحدات فيزيائية، والميل يرث هذه الوحدات. فيتحول إلى كمية فيزيائية: سرعة، أو تسارع، أو معدل تغير.",
  "The number does not change how it is calculated. It changes what it is allowed to mean.": "طريقة حساب الرقم لا تتغير، لكن ما يُسمح له أن يعنيه هو الذي يتغير.",
- "This is the habit worth building before Year 10: before touching the formula, look at the axes and ask what one unit of \"up\" and one unit of \"across\" actually represent.": "هذه هي العادة التي تستحق البناء قبل الصف العاشر: قبل لمس القانون، انظر إلى المحاور واسأل ما الذي تمثله فعلاً وحدة واحدة \"إلى الأعلى\" ووحدة واحدة \"أفقياً\".",
+ "This is the habit worth building before Year 10: before touching the formula, look at the axes and ask what one unit of \"up\" and one unit of \"across\" actually represent.": "هذه هي العادة التي تستحق البناء قبل السنة 10: قبل لمس القانون، انظر إلى المحاور واسأل ما الذي تمثله فعلاً وحدة واحدة \"إلى الأعلى\" ووحدة واحدة \"أفقياً\".",
  "Distance-Time Graphs: Gradient = Speed": "رسوم المسافة-الزمن: الميل = السرعة",
  "Take a distance-time graph. The y-axis is distance in metres, the x-axis is time in seconds.": "خذ رسماً بيانياً للمسافة-الزمن. المحور y هو المسافة بالأمتار، والمحور x هو الزمن بالثواني.",
  "A student walks from 0 m to 30 m in 6 seconds, along a straight line. The gradient is 30 ÷ 6 = 5.": "يمشي طالب من 0 m إلى 30 m في 6 ثوانٍ، على خط مستقيم. الميل هو 30 ÷ 6 = 5.",
@@ -213,5 +213,8 @@
  "• Part 3 (1 Mark): The second flat section has gradient = 0 m/s², which means constant speed of 20 m/s (zero acceleration, not stopped). ::: The second flat section has gradient =": "ميل المقطع المستوي الثاني =",
  "• Part 3 (1 Mark): The second flat section has gradient = 0 m/s², which means constant speed of 20 m/s (zero acceleration, not stopped). ::: , which means": "، وهذا يعني",
  "• Part 3 (1 Mark): The second flat section has gradient = 0 m/s², which means constant speed of 20 m/s (zero acceleration, not stopped). ::: constant speed of 20 m/s": "سرعة ثابتة قدرها 20 m/s",
- "• Part 3 (1 Mark): The second flat section has gradient = 0 m/s², which means constant speed of 20 m/s (zero acceleration, not stopped). ::: (zero acceleration, not stopped).": "(تسارع صفري، وليس توقفاً)."
+ "• Part 3 (1 Mark): The second flat section has gradient = 0 m/s², which means constant speed of 20 m/s (zero acceleration, not stopped). ::: (zero acceleration, not stopped).": "(تسارع صفري، وليس توقفاً).",
+ "maths tutor in Abu Dhabi": "مدرس رياضيات في أبوظبي",
+ "__title": "معنى الميل في الرياضيات والفيزياء: القانون والوحدات والرسوم",
+ "__description": "الميل = التغير في y ÷ التغير في x. اعرف معناه في منحنى المسافة-الزمن (السرعة) ومنحنى السرعة-الزمن (التسارع)، والخطأ الذي يكلّف الدرجات."
 }

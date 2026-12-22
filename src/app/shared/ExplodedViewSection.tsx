@@ -61,13 +61,13 @@ function ClosedBookCard({ book, index, onClick }: { book: (typeof HELP_BOOKS)[nu
         >
           {/* Back Cover */}
           <div 
-            className="absolute inset-0 rounded-r-xl sm:rounded-r-2xl shadow-xl origin-left"
+            className="absolute inset-0 rounded-e-xl sm:rounded-e-2xl shadow-xl origin-left"
             style={{ backgroundColor: book.color, transform: 'translateZ(-14px)' }}
           />
           
           {/* Pages block for thickness */}
           <div 
-            className="absolute inset-y-1 right-1 left-0 bg-[#f4f4f4] rounded-r-lg sm:rounded-r-xl border border-gray-200/50"
+            className="absolute inset-y-1 right-1 left-0 bg-[#f4f4f4] rounded-e-lg sm:rounded-e-xl border border-gray-200/50"
             style={{ transform: 'translateZ(-7px)' }}
           />
 
@@ -87,19 +87,19 @@ function ClosedBookCard({ book, index, onClick }: { book: (typeof HELP_BOOKS)[nu
 
           {/* Front Cover */}
           <motion.div 
-            className="absolute inset-0 rounded-r-xl sm:rounded-r-2xl shadow-lg origin-left flex flex-col p-1 sm:p-1.5 border-l-2 sm:border-l-4 border-black/30"
+            className="absolute inset-0 rounded-e-xl sm:rounded-e-2xl shadow-lg origin-left flex flex-col p-1 sm:p-1.5 border-s-2 sm:border-s-4 border-black/30"
             style={{ backgroundColor: book.color, transformStyle: 'preserve-3d' }}
             animate={{ rotateY: isHovered ? -18 : 0 }} // Cover cracks open slightly!
           >
             <div 
-              className="w-full h-full p-1.5 sm:p-3 flex flex-col items-center justify-center text-center backface-hidden bg-gradient-to-br from-white/20 to-transparent rounded-r-lg sm:rounded-r-xl border border-white/20 relative overflow-hidden"
+              className="w-full h-full p-1.5 sm:p-3 flex flex-col items-center justify-center text-center backface-hidden bg-gradient-to-br from-white/20 to-transparent rounded-e-lg sm:rounded-e-xl border border-white/20 relative overflow-hidden"
               style={{ backfaceVisibility: 'hidden' }}
             >
                {/* Decorative inner border */}
                <div className="absolute inset-1 sm:inset-1.5 border border-white/10 rounded-md sm:rounded-lg pointer-events-none" />
 
                <Icon className="w-5 h-5 sm:w-9 sm:h-9 text-white mb-1.5 sm:mb-3 opacity-95 drop-shadow-md relative z-10" />
-               <h4 className="text-white font-extrabold text-[11px] sm:text-lg leading-tight sm:leading-snug px-0.5 sm:px-1 relative z-10">{book.title}</h4>
+               <h3 className="text-white font-extrabold text-[11px] sm:text-lg leading-tight sm:leading-snug px-0.5 sm:px-1 relative z-10">{book.title}</h3>
                
                <div className="absolute bottom-2 sm:bottom-4 left-1/2 -translate-x-1/2 bg-white/15 group-hover:bg-white/25 transition-colors px-2 py-0.5 sm:px-3 sm:py-1 rounded-full backdrop-blur-md border border-white/30 whitespace-nowrap flex items-center gap-1 sm:gap-1.5 z-10">
                  <BookOpen className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-white" />
@@ -109,7 +109,7 @@ function ClosedBookCard({ book, index, onClick }: { book: (typeof HELP_BOOKS)[nu
             
             {/* Inside Front Cover (Visible when cracked open) */}
             <div 
-              className="absolute inset-0 bg-[#fdfdfc] rounded-r-xl sm:rounded-r-2xl border border-gray-200"
+              className="absolute inset-0 bg-[#fdfdfc] rounded-e-xl sm:rounded-e-2xl border border-gray-200"
               style={{ transform: 'rotateY(180deg)', backfaceVisibility: 'hidden' }}
             >
                <div className="absolute inset-0 opacity-5 bg-[linear-gradient(rgba(0,0,0,0.1)_1px,transparent_1px)] bg-[size:100%_20px]" />
@@ -160,7 +160,7 @@ function ExpandedBookModal({ book, onClose }: { book: (typeof HELP_BOOKS)[number
         </div>
 
         {/* Right Page (Content) */}
-        <div className="w-1/2 bg-[#fdfdfc] flex flex-col justify-center p-10 lg:p-12 relative border-l border-gray-200/50">
+        <div className="w-1/2 bg-[#fdfdfc] flex flex-col justify-center p-10 lg:p-12 relative border-s border-gray-200/50">
            {/* Inner spine shadow */}
            <div className="absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-black/5 to-transparent pointer-events-none mix-blend-multiply" />
            

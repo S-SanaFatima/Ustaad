@@ -119,7 +119,7 @@ export default function WelcomePopup({ open, onClose }: WelcomePopupProps) {
               Send us any homework question your child is stuck on. A UAE subject specialist will reply with a worked solution, completely free.
             </p>
 
-            <div className="flex flex-col sm:flex-row flex-wrap justify-center items-start sm:items-center gap-2.5 sm:gap-x-5 sm:gap-y-2.5 mb-6 w-full max-w-[480px] mx-auto text-left sm:text-center">
+            <div className="flex flex-col sm:flex-row flex-wrap justify-center items-start sm:items-center gap-2.5 sm:gap-x-5 sm:gap-y-2.5 mb-6 w-full max-w-[480px] mx-auto text-start sm:text-center">
               <div className="flex items-center gap-2 text-[12px] text-[#344e72] font-semibold bg-white/40 px-3 py-1.5 rounded-full border border-white/60 shadow-[0_2px_10px_rgba(0,0,0,0.02)] backdrop-blur-sm">
                 <CheckCircle className="w-4 h-4 text-[#0f4a9b] shrink-0" />
                 12 min average reply time

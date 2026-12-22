@@ -62,7 +62,7 @@ function ChallengesAccordion({ challenges }: { challenges: typeof CHALLENGES }) 
                 <button onClick={() => setActive(isOpen ? -1 : i)} className="flex-shrink-0 flex items-center justify-center rounded-full" style={{ width: 40, height: 40, minWidth: 40, minHeight: 40, background: isOpen ? '#0f4a9b' : 'rgba(15,74,155,0.08)', color: isOpen ? '#fff' : '#0f4a9b', transition: 'background 300ms ease, color 300ms ease', cursor: 'pointer', border: 'none', boxShadow: 'inset 0 0 0 2px #fff' }}>
                   <span className="flex items-center justify-center w-full h-full">{c.icon}</span>
                 </button>
-                <button onClick={() => setActive(isOpen ? -1 : i)} aria-expanded={isOpen} className="flex-1 flex items-center gap-3 text-left rounded-full border" style={{ minHeight: '48px', padding: '8px 14px', cursor: 'pointer', background: 'transparent', borderColor: 'rgba(15,74,155,0.1)' }}>
+                <button onClick={() => setActive(isOpen ? -1 : i)} aria-expanded={isOpen} className="flex-1 flex items-center gap-3 text-start rounded-full border" style={{ minHeight: '48px', padding: '8px 14px', cursor: 'pointer', background: 'transparent', borderColor: 'rgba(15,74,155,0.1)' }}>
                   <span className="flex-1 font-semibold text-[#0a1f3d] text-[14px] leading-snug">{c.title}</span>
                   <span className="flex-shrink-0 flex items-center justify-center" style={{ width: 32, height: 32, minWidth: 32, minHeight: 32, borderRadius: '50%', background: isOpen ? '#0f4a9b' : 'rgba(15,74,155,0.08)', color: isOpen ? '#fff' : '#0f4a9b', transition: 'background 300ms ease, color 300ms ease, transform 300ms cubic-bezier(0.22,1,0.36,1)', transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}>
                     <ChevronDown className="h-3.5 w-3.5" />
@@ -72,7 +72,7 @@ function ChallengesAccordion({ challenges }: { challenges: typeof CHALLENGES }) 
               <AnimatePresence initial={false}>
                 {isOpen && (
                   <motion.div key="content" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }} className="overflow-hidden">
-                    <div className="ml-[52px] mt-1">
+                    <div className="ms-[52px] mt-1">
                       <div className="rounded-2xl px-4 py-3" style={{ background: 'linear-gradient(135deg, rgba(15,74,155,0.06) 0%, rgba(30,91,168,0.03) 100%)', border: '1px solid rgba(15,74,155,0.12)', backdropFilter: 'blur(8px)' }}>
                         <p className="text-[13px] text-[#3a4f6e] leading-relaxed">{c.problem}</p>
                       </div>
@@ -237,7 +237,7 @@ export default function ChemistryLandingPage() {
               { title: 'Quantitative Chemistry', desc: 'Moles, titrations, yield, and concentration calculations drilled to fluency.', icon: <Calculator className="w-6 h-6 text-[#0f4a9b]" /> },
               { title: 'Physical Chemistry', desc: 'Energetics, kinetics, equilibrium, and electrochemistry taught with worked examples.', icon: <Brain className="w-6 h-6 text-[#0f4a9b]" /> },
             ].map((topic, i) => (
-              <div key={i} className="bg-white p-6 sm:p-8 rounded-[24px] shadow-[0_4px_24px_rgba(15,74,155,0.06)] hover:shadow-[0_12px_40px_rgba(15,74,155,0.12)] hover:-translate-y-1.5 transition-all duration-300 border border-gray-50 flex flex-col items-start text-left h-full">
+              <div key={i} className="bg-white p-6 sm:p-8 rounded-[24px] shadow-[0_4px_24px_rgba(15,74,155,0.06)] hover:shadow-[0_12px_40px_rgba(15,74,155,0.12)] hover:-translate-y-1.5 transition-all duration-300 border border-gray-50 flex flex-col items-start text-start h-full">
                 <div className="w-14 h-14 rounded-2xl bg-[#f4f7fc] border border-gray-100 flex items-center justify-center mb-6 shrink-0 shadow-inner">
                   {topic.icon}
                 </div>
@@ -319,7 +319,7 @@ export default function ChemistryLandingPage() {
           <h2 className="text-2xl sm:text-3xl font-extrabold text-center text-[#0a1f3d] mb-8">Ustaad vs. Marketplace vs. School</h2>
           <div className="bg-white rounded-[20px] shadow-sm border border-gray-100 overflow-hidden max-w-3xl mx-auto">
             <div className="grid grid-cols-4 bg-[#1e5ba8] text-white font-bold text-[14px] py-4 px-3 text-center items-center">
-              <div className="text-left pl-2 col-span-1">Feature</div>
+              <div className="text-start ps-2 col-span-1">Feature</div>
               <div>Ustaad</div>
               <div>Marketplace</div>
               <div>School</div>
@@ -332,7 +332,7 @@ export default function ChemistryLandingPage() {
               { f: 'Parent progress notes', u: 'yes', m: 'no', s: 'no' },
             ].map((row, i) => (
               <div key={i} className={`grid grid-cols-4 py-3 px-3 text-[13px] text-center items-center border-b border-gray-50 hover:bg-[#f4f7fc] transition-colors duration-300 ${i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}`}>
-                <div className="text-left font-extrabold text-[#0a1f3d] col-span-1 pl-2">{row.f}</div>
+                <div className="text-start font-extrabold text-[#0a1f3d] col-span-1 ps-2">{row.f}</div>
                 <div className="font-bold flex justify-center">
                   <div className="w-5 h-5 rounded-full border border-[#0f4a9b] text-[#0f4a9b] flex items-center justify-center bg-white shadow-sm">
                     <CheckCircle2 className="w-3.5 h-3.5" />
@@ -365,7 +365,7 @@ export default function ChemistryLandingPage() {
             </div>
           </div>
           
-          <div className="rounded-3xl border border-white/15 bg-white/5 backdrop-blur-md p-6 sm:p-8 shadow-2xl relative text-left">
+          <div className="rounded-3xl border border-white/15 bg-white/5 backdrop-blur-md p-6 sm:p-8 shadow-2xl relative text-start">
             <div className="text-6xl font-serif text-white/15 absolute top-3 left-6 select-none pointer-events-none">“</div>
             <p className="relative z-10 text-white text-base sm:text-lg lg:text-xl font-medium leading-relaxed mb-6 pt-2">
               I had a great experience with Ustaad. They truly provide some of the Best Tutors in Abu Dhabi. The teaching style is clear, professional, and very supportive.
@@ -392,7 +392,7 @@ export default function ChemistryLandingPage() {
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0a1f3d] mb-10">Does Your Child Have a Chemistry Gap?</h2>
           
-          <div className="flex flex-col gap-5 max-w-3xl mx-auto mb-10 text-left">
+          <div className="flex flex-col gap-5 max-w-3xl mx-auto mb-10 text-start">
             <div className="bg-white p-6 rounded-2xl flex items-start gap-4 border border-gray-100 shadow-sm hover:shadow-lg hover:-translate-y-2 transition-all duration-300 cursor-default">
               <div className="w-6 h-6 rounded-full border-2 border-[#0f4a9b] text-[#0f4a9b] flex items-center justify-center shrink-0 mt-0.5">
                 <CheckCircle2 className="w-4 h-4" />
@@ -437,7 +437,7 @@ export default function ChemistryLandingPage() {
               const isOpen = openFaq === i;
               return (
                 <div key={i} className="border border-gray-100 rounded-full overflow-hidden bg-white transition-all duration-300 hover:shadow-lg hover:-translate-y-1" style={{ boxShadow: isOpen ? '0 12px 30px rgba(15,74,155,0.08)' : 'none' }}>
-                  <button onClick={() => setOpenFaq(isOpen ? null : i)} className="w-full text-left px-6 py-4 flex items-center justify-between gap-4">
+                  <button onClick={() => setOpenFaq(isOpen ? null : i)} className="w-full text-start px-6 py-4 flex items-center justify-between gap-4">
                     <div className="flex items-center gap-4">
                       <span className="w-8 h-8 rounded-full bg-[#f4f7fc] text-[#0f4a9b] flex items-center justify-center font-extrabold text-[15px]">?</span>
                       <span className="font-semibold text-[#0a1f3d] text-[15px]">{faq.q}</span>

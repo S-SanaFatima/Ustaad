@@ -639,7 +639,7 @@ export default function CurriculumPage() {
                 <button
                   key={item.key}
                   onClick={() => setActiveApproach(item.key)}
-                  className={`w-full text-left rounded-[24px] px-5 py-4 sm:py-5 border transition-all flex items-center gap-4 ${activeApproach === item.key ? 'border-[#0f4a9b] bg-[#eff5ff] shadow-[0_15px_35px_rgba(15,74,155,0.15)]' : 'border-[#E5E7EB] bg-white hover:border-[#0f4a9b]/40'}`}
+                  className={`w-full text-start rounded-[24px] px-5 py-4 sm:py-5 border transition-all flex items-center gap-4 ${activeApproach === item.key ? 'border-[#0f4a9b] bg-[#eff5ff] shadow-[0_15px_35px_rgba(15,74,155,0.15)]' : 'border-[#E5E7EB] bg-white hover:border-[#0f4a9b]/40'}`}
                 >
                   <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${activeApproach === item.key ? 'bg-[#0f4a9b] text-white' : 'bg-[#f2f4f7] text-[#0f4a9b]' }`}>
                     {item.icon}
@@ -685,7 +685,7 @@ export default function CurriculumPage() {
       <div className="px-4 sm:px-6 lg:px-8 my-12">
         <div className="max-w-5xl mx-auto bg-gradient-to-br from-[#0a1f3d] via-[#0f4a9b] to-[#0a3a79] text-white rounded-[32px] px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-[0_25px_60px_rgba(10,31,61,0.35)] relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_50%,rgba(199,162,74,0.12),transparent_60%)] pointer-events-none" />
-          <div className="text-center md:text-left relative z-10">
+          <div className="text-center md:text-start relative z-10">
             <p className="text-lg font-extrabold mb-1">Want to know which subjects your child can study with Ustaad?</p>
             <p className="text-sm text-white/75">Explore every subject we teach across British, American, and IB curricula.</p>
           </div>
@@ -966,7 +966,7 @@ export default function CurriculumPage() {
 
           {/* Compact Trust & Action Strip */}
           <div className="bg-white border border-slate-200/90 rounded-2xl p-3.5 sm:p-4 max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 shadow-[0_6px_20px_rgba(15,74,155,0.04)]">
-            <div className="flex items-center gap-3 text-left w-full sm:w-auto">
+            <div className="flex items-center gap-3 text-start w-full sm:w-auto">
               <div className="w-8 h-8 rounded-xl bg-[#0f4a9b]/10 border border-[#0f4a9b]/20 flex items-center justify-center flex-shrink-0">
                 <Sparkles className="h-4 w-4 text-[#0f4a9b]" />
               </div>
@@ -1006,7 +1006,7 @@ export default function CurriculumPage() {
                       <button onClick={() => toggleFaq(i)}
                         style={{ width:40, height:40, background: isOpen ? '#0f4a9b' : 'rgba(15,74,155,0.08)', color: isOpen ? '#fff' : '#0f4a9b', borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0, fontWeight:'bold', fontSize:'18px', border:'none', cursor:'pointer' }}>?</button>
                       <button onClick={() => toggleFaq(i)}
-                        className="flex-1 flex items-center gap-3 text-left rounded-full border"
+                        className="flex-1 flex items-center gap-3 text-start rounded-full border"
                         style={{ minHeight:'48px', padding:'8px 14px', borderColor: isOpen ? 'rgba(15,74,155,0.25)' : 'rgba(15,74,155,0.1)', background: isOpen ? 'rgba(15,74,155,0.04)' : 'transparent', cursor:'pointer' }}>
                         <span className="flex-1 font-semibold text-[#0a1f3d] text-[14px] leading-snug">{item.question}</span>
                         <span style={{ width:32, height:32, borderRadius:'50%', background: isOpen ? '#0f4a9b' : 'rgba(15,74,155,0.08)', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0, transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)', transition:'transform 0.2s' }}>
@@ -1015,7 +1015,7 @@ export default function CurriculumPage() {
                       </button>
                     </div>
                     <div hidden={!isOpen}>
-                      <div className="ml-[56px] flex items-start gap-3 rounded-2xl border p-4"
+                      <div className="ms-[56px] flex items-start gap-3 rounded-2xl border p-4"
                         style={{ background:'#f8fafc', borderColor:'rgba(15,74,155,0.15)', boxShadow:'0 4px 16px rgba(15,74,155,0.06)' }}>
                         <p className="flex-1 text-gray-600 text-[13px] leading-relaxed">{item.answer}</p>
                         <span style={{ width:32, height:32, background:'#0f4a9b', color:'#fff', borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 }}>

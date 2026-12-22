@@ -267,7 +267,7 @@ function SocialShare({ url, title }: { url: string; title: string }) {
   const enc = encodeURIComponent(url);
   const encT = encodeURIComponent(title);
   return (
-    <div className="flex items-center gap-1.5 ml-auto">
+    <div className="flex items-center gap-1.5 ms-auto">
       <a
         href={`https://twitter.com/intent/tweet?url=${enc}&text=${encT}`}
         target="_blank"
@@ -318,7 +318,7 @@ function SocialShare({ url, title }: { url: string; title: string }) {
 function TOC({ open, setOpen }: { open: boolean; setOpen: (v: boolean) => void }) {
   return (
     <div className="my-6 rounded-2xl border border-[#0f4a9b]/10 bg-[#f8fafd] overflow-hidden">
-      <button onClick={() => setOpen(!open)} className="w-full flex items-center justify-between px-5 py-3.5 text-left">
+      <button onClick={() => setOpen(!open)} className="w-full flex items-center justify-between px-5 py-3.5 text-start">
         <div className="flex items-center gap-2">
           <BookOpen className="h-3.5 w-3.5 text-[#0f4a9b] shrink-0" />
           <span className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#0f4a9b]">In This Guide</span>
@@ -549,7 +549,7 @@ export default function ChatGPTForStudyingBlog() {
             <p>
               The best evidence so far comes from a study by Hamsa Bastani and colleagues, published in the <em>Proceedings of the National Academy of Sciences</em> in 2025. They worked with a high school in Turkey and gave nearly a thousand maths students one of three set-ups during practice sessions:
             </p>
-            <ul className="space-y-2 my-3 pl-1">
+            <ul className="space-y-2 my-3 ps-1">
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="h-4 w-4 text-[#0f4a9b] shrink-0 mt-1" />
                 <span>
@@ -573,8 +573,8 @@ export default function ChatGPTForStudyingBlog() {
               In a later exam, taken with no AI at all, the results split sharply.
             </p>
 
-            <div className="my-5 overflow-hidden rounded-2xl border border-slate-200 shadow-xs text-left">
-              <table className="block sm:table w-full text-left text-xs border-collapse">
+            <div className="my-5 overflow-hidden rounded-2xl border border-slate-200 shadow-xs text-start">
+              <table className="block sm:table w-full text-start text-xs border-collapse">
                 <thead className="hidden sm:table-header-group">
                   <tr className="bg-[#0a1f3d] text-white">
                     <th className="p-3.5 font-bold border-b border-slate-700 align-top w-[28%]">Group</th>
@@ -659,7 +659,7 @@ export default function ChatGPTForStudyingBlog() {
             />
 
             <p>Two lessons stand out:</p>
-            <ul className="space-y-2 my-3 pl-1">
+            <ul className="space-y-2 my-3 ps-1">
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="h-4 w-4 text-[#0f4a9b] shrink-0 mt-1" />
                 <span>
@@ -727,7 +727,7 @@ export default function ChatGPTForStudyingBlog() {
               AI is not going away, and the UAE is leaning in. The Ministry of Education introduced AI as a formal subject across public schools from kindergarten to Grade 12 from the 2025–26 academic year, and some private schools have introduced it too. Students are being taught to understand and use AI, which makes careful habits more important, not less.
             </p>
             <p>Meanwhile, the rules for assessments are firm:</p>
-            <ul className="space-y-2.5 my-3 pl-1">
+            <ul className="space-y-2.5 my-3 ps-1">
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="h-4 w-4 text-[#0f4a9b] shrink-0 mt-1" />
                 <span>
@@ -765,8 +765,8 @@ export default function ChatGPTForStudyingBlog() {
               Not all AI use is equal. A simple traffic light helps families sort it.
             </p>
 
-            <div className="my-5 overflow-hidden rounded-2xl border border-slate-200 shadow-xs text-left">
-              <table className="block sm:table w-full text-left text-xs border-collapse">
+            <div className="my-5 overflow-hidden rounded-2xl border border-slate-200 shadow-xs text-start">
+              <table className="block sm:table w-full text-start text-xs border-collapse">
                 <thead className="hidden sm:table-header-group">
                   <tr className="bg-[#0a1f3d] text-white">
                     <th className="p-3.5 font-bold border-b border-slate-700 align-top w-[24%]">Colour</th>
@@ -891,8 +891,8 @@ export default function ChatGPTForStudyingBlog() {
               Students often ask for better &ldquo;ChatGPT prompts for revision&rdquo;. These are built to keep the thinking with the student. Replace the brackets with your subject, board and topic.
             </p>
 
-            <div className="my-5 overflow-hidden rounded-2xl border border-slate-200 shadow-xs text-left">
-              <table className="block sm:table w-full text-left text-xs border-collapse">
+            <div className="my-5 overflow-hidden rounded-2xl border border-slate-200 shadow-xs text-start">
+              <table className="block sm:table w-full text-start text-xs border-collapse">
                 <thead className="hidden sm:table-header-group">
                   <tr className="bg-[#0a1f3d] text-white">
                     <th className="p-3.5 font-bold border-b border-slate-700 align-top w-[26%]">Purpose</th>
@@ -997,7 +997,7 @@ export default function ChatGPTForStudyingBlog() {
               You do not need to understand the technology. You need to notice the gap between homework and understanding.
             </p>
             <p className="font-bold text-[#0a1f3d]">Signs AI may be doing too much of the thinking:</p>
-            <ul className="space-y-2 my-3 pl-1">
+            <ul className="space-y-2 my-3 ps-1">
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="h-4 w-4 text-[#0f4a9b] shrink-0 mt-1" />
                 <span>Homework is polished, but the child cannot explain it aloud</span>
@@ -1022,8 +1022,8 @@ export default function ChatGPTForStudyingBlog() {
 
             <p className="font-bold text-[#0a1f3d]">What to say:</p>
 
-            <div className="my-5 overflow-hidden rounded-2xl border border-slate-200 shadow-xs text-left">
-              <table className="block sm:table w-full text-left text-xs border-collapse">
+            <div className="my-5 overflow-hidden rounded-2xl border border-slate-200 shadow-xs text-start">
+              <table className="block sm:table w-full text-start text-xs border-collapse">
                 <thead className="hidden sm:table-header-group">
                   <tr className="bg-[#0a1f3d] text-white">
                     <th className="p-3.5 font-bold border-b border-slate-700 align-top w-[42%]">Instead of&hellip;</th>
@@ -1117,7 +1117,7 @@ export default function ChatGPTForStudyingBlog() {
             <p>
               Where marks count towards a qualification, honesty matters most.
             </p>
-            <ul className="space-y-2.5 my-3 pl-1">
+            <ul className="space-y-2.5 my-3 ps-1">
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="h-4 w-4 text-[#0f4a9b] shrink-0 mt-1" />
                 <span>
@@ -1156,7 +1156,7 @@ export default function ChatGPTForStudyingBlog() {
             <p>
               Sometimes heavy AI use is not laziness but a way of managing a feeling. A student may reach for AI immediately because:
             </p>
-            <ul className="space-y-2.5 my-3 pl-1">
+            <ul className="space-y-2.5 my-3 ps-1">
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="h-4 w-4 text-[#0f4a9b] shrink-0 mt-1" />
                 <span>
@@ -1213,7 +1213,7 @@ export default function ChatGPTForStudyingBlog() {
                 >
                   <button
                     onClick={() => toggleFaq(index)}
-                    className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4 font-bold text-[#0a1f3d] text-sm sm:text-base hover:bg-slate-50 transition cursor-pointer"
+                    className="w-full text-start p-4 sm:p-5 flex items-center justify-between gap-4 font-bold text-[#0a1f3d] text-sm sm:text-base hover:bg-slate-50 transition cursor-pointer"
                     aria-expanded={isOpen}
                   >
                     <span>{faq.q}</span>

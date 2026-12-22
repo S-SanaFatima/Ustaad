@@ -68,7 +68,7 @@ function ChallengesAccordion({ challenges }: { challenges: Challenge[] }) {
                 <button
                   onClick={() => setActive(isOpen ? -1 : i)}
                   aria-expanded={isOpen}
-                  className="flex-1 flex items-center gap-3 text-left rounded-full border"
+                  className="flex-1 flex items-center gap-3 text-start rounded-full border"
                   style={{ minHeight: '48px', padding: '8px 14px', cursor: 'pointer', background: 'transparent', borderColor: 'rgba(15,74,155,0.1)' }}
                 >
                   <span className="flex-1 font-semibold text-[#0a1f3d] text-[14px] leading-snug">{c.title}</span>
@@ -97,7 +97,7 @@ function ChallengesAccordion({ challenges }: { challenges: Challenge[] }) {
                     transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}
                     className="overflow-hidden"
                   >
-                    <div className="ml-[52px] mt-1">
+                    <div className="ms-[52px] mt-1">
                       <div className="rounded-2xl px-4 py-3" style={{ background: 'linear-gradient(135deg, rgba(15,74,155,0.06) 0%, rgba(30,91,168,0.03) 100%)', border: '1px solid rgba(15,74,155,0.12)', backdropFilter: 'blur(8px)' }}>
                         <p className="text-[13px] text-[#3a4f6e] leading-relaxed">
                           {c.problem}
@@ -1052,7 +1052,7 @@ function PracticalSkillCard({ card }: { card: any }) {
     <div
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="bg-white border border-slate-200/90 rounded-2xl sm:rounded-3xl p-6 text-left flex flex-col justify-between hover:shadow-lg hover:shadow-blue-900/5 hover:border-[#0f4a9b]/35 hover:-translate-y-1.5 transition-all duration-300 group h-full"
+      className="bg-white border border-slate-200/90 rounded-2xl sm:rounded-3xl p-6 text-start flex flex-col justify-between hover:shadow-lg hover:shadow-blue-900/5 hover:border-[#0f4a9b]/35 hover:-translate-y-1.5 transition-all duration-300 group h-full"
     >
       <div>
         <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-blue-50/70 border border-blue-100 text-[#0f4a9b] mb-4 shadow-2xs group-hover:scale-105 group-hover:bg-blue-50 group-hover:border-blue-200 transition-all duration-300">
@@ -1102,7 +1102,7 @@ function TabraizTutorCard() {
           {/* Grid Layout */}
           <div className="grid md:grid-cols-[210px_1fr] items-stretch">
             {/* Left: Identity Column */}
-            <div className="border-b md:border-b-0 md:border-r border-slate-200/90 bg-[#f8fbff]/60 p-3.5 sm:p-4 flex flex-col items-stretch justify-between">
+            <div className="border-b md:border-b-0 md:border-e border-slate-200/90 bg-[#f8fbff]/60 p-3.5 sm:p-4 flex flex-col items-stretch justify-between">
               <div>
                 <div className="flex md:flex-col items-center md:text-center gap-3 md:gap-0 mb-2.5">
                   <img
@@ -1119,18 +1119,18 @@ function TabraizTutorCard() {
                   </div>
                 </div>
 
-                <ul className="space-y-1.5 text-left">
-                  <li className="relative pl-3 text-[11px] sm:text-[11.5px] leading-tight text-gray-700">
+                <ul className="space-y-1.5 text-start">
+                  <li className="relative ps-3 text-[11px] sm:text-[11.5px] leading-tight text-gray-700">
                     <span className="absolute left-0 top-1 w-1.5 h-1.5 rounded-full bg-[#0f4a9b]" />
                     <b className="text-[#0a1f3d] font-bold">Cambridge Certified</b>
                     <span className="text-gray-500 text-[10px] block">Assessed to board standards</span>
                   </li>
-                  <li className="relative pl-3 text-[11px] sm:text-[11.5px] leading-tight text-gray-700">
+                  <li className="relative ps-3 text-[11px] sm:text-[11.5px] leading-tight text-gray-700">
                     <span className="absolute left-0 top-1 w-1.5 h-1.5 rounded-full bg-[#0f4a9b]" />
                     <b className="text-[#0a1f3d] font-bold">9 years teaching</b>
                     <span className="text-gray-500 text-[10px] block">IGCSE &amp; A-Level physics</span>
                   </li>
-                  <li className="relative pl-3 text-[11px] sm:text-[11.5px] leading-tight text-gray-700">
+                  <li className="relative ps-3 text-[11px] sm:text-[11.5px] leading-tight text-gray-700">
                     <span className="absolute left-0 top-1 w-1.5 h-1.5 rounded-full bg-[#0f4a9b]" />
                     <b className="text-[#0a1f3d] font-bold">Master's in Statistics</b>
                     <span className="text-gray-500 text-[10px] block">Algebra never slips</span>
@@ -1199,7 +1199,7 @@ function TabraizTutorCard() {
                 </div>
 
                 {/* The Pattern Callout */}
-                <div className="border-l-3 border-[#0f4a9b] pl-2.5 py-0.5 mb-2 bg-blue-50/60 rounded-r">
+                <div className="border-s-3 border-[#0f4a9b] ps-2.5 py-0.5 mb-2 bg-blue-50/60 rounded-e">
                   <p className="text-[11.5px] sm:text-xs text-[#0a1f3d] font-semibold italic">
                     "The physics took one line. The marks were decided on line three."
                   </p>
@@ -1288,7 +1288,7 @@ function InteractiveProcessSteps({
         })}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-4 relative z-10 text-left">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-4 relative z-10 text-start">
         {steps.map((s, i) => {
           const isActive = activeStep === i;
           return (
@@ -1401,7 +1401,7 @@ function AnimatedTextWords({
         <motion.span
           key={i}
           variants={wordVariants}
-          className="inline-block mr-[0.25em] last:mr-0"
+          className="inline-block me-[0.25em] last:me-0"
         >
           {word}
         </motion.span>
@@ -2067,7 +2067,7 @@ export default function PhysicsLanding() {
           <div className="rounded-2xl sm:rounded-3xl border border-[#0f4a9b]/15 bg-gradient-to-r from-[#f4f8fe] via-[#f8fbff] to-[#f4f8fe] p-5 sm:p-6 shadow-2xs">
             <div className="grid md:grid-cols-2 gap-4 sm:gap-6 items-center divide-y md:divide-y-0 md:divide-x divide-slate-200/80">
               {/* Left: School Experience */}
-              <div className="flex items-start gap-3.5 sm:pr-4">
+              <div className="flex items-start gap-3.5 sm:pe-4">
                 <div className="shrink-0 w-10 h-10 rounded-xl bg-white border border-[#0f4a9b]/15 text-[#0f4a9b] flex items-center justify-center shadow-2xs mt-0.5">
                   <GraduationCap className="w-5 h-5" />
                 </div>
@@ -2082,7 +2082,7 @@ export default function PhysicsLanding() {
               </div>
 
               {/* Right: Online & Commute-Free Learning */}
-              <div className="flex items-start gap-3.5 pt-4 md:pt-0 md:pl-6">
+              <div className="flex items-start gap-3.5 pt-4 md:pt-0 md:ps-6">
                 <div className="shrink-0 w-10 h-10 rounded-xl bg-white border border-[#0f4a9b]/15 text-[#0f4a9b] flex items-center justify-center shadow-2xs mt-0.5">
                   <MapPin className="w-5 h-5" />
                 </div>
@@ -2303,7 +2303,7 @@ export default function PhysicsLanding() {
             {practicalCards.map((card, i) => (
               <div
                 key={i}
-                className="w-[84vw] max-w-[330px] md:w-auto md:max-w-none snap-start shrink-0 md:shrink group rounded-2xl sm:rounded-3xl p-5 sm:p-7 text-left relative overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_40px_rgba(15,74,155,0.35)]"
+                className="w-[84vw] max-w-[330px] md:w-auto md:max-w-none snap-start shrink-0 md:shrink group rounded-2xl sm:rounded-3xl p-5 sm:p-7 text-start relative overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_40px_rgba(15,74,155,0.35)]"
                 style={{
                   background: 'linear-gradient(145deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%)',
                   border: '1px solid rgba(147,197,253,0.22)',
@@ -2540,7 +2540,7 @@ export default function PhysicsLanding() {
             </div>
 
             {/* Exam Question with Word-by-Word Font Reveal Animation */}
-            <div className="relative z-10 bg-[#f8fbff] border-l-3 sm:border-l-4 border-[#0f4a9b] rounded-r-xl p-3 sm:p-3.5 mb-2.5 sm:mb-3 shadow-2xs">
+            <div className="relative z-10 bg-[#f8fbff] border-s-3 sm:border-s-4 border-[#0f4a9b] rounded-e-xl p-3 sm:p-3.5 mb-2.5 sm:mb-3 shadow-2xs">
               <p className="text-xs sm:text-[13.5px] leading-relaxed text-[#0a1f3d] font-medium italic">
                 “<AnimatedTextWords text="A 2.0 kg trolley moves at 3.0 m/s and collides with a stationary 4.0 kg trolley. They move together after the collision. Calculate the final velocity." />”
               </p>
@@ -2560,7 +2560,7 @@ export default function PhysicsLanding() {
                   <X className="h-3.5 w-3.5" />
                 </div>
                 <p className="text-xs sm:text-[13px] text-gray-700 leading-snug">
-                  <span className="font-extrabold text-rose-900 mr-1.5">Common student mistake:</span>
+                  <span className="font-extrabold text-rose-900 me-1.5">Common student mistake:</span>
                   Skipping the conservation of momentum statement.
                 </p>
               </motion.div>
@@ -2577,7 +2577,7 @@ export default function PhysicsLanding() {
                   <CheckCircle2 className="h-3.5 w-3.5" />
                 </div>
                 <p className="text-xs sm:text-[13px] text-gray-700 leading-snug">
-                  <span className="font-extrabold text-emerald-900 mr-1.5">What earns full marks:</span>
+                  <span className="font-extrabold text-emerald-900 me-1.5">What earns full marks:</span>
                   Equation written, masses substituted, working shown, units included.
                 </p>
               </motion.div>
@@ -2594,7 +2594,7 @@ export default function PhysicsLanding() {
                   <Sparkles className="h-3.5 w-3.5" />
                 </div>
                 <p className="text-xs sm:text-[13px] text-gray-700 leading-snug">
-                  <span className="font-extrabold text-[#0a1f3d] mr-1.5">How Ustaad teaches it:</span>
+                  <span className="font-extrabold text-[#0a1f3d] me-1.5">How Ustaad teaches it:</span>
                   Diagram first, momentum equation second, arithmetic last.
                 </p>
               </motion.div>
@@ -2633,7 +2633,7 @@ export default function PhysicsLanding() {
               <div className="flex items-center">
                 <span className="text-[10px] sm:text-[11.5px] font-bold tracking-wider uppercase text-slate-200">What they are used to</span>
               </div>
-              <div className="flex items-center pl-3 sm:pl-4 border-l border-white/15">
+              <div className="flex items-center ps-3 sm:ps-4 border-s border-white/15">
                 <span className="text-[10px] sm:text-[11.5px] font-bold tracking-wider uppercase text-amber-300">What A-Level asks</span>
               </div>
             </div>
@@ -2650,7 +2650,7 @@ export default function PhysicsLanding() {
                   <div className="py-2.5 px-3.5 sm:px-5 text-slate-600 font-medium leading-relaxed">
                     {row.usedTo}
                   </div>
-                  <div className="py-2.5 px-3.5 sm:px-5 font-semibold text-[#0a1f3d] leading-relaxed border-l border-slate-100">
+                  <div className="py-2.5 px-3.5 sm:px-5 font-semibold text-[#0a1f3d] leading-relaxed border-s border-slate-100">
                     {row.aLevelAsks}
                   </div>
                 </div>
@@ -2730,7 +2730,7 @@ export default function PhysicsLanding() {
                   <span key={si} className="text-[#f0c96a] text-xs">★</span>
                 ))}
               </div>
-              <span className="text-[11px] font-bold ml-1" style={{ color: '#f0c96a' }}>5.0 · Verified Google Review</span>
+              <span className="text-[11px] font-bold ms-1" style={{ color: '#f0c96a' }}>5.0 · Verified Google Review</span>
             </div>
           </div>
           <ParentsSlider />
@@ -2741,7 +2741,7 @@ export default function PhysicsLanding() {
       <section className="py-10 sm:py-12 lg:py-14 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-[0.9fr_1.6fr] gap-12 lg:gap-16 items-start">
-            <div className="flex flex-col items-center lg:items-start text-center lg:text-left lg:sticky lg:top-24">
+            <div className="flex flex-col items-center lg:items-start text-center lg:text-start lg:sticky lg:top-24">
               <Eyebrow icon={<Atom className="h-3.5 w-3.5" />} text="Common Questions" />
               <h2 className="text-2xl lg:text-3xl font-extrabold text-[#0a1f3d] leading-[1.15] mb-2">
                 Parents{' '}
@@ -2776,7 +2776,7 @@ export default function PhysicsLanding() {
                       <button
                         onClick={() => setOpenFaq(isOpen ? null : i)}
                         aria-expanded={isOpen}
-                        className="flex-1 flex items-center gap-3 text-left rounded-full border"
+                        className="flex-1 flex items-center gap-3 text-start rounded-full border"
                         style={{ minHeight: '48px', padding: '8px 14px', cursor: 'pointer', background: 'transparent', borderColor: 'rgba(15,74,155,0.1)' }}
                       >
                         <span className="flex-1 font-semibold text-[#0a1f3d] text-[14px] leading-snug">{f.q}</span>
@@ -2796,7 +2796,7 @@ export default function PhysicsLanding() {
                     </div>
 
                     {/* Always in the HTML (indexable); shown when open */}
-                    <div hidden={!isOpen} className="ml-[56px]">
+                    <div hidden={!isOpen} className="ms-[56px]">
                       <div className="flex items-start gap-3 rounded-2xl border p-4" style={{ background: '#f8fafc', borderColor: 'rgba(15,74,155,0.15)', boxShadow: '0 4px 16px rgba(15,74,155,0.06)' }}>
                         <p className="flex-1 text-gray-600 text-[13px] leading-relaxed">{f.a}</p>
                         <span className="flex-shrink-0 flex items-center justify-center rounded-full" style={{ width: 32, height: 32, minWidth: 32, minHeight: 32, background: '#0f4a9b', color: '#fff' }}>

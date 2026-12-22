@@ -120,7 +120,7 @@ function StepCard({ title, children }: { title: string; children: React.ReactNod
 // ── Bullet list ───────────────────────────────────────────────────
 function BulletList({ items }: { items: React.ReactNode[] }) {
   return (
-    <ul className="my-2 space-y-1.5 pl-1">
+    <ul className="my-2 space-y-1.5 ps-1">
       {items.map((item, i) => (
         <li key={i} className="flex items-start gap-2.5 text-sm text-gray-700">
           <span className="shrink-0 mt-[7px] w-1.5 h-1.5 rounded-full bg-[#0f4a9b]/50" />
@@ -209,7 +209,7 @@ function FAQAccordion() {
                 <span className="font-extrabold text-sm">?</span>
               </button>
               <button onClick={() => setActive(isOpen ? null : i)} aria-expanded={isOpen}
-                className="flex-1 flex items-center gap-2.5 text-left rounded-full border"
+                className="flex-1 flex items-center gap-2.5 text-start rounded-full border"
                 style={{ minHeight: 44, padding: '7px 14px', cursor: 'pointer', background: 'transparent', borderColor: isOpen ? 'rgba(15,74,155,0.25)' : 'rgba(15,74,155,0.1)' }}>
                 <span className="flex-1 font-semibold text-[#0a1f3d] text-[13px] leading-snug" itemProp="name">{faq.q}</span>
                 <span className="flex-shrink-0 flex items-center justify-center"
@@ -220,7 +220,7 @@ function FAQAccordion() {
             </div>
             <AnimatePresence initial={false}>
               <div hidden={!isOpen}>
-                <motion.div initial={false} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }} className="ml-[48px]" itemScope itemProp="acceptedAnswer" itemType="https://schema.org/Answer">
+                <motion.div initial={false} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }} className="ms-[48px]" itemScope itemProp="acceptedAnswer" itemType="https://schema.org/Answer">
                   <div className="flex items-start gap-2.5 rounded-2xl border p-3.5"
                     style={{ background: '#f8fafc', borderColor: 'rgba(15,74,155,0.12)', boxShadow: '0 3px 12px rgba(15,74,155,0.05)' }}>
                     <p className="flex-1 text-gray-600 text-[13px] leading-relaxed text-justify" itemProp="text" dangerouslySetInnerHTML={{ __html: faq.a }}></p>
@@ -518,7 +518,7 @@ export default function IGCSEBiology6MarkBlog() {
           <div className="mt-7 p-5 bg-[#f8fafd] rounded-2xl border border-[#0f4a9b]/10 text-xs text-gray-600 leading-relaxed text-justify space-y-3">
             <h4 className="font-bold text-[#0a1f3d] text-sm mb-2">Sources and Transparency</h4>
             <p>The examination-board information in this article was checked against the official sources listed below. Requirements can vary by paper and examination series, so students should also consult the mark scheme for the exact question they are practising.</p>
-            <ul className="list-disc pl-4 space-y-1">
+            <ul className="list-disc ps-4 space-y-1">
               <li>Cambridge IGCSE Biology (0610) syllabus, 2026 to 2028, Cambridge Assessment International Education.</li>
               <li>Pearson Edexcel International GCSE Biology (4BI1) specification, Issue 3, September 2024, Pearson Education.</li>
               <li>Cambridge IGCSE Biology (0610) Paper 4 mark scheme, sample series.</li>
@@ -534,14 +534,14 @@ export default function IGCSEBiology6MarkBlog() {
               <div className="absolute top-3 right-3">
                 <span className="inline-block px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-widest text-[#0f4a9b] border border-[#0f4a9b]/15 bg-[#0f4a9b]/5">About the Authors</span>
               </div>
-              <p className="font-extrabold text-[#0a1f3d] text-sm mb-1 pr-28 mt-4">{BLOG.author}</p>
+              <p className="font-extrabold text-[#0a1f3d] text-sm mb-1 pe-28 mt-4">{BLOG.author}</p>
               <p className="text-xs text-gray-500 leading-relaxed text-justify">This article was prepared by the Ustaad UAE Editorial Team, drawing on published Cambridge Assessment International Education (0610) and Pearson Edexcel (4BI1) syllabus documents, publicly available examiner reports, and mark scheme samples. Visit our <a href="/editorial" className="text-[#0f4a9b] underline">editorial page</a> to see the profiles of the people behind each piece.</p>
             </div>
             <div className="relative rounded-2xl border border-[#C7A24A]/15 bg-gradient-to-br from-white to-[#fdf9f0] p-4 overflow-hidden">
               <div className="absolute top-3 right-3">
                 <span className="inline-block px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-widest text-[#A8892A] border border-[#C7A24A]/20 bg-[#C7A24A]/6">Reviewed By</span>
               </div>
-              <p className="font-extrabold text-[#0a1f3d] text-sm mb-1 pr-24 mt-4">{BLOG.reviewer}</p>
+              <p className="font-extrabold text-[#0a1f3d] text-sm mb-1 pe-24 mt-4">{BLOG.reviewer}</p>
               <p className="text-xs text-gray-500 leading-relaxed text-justify">Nida Iqbal holds an MPhil in Education Leadership and Management. She reviewed this article for educational accessibility, tone and parent relevance. Subject-specific mark-scheme review by a current Cambridge 0610 or Pearson 4BI1 specialist is pending.</p>
             </div>
           </div>

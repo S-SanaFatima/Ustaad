@@ -112,7 +112,7 @@ function ChallengesAccordion({ challenges }: { challenges: Challenge[] }) {
                 <button
                   onClick={() => setActive(isOpen ? -1 : i)}
                   aria-expanded={isOpen}
-                  className="flex-1 flex items-center gap-3 text-left rounded-full border"
+                  className="flex-1 flex items-center gap-3 text-start rounded-full border"
                   style={{
                     minHeight: '48px',
                     padding: '8px 14px',
@@ -152,7 +152,7 @@ function ChallengesAccordion({ challenges }: { challenges: Challenge[] }) {
                     transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}
                     className="overflow-hidden"
                   >
-                    <div className="ml-[52px] mt-1">
+                    <div className="ms-[52px] mt-1">
                       <div className="rounded-2xl px-4 py-3" style={{ background: 'linear-gradient(135deg, rgba(15,74,155,0.06) 0%, rgba(30,91,168,0.03) 100%)', border: '1px solid rgba(15,74,155,0.12)', backdropFilter: 'blur(8px)' }}>
                         <p className="text-[13px] text-[#3a4f6e] leading-relaxed">{c.problem}</p>
                       </div>
@@ -572,7 +572,7 @@ function DarkChemistryArtifact() {
       {/* Flask Outline & Liquid */}
       <div className="relative w-10 h-14 flex flex-col items-center justify-end z-10">
         {/* Flask Neck */}
-        <div className="w-3 h-4 border-l-2 border-r-2 border-[#2dd4bf]/70 bg-transparent -mb-0.5 z-10" />
+        <div className="w-3 h-4 border-s-2 border-e-2 border-[#2dd4bf]/70 bg-transparent -mb-0.5 z-10" />
         {/* Flask Body */}
         <div className="w-10 h-9 border-2 border-[#2dd4bf] rounded-b-xl rounded-t-xs relative overflow-hidden bg-white/10 shadow-sm flex items-end">
           {/* Animated Liquid Level */}
@@ -1121,7 +1121,7 @@ export default function MathematicsLanding() {
                     viewport={{ once: true }}
                     transition={{ duration: 0.4, delay: i * 0.08 }}
                     whileHover={{ y: -5 }}
-                    className="block rounded-2xl p-4 sm:p-4.5 text-left transition-all duration-300 relative overflow-hidden group shadow-lg"
+                    className="block rounded-2xl p-4 sm:p-4.5 text-start transition-all duration-300 relative overflow-hidden group shadow-lg"
                     style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(110,168,255,0.22)', backdropFilter: 'blur(8px)' }}
                   >
                     {/* Top Accent Line */}
@@ -1475,7 +1475,7 @@ export default function MathematicsLanding() {
 
           {/* Bottom Consultation Banner (Exact text preserved) */}
           <div className="mt-4 sm:mt-5 max-w-5xl mx-auto">
-            <div className="relative overflow-hidden rounded-xl bg-white border border-[#0f4a9b]/15 shadow-xs px-4 py-3 sm:px-5 sm:py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+            <div className="relative overflow-hidden rounded-xl bg-white border border-[#0f4a9b]/15 shadow-xs px-4 py-3 sm:px-5 sm:py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-start">
               <div className="space-y-0.5 flex-1">
                 <p className="text-gray-700 text-xs sm:text-[13px] leading-relaxed">
                   <span className="font-extrabold text-[#0a1f3d]">Not sure who's the right fit? </span>
@@ -1537,7 +1537,7 @@ export default function MathematicsLanding() {
                   <CheckCircle2 className="h-4 w-4 text-[#f0c96a] shrink-0 mt-0.5" />
                   <h3 className="text-[13px] sm:text-[14px] font-extrabold text-white leading-snug">{card.title}</h3>
                 </div>
-                <p className="text-blue-100/60 text-[12px] sm:text-[13px] leading-relaxed ml-6">{card.desc}</p>
+                <p className="text-blue-100/60 text-[12px] sm:text-[13px] leading-relaxed ms-6">{card.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -1608,7 +1608,7 @@ export default function MathematicsLanding() {
                   <Star key={si} className="h-3 w-3 fill-[#f0c96a] text-[#f0c96a]" />
                 ))}
               </div>
-              <span className="text-[11px] font-bold ml-1" style={{ color: '#f0c96a' }}>5.0 · Verified Google Review</span>
+              <span className="text-[11px] font-bold ms-1" style={{ color: '#f0c96a' }}>5.0 · Verified Google Review</span>
             </div>
           </div>
           <motion.div
@@ -1701,7 +1701,7 @@ export default function MathematicsLanding() {
                       <button
                         onClick={() => setOpenFaq(isOpen ? null : i)}
                         aria-expanded={isOpen}
-                        className="flex-1 flex items-center gap-3 text-left rounded-full border"
+                        className="flex-1 flex items-center gap-3 text-start rounded-full border"
                         style={{
                           minHeight: '48px',
                           padding: '8px 14px',
@@ -1738,7 +1738,7 @@ export default function MathematicsLanding() {
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: -8 }}
                           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                          className="ml-[56px]"
+                          className="ms-[56px]"
                         >
                           <div
                             className="flex items-start gap-3 rounded-2xl border p-4"

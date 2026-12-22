@@ -367,7 +367,7 @@ function ParentsSlider() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -20 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="relative rounded-2xl p-5 sm:p-7 overflow-hidden text-left"
+            className="relative rounded-2xl p-5 sm:p-7 overflow-hidden text-start"
             style={{
               background: 'rgba(255,255,255,0.08)',
               backdropFilter: 'blur(20px)',
@@ -750,7 +750,7 @@ export default function PhysicsTutorDubaiPage() {
       </section>
 
       {/* SECTION 08: TABRAIZ KHAN - THE STATISTICIAN IN THE PHYSICS LAB (COMPACT EXECUTIVE VIEW) */}
-      <section className="py-6 sm:py-8 lg:py-10 bg-gradient-to-b from-white via-blue-50/20 to-slate-50/70 relative overflow-hidden text-left border-t border-slate-100">
+      <section className="py-6 sm:py-8 lg:py-10 bg-gradient-to-b from-white via-blue-50/20 to-slate-50/70 relative overflow-hidden text-start border-t border-slate-100">
         
         {/* Background Ambient Physics Glow */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
@@ -1004,7 +1004,7 @@ export default function PhysicsTutorDubaiPage() {
       <section className="py-8 sm:py-10 lg:py-12 bg-white border-t border-slate-100">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-6 lg:gap-10 items-start">
-            <div className="lg:col-span-5 flex flex-col items-start text-left lg:sticky lg:top-24">
+            <div className="lg:col-span-5 flex flex-col items-start text-start lg:sticky lg:top-24">
               <Eyebrow icon={<Atom className="h-3.5 w-3.5" />} text="Common Questions" />
               <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#0a1f3d] leading-tight mb-2">
                 What Dubai <span className="text-[#0f4a9b]">parents ask</span>
@@ -1038,7 +1038,7 @@ export default function PhysicsTutorDubaiPage() {
                       <button
                         onClick={() => setOpenFaq(isOpen ? null : i)}
                         aria-expanded={isOpen}
-                        className="flex-1 flex items-center gap-2.5 text-left rounded-full border bg-white shadow-2xs cursor-pointer"
+                        className="flex-1 flex items-center gap-2.5 text-start rounded-full border bg-white shadow-2xs cursor-pointer"
                         style={{
                           minHeight: '46px',
                           padding: '8px 14px',
@@ -1072,10 +1072,10 @@ export default function PhysicsTutorDubaiPage() {
                           animate={{ opacity: 1, height: 'auto' }}
                           exit={{ opacity: 0, height: 0 }}
                           transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                          className="ml-[46px] overflow-hidden"
+                          className="ms-[46px] overflow-hidden"
                         >
                           <div
-                            className="flex items-start gap-2.5 rounded-xl border p-3.5 bg-[#f8fafc] text-left"
+                            className="flex items-start gap-2.5 rounded-xl border p-3.5 bg-[#f8fafc] text-start"
                             style={{ borderColor: 'rgba(15,74,155,0.15)', boxShadow: '0 3px 12px rgba(15,74,155,0.05)' }}
                           >
                             <p className="flex-1 text-slate-600 text-xs sm:text-[13px] leading-relaxed">{f.a}</p>

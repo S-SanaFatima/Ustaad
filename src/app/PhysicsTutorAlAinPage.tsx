@@ -874,13 +874,13 @@ export default function PhysicsTutorAlAinPage() {
                 return (
                   <div key={faq.q} className="rounded-2xl border bg-white transition-colors" style={{ borderColor: isOpen ? NAVY : 'rgba(15,74,155,0.14)' }}>
                     <button type="button" onClick={() => setOpenFaq(isOpen ? null : i)} aria-expanded={isOpen} aria-controls={`physics-al-ain-faq-${i}`}
-                      className="w-full flex items-center gap-3 text-left px-3 py-2 sm:px-4 sm:py-2.5">
+                      className="w-full flex items-center gap-3 text-start px-3 py-2 sm:px-4 sm:py-2.5">
                       <span className="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-extrabold" style={{ background: isOpen ? NAVY : 'rgba(15,74,155,0.08)', color: isOpen ? '#fff' : NAVY }}>{String(i + 1).padStart(2, '0')}</span>
                       <h3 className="flex-1 font-semibold text-[#0a1f3d] text-[13px] sm:text-[14px] leading-snug">{faq.q}</h3>
                       <ChevronDown className="w-4 h-4 text-[#0f4a9b] transition-transform" style={{ transform: isOpen ? 'rotate(180deg)' : 'none' }} />
                     </button>
                     {/* Always in the HTML (indexable); shown when open */}
-                    <div id={`physics-al-ain-faq-${i}`} hidden={!isOpen} className="px-4 pb-4 pl-14">
+                    <div id={`physics-al-ain-faq-${i}`} hidden={!isOpen} className="px-4 pb-4 ps-14">
                       <p className="text-gray-600 text-[13.5px] leading-relaxed">{faq.a}</p>
                     </div>
                   </div>

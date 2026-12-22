@@ -43,18 +43,18 @@ function Realistic3DBook({ onClick }: { onClick: () => void }) {
       {/* 3D Realistic Book Graphic */}
       <div className="w-full h-32 sm:h-36 flex items-center justify-center relative">
         <div
-          className="relative w-22 h-26 sm:w-24 sm:h-30 rounded-r-md rounded-l-xs shadow-md"
+          className="relative w-22 h-26 sm:w-24 sm:h-30 rounded-e-md rounded-s-xs shadow-md"
           style={{
             background: 'linear-gradient(135deg, #0f4a9b 0%, #1e5bb3 50%, #0a3a79 100%)',
             boxShadow: '0 10px 20px -4px rgba(15,74,155,0.3), 0 0 12px rgba(199,162,74,0.15)'
           }}
         >
           {/* Spine Fold / Binding Crease */}
-          <div className="absolute top-0 bottom-0 left-0 w-3 bg-gradient-to-r from-blue-950/60 via-transparent to-white/20 rounded-l-xs border-r border-[#0a2a6e]" />
+          <div className="absolute top-0 bottom-0 left-0 w-3 bg-gradient-to-r from-blue-950/60 via-transparent to-white/20 rounded-s-xs border-e border-[#0a2a6e]" />
           
           {/* Pages Thickness Edge (Right) */}
           <div
-            className="absolute top-1.5 bottom-1.5 -right-2.5 w-2.5 rounded-r-xs bg-[#f8fafc] border-y border-r border-slate-300 shadow-xs flex flex-col justify-around py-1"
+            className="absolute top-1.5 bottom-1.5 -right-2.5 w-2.5 rounded-e-xs bg-[#f8fafc] border-y border-e border-slate-300 shadow-xs flex flex-col justify-around py-1"
           >
             <div className="w-full h-px bg-slate-200" />
             <div className="w-full h-px bg-slate-200" />
@@ -62,7 +62,7 @@ function Realistic3DBook({ onClick }: { onClick: () => void }) {
           </div>
 
           {/* Book Cover Design */}
-          <div className="p-2.5 sm:p-3 h-full flex flex-col justify-between text-left relative z-10 pl-3.5">
+          <div className="p-2.5 sm:p-3 h-full flex flex-col justify-between text-start relative z-10 ps-3.5">
             <div className="flex items-center justify-between">
               <span className="text-[8px] font-black tracking-widest text-[#f0c96a] uppercase font-mono">
                 IB DP
@@ -336,7 +336,7 @@ function Paper2DetailPopupModal({
         animate={{ scale: 1, opacity: 1, y: 0 }}
         exit={{ scale: 0.94, opacity: 0, y: 20 }}
         transition={{ type: 'spring', damping: 26, stiffness: 320 }}
-        className="relative w-full max-w-3xl bg-white rounded-3xl shadow-[0_25px_70px_rgba(0,0,0,0.35)] border border-slate-100 overflow-hidden my-auto text-left"
+        className="relative w-full max-w-3xl bg-white rounded-3xl shadow-[0_25px_70px_rgba(0,0,0,0.35)] border border-slate-100 overflow-hidden my-auto text-start"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Gold & Blue Brand Header */}
@@ -417,7 +417,7 @@ function Paper2DetailPopupModal({
                       </span>
                       <span className="text-[10.5px] font-bold text-slate-500">[5 Marks]</span>
                     </div>
-                    <p className="text-xs sm:text-[13.5px] font-medium leading-relaxed italic border-l-2 border-[#0f4a9b] pl-3 text-slate-800">
+                    <p className="text-xs sm:text-[13.5px] font-medium leading-relaxed italic border-s-2 border-[#0f4a9b] ps-3 text-slate-800">
                       "A block of mass 0.50 ± 0.02 kg slides down a frictionless curve from height h = 1.20 ± 0.05 m. Calculate the velocity at the bottom of the curve and determine the absolute uncertainty in this calculated velocity."
                     </p>
                   </div>
@@ -468,7 +468,7 @@ function Paper2DetailPopupModal({
                 transition={{ duration: 0.2 }}
                 className="space-y-4"
               >
-                <div className="p-5 rounded-2xl bg-blue-50/50 border border-[#0f4a9b]/25 text-left">
+                <div className="p-5 rounded-2xl bg-blue-50/50 border border-[#0f4a9b]/25 text-start">
                   <div className="flex items-start gap-3.5">
                     <div className="w-9 h-9 rounded-xl bg-[#0f4a9b] text-[#f0c96a] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs font-extrabold text-base">
                       ✕
@@ -515,7 +515,7 @@ function Paper2DetailPopupModal({
                 transition={{ duration: 0.2 }}
                 className="space-y-4"
               >
-                <div className="p-5 rounded-2xl bg-amber-50/50 border border-[#C7A24A]/40 text-left">
+                <div className="p-5 rounded-2xl bg-amber-50/50 border border-[#C7A24A]/40 text-start">
                   <div className="flex items-start gap-3.5">
                     <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#f0c96a] to-[#C7A24A] text-[#0a1f3d] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs font-extrabold text-base">
                       ✓
@@ -566,7 +566,7 @@ function Paper2DetailPopupModal({
                 transition={{ duration: 0.2 }}
                 className="space-y-4"
               >
-                <div className="p-5 rounded-2xl bg-blue-50/60 border border-[#0f4a9b]/30 text-left">
+                <div className="p-5 rounded-2xl bg-blue-50/60 border border-[#0f4a9b]/30 text-start">
                   <div className="flex items-start gap-3.5">
                     <div className="w-9 h-9 rounded-xl bg-[#0a1f3d] text-[#f0c96a] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
                       <Sparkles className="w-5 h-5" />
@@ -649,7 +649,7 @@ export function InteractivePaper2Whiteboard() {
   };
 
   return (
-    <section className="py-10 sm:py-14 bg-gradient-to-b from-slate-50/60 via-white to-blue-50/20 relative overflow-hidden text-left border-t border-slate-100">
+    <section className="py-10 sm:py-14 bg-gradient-to-b from-slate-50/60 via-white to-blue-50/20 relative overflow-hidden text-start border-t border-slate-100">
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         

@@ -94,7 +94,7 @@ export function InteractiveFolder({
         onClick={() => setIsOpen((open) => !open)}
       >
         <div
-          className="relative w-[110px] h-[85px] transition-all duration-500 rounded-tr-[12px] rounded-br-[12px] rounded-bl-[12px]"
+          className="relative w-[110px] h-[85px] transition-all duration-500 rounded-se-[12px] rounded-ee-[12px] rounded-es-[12px]"
           style={{
             backgroundColor: folderBackColor,
             boxShadow: isOpen

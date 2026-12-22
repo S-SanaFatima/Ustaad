@@ -74,7 +74,7 @@
  "Why IGCSE Maths Students Lose Marks After Revision": "لماذا يخسر طلاب رياضيات IGCSE الدرجات بعد المراجعة",
  "Sciences (Biology, Chemistry, Physics)": "العلوم (الأحياء، الكيمياء، الفيزياء)",
  "Is the issue recall of facts, applying concepts to unfamiliar scenarios, or practical and data-handling questions? In biology and chemistry, are they hitting mark-scheme keywords on 6-mark questions?": "هل المشكلة في تذكّر المعلومات، أم في تطبيق المفاهيم على مواقف غير مألوفة، أم في الأسئلة العملية وأسئلة التعامل مع البيانات؟ وفي الأحياء والكيمياء، هل يستخدم الكلمات المفتاحية الواردة في نموذج التصحيح في أسئلة الـ6 درجات؟",
- "Command Words in IGCSE and A-Level Exams": "كلمات الأمر في امتحانات IGCSE و A-Level",
+ "Command Words in IGCSE and A-Level Exams": "الكلمات الإجرائية في امتحانات IGCSE و A-Level",
  "6-Mark Questions in Biology": "أسئلة الـ6 درجات في الأحياء",
  "Early Signs Your Child Needs Help in Chemistry": "علامات مبكرة على أن طفلك يحتاج إلى مساعدة في الكيمياء",
  "English Literature & Language": "الأدب واللغة الإنجليزية",
@@ -100,7 +100,7 @@
  "Mock grade": "درجة الامتحان التجريبي",
  "The result of a full, timed trial exam under formal conditions.": "نتيجة امتحان تجريبي كامل ومحدد بوقت في ظروف رسمية.",
  "“How does this compare with the grade boundaries used?”": "“كيف تُقارن هذه الدرجة بحدود الدرجات المستخدمة؟”",
- "In Year 10 and 11, also ask which tier your child is entered for: Core or Extended in Cambridge IGCSE, Foundation or Higher in Edexcel Maths. A lower-tier entry cannot reach the top grades. A-Levels have no tiers, so in Year 12 and 13 ask about coursework or NEA weighting instead.": "في Year 10 و Year 11 اسأل أيضًا عن المستوى الذي سُجّل فيه طفلك: Core أو Extended في Cambridge IGCSE، أو Foundation أو Higher في رياضيات Edexcel. فالتسجيل في المستوى الأدنى لا يتيح الوصول إلى أعلى الدرجات. أما A-Level فليس فيها مستويات، لذلك اسأل في Year 12 و Year 13 عن وزن الأعمال الفصلية أو التقييم غير الامتحاني (NEA) بدلًا من ذلك.",
+ "In Year 10 and 11, also ask which tier your child is entered for: Core or Extended in Cambridge IGCSE, Foundation or Higher in Edexcel Maths. A lower-tier entry cannot reach the top grades. A-Levels have no tiers, so in Year 12 and 13 ask about coursework or NEA weighting instead.": "في السنة 10 والسنة 11 اسأل أيضًا عن المستوى الذي سُجّل فيه طفلك: Core أو Extended في Cambridge IGCSE، أو Foundation أو Higher في رياضيات Edexcel. فالتسجيل في المستوى الأدنى لا يتيح الوصول إلى أعلى الدرجات. أما A-Level فليس فيها مستويات، لذلك اسأل في السنة 12 والسنة 13 عن وزن الأعمال الفصلية أو التقييم غير الامتحاني (NEA) بدلًا من ذلك.",
  "Teachers want to be encouraging, and they have five minutes before the next parent sits down. Gentle phrases often conceal specific academic concerns. Here is how to decode them constructively:": "يريد المعلمون أن يكونوا مشجعين، ولديهم خمس دقائق قبل أن يجلس ولي الأمر التالي. لذلك كثيرًا ما تخفي العبارات اللطيفة مخاوف أكاديمية محددة. إليك كيف تفهمها بطريقة بنّاءة:",
  "“A lovely student, very quiet in class”": "“طالب لطيف، هادئ جدًا في الصف”",
  "What it often means:": "ما تعنيه غالبًا:",
@@ -219,7 +219,7 @@
  "Related reading: Silly Mistakes in Maths Exams • Why IGCSE Maths Students Lose Marks After Revision ::: Silly Mistakes in Maths Exams": "الأخطاء السهلة في امتحانات الرياضيات",
  "Related reading: Silly Mistakes in Maths Exams • Why IGCSE Maths Students Lose Marks After Revision ::: Why IGCSE Maths Students Lose Marks After Revision": "لماذا يخسر طلاب رياضيات IGCSE الدرجات بعد المراجعة",
  "Related reading: Command Words in IGCSE and A-Level Exams • 6-Mark Questions in Biology • Early Signs Your Child Needs Help in Chemistry ::: Related reading:": "قراءات ذات صلة:",
- "Related reading: Command Words in IGCSE and A-Level Exams • 6-Mark Questions in Biology • Early Signs Your Child Needs Help in Chemistry ::: Command Words in IGCSE and A-Level Exams": "كلمات الأمر في امتحانات IGCSE و A-Level",
+ "Related reading: Command Words in IGCSE and A-Level Exams • 6-Mark Questions in Biology • Early Signs Your Child Needs Help in Chemistry ::: Command Words in IGCSE and A-Level Exams": "الكلمات الإجرائية في امتحانات IGCSE و A-Level",
  "Related reading: Command Words in IGCSE and A-Level Exams • 6-Mark Questions in Biology • Early Signs Your Child Needs Help in Chemistry ::: 6-Mark Questions in Biology": "أسئلة الـ6 درجات في الأحياء",
  "Related reading: Command Words in IGCSE and A-Level Exams • 6-Mark Questions in Biology • Early Signs Your Child Needs Help in Chemistry ::: Early Signs Your Child Needs Help in Chemistry": "العلامات المبكرة على حاجة طفلك إلى مساعدة في الكيمياء",
  "A statistical benchmark often derived from baseline CAT4 or baseline tests. ::: A statistical benchmark often derived from baseline": "معيار إحصائي يُستخلص غالبًا من اختبار",
@@ -273,5 +273,7 @@
  "•Consider outside help for a specific gap: If a teacher names a particular topic or skill (such as 6-mark biology explanations, or calculus method marks), a short, targeted block of support from an IGCSE tutor or A-Level tutor can help. Our private tutoring guide explains how to decide, and the 10 questions to ask before hiring a tutor shows how to choose. ::: 10 questions to ask before hiring a tutor": "10 أسئلة تطرحها قبل التعاقد مع مدرس",
  "•Consider outside help for a specific gap: If a teacher names a particular topic or skill (such as 6-mark biology explanations, or calculus method marks), a short, targeted block of support from an IGCSE tutor or A-Level tutor can help. Our private tutoring guide explains how to decide, and the 10 questions to ask before hiring a tutor shows how to choose. ::: shows how to choose.": "كيف تختار.",
  "• Cambridge International & Pearson Edexcel: Published guidance on tiers, grading criteria, and exam entries for IGCSE, International GCSE and A-Level. ::: Pearson Edexcel": "و Pearson Edexcel",
- "• Cambridge International & Pearson Edexcel: Published guidance on tiers, grading criteria, and exam entries for IGCSE, International GCSE and A-Level. ::: : Published guidance on tiers, grading criteria, and exam entries for IGCSE, International GCSE and A-Level.": ": إرشادات منشورة حول المستويات ومعايير التقدير والتسجيل في امتحانات IGCSE و International GCSE و A-Level."
+ "• Cambridge International & Pearson Edexcel: Published guidance on tiers, grading criteria, and exam entries for IGCSE, International GCSE and A-Level. ::: : Published guidance on tiers, grading criteria, and exam entries for IGCSE, International GCSE and A-Level.": ": إرشادات منشورة حول المستويات ومعايير التقدير والتسجيل في امتحانات IGCSE و International GCSE و A-Level.",
+ "__title": "أسئلة اجتماع أولياء الأمور والمعلمين في الإمارات | Ustaad",
+ "__description": "تستعد لاجتماع أولياء الأمور والمعلمين؟ أسئلة عن الدرجات المتوقعة والامتحانات التجريبية والتقدم لطلاب IGCSE و A-Level في الإمارات."
 }

@@ -71,7 +71,7 @@ export function MathsBookComparisonSection() {
                   {/* Hardcover Book Jacket */}
                   <div className="relative rounded-2xl bg-gradient-to-br from-[#0a1f3d] via-[#07172d] to-[#040c18] border-2 border-[#C7A24A]/60 shadow-[0_20px_50px_rgba(10,31,61,0.3)] p-5 sm:p-7 md:p-9 text-white overflow-hidden flex flex-col justify-between min-h-[250px] sm:min-h-[310px] md:min-h-[350px]">
                     {/* Spine Left Edge with Golden Ribs */}
-                    <div className="absolute left-0 top-0 bottom-0 w-6 sm:w-8 bg-gradient-to-r from-black/60 via-black/25 to-transparent border-r border-[#C7A24A]/30 flex flex-col justify-around py-6 items-center">
+                    <div className="absolute left-0 top-0 bottom-0 w-6 sm:w-8 bg-gradient-to-r from-black/60 via-black/25 to-transparent border-e border-[#C7A24A]/30 flex flex-col justify-around py-6 items-center">
                       <div className="w-1.5 h-4 sm:h-6 rounded-full bg-[#C7A24A]/40" />
                       <div className="w-1.5 h-4 sm:h-6 rounded-full bg-[#C7A24A]/40" />
                       <div className="w-1.5 h-4 sm:h-6 rounded-full bg-[#C7A24A]/40" />
@@ -119,7 +119,7 @@ export function MathsBookComparisonSection() {
                     <div className="absolute bottom-3 right-4 text-[#C7A24A]/60 text-xs font-serif">✦</div>
 
                     {/* Title & Emblem Plate */}
-                    <div className="relative z-10 pl-4 sm:pl-6 text-center flex flex-col items-center my-auto">
+                    <div className="relative z-10 ps-4 sm:ps-6 text-center flex flex-col items-center my-auto">
                       <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#C7A24A]/15 border border-[#C7A24A]/50 flex items-center justify-center text-[#f0c96a] mb-3 shadow-inner group-hover:scale-110 transition-transform duration-300">
                         <Book className="w-5 h-5 sm:w-6 sm:h-6" />
                       </div>
@@ -140,7 +140,7 @@ export function MathsBookComparisonSection() {
                     </div>
 
                     {/* Click To Open Button */}
-                    <div className="relative z-10 pl-4 sm:pl-6 mt-4 flex justify-center">
+                    <div className="relative z-10 ps-4 sm:ps-6 mt-4 flex justify-center">
                       <div className="inline-flex items-center gap-2 px-4 py-1.5 sm:py-2 rounded-full bg-[#C7A24A] hover:bg-[#d6b052] text-[#0a1f3d] font-bold text-xs sm:text-sm shadow-[0_4px_16px_rgba(199,162,74,0.4)] transition-all group-hover:scale-105">
                         <BookOpen className="w-4 h-4" />
                         <span>Tap to Open Book</span>
@@ -187,7 +187,7 @@ export function MathsBookComparisonSection() {
                     <div className="absolute left-1/2 top-0 w-2.5 h-16 sm:h-20 -translate-x-1/2 bg-gradient-to-b from-[#C7A24A] to-[#a6802e] shadow-sm z-30 rounded-b-xs pointer-events-none" />
 
                     {/* ── LEFT PAGE: BEFORE ── */}
-                    <div className="p-3 sm:p-5 md:p-6 lg:p-7 bg-gradient-to-br from-red-50/20 via-white to-slate-50/30 border-r border-slate-200/80 flex flex-col justify-between">
+                    <div className="p-3 sm:p-5 md:p-6 lg:p-7 bg-gradient-to-br from-red-50/20 via-white to-slate-50/30 border-e border-slate-200/80 flex flex-col justify-between">
                       <div>
                         {/* Page Header */}
                         <div className="flex items-center justify-between pb-1 mb-2.5 border-b border-slate-100 text-[9.5px] sm:text-[11px] font-mono font-bold text-slate-400">

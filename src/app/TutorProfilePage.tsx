@@ -339,7 +339,7 @@ export default function TutorProfilePage({ tutorSlug }: { tutorSlug?: string }) 
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_420px] xl:grid-cols-[1fr_450px] gap-8 sm:gap-12 lg:gap-14 items-center">
             
             {/* Left Column: Content & Mobile Portrait */}
-            <div className="flex flex-col text-left">
+            <div className="flex flex-col text-start">
               
               {/* Mobile Medium Luxury Portrait (Mobile only) */}
               <div className="flex flex-col items-center text-center lg:hidden mb-5">
@@ -357,7 +357,7 @@ export default function TutorProfilePage({ tutorSlug }: { tutorSlug?: string }) 
                     <div className="w-3.5 h-3.5 rounded bg-white/15 text-white flex items-center justify-center shrink-0 border border-white/20">
                       <ShieldCheck className="w-2 h-2 stroke-[2.5] text-blue-200" />
                     </div>
-                    <div className="text-left leading-none">
+                    <div className="text-start leading-none">
                       <div className="text-[6.5px] font-black uppercase tracking-wider text-blue-200 mb-0.5">
                         TOP 1% FACULTY
                       </div>
@@ -384,7 +384,7 @@ export default function TutorProfilePage({ tutorSlug }: { tutorSlug?: string }) 
               </div>
 
               {/* Main Authority Headline */}
-              <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-[48px] xl:text-[54px] font-extrabold text-white leading-[1.15] lg:leading-[1.1] tracking-tight mb-3 sm:mb-4 text-center sm:text-left">
+              <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-[48px] xl:text-[54px] font-extrabold text-white leading-[1.15] lg:leading-[1.1] tracking-tight mb-3 sm:mb-4 text-center sm:text-start">
                 Master Clarity with{' '}
                 <span className="text-[#f0c96a] font-serif italic block sm:inline">
                   {tutor.name}
@@ -392,7 +392,7 @@ export default function TutorProfilePage({ tutorSlug }: { tutorSlug?: string }) 
               </h1>
 
               {/* Bio / Subhead */}
-              <p className="text-blue-100/90 text-sm sm:text-base lg:text-[16.5px] leading-relaxed mb-6 sm:mb-8 max-w-2xl font-normal text-center sm:text-left">
+              <p className="text-blue-100/90 text-sm sm:text-base lg:text-[16.5px] leading-relaxed mb-6 sm:mb-8 max-w-2xl font-normal text-center sm:text-start">
                 {tutor.subhead}
               </p>
 
@@ -419,7 +419,7 @@ export default function TutorProfilePage({ tutorSlug }: { tutorSlug?: string }) 
               </div>
 
               {/* Micro-Assurance Footer */}
-              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs text-blue-200/80 font-medium text-center sm:text-left">
+              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs text-blue-200/80 font-medium text-center sm:text-start">
                 <span className="flex items-center gap-1.5">
                   <Lock className="w-3.5 h-3.5 text-[#f0c96a]" /> No credit card required
                 </span>
@@ -449,7 +449,7 @@ export default function TutorProfilePage({ tutorSlug }: { tutorSlug?: string }) 
                     <div className="w-7 h-7 rounded-xl bg-white/15 text-white flex items-center justify-center shrink-0 border border-white/20 shadow-xs">
                       <ShieldCheck className="w-4 h-4 stroke-[2.5] text-blue-200" />
                     </div>
-                    <div className="text-left">
+                    <div className="text-start">
                       <div className="text-[10px] font-black uppercase tracking-wider text-blue-200 leading-none mb-1">
                         TOP 1% FACULTY
                       </div>
@@ -520,7 +520,7 @@ export default function TutorProfilePage({ tutorSlug }: { tutorSlug?: string }) 
                   <motion.span
                     key={`prefix-${idx}`}
                     variants={wordVariants}
-                    className="inline-block mr-[0.28em]"
+                    className="inline-block me-[0.28em]"
                   >
                     {word}
                   </motion.span>
@@ -531,7 +531,7 @@ export default function TutorProfilePage({ tutorSlug }: { tutorSlug?: string }) 
                   <motion.span
                     key={`accent-${idx}`}
                     variants={wordVariants}
-                    className="inline-block mr-[0.28em] text-transparent bg-clip-text bg-gradient-to-r from-[#0f4a9b] to-[#0a3a79]"
+                    className="inline-block me-[0.28em] text-transparent bg-clip-text bg-gradient-to-r from-[#0f4a9b] to-[#0a3a79]"
                   >
                     {word}
                   </motion.span>
@@ -807,7 +807,7 @@ export default function TutorProfilePage({ tutorSlug }: { tutorSlug?: string }) 
             <motion.div
               variants={curriculumItemVariants}
               whileHover={{ scale: 1.01 }}
-              className="p-4 sm:p-5 bg-white rounded-2xl border-l-4 border-l-[#C7A24A] border-y border-r border-[#0f4a9b]/10 text-xs sm:text-sm text-[#0a1f3d] shadow-sm font-semibold max-w-2xl mx-auto flex items-center gap-3.5 transition-all duration-300 hover:shadow-md"
+              className="p-4 sm:p-5 bg-white rounded-2xl border-s-4 border-s-[#C7A24A] border-y border-e border-[#0f4a9b]/10 text-xs sm:text-sm text-[#0a1f3d] shadow-sm font-semibold max-w-2xl mx-auto flex items-center gap-3.5 transition-all duration-300 hover:shadow-md"
             >
               <div className="w-9 h-9 rounded-xl bg-[#C7A24A]/15 text-[#A8892A] border border-[#C7A24A]/30 grid place-items-center flex-shrink-0">
                 <Calendar className="w-4 h-4 text-[#A8892A]" />
@@ -997,7 +997,7 @@ export default function TutorProfilePage({ tutorSlug }: { tutorSlug?: string }) 
                 </div>
 
                 {/* Right Side: 3 Classy Vetting Tiles (5 Cols) with Staggered Scroll Animation */}
-                <div className="md:col-span-5 md:border-l md:border-white/15 md:pl-6 flex flex-col justify-center gap-2.5">
+                <div className="md:col-span-5 md:border-s md:border-white/15 md:ps-6 flex flex-col justify-center gap-2.5">
                   {[
                     {
                       Icon: Award,
@@ -1245,7 +1245,7 @@ export default function TutorProfilePage({ tutorSlug }: { tutorSlug?: string }) 
                     <button
                       onClick={() => toggleFaq(idx)}
                       aria-expanded={isOpen}
-                      className="w-full flex items-center justify-between text-left p-4.5 sm:p-5 gap-3.5 cursor-pointer focus:outline-none"
+                      className="w-full flex items-center justify-between text-start p-4.5 sm:p-5 gap-3.5 cursor-pointer focus:outline-none"
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <span
@@ -1287,7 +1287,7 @@ export default function TutorProfilePage({ tutorSlug }: { tutorSlug?: string }) 
                       transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                       className="overflow-hidden"
                     >
-                      <div className="px-5 pb-5 sm:px-5.5 sm:pb-5.5 pt-1 text-[#475467] text-xs sm:text-sm leading-relaxed border-t border-slate-100 font-normal pl-13 sm:pl-14">
+                      <div className="px-5 pb-5 sm:px-5.5 sm:pb-5.5 pt-1 text-[#475467] text-xs sm:text-sm leading-relaxed border-t border-slate-100 font-normal ps-13 sm:ps-14">
                         {faq.a}
                       </div>
                     </motion.div>

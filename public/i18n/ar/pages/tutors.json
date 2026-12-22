@@ -75,7 +75,7 @@
  "Candidates demonstrate complete syllabus command across British (IGCSE, A-Level), IB (MYP, DP), and American (AP, SAT) curriculum expectations before teaching their first student.": "يُثبت المتقدمون إلمامهم الكامل بالمقررات وفق متطلبات المنهج البريطاني (IGCSE و A-Level) ومنهج IB (MYP و DP) والمنهج الأمريكي (AP و SAT) قبل تدريس أول طالب.",
  "Syllabus & Past-Paper Command Verified": "التحقق من الإلمام بالمقرر وأوراق الامتحانات السابقة",
  "Exam Board Specific Mark-Scheme Alignment": "التوافق مع نموذج التصحيح الخاص بكل هيئة امتحانية",
- "Grade Boundary & Command Word Mastery": "إتقان حدود الدرجات وكلمات الأوامر في الأسئلة",
+ "Grade Boundary & Command Word Mastery": "إتقان حدود الدرجات والكلمات الإجرائية في الأسئلة",
  "Our tutors are subject specialists with verified teaching credentials. Every lesson aligns with KHDA and ADEK inspection standards.": "مدرسونا متخصصون في موادهم ويحملون مؤهلات تدريسية موثّقة. ويتوافق كل درس مع معايير التفتيش لدى KHDA و ADEK.",
  "Streamlined Onboarding": "بداية سلسة",
  "From Enquiry to First": "من الاستفسار إلى",
@@ -108,7 +108,7 @@
  "Quick Topic Recap": "مراجعة سريعة للموضوعات",
  "Recent topics are briefly reviewed to cement concepts and maintain long-term memory retrieval.": "تُراجَع الموضوعات الأخيرة باختصار لترسيخ المفاهيم والحفاظ على تذكّرها على المدى الطويل.",
  "Exam-Board Practice": "التدرّب وفق الهيئة الامتحانية",
- "Lessons drill timed questions, command words, and official mark-scheme solutions.": "تتضمن الدروس تدريبًا على أسئلة موقوتة وكلمات الأوامر في الأسئلة وحلول نموذج التصحيح الرسمي.",
+ "Lessons drill timed questions, command words, and official mark-scheme solutions.": "تتضمن الدروس تدريبًا على أسئلة موقوتة والكلمات الإجرائية في الأسئلة وحلول نموذج التصحيح الرسمي.",
  "Swipe across all 4 stages": "اسحب لاستعراض المراحل الأربع",
  "Your Family's Privacy": "خصوصية عائلتك",
  "Student details, lesson content, and academic progress remain strictly confidential and protected under our UAE privacy framework.": "تبقى بيانات الطالب ومحتوى الدروس والتقدم الأكاديمي سرية تمامًا ومحمية وفق إطار الخصوصية الذي نتبعه في الإمارات.",
@@ -147,5 +147,7 @@
  "Arrange a Conversation ::: Conversation": "محادثة معنا",
  "A short conversation, before any commitment. We'll discuss your child's subjects, school, and what you're hoping tutoring will change.": "محادثة قصيرة قبل أي التزام. سنناقش مواد طفلك ومدرسته وما تأمل أن تُحدثه الدروس الخصوصية من تغيير.",
  "Ask Your Question on WhatsApp": "اطرح سؤالك عبر واتساب",
- "Ask Your Question": "اطرح سؤالك"
+ "Ask Your Question": "اطرح سؤالك",
+ "__title": "مدرسون خصوصيون في دبي | IGCSE و A-Level و IB و AP | Ustaad",
+ "__description": "تعرّف على مدرسي Ustaad: متخصصون في هيئات الامتحانات للمناهج البريطانية و IB والأمريكية، اختير كل منهم لهيئة امتحانات واحدة لا لمجرد إدراجه في دليل."
 }

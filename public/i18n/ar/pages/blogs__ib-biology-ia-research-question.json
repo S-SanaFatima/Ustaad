@@ -103,7 +103,7 @@
  "Avoid outcomes that take weeks to appear, or that depend on your own judgement, unless you have a clear scoring scale. Plan": "تجنب النتائج التي تستغرق أسابيع لتظهر، أو التي تعتمد على حكمك الشخصي، ما لم يكن لديك مقياس تقدير واضح. خطط",
  "at least three repeats for each value": "لثلاثة تكرارات على الأقل لكل قيمة",
  "(five is safer) so you can calculate means, spread and uncertainty. Our guide to": "(وخمسة أضمن) لتتمكن من حساب المتوسطات والتشتت وعدم اليقين. ودليلنا حول",
- "calculating percentage uncertainty": "حساب نسبة الارتياب المئوية",
+ "calculating percentage uncertainty": "حساب نسبة عدم اليقين المئوية",
  "uses the same method you will need in your data analysis.": "يستخدم الطريقة نفسها التي ستحتاجها في تحليل بياناتك.",
  "The floating leaf disc method turns photosynthesis into a number you can time and repeat.": "طريقة أقراص الأوراق الطافية تحوّل البناء الضوئي إلى رقم يمكنك توقيته وتكراره.",
  "Before you commit, check four things:": "قبل أن تلتزم، تحقق من أربعة أمور:",
@@ -277,5 +277,7 @@
  "International Baccalaureate: Academic integrity and the academic integrity policy. ::: International Baccalaureate:": "البكالوريا الدولية:",
  "International Baccalaureate: Academic integrity and the academic integrity policy. ::: Academic integrity": "النزاهة الأكاديمية",
  "International Baccalaureate: Academic integrity and the academic integrity policy. ::: and the": "و",
- "International Baccalaureate: Academic integrity and the academic integrity policy. ::: academic integrity policy": "سياسة النزاهة الأكاديمية"
+ "International Baccalaureate: Academic integrity and the academic integrity policy. ::: academic integrity policy": "سياسة النزاهة الأكاديمية",
+ "__title": "سؤال البحث في IA أحياء IB: كيف تكتب سؤالًا قويًا",
+ "__description": "كيف تختار سؤال بحث قويًا في IA أحياء IB: المتغيرات، وإمكانية التنفيذ، وأمثلة ضعيفة مقابل محسّنة، والأخطاء الشائعة، لطلاب SL و HL."
 }

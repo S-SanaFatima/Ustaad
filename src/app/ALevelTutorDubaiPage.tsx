@@ -662,7 +662,7 @@ function ReviewsScroller() {
     <button
       type="button"
       onClick={() => go(idx)}
-      className="hidden md:block w-[22%] shrink-0 text-left opacity-40 hover:opacity-70 transition duration-300 cursor-pointer"
+      className="hidden md:block w-[22%] shrink-0 text-start opacity-40 hover:opacity-70 transition duration-300 cursor-pointer"
       aria-label={`Show review by ${DUBAI_REVIEWS[idx].name}`}
     >
       <div className="bg-white rounded-2xl p-4 border border-slate-100 shadow-xs relative overflow-hidden h-full">
@@ -703,7 +703,7 @@ function ReviewsScroller() {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -28 }}
               transition={{ duration: 0.28, ease: 'easeInOut' }}
-              className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/90 shadow-[0_8px_32px_rgba(15,74,155,0.08)] relative overflow-hidden text-left"
+              className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/90 shadow-[0_8px_32px_rgba(15,74,155,0.08)] relative overflow-hidden text-start"
             >
               <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#0f4a9b] via-[#1e5ba8] to-[#C7A24A]" />
               <div className="flex items-center justify-between mb-4">
@@ -1905,7 +1905,7 @@ export default function ALevelTutorDubaiPage() {
                   <span>{DISSECTOR_PROBLEMS[dissectorSubj].board.split(' /')[0]}</span>
                   <span>·</span>
                   <span>{DISSECTOR_PROBLEMS[dissectorSubj].paper.split(' (')[0]}</span>
-                  <span className="text-amber-600 font-extrabold ml-1">({DISSECTOR_PROBLEMS[dissectorSubj].marks} Marks)</span>
+                  <span className="text-amber-600 font-extrabold ms-1">({DISSECTOR_PROBLEMS[dissectorSubj].marks} Marks)</span>
                 </div>
               </div>
 
@@ -1963,7 +1963,7 @@ export default function ALevelTutorDubaiPage() {
                     </div>
                   </div>
 
-                  <p className="text-[11px] italic text-slate-500 border-l-2 border-[#C7A24A] pl-2.5 py-0.5 mt-1">
+                  <p className="text-[11px] italic text-slate-500 border-s-2 border-[#C7A24A] ps-2.5 py-0.5 mt-1">
                     {DISSECTOR_PROBLEMS[dissectorSubj].examinerQuote}
                   </p>
                 </div>
@@ -1972,7 +1972,7 @@ export default function ALevelTutorDubaiPage() {
 
               {/* Bottom Card Action Bar */}
               <div className="pt-3 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-                <span className="text-slate-600 text-center sm:text-left">
+                <span className="text-slate-600 text-center sm:text-start">
                   Master full past-paper questions with this line-by-line mark scheme precision.
                 </span>
                 <GoldButton href={BOOKING} className="text-xs px-5 py-2 shrink-0 shadow-xs">
@@ -2122,7 +2122,7 @@ export default function ALevelTutorDubaiPage() {
                   <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
                   <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
-                  <span className="text-slate-600 font-mono text-[11px] ml-2 font-medium">Ustaad Live Classroom · Dubai 1-to-1</span>
+                  <span className="text-slate-600 font-mono text-[11px] ms-2 font-medium">Ustaad Live Classroom · Dubai 1-to-1</span>
                 </div>
                 <div className="flex items-center gap-1.5 text-emerald-700 font-bold text-[11px] bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
@@ -2146,7 +2146,7 @@ export default function ALevelTutorDubaiPage() {
                       d/dx [x³] + d/dx [y³] - 6 d/dx [xy] = 0
                     </div>
                     <div className="text-emerald-900 bg-emerald-50 p-2 rounded-lg border border-emerald-200/80 font-bold">
-                      3x² + 3y²(dy/dx) - 6(y + x(dy/dx)) = 0 <span className="text-[#C7A24A] ml-2 font-black">✓ Product rule applied</span>
+                      3x² + 3y²(dy/dx) - 6(y + x(dy/dx)) = 0 <span className="text-[#C7A24A] ms-2 font-black">✓ Product rule applied</span>
                     </div>
                     <div className="text-slate-700">
                       dy/dx [3y² - 6x] = 6y - 3x² ⇒ dy/dx = (2y - x²) / (y² - 2x)
@@ -2398,7 +2398,7 @@ export default function ALevelTutorDubaiPage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#060f22]/95 via-[#060f22]/55 to-black/25" />
 
                 {/* Card Content */}
-                <div className="relative z-10 h-full p-5 flex flex-col justify-between text-left">
+                <div className="relative z-10 h-full p-5 flex flex-col justify-between text-start">
                   <div className="flex items-center justify-between">
                     <div className="w-8 h-8 rounded-xl bg-white/20 backdrop-blur-md border border-white/25 flex items-center justify-center text-white shadow-xs">
                       <MapPin className="w-4 h-4 text-[#f0c96a]" />
@@ -2453,7 +2453,7 @@ export default function ALevelTutorDubaiPage() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="lg:col-span-5 flex flex-col items-start text-left lg:sticky lg:top-24"
+              className="lg:col-span-5 flex flex-col items-start text-start lg:sticky lg:top-24"
             >
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0f4a9b]/5 border border-[#0f4a9b]/12 text-[#0f4a9b] text-xs font-bold mb-4">
                 <span className="flex items-center justify-center w-4 h-4 rounded-full bg-[#0f4a9b]/10 text-[10px]">?</span>
@@ -2505,7 +2505,7 @@ export default function ALevelTutorDubaiPage() {
                         type="button"
                         onClick={() => setOpenFaq(isOpen ? null : i)}
                         aria-expanded={isOpen}
-                        className="flex-1 flex items-center gap-3 text-left rounded-full border bg-white shadow-xs"
+                        className="flex-1 flex items-center gap-3 text-start rounded-full border bg-white shadow-xs"
                         style={{
                           minHeight: '52px',
                           padding: '10px 16px',
@@ -2536,7 +2536,7 @@ export default function ALevelTutorDubaiPage() {
                     </div>
 
                     {/* Always in the HTML (indexable); shown when open */}
-                    <div hidden={!isOpen} className="ml-[52px]">
+                    <div hidden={!isOpen} className="ms-[52px]">
                           <div
                             className="flex items-start gap-3 rounded-2xl border p-4.5 bg-[#f8fafc]"
                             style={{

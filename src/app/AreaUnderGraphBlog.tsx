@@ -407,7 +407,7 @@ function FAQAccordion() {
                 <span className="font-extrabold text-sm">?</span>
               </button>
               <button onClick={() => setActive(isOpen ? null : i)} aria-expanded={isOpen}
-                className="flex-1 flex items-center gap-2.5 text-left rounded-full border"
+                className="flex-1 flex items-center gap-2.5 text-start rounded-full border"
                 style={{ minHeight: 44, padding: '7px 14px', cursor: 'pointer', background: 'transparent', borderColor: isOpen ? 'rgba(15,74,155,0.25)' : 'rgba(15,74,155,0.1)' }}>
                 <span className="flex-1 font-semibold text-[#0a1f3d] text-[13px] leading-snug">{faq.q}</span>
                 <span className="flex-shrink-0 flex items-center justify-center"
@@ -418,7 +418,7 @@ function FAQAccordion() {
             </div>
             <AnimatePresence initial={false}>
               <div hidden={!isOpen}>
-                <motion.div initial={false} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }} className="ml-[48px]">
+                <motion.div initial={false} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }} className="ms-[48px]">
                   <div className="flex items-start gap-2.5 rounded-2xl border p-3.5"
                     style={{ background: '#f8fafc', borderColor: 'rgba(15,74,155,0.12)', boxShadow: '0 3px 12px rgba(15,74,155,0.05)' }}>
                     <p className="flex-1 text-gray-600 text-[13px] leading-relaxed text-justify">{faq.a}</p>
@@ -605,7 +605,7 @@ export default function AreaUnderGraphBlog() {
             <VelocityTimeAreaSVG />
 
             <p>Split the region between the line and the time axis into simple shapes, find each area, and add them:</p>
-            <ul className="my-3 space-y-2 pl-1">
+            <ul className="my-3 space-y-2 ps-1">
               <li className="flex items-start gap-2.5 text-sm text-gray-700">
                 <span className="shrink-0 mt-[7px] w-2 h-2 rounded-full bg-blue-600" />
                 <span><strong>Triangle A</strong> (accelerating): ½ × 6 × 12 = 36 m</span>
@@ -637,7 +637,7 @@ export default function AreaUnderGraphBlog() {
             <BelowAxisSVG />
 
             <p>Area above the axis is displacement in the positive direction. Area below the axis is displacement in the negative direction. That leads to two different answers, and the question wording decides which one you need:</p>
-            <ul className="my-3 space-y-2 pl-1">
+            <ul className="my-3 space-y-2 ps-1">
               <li className="flex items-start gap-2.5 text-sm text-gray-700">
                 <span className="shrink-0 mt-[7px] w-2 h-2 rounded-full bg-[#0f4a9b]" />
                 <span><strong>Total distance travelled:</strong> add the sizes of all areas. 20 + 5 = 25 m.</span>
@@ -653,7 +653,7 @@ export default function AreaUnderGraphBlog() {
             <p>Once the units trick clicks, the same skill unlocks questions across the Physics specification. These are the ones that appear most often:</p>
 
             <div className="my-5 overflow-x-auto rounded-xl border border-slate-200">
-              <table className="w-full text-left text-xs sm:text-[13px]">
+              <table className="w-full text-start text-xs sm:text-[13px]">
                 <thead className="bg-[#0a1f3d] text-white">
                   <tr>
                     <th className="px-3 py-2.5 font-bold">Graph</th>
@@ -728,7 +728,7 @@ export default function AreaUnderGraphBlog() {
             {/* 08 */}
             <SectionHeading num="08" id="lost-marks">Where Students Lose Marks on Area Questions</SectionHeading>
             <p>These are the errors I see most often when marking mock papers with students in Dubai and Abu Dhabi:</p>
-            <ul className="my-3 space-y-2 pl-1">
+            <ul className="my-3 space-y-2 ps-1">
               <li className="flex items-start gap-2.5 text-sm text-gray-700">
                 <span className="shrink-0 mt-[7px] w-2 h-2 rounded-full bg-rose-500" />
                 <span><strong>Forgetting the ½ on triangles.</strong> It doubles the answer and loses both method and answer marks.</span>
@@ -771,10 +771,10 @@ export default function AreaUnderGraphBlog() {
               <a href="/blogs/how-to-draw-line-of-best-fit" className={linkCls}>how to draw a line of best fit</a>.
             </p>
             <p>Ustaad supports students across the UAE with one-to-one, concept-led tutoring aligned to IGCSE, GCSE, A-Level and IB. Families can work with a{' '}
-              <a href="/physics-tutor-dubai" className={linkCls}>physics tutor in Dubai</a>, a{' '}
-              <a href="/physics-tutor-abu-dhabi" className={linkCls}>physics tutor in Abu Dhabi</a>{' '}
-              a{' '}
-              <a href="/maths-tutor-dubai" className={linkCls}>maths tutor in Dubai</a>, or an{' '}
+              <a href="/physics-tutor-dubai" className={linkCls}>physics tutor in Dubai</a> or{' '}
+              <a href="/physics-tutor-abu-dhabi" className={linkCls}>Abu Dhabi</a>, a{' '}
+              <a href="/maths-tutor-dubai" className={linkCls}>maths tutor in Dubai</a> or{' '}
+              <a href="/maths-tutor-abu-dhabi" className={linkCls}>Abu Dhabi</a>, or an{' '}
               <a href="/a-level" className={linkCls}>A-Level tutor</a> for area questions that need integration. To find out exactly where the gaps are,{' '}
               <a href="/contact#form" className={linkCls}>book your first session with Tabraiz Khan</a>.
             </p>
@@ -805,7 +805,7 @@ export default function AreaUnderGraphBlog() {
               <div className="absolute top-3 right-3">
                 <span className="inline-block px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-widest text-[#0f4a9b] border border-[#0f4a9b]/15 bg-[#0f4a9b]/5">About the Author</span>
               </div>
-              <p className="font-extrabold text-[#0a1f3d] text-sm mb-0.5 pr-28 mt-4">
+              <p className="font-extrabold text-[#0a1f3d] text-sm mb-0.5 pe-28 mt-4">
                 <a href="/tutors/tabraiz-khan" className="hover:text-[#0f4a9b] hover:underline">Tabraiz Khan</a>
               </p>
               <p className="text-[11px] font-semibold text-[#0f4a9b] mb-1.5">Cambridge Certified Maths &amp; Physics Specialist</p>
@@ -815,7 +815,7 @@ export default function AreaUnderGraphBlog() {
               <div className="absolute top-3 right-3">
                 <span className="inline-block px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-widest text-[#A8892A] border border-[#C7A24A]/20 bg-[#C7A24A]/6">Reviewed By</span>
               </div>
-              <p className="font-extrabold text-[#0a1f3d] text-sm mb-1 pr-24 mt-4">
+              <p className="font-extrabold text-[#0a1f3d] text-sm mb-1 pe-24 mt-4">
                 <a href="/editorial" className="hover:text-[#0f4a9b] hover:underline">Ustaad Editorial Team</a>
               </p>
               <p className="text-xs text-gray-500 leading-relaxed text-justify">Every guide is checked for accuracy and parent clarity before it is published.</p>
