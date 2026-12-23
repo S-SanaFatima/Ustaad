@@ -3,10 +3,11 @@ import { motion } from 'motion/react';
 import {
   ChevronDown, MessageCircle, CheckCircle2, Microscope, Dna, HeartPulse, Leaf, Trees, Bird,
   PenTool, BookOpen, ListOrdered, LineChart, ClipboardCheck, Laptop, FileText, Video, CalendarCheck, Target, Users,
-  Languages, Network, RefreshCw, XCircle, Lightbulb, AlertTriangle,
+  XCircle, Lightbulb, AlertTriangle,
 } from 'lucide-react';
 import { Layout, StatsBar } from './shared';
 import SEOHead from './shared/SEOHead';
+import { HeroLife, BodyMap, AreaArt, ChallengeIcon } from './BiologyArt';
 import { breadcrumbSchema, faqSchema } from './shared/schemas';
 
 /*
@@ -49,11 +50,11 @@ const linkCls = 'text-[#0f4a9b] font-semibold underline decoration-[#0f4a9b]/30 
 
 /* ── Content ─────────────────────────────────────────────────────────── */
 
-const CHALLENGES: { t: string; d: string; Icon: typeof Microscope }[] = [
-  { Icon: Languages, t: 'A new language', d: 'Hundreds of new terms, and many sound alike.' },
-  { Icon: Network, t: 'Systems that depend on each other', d: 'One question can cover breathing, blood and nerves.' },
-  { Icon: RefreshCw, t: 'Processes with an order', d: 'A step in the wrong place costs the mark.' },
-  { Icon: Microscope, t: 'Unfamiliar examples', d: 'Exams use organisms your child has never seen.' },
+const CHALLENGES: { t: string; d: string }[] = [
+  { t: 'A new language', d: 'Hundreds of new terms, and many sound alike.' },
+  { t: 'Systems that depend on each other', d: 'One question can cover breathing, blood and nerves.' },
+  { t: 'Processes with an order', d: 'A step in the wrong place costs the mark.' },
+  { t: 'Unfamiliar examples', d: 'Exams use organisms your child has never seen.' },
 ];
 
 const CHAIN = [
@@ -185,57 +186,6 @@ const FAQS = [
 
 /* ── Small components ────────────────────────────────────────────────── */
 
-/* Body map for "Explain why a person breathes faster while running": six numbered points on the
-   organs involved, joined in order by a dotted line (no arrows). Tapping a point shows that step. */
-const BODY_POINTS = [
-  { x: 112, y: 214 }, // 1 thigh muscle (cells)
-  { x: 46, y: 132 },  // 2 blood vessel in the arm
-  { x: 100, y: 30 },  // 3 brain
-  { x: 100, y: 138 }, // 4 diaphragm
-  { x: 122, y: 92 },  // 5 alveoli in the lung
-  { x: 92, y: 108 },  // 6 heart
-];
-
-function BodyMap({ active, onPick }: { active: number; onPick: (i: number) => void }) {
-  const on = (i: number) => active === i;
-  const organ = (i: number, base: string) => (on(i) ? '#f0c96a' : base);
-  return (
-    <svg viewBox="0 0 200 290" className="w-full h-full" role="img" aria-label="Body diagram: the six steps of the answer on the muscles, blood, brain, diaphragm, lungs and heart">
-      <defs>
-        <radialGradient id="bm-glow"><stop offset="0%" stopColor="#f0c96a" stopOpacity="0.55" /><stop offset="100%" stopColor="#f0c96a" stopOpacity="0" /></radialGradient>
-        <linearGradient id="bm-body" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#93c5fd" stopOpacity="0.16" /><stop offset="100%" stopColor="#93c5fd" stopOpacity="0.05" /></linearGradient>
-      </defs>
-      {/* silhouette */}
-      <g fill="url(#bm-body)" stroke="#93c5fd" strokeOpacity="0.5" strokeWidth="1.4">
-        <circle cx="100" cy="30" r="21" />
-        <path d="M91 50 h18 v9 h-18 z" />
-        <path d="M66 62 Q100 54 134 62 L140 150 Q100 162 60 150 Z" />
-        <path d="M66 64 Q50 70 46 96 L38 160 Q36 168 44 168 Q50 166 50 158 L60 104 Z" />
-        <path d="M134 64 Q150 70 154 96 L162 160 Q164 168 156 168 Q150 166 150 158 L140 104 Z" />
-        <path d="M62 150 Q66 200 72 270 Q74 280 86 278 Q92 276 92 268 L98 160 Z" />
-        <path d="M138 150 Q134 200 128 270 Q126 280 114 278 Q108 276 108 268 L102 160 Z" />
-      </g>
-      {/* organs */}
-      <path d="M90 22 q5 -8 10 0 q5 -8 10 0 q4 8 -2 12 q-8 6 -16 0 q-6 -4 -2 -12z" fill={organ(2, '#f9a8d4')} fillOpacity="0.85" />
-      <ellipse cx="80" cy="96" rx="13" ry="25" fill={organ(4, '#93c5fd')} fillOpacity="0.75" />
-      <ellipse cx="120" cy="96" rx="13" ry="25" fill={organ(4, '#93c5fd')} fillOpacity="0.75" />
-      <path d="M92 104 q4 -7 9 -2 q5 -5 9 2 q-1 8 -9 14 q-8 -6 -9 -14z" fill={organ(5, '#f87171')} className={on(5) ? 'animate-pulse' : ''} />
-      <path d="M68 128 Q100 116 132 128" fill="none" stroke={organ(3, '#93c5fd')} strokeWidth="3" strokeLinecap="round" />
-      <path d="M58 70 Q50 100 44 160" fill="none" stroke={organ(1, '#f87171')} strokeWidth="2.4" strokeLinecap="round" strokeOpacity="0.9" />
-      <ellipse cx="114" cy="206" rx="9" ry="24" fill={organ(0, '#fb923c')} fillOpacity="0.7" />
-      {/* the chain, in order */}
-      <polyline points={BODY_POINTS.map(p => `${p.x},${p.y}`).join(' ')} fill="none" stroke="#f0c96a" strokeOpacity="0.55" strokeWidth="1.4" strokeDasharray="3 4" />
-      {BODY_POINTS.map((p, i) => (
-        <g key={i} onClick={() => onPick(i)} className="cursor-pointer">
-          {on(i) && <circle cx={p.x} cy={p.y} r="20" fill="url(#bm-glow)" />}
-          <circle cx={p.x} cy={p.y} r="10" fill={on(i) ? '#f0c96a' : '#0a1f3d'} stroke="#f0c96a" strokeWidth="1.6" />
-          <text x={p.x} y={p.y + 3.8} textAnchor="middle" fontSize="11" fontWeight="800" fill={on(i) ? '#0a1f3d' : '#f0c96a'}>{i + 1}</text>
-        </g>
-      ))}
-    </svg>
-  );
-}
-
 function BreathChain() {
   const [active, setActive] = useState(0);
   const [auto, setAuto] = useState(true);
@@ -287,131 +237,7 @@ function SectionHead({ eyebrow, title, intro, short }: { eyebrow: string; title:
   );
 }
 
-/* Hero backdrop: a faint DNA helix, a plant cell, a leaf with veins, a neuron and the photosynthesis
-   word equation written with "=" (no arrows) */
-function HeroLife() {
-  const rungs = Array.from({ length: 13 }, (_, i) => i);
-  return (
-    <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-      <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <pattern id="bal-dots" width="34" height="34" patternUnits="userSpaceOnUse">
-            <circle cx="2" cy="2" r="1.2" fill="rgba(120,170,255,0.10)" />
-          </pattern>
-          <radialGradient id="bal-glow" cx="0.5" cy="0.45" r="0.55">
-            <stop offset="0" stopColor="#1e4fa0" stopOpacity="0.35" />
-            <stop offset="1" stopColor="#060f22" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-        <rect width="1200" height="560" fill="url(#bal-dots)" />
-        <rect width="1200" height="560" fill="url(#bal-glow)" />
-
-        {/* DNA double helix, left */}
-        <g transform="translate(120 40)" opacity="0.5" className="hidden sm:inline">
-          {rungs.map((i) => {
-            const y = i * 36;
-            const x = Math.sin(i * 0.62) * 46;
-            return <line key={i} x1={-x} y1={y} x2={x} y2={y} stroke={i % 2 ? 'rgba(240,201,106,0.55)' : 'rgba(147,197,253,0.45)'} strokeWidth="3" strokeLinecap="round" />;
-          })}
-          <path d={rungs.map((i) => `${i ? 'L' : 'M'}${Math.sin(i * 0.62) * 46} ${i * 36}`).join(' ')} fill="none" stroke="rgba(147,197,253,0.6)" strokeWidth="2.2" />
-          <path d={rungs.map((i) => `${i ? 'L' : 'M'}${-Math.sin(i * 0.62) * 46} ${i * 36}`).join(' ')} fill="none" stroke="rgba(147,197,253,0.6)" strokeWidth="2.2" />
-        </g>
-
-        {/* plant cell, top right */}
-        <g transform="translate(1020 150)" opacity="0.5">
-          <rect x="-92" y="-70" width="184" height="140" rx="26" fill="none" stroke="rgba(134,239,172,0.55)" strokeWidth="3" />
-          <rect x="-84" y="-62" width="168" height="124" rx="20" fill="rgba(15,74,155,0.12)" stroke="rgba(147,197,253,0.4)" />
-          <rect x="-34" y="-38" width="90" height="76" rx="30" fill="rgba(147,197,253,0.12)" stroke="rgba(147,197,253,0.35)" />
-          <circle cx="-58" cy="10" r="16" fill="rgba(240,201,106,0.25)" stroke="#f0c96a" strokeOpacity="0.7" />
-          {[[-60, -42], [70, -44], [72, 40], [-20, 50]].map(([x, y]) => (
-            <ellipse key={`${x}${y}`} cx={x} cy={y} rx="11" ry="6" fill="rgba(134,239,172,0.4)" />
-          ))}
-        </g>
-
-        {/* leaf with veins, bottom right */}
-        <g transform="translate(1080 430) rotate(-28)" opacity="0.42" className="hidden sm:inline">
-          <path d="M0 -70 C46 -40 46 40 0 70 C-46 40 -46 -40 0 -70 Z" fill="rgba(134,239,172,0.12)" stroke="rgba(134,239,172,0.6)" strokeWidth="2" />
-          <line x1="0" y1="-62" x2="0" y2="66" stroke="rgba(134,239,172,0.6)" strokeWidth="1.6" />
-          {[-36, -14, 8, 30].map((y) => (
-            <g key={y}><line x1="0" y1={y} x2="24" y2={y - 16} stroke="rgba(134,239,172,0.5)" /><line x1="0" y1={y} x2="-24" y2={y - 16} stroke="rgba(134,239,172,0.5)" /></g>
-          ))}
-        </g>
-
-        {/* neuron, bottom left */}
-        <g transform="translate(300 430)" opacity="0.4" className="hidden sm:inline">
-          <circle r="14" fill="rgba(240,201,106,0.3)" stroke="#f0c96a" strokeOpacity="0.7" />
-          {[[-40, -26], [-44, 10], [-24, 34], [10, -40]].map(([x, y]) => <line key={`${x}${y}`} x1="0" y1="0" x2={x} y2={y} stroke="rgba(147,197,253,0.55)" strokeWidth="2" />)}
-          <path d="M14 4 C80 10 120 -6 190 8" fill="none" stroke="rgba(147,197,253,0.55)" strokeWidth="2.4" />
-          {[60, 100, 140].map((x) => <rect key={x} x={x - 12} y="-2" width="24" height="10" rx="5" fill="rgba(147,197,253,0.18)" />)}
-        </g>
-
-        {/* faint word equation */}
-        <g fontFamily="Georgia, serif" fontStyle="italic" fill="rgba(191,219,254,0.18)" fontSize="19" className="hidden sm:inline">
-          <text x="640" y="526">6CO₂ + 6H₂O = C₆H₁₂O₆ + 6O₂</text>
-          <text x="430" y="86">A–T · C–G</text>
-        </g>
-      </svg>
-    </div>
-  );
-}
-
 /* Six areas of biology as tabs */
-/* Line drawings for each area of biology, on the navy panel (gold and pale blue, no arrows) */
-function AreaArt({ k }: { k: string }) {
-  const G = '#f0c96a', B = '#93c5fd';
-  const common = { fill: 'none', strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
-  let art: ReactNode = null;
-  if (k === 'cells') art = (
-    <g {...common}>
-      <rect x="14" y="20" width="92" height="80" rx="16" stroke={G} strokeWidth="3" />
-      <rect x="21" y="27" width="78" height="66" rx="11" stroke={B} strokeWidth="1.6" />
-      <rect x="46" y="44" width="36" height="34" rx="9" stroke={B} strokeOpacity="0.6" strokeWidth="1.4" strokeDasharray="3 3" />
-      <circle cx="36" cy="46" r="9" stroke={G} strokeWidth="2.2" /><circle cx="36" cy="46" r="3" fill={G} />
-      <ellipse cx="34" cy="78" rx="7" ry="4" stroke={B} strokeWidth="1.6" /><ellipse cx="88" cy="36" rx="7" ry="4" stroke={B} strokeWidth="1.6" />
-    </g>);
-  if (k === 'genetics') {
-    const strand = (phase: number) => Array.from({ length: 41 }, (_, i) => {
-      const y = 10 + i * 2.5;
-      return `${(60 + 24 * Math.sin((y / 100) * 2 * Math.PI * 1.5 + phase)).toFixed(1)},${y}`;
-    }).join(' ');
-    const rungs = [16, 26, 50, 60, 84, 94];
-    art = (
-      <g {...common}>
-        {rungs.map((y, i) => {
-          const dx = 24 * Math.sin((y / 100) * 2 * Math.PI * 1.5);
-          return <line key={y} x1={60 - dx} x2={60 + dx} y1={y} y2={y} stroke={i % 2 ? B : G} strokeOpacity="0.75" strokeWidth="2" />;
-        })}
-        <polyline points={strand(0)} stroke={G} strokeWidth="3" />
-        <polyline points={strand(Math.PI)} stroke={B} strokeWidth="3" />
-      </g>);
-  }
-  if (k === 'physiology') art = (
-    <g {...common}>
-      <path d="M60 98 C30 76 18 58 22 42 C26 26 46 22 60 38 C74 22 94 26 98 42 C102 58 90 76 60 98 Z" stroke={G} strokeWidth="3" />
-      <path d="M50 30 V14 M62 34 V12 M74 30 V16" stroke={B} strokeWidth="2.4" />
-      <path d="M18 64 H40 L46 52 L54 76 L60 60 H102" stroke={B} strokeWidth="2" />
-    </g>);
-  if (k === 'plants') art = (
-    <g {...common}>
-      <circle cx="94" cy="24" r="10" stroke={G} strokeWidth="2.4" />
-      {[0, 60, 120, 180, 240, 300].map(d => <line key={d} x1={94 + 14 * Math.cos(d * Math.PI / 180)} y1={24 + 14 * Math.sin(d * Math.PI / 180)} x2={94 + 19 * Math.cos(d * Math.PI / 180)} y2={24 + 19 * Math.sin(d * Math.PI / 180)} stroke={G} strokeWidth="2" />)}
-      <path d="M18 104 C18 60 50 36 84 40 C86 76 62 104 18 104 Z" stroke={B} strokeWidth="3" />
-      <path d="M18 104 L70 52 M38 84 L36 66 M38 84 L56 84 M54 68 L52 54 M54 68 L68 68" stroke={G} strokeWidth="1.8" />
-    </g>);
-  if (k === 'ecology') art = (
-    <g {...common}>
-      <path d="M60 14 L76 44 H44 Z" stroke={G} strokeWidth="2.6" />
-      <path d="M40 50 H80 L94 76 H26 Z" stroke={B} strokeWidth="2.6" />
-      <path d="M22 82 H98 L110 106 H10 Z" stroke={G} strokeOpacity="0.8" strokeWidth="2.6" />
-    </g>);
-  if (k === 'evolution') art = (
-    <g {...common}>
-      <path d="M60 108 V74 M60 74 L32 50 M60 74 L88 50 M32 50 L18 24 M32 50 L44 24 M88 50 L76 24 M88 50 L102 30" stroke={B} strokeWidth="2.6" />
-      {[[18, 24], [44, 24], [76, 24], [102, 30]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="6" stroke={G} strokeWidth="2.4" fill={i === 2 ? G : 'none'} />)}
-    </g>);
-  return <svg viewBox="0 0 120 120" className="w-full h-full" aria-hidden="true">{art}</svg>;
-}
-
 function AreaTabs() {
   const [active, setActive] = useState(0);
   const a = AREAS[active];
@@ -609,9 +435,9 @@ export default function BiologyTutorAlAinPage() {
             short="Exams ask students to connect facts, not only recall them."
           />
           <ul className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 mb-3 sm:mb-5">
-            {CHALLENGES.map(({ t, d, Icon }) => (
+            {CHALLENGES.map(({ t, d }, ci) => (
               <li key={t} className="flex flex-col lg:flex-row items-center lg:items-start text-center lg:text-start gap-1.5 lg:gap-3 rounded-2xl bg-white border border-[#e3e9f2] px-2 py-3 sm:px-4 lg:py-3.5 shadow-[0_2px_10px_rgba(15,74,155,0.05)]">
-                <span className="flex-shrink-0 w-9 h-9 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-[#f0c96a]" style={{ background: `linear-gradient(140deg, ${NAVY} 0%, ${INK} 100%)` }}><Icon className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" /></span>
+                <span className="flex-shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center text-[#f0c96a]" style={{ background: `linear-gradient(140deg, ${NAVY} 0%, ${INK} 100%)` }}><ChallengeIcon k={ci} /></span>
                 <div>
                   <h3 className="text-[12.5px] sm:text-[14.5px] font-extrabold text-[#0a1f3d] leading-tight">{t}</h3>
                   <p className="hidden sm:block text-[12.5px] text-[#4a5a72] leading-snug mt-1">{d}</p>
