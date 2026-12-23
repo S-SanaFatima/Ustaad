@@ -1,6 +1,7 @@
 import { lazy, Suspense, Component, type ReactNode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { AR_PREFIX, isArabicPath, prefersArabic, preloadArabic, stripLang, toArabicPath } from "./lib/arabic";
 import { HelmetProvider } from "react-helmet-async";
 import "./styles/index.css";
 import "./styles/fonts.css";
@@ -366,8 +367,11 @@ const AcademicBlogsPage = lazy(loadAcademicBlogsPage);
 const PsychologyBlogsPage = lazy(loadPsychologyBlogsPage);
 const ParentGuidanceBlogsPage = lazy(loadParentGuidanceBlogsPage);
 
+/* Arabic pages live under /ar/ and use the same routes, so the router runs with "/ar" as its base. */
+const IS_ARABIC = typeof window !== 'undefined' && isArabicPath(window.location.pathname);
+
 function normalizePath(pathname: string): string {
-  const trimmed = pathname.replace(/\/+$/, '');
+  const trimmed = stripLang(pathname).replace(/\/+$/, '');
   return trimmed || '/';
 }
 
@@ -550,7 +554,7 @@ function AppRoutes() {
 const AppTree = (
   <ErrorBoundary>
     <HelmetProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={IS_ARABIC ? AR_PREFIX : undefined}>
         <AppRoutes />
       </BrowserRouter>
     </HelmetProvider>
@@ -560,15 +564,33 @@ const AppTree = (
 async function bootstrap() {
   const container = document.getElementById("root")!;
   const path = normalizePath(window.location.pathname);
+
+  // A visitor who chose Arabic before is sent to the Arabic version of an English page.
+  if (!IS_ARABIC && prefersArabic()) {
+    if (PAGE_LOADERS[path]) {
+      const { search, hash } = window.location;
+      window.location.replace(toArabicPath(path) + search + hash);
+      return;
+    }
+    // No Arabic version of this address: show it in English.
+    const h = document.documentElement;
+    h.classList.remove('ar-pending', 'lang-ar');
+    h.lang = 'en';
+    h.dir = 'ltr';
+  }
+
   const hasPrerender = container.innerHTML.trim() !== "";
   if (hasPrerender) {
-    await preloadCurrentRoute();
+    await Promise.all([preloadCurrentRoute(), IS_ARABIC ? preloadArabic(window.location.pathname) : null]);
   }
+  // The pre-rendered Arabic page shows at once; it is hidden only while React re-mounts and translates it.
+  if (IS_ARABIC) document.documentElement.classList.add('ar-pending');
 
   const mount = () => createRoot(container).render(AppTree);
 
   // Home: hydrate prerender for fast first paint. Subpages: client mount only.
-  if (hasPrerender && path === '/') {
+  // Arabic pages are pre-rendered in Arabic, so they are mounted fresh and translated again.
+  if (hasPrerender && path === '/' && !IS_ARABIC) {
     let remounted = false;
     const root = hydrateRoot(container, AppTree, {
       onRecoverableError() {

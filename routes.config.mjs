@@ -133,17 +133,23 @@ export const ROUTES = [
 
 // Generate sitemap XML from routes — noindex / redirected duplicates excluded
 export function generateSitemap(baseUrl = 'https://ustaad.ae') {
-  const urlEntries = ROUTES.filter(r => !r.noindex).map(route => {
-    const loc = route.path === '/' ? `${baseUrl}/` : `${baseUrl}${route.path}`;
-    return `  <url>
+  // Every page has an English and an Arabic (/ar/) version; each entry lists both as alternates.
+  const urlEntries = ROUTES.filter(r => !r.noindex).flatMap(route => {
+    const en = route.path === '/' ? `${baseUrl}/` : `${baseUrl}${route.path}`;
+    const ar = route.path === '/' ? `${baseUrl}/ar` : `${baseUrl}/ar${route.path}`;
+    const alternates = `<xhtml:link rel="alternate" hreflang="en-AE" href="${en}"/>
+    <xhtml:link rel="alternate" hreflang="ar-AE" href="${ar}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${en}"/>`;
+    return [en, ar].map(loc => `  <url>
     <loc>${loc}</loc>
     ${route.lastmod ? `<lastmod>${route.lastmod}</lastmod>\n    ` : ''}<changefreq>${route.changefreq}</changefreq>
     <priority>${route.priority}</priority>
-  </url>`;
+    ${alternates}
+  </url>`);
   }).join('\n');
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urlEntries}
 </urlset>`;
 }

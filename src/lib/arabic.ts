@@ -6,9 +6,12 @@
  * and other repeated blocks, plus one file per page). Nothing is loaded from a
  * third party, and English visitors download nothing extra.
  *
- * The server HTML stays English (that is what search engines index). The swap
- * runs after React has hydrated, and a MutationObserver keeps text that React or
- * an animation adds later in Arabic too.
+ * Arabic has its own URLs: every page also exists at /ar/<path>. The build runs
+ * this same engine over each pre-rendered page (translateForBuild) and writes the
+ * Arabic HTML there, so search engines index real Arabic pages. In the browser the
+ * swap runs after React has mounted, and a MutationObserver keeps text that React
+ * or an animation adds later in Arabic too. Internal links on Arabic pages are
+ * rewritten to their /ar/ versions.
  */
 
 export type Lang = 'en' | 'ar';
@@ -36,15 +39,58 @@ const heads = new Map<string, { title?: string; description?: string }>();
 let observer: MutationObserver | null = null;
 const missing = new Set<string>();
 
+export const AR_PREFIX = '/ar';
+
+/** True for "/ar" and anything under "/ar/". */
+export function isArabicPath(pathname: string): boolean {
+  return pathname === AR_PREFIX || pathname.startsWith(AR_PREFIX + '/');
+}
+
+/** "/ar/maths" becomes "/maths"; "/ar" becomes "/". English paths are returned unchanged. */
+export function stripLang(pathname: string): string {
+  if (!isArabicPath(pathname)) return pathname;
+  return pathname.slice(AR_PREFIX.length) || '/';
+}
+
+/** "/maths" becomes "/ar/maths"; "/" becomes "/ar". */
+export function toArabicPath(pathname: string): string {
+  const en = stripLang(pathname);
+  return en === '/' ? AR_PREFIX : AR_PREFIX + en;
+}
+
+/* Internal links that are files or assets, not pages, keep their address. */
+const NOT_A_PAGE = /^\/(?:ar(?:\/|$)|i18n\/|assets\/|downloads\/|images\/|updatedimages\/|UpdatedImages\/)|\.[a-z0-9]{2,5}$/i;
+
+/** The Arabic address of an internal page link, or null when the link should not change. */
+export function arabicHref(href: string): string | null {
+  const m = href.match(/^\/(?!\/)([^?#]*)(.*)$/);
+  if (!m) return null;
+  const path = '/' + m[1];
+  if (NOT_A_PAGE.test(path)) return null;
+  return toArabicPath(path.replace(/\/+$/, '') || '/') + m[2];
+}
+
+/* The build renders each page twice; this says which language the server render is for. */
+let serverLang: Lang = 'en';
+export function setServerLang(lang: Lang): void {
+  serverLang = lang;
+}
+
+/** The language comes from the address: /ar/... is Arabic, everything else English. */
 export function getLang(): Lang {
-  if (typeof window === 'undefined') return 'en';
+  if (typeof window === 'undefined' || typeof window.location === 'undefined') return serverLang;
+  return isArabicPath(window.location.pathname) ? 'ar' : 'en';
+}
+
+/** True when the visitor chose Arabic before (or still has the old Google widget cookie). */
+export function prefersArabic(): boolean {
+  if (typeof window === 'undefined') return false;
   try {
-    if (localStorage.getItem(STORE_KEY) === 'ar') return 'ar';
+    if (localStorage.getItem(STORE_KEY) === 'ar') return true;
   } catch {
     /* storage blocked */
   }
-  // Visitors who picked Arabic under the old Google widget still have its cookie.
-  return document.cookie.includes('googtrans=/en/ar') ? 'ar' : 'en';
+  return document.cookie.includes('googtrans=/en/ar');
 }
 
 export function setLang(lang: Lang): void {
@@ -58,7 +104,9 @@ export function setLang(lang: Lang): void {
   for (const extra of [`; domain=${domain}`, `; domain=.${domain}`, '']) {
     document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/${extra}`;
   }
-  window.location.reload();
+  const { pathname, search, hash } = window.location;
+  const target = lang === 'ar' ? toArabicPath(pathname) : stripLang(pathname);
+  window.location.href = target + search + hash;
 }
 
 export function normalize(text: string): string {
@@ -77,7 +125,13 @@ async function loadFile(name: string): Promise<void> {
   try {
     const res = await fetch(`/i18n/ar/${name}.json`, { cache: 'force-cache' });
     if (!res.ok) return;
-    const data = (await res.json()) as Record<string, string>;
+    ingest(name, (await res.json()) as Record<string, string>);
+  } catch {
+    /* offline or missing file: the page stays English */
+  }
+}
+
+function ingest(name: string, data: Record<string, string>): void {
     for (const [en, ar] of Object.entries(data)) {
       if (en === '__title' || en === '__description') {
         const h = heads.get(name) ?? {};
@@ -94,9 +148,6 @@ async function loadFile(name: string): Promise<void> {
       }
       DIGITS.lastIndex = 0;
     }
-  } catch {
-    /* offline or missing file: the page stays English */
-  }
 }
 
 function skipped(el: Element | null): boolean {
@@ -198,6 +249,11 @@ function joinNeighbours(node: Text): void {
 }
 
 function translateAttrs(el: Element): void {
+  if (el.tagName === 'A' && !el.hasAttribute('data-lang-link')) {
+    const href = el.getAttribute('href');
+    const ar = href ? arabicHref(href) : null;
+    if (ar && ar !== href) el.setAttribute('href', ar);
+  }
   if (skipped(el)) return;
   for (const attr of ATTRS) {
     const value = el.getAttribute(attr);
@@ -263,6 +319,11 @@ function reveal(): void {
   document.documentElement.classList.remove('ar-pending');
 }
 
+/** Start loading the page's Arabic files early, so the swap after mounting is immediate. */
+export function preloadArabic(pathname: string): Promise<void> {
+  return Promise.all([loadFile('shared'), loadFile(`pages/${pageKey(stripLang(pathname))}`)]).then(() => undefined);
+}
+
 /**
  * Translate the current page into Arabic. Call after hydration (from a useEffect).
  * Returns a cleanup function.
@@ -275,9 +336,10 @@ export function applyArabic(pathname: string): () => void {
   addArabicFont();
 
   let cancelled = false;
-  Promise.all([loadFile('shared'), loadFile(`pages/${pageKey(pathname)}`)]).then(() => {
+  const key = pageKey(stripLang(pathname));
+  Promise.all([loadFile('shared'), loadFile(`pages/${key}`)]).then(() => {
     if (cancelled) return;
-    translateHead(heads.get(`pages/${pageKey(pathname)}`));
+    translateHead(heads.get(`pages/${key}`));
     translateTree(document.body);
     reveal();
     if (!observer) {
@@ -293,7 +355,7 @@ export function applyArabic(pathname: string): () => void {
         subtree: true,
         characterData: true,
         attributes: true,
-        attributeFilter: [...ATTRS],
+        attributeFilter: [...ATTRS, 'href'],
       });
     }
   });
@@ -307,5 +369,31 @@ export function applyArabic(pathname: string): () => void {
   return () => {
     cancelled = true;
     window.clearTimeout(safety);
+  };
+}
+
+/**
+ * Build time: translate the page held in the global `document` (a jsdom window set up by
+ * prerender.mjs) with the shared file and the page's own file. Returns the Arabic title and
+ * description, and a lookup for single strings (used for structured data).
+ */
+export function translateForBuild(
+  pathname: string,
+  files: { shared: Record<string, string>; page?: Record<string, string> },
+): { title?: string; description?: string; tr: (text: string) => string | undefined; missing: string[] } {
+  dict.clear();
+  templates.clear();
+  heads.clear();
+  missing.clear();
+  const name = `pages/${pageKey(stripLang(pathname))}`;
+  ingest('shared', files.shared);
+  if (files.page) ingest(name, files.page);
+  translateTree(document.body);
+  const head = heads.get(name) ?? {};
+  return {
+    title: head.title,
+    description: head.description,
+    tr: (text: string) => dict.get(normalize(text)),
+    missing: [...missing],
   };
 }

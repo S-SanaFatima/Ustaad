@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { getLang } from './arabic';
 
-/** True once mounted in the browser when the visitor chose Arabic (false during SSR and hydration). */
+/** True on Arabic (/ar/) pages, in the browser and in the build's Arabic render. */
 export function useIsArabic(): boolean {
-  const [isArabic, setIsArabic] = useState(false);
+  const [isArabic, setIsArabic] = useState(() => getLang() === 'ar');
   useEffect(() => {
     if (getLang() === 'ar') setIsArabic(true);
   }, []);

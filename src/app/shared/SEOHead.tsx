@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
+import { getLang } from "../../lib/arabic";
 
 interface SEOHeadProps {
   title: string;
@@ -20,7 +21,11 @@ const DEFAULT_OG_IMAGE = `${BASE_URL}/UpdatedImages/private-tutor-student-1-to-1
 export default function SEOHead({ title, description, canonical, ogImage, schema, robots = "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1", author, placename = "Dubai, UAE", ogType = "website", preloadHeroImage }: SEOHeadProps) {
   // Homepage keeps trailing slash; all other pages standardise on no trailing slash
   const path = canonical === "/" ? "/" : canonical.replace(/\/+$/, "") || "/";
-  const fullCanonical = path === "/" ? `${BASE_URL}/` : `${BASE_URL}${path}`;
+  // English and Arabic addresses of this page; the Arabic one is canonical on /ar/ pages.
+  const enUrl = path === "/" ? `${BASE_URL}/` : `${BASE_URL}${path}`;
+  const arUrl = path === "/" ? `${BASE_URL}/ar` : `${BASE_URL}/ar${path}`;
+  const isAr = getLang() === "ar";
+  const fullCanonical = isAr ? arUrl : enUrl;
   const image = ogImage ? `${BASE_URL}${ogImage}` : DEFAULT_OG_IMAGE;
   const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 
@@ -46,15 +51,16 @@ export default function SEOHead({ title, description, canonical, ogImage, schema
 
       // 3. Exactly 2 hreflang tags: en-AE and x-default (no ar-AE until Arabic pages exist)
       const expectedHreflang: Record<string, string> = {
-        'en-ae': fullCanonical,
-        'x-default': fullCanonical
+        'en-ae': enUrl,
+        'ar-ae': arUrl,
+        'x-default': enUrl
       };
       const alternateElements = document.querySelectorAll('head link[rel="alternate"]');
       const seenHreflang = new Set<string>();
       alternateElements.forEach((el) => {
         const h = el.getAttribute('hreflang')?.toLowerCase() || el.getAttribute('hrefLang')?.toLowerCase();
         const href = el.getAttribute('href') || '';
-        if (!h || seenHreflang.has(h) || !(h in expectedHreflang) || href.includes('/ar/')) {
+        if (!h || seenHreflang.has(h) || !(h in expectedHreflang)) {
           el.remove();
         } else {
           seenHreflang.add(h);
@@ -115,7 +121,7 @@ export default function SEOHead({ title, description, canonical, ogImage, schema
         observer.disconnect();
       }
     };
-  }, [title, fullCanonical, path, schemas]);
+  }, [title, fullCanonical, enUrl, arUrl, path, schemas]);
 
   return (
     <Helmet>
@@ -128,9 +134,10 @@ export default function SEOHead({ title, description, canonical, ogImage, schema
       {/* Preload critical hero images for LCP optimization */}
       {preloadHeroImage && <link rel="preload" as="image" href={preloadHeroImage} fetchPriority="high" data-rh="true" />}
 
-      {/* hreflang — en-AE and x-default only (ar-AE removed until Arabic pages exist) */}
-      <link rel="alternate" hrefLang="en-AE" href={fullCanonical} data-rh="true" />
-      <link rel="alternate" hrefLang="x-default" href={fullCanonical} data-rh="true" />
+      {/* hreflang — every page has an English and an Arabic (/ar/) version */}
+      <link rel="alternate" hrefLang="en-AE" href={enUrl} data-rh="true" />
+      <link rel="alternate" hrefLang="ar-AE" href={arUrl} data-rh="true" />
+      <link rel="alternate" hrefLang="x-default" href={enUrl} data-rh="true" />
 
       {/* Open Graph */}
       <meta property="og:type" content={ogType} data-rh="true" />
@@ -141,7 +148,7 @@ export default function SEOHead({ title, description, canonical, ogImage, schema
       <meta property="og:image:width" content="1200" data-rh="true" />
       <meta property="og:image:height" content="630" data-rh="true" />
       <meta property="og:site_name" content="Ustaad" data-rh="true" />
-      <meta property="og:locale" content="en_AE" data-rh="true" />
+      <meta property="og:locale" content={isAr ? "ar_AE" : "en_AE"} data-rh="true" />
 
       {/* Twitter Card */}
       <meta name="twitter:card" content="summary_large_image" data-rh="true" />

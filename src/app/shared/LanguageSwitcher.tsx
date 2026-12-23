@@ -1,7 +1,15 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ChevronDown } from 'lucide-react';
-import { getLang, setLang as storeLang } from '../../lib/arabic';
+import { useLocation } from 'react-router-dom';
+import { getLang, setLang as storeLang, toArabicPath } from '../../lib/arabic';
+
+/** The English and Arabic addresses of the current page, so the switch is a real link crawlers can follow. */
+function useLangHrefs(): Record<Lang, string> {
+  const { pathname } = useLocation();
+  const en = pathname.replace(/\/+$/, '') || '/';
+  return { en, ar: toArabicPath(en) };
+}
 
 const glassShell =
   'group/lang relative shrink-0 notranslate rounded-full ' +
@@ -36,10 +44,16 @@ function LangSegment({
   onSelect: (code: Lang) => void;
   layoutId: string;
 }) {
+  const href = useLangHrefs()[code];
   return (
-    <motion.button
-      type="button"
-      onClick={() => onSelect(code)}
+    <motion.a
+      href={href}
+      hrefLang={code}
+      data-lang-link=""
+      onClick={(e) => {
+        e.preventDefault();
+        onSelect(code);
+      }}
       whileHover={{ scale: active ? 1 : 1.04 }}
       whileTap={{ scale: 0.96 }}
       className={`relative z-10 min-w-[2.75rem] px-3.5 py-1.5 rounded-full text-xs font-extrabold tracking-wider transition-colors duration-300 ${
@@ -56,7 +70,7 @@ function LangSegment({
         />
       )}
       <span className="relative z-10">{label}</span>
-    </motion.button>
+    </motion.a>
   );
 }
 
@@ -196,6 +210,7 @@ export default function LanguageSwitcher({
 }) {
   const [lang, setLang] = useState<Lang>('en');
   const [open, setOpen] = useState(false);
+  const hrefs = useLangHrefs();
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -239,9 +254,14 @@ export default function LanguageSwitcher({
       className={`inline-flex items-center gap-1 p-1 rounded-full border border-white/10 bg-white/5 backdrop-blur-md hover:bg-white/10 hover:border-white/20 shadow-inner transition-all duration-300 notranslate ${className}`}
       translate="no"
     >
-      <button
-        type="button"
-        onClick={() => toggle('en')}
+      <a
+        href={hrefs.en}
+        hrefLang="en"
+        data-lang-link=""
+        onClick={(e) => {
+          e.preventDefault();
+          toggle('en');
+        }}
         className={`px-3.5 py-1.5 rounded-full text-xs font-extrabold tracking-wider transition-all duration-300 ${
           lang === 'en'
             ? 'bg-gradient-to-r from-[#0f4a9b] to-[#1e5ba8] text-white shadow-[0_3px_10px_rgba(15,74,155,0.3)] scale-[1.02]'
@@ -249,10 +269,15 @@ export default function LanguageSwitcher({
         }`}
       >
         EN
-      </button>
-      <button
-        type="button"
-        onClick={() => toggle('ar')}
+      </a>
+      <a
+        href={hrefs.ar}
+        hrefLang="ar"
+        data-lang-link=""
+        onClick={(e) => {
+          e.preventDefault();
+          toggle('ar');
+        }}
         className={`px-3.5 py-1.5 rounded-full text-xs font-extrabold tracking-wider transition-all duration-300 ${
           lang === 'ar'
             ? 'bg-gradient-to-r from-[#0f4a9b] to-[#1e5ba8] text-white shadow-[0_3px_10px_rgba(15,74,155,0.3)] scale-[1.02]'
@@ -260,7 +285,7 @@ export default function LanguageSwitcher({
         }`}
       >
         عربي
-      </button>
+      </a>
     </div>
   );
 }

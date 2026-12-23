@@ -119,10 +119,7 @@ RewriteCond %{REQUEST_FILENAME} -f
 RewriteRule ^ - [L]
 
 # --- 2. Legacy & Alias 301 Redirects ---
-# Arabic URLs -> English equivalents
-RewriteRule ^ar/gcse-tutor-dubai/?$ /gcse-tutor-dubai [R=301,L]
-RewriteRule ^ar/?$ / [R=301,L]
-RewriteRule ^ar/(.*)$ /$1 [R=301,L]
+# Arabic pages live at /ar/<path> and are served by the index.html rule at the end.
 
 # Specific curriculum/subject migrations
 RewriteRule ^curriculum/ib-tutor-dubai/?$ /ib-tutor-dubai [R=301,L]
@@ -160,3 +157,6 @@ RewriteCond %{DOCUMENT_ROOT}/%1/index.html -f
 RewriteRule ^ %1/index.html [L]
 
 # Unknown paths → Real HTTP 404 (handled by ErrorDocument 404 above)
+
+# Old /ar/ addresses with no Arabic page (from the previous site) go to the English page
+RewriteRule ^ar/(.+?)/?$ /$1 [R=301,L]

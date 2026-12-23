@@ -27,7 +27,9 @@ async function pingBingIndexNow() {
     .filter(r => !r.noindex)
     .filter(r => explicit.length ? explicit.includes(r.path) : true)
     .filter(r => since ? (r.lastmod && r.lastmod >= since) : true)
-    .map(r => (r.path === '/' ? `${BASE_URL}/` : `${BASE_URL}${r.path}`));
+    .flatMap(r => (r.path === '/'
+      ? [`${BASE_URL}/`, `${BASE_URL}/ar`]
+      : [`${BASE_URL}${r.path}`, `${BASE_URL}/ar${r.path}`]));
 
   if (urlList.length === 0) {
     console.log(`[Bing IndexNow] No URLs matched${since ? ` lastmod >= ${since}` : ''}. Nothing to submit.`);

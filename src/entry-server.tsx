@@ -264,3 +264,4 @@ export async function render(url: string) {
 
   return { html, helmet };
 }
+export { translateForBuild, toArabicPath, arabicHref, setServerLang } from './lib/arabic';

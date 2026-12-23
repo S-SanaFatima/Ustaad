@@ -41,6 +41,27 @@ for (const route of ROUTES) {
   }
 
   console.log(`✓ ${route.path} → ${title.slice(0, 60)}${title.length > 60 ? '…' : ''}`);
+
+  // Arabic version at /ar/<path>
+  const arPath = route.path === '/' ? '/ar' : `/ar${route.path}`;
+  const arFile = path.join(clientDir, arPath.slice(1), 'index.html');
+  if (!fs.existsSync(arFile)) {
+    console.error(`✗ Missing Arabic prerender: ${arPath}`);
+    failed++;
+    continue;
+  }
+  const arHtml = fs.readFileSync(arFile, 'utf-8');
+  const arTitle = arHtml.match(/<title>([^<]*)<\/title>/i)?.[1] ?? '';
+  const canonical = arHtml.match(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"/i)?.[1] ?? '';
+  const problems = [];
+  if (!/<html[^>]*\blang="ar"/i.test(arHtml) || !/<html[^>]*\bdir="rtl"/i.test(arHtml)) problems.push('not lang=ar dir=rtl');
+  if (!/[\u0600-\u06FF]/.test(arTitle)) problems.push(`title not Arabic (${arTitle.slice(0, 40)})`);
+  if (canonical !== `https://ustaad.ae${arPath}`) problems.push(`canonical ${canonical}`);
+  if (!/hreflang="en-AE"/.test(arHtml) || !/hreflang="ar-AE"/.test(arHtml)) problems.push('hreflang missing');
+  if (problems.length) {
+    console.error(`✗ ${arPath}: ${problems.join('; ')}`);
+    failed++;
+  }
 }
 
 if (failed > 0) {
@@ -48,4 +69,4 @@ if (failed > 0) {
   process.exit(1);
 }
 
-console.log(`\n[verify-routes] OK — ${ROUTES.length} routes verified.`);
+console.log(`\n[verify-routes] OK — ${ROUTES.length} routes verified (English and Arabic).`);
