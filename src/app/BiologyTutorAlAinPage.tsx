@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import {
   ChevronDown, MessageCircle, CheckCircle2, Microscope, Dna, HeartPulse, Leaf, Trees, Bird, Sprout,
   PenTool, BookOpen, ListOrdered, LineChart, ClipboardCheck, Laptop, FileText, Video, CalendarCheck, Target, Users,
-  Languages, Network, RefreshCw, XCircle,
+  Languages, Network, RefreshCw, XCircle, Lightbulb, AlertTriangle,
 } from 'lucide-react';
 import { Layout, StatsBar } from './shared';
 import SEOHead from './shared/SEOHead';
@@ -392,6 +392,69 @@ function HeroLife() {
 }
 
 /* Seven areas of biology as tabs */
+/* Line drawings for each area of biology, on the navy panel (gold and pale blue, no arrows) */
+function AreaArt({ k }: { k: string }) {
+  const G = '#f0c96a', B = '#93c5fd';
+  const common = { fill: 'none', strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
+  let art: ReactNode = null;
+  if (k === 'cells') art = (
+    <g {...common}>
+      <rect x="14" y="20" width="92" height="80" rx="16" stroke={G} strokeWidth="3" />
+      <rect x="21" y="27" width="78" height="66" rx="11" stroke={B} strokeWidth="1.6" />
+      <rect x="46" y="44" width="36" height="34" rx="9" stroke={B} strokeOpacity="0.6" strokeWidth="1.4" strokeDasharray="3 3" />
+      <circle cx="36" cy="46" r="9" stroke={G} strokeWidth="2.2" /><circle cx="36" cy="46" r="3" fill={G} />
+      <ellipse cx="34" cy="78" rx="7" ry="4" stroke={B} strokeWidth="1.6" /><ellipse cx="88" cy="36" rx="7" ry="4" stroke={B} strokeWidth="1.6" />
+    </g>);
+  if (k === 'genetics') {
+    const strand = (phase: number) => Array.from({ length: 41 }, (_, i) => {
+      const y = 10 + i * 2.5;
+      return `${(60 + 24 * Math.sin((y / 100) * 2 * Math.PI * 1.5 + phase)).toFixed(1)},${y}`;
+    }).join(' ');
+    const rungs = [16, 26, 50, 60, 84, 94];
+    art = (
+      <g {...common}>
+        {rungs.map((y, i) => {
+          const dx = 24 * Math.sin((y / 100) * 2 * Math.PI * 1.5);
+          return <line key={y} x1={60 - dx} x2={60 + dx} y1={y} y2={y} stroke={i % 2 ? B : G} strokeOpacity="0.75" strokeWidth="2" />;
+        })}
+        <polyline points={strand(0)} stroke={G} strokeWidth="3" />
+        <polyline points={strand(Math.PI)} stroke={B} strokeWidth="3" />
+      </g>);
+  }
+  if (k === 'physiology') art = (
+    <g {...common}>
+      <path d="M60 98 C30 76 18 58 22 42 C26 26 46 22 60 38 C74 22 94 26 98 42 C102 58 90 76 60 98 Z" stroke={G} strokeWidth="3" />
+      <path d="M50 30 V14 M62 34 V12 M74 30 V16" stroke={B} strokeWidth="2.4" />
+      <path d="M18 64 H40 L46 52 L54 76 L60 60 H102" stroke={B} strokeWidth="2" />
+    </g>);
+  if (k === 'plants') art = (
+    <g {...common}>
+      <circle cx="94" cy="24" r="10" stroke={G} strokeWidth="2.4" />
+      {[0, 60, 120, 180, 240, 300].map(d => <line key={d} x1={94 + 14 * Math.cos(d * Math.PI / 180)} y1={24 + 14 * Math.sin(d * Math.PI / 180)} x2={94 + 19 * Math.cos(d * Math.PI / 180)} y2={24 + 19 * Math.sin(d * Math.PI / 180)} stroke={G} strokeWidth="2" />)}
+      <path d="M18 104 C18 60 50 36 84 40 C86 76 62 104 18 104 Z" stroke={B} strokeWidth="3" />
+      <path d="M18 104 L70 52 M38 84 L36 66 M38 84 L56 84 M54 68 L52 54 M54 68 L68 68" stroke={G} strokeWidth="1.8" />
+    </g>);
+  if (k === 'ecology') art = (
+    <g {...common}>
+      <path d="M60 14 L76 44 H44 Z" stroke={G} strokeWidth="2.6" />
+      <path d="M40 50 H80 L94 76 H26 Z" stroke={B} strokeWidth="2.6" />
+      <path d="M22 82 H98 L110 106 H10 Z" stroke={G} strokeOpacity="0.8" strokeWidth="2.6" />
+    </g>);
+  if (k === 'evolution') art = (
+    <g {...common}>
+      <path d="M60 108 V74 M60 74 L32 50 M60 74 L88 50 M32 50 L18 24 M32 50 L44 24 M88 50 L76 24 M88 50 L102 30" stroke={B} strokeWidth="2.6" />
+      {[[18, 24], [44, 24], [76, 24], [102, 30]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="6" stroke={G} strokeWidth="2.4" fill={i === 2 ? G : 'none'} />)}
+    </g>);
+  if (k === 'reproduction') art = (
+    <g {...common}>
+      <circle cx="34" cy="60" r="25" stroke={G} strokeWidth="2.8" />
+      <circle cx="86" cy="60" r="25" stroke={B} strokeWidth="2.8" />
+      <path d="M24 50 L34 64 M34 50 L24 64 M36 56 L44 68 M44 56 L36 68" stroke={G} strokeWidth="2" />
+      <path d="M76 50 L86 64 M86 50 L76 64 M88 56 L96 68 M96 56 L88 68" stroke={B} strokeWidth="2" />
+    </g>);
+  return <svg viewBox="0 0 120 120" className="w-full h-full" aria-hidden="true">{art}</svg>;
+}
+
 function AreaTabs() {
   const [active, setActive] = useState(0);
   const a = AREAS[active];
@@ -402,32 +465,45 @@ function AreaTabs() {
           const on = i === active;
           return (
             <button key={x.key} type="button" role="tab" id={`bal-tab-${x.key}`} aria-selected={on} aria-controls={`bal-panel-${x.key}`} onClick={() => setActive(i)}
-              className="flex-shrink-0 flex items-center gap-2 rounded-xl border px-2.5 py-1.5 sm:px-3 sm:py-2 text-start transition-colors"
-              style={{ borderColor: on ? NAVY : 'rgba(15,74,155,0.14)', background: on ? NAVY : '#fff', color: on ? '#fff' : INK }}>
-              <x.Icon className="w-4 h-4 flex-shrink-0" style={{ color: on ? '#f0c96a' : NAVY }} aria-hidden="true" />
-              <span className="text-[12.5px] sm:text-[13.5px] font-bold leading-tight whitespace-nowrap md:whitespace-normal">{x.name}</span>
+              className={`relative flex-shrink-0 flex items-center gap-2.5 rounded-xl border ps-1.5 pe-3 py-1 sm:py-1.5 text-start transition-all ${on ? 'shadow-[0_8px_20px_rgba(15,74,155,0.25)]' : 'hover:border-[#C7A24A] hover:shadow-[0_4px_14px_rgba(15,74,155,0.08)]'}`}
+              style={{ borderColor: on ? NAVY : 'rgba(15,74,155,0.14)', background: on ? `linear-gradient(120deg, ${NAVY} 0%, ${INK} 100%)` : '#fff', color: on ? '#fff' : INK }}>
+              <span className="flex-shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center" style={{ background: on ? 'rgba(240,201,106,0.16)' : 'rgba(15,74,155,0.07)' }}>
+                <x.Icon className="w-4 h-4" style={{ color: on ? '#f0c96a' : NAVY }} aria-hidden="true" />
+              </span>
+              <span className="text-[12.5px] sm:text-[13.5px] font-bold leading-tight whitespace-nowrap md:whitespace-normal md:flex-1">{x.name}</span>
+              <span className={`hidden md:inline text-[10.5px] font-extrabold tabular-nums ${on ? 'text-[#f0c96a]' : 'text-[#8a6a1f]/70'}`}>{String(i + 1).padStart(2, '0')}</span>
             </button>
           );
         })}
       </div>
-      <div role="tabpanel" id={`bal-panel-${a.key}`} aria-labelledby={`bal-tab-${a.key}`} className="md:col-span-8 rounded-2xl bg-white border border-[#e3e9f2] p-3 sm:p-5 shadow-[0_16px_36px_rgba(10,31,61,0.06)]">
-        <div className="flex items-center gap-2.5 mb-1.5 sm:mb-2">
-          <span className="w-9 h-9 rounded-xl bg-[#0f4a9b]/[0.08] flex items-center justify-center"><a.Icon className="w-5 h-5 text-[#0f4a9b]" aria-hidden="true" /></span>
-          <h3 className="text-[15px] sm:text-[18px] font-extrabold text-[#0a1f3d] leading-tight">{a.name}</h3>
-        </div>
-        <p className="text-[12.5px] sm:text-[14px] text-[#4a5a72] leading-snug sm:leading-relaxed mb-2 sm:mb-3">{a.learn}</p>
-        <div className="grid sm:grid-cols-3 gap-1.5 sm:gap-2.5">
-          {[
-            { h: 'The idea that unlocks it', v: a.idea, c: '#0f4a9b' },
-            { h: 'Diagrams to master', v: a.draw, c: '#0a6e62' },
-            { h: 'Where answers go wrong', v: a.trap, c: '#9A5A1A' },
-          ].map((b) => (
-            <div key={b.h} className="rounded-xl bg-[#f7f9fc] border border-[#eef2f7] px-2.5 py-2 sm:p-3">
-              <p className="text-[10.5px] font-extrabold uppercase tracking-[0.12em] mb-0.5 sm:mb-1" style={{ color: b.c }}>{b.h}</p>
-              <p className="text-[12px] sm:text-[13px] text-[#334155] leading-snug">{b.v}</p>
+      <div role="tabpanel" id={`bal-panel-${a.key}`} aria-labelledby={`bal-tab-${a.key}`} className="md:col-span-8 rounded-3xl bg-white border border-[#e3e9f2] p-2 sm:p-2.5 shadow-[0_16px_36px_rgba(10,31,61,0.08)]">
+        <motion.div key={a.key} className="h-full flex flex-col" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>
+          <div className="relative overflow-hidden rounded-2xl px-3 py-2.5 sm:px-5 sm:py-4 text-white flex gap-3 sm:gap-5 items-center" style={{ background: `radial-gradient(120% 120% at 100% 0%, ${NAVY} 0%, ${INK} 70%)` }}>
+            <span aria-hidden="true" className="absolute -left-8 -bottom-10 w-32 h-32 rounded-full bg-[#C7A24A]/10 blur-2xl" />
+            <div className="relative flex-1 min-w-0">
+              <div className="flex items-center gap-2 mb-1">
+                <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center bg-[#f0c96a] text-[#0a1f3d]"><a.Icon className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" /></span>
+                <h3 className="text-[15px] sm:text-[19px] font-extrabold leading-tight">{a.name}</h3>
+              </div>
+              <p className="text-[12px] sm:text-[13.5px] text-blue-50/85 leading-snug sm:leading-relaxed">{a.learn}</p>
             </div>
-          ))}
-        </div>
+            <div className="relative flex-shrink-0 w-[68px] h-[68px] sm:w-[118px] sm:h-[118px] rounded-2xl bg-white/[0.04] border border-white/10 p-1.5 sm:p-2"><AreaArt k={a.key} /></div>
+          </div>
+          <div className="flex-1 grid sm:grid-cols-3 gap-1.5 sm:gap-2 mt-1.5 sm:mt-2">
+            {[
+              { h: 'The idea that unlocks it', v: a.idea, Icon: Lightbulb, c: NAVY, bg: '#eef3fb' },
+              { h: 'Diagrams to master', v: a.draw, Icon: PenTool, c: '#8a6a1f', bg: '#f8f2e2' },
+              { h: 'Where answers go wrong', v: a.trap, Icon: AlertTriangle, c: '#9b2c2c', bg: '#fbeeee' },
+            ].map((b) => (
+              <div key={b.h} className="rounded-xl bg-[#f7f9fc] border border-[#eef2f7] px-2.5 py-2 sm:p-3">
+                <p className="flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.1em] mb-0.5 sm:mb-1" style={{ color: b.c }}>
+                  <span className="w-5 h-5 rounded-md flex items-center justify-center flex-shrink-0" style={{ background: b.bg }}><b.Icon className="w-3 h-3" aria-hidden="true" /></span>{b.h}
+                </p>
+                <p className="text-[12px] sm:text-[12.5px] text-[#334155] leading-snug">{b.v}</p>
+              </div>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </div>
   );
@@ -604,8 +680,9 @@ export default function BiologyTutorAlAinPage() {
       </section>
 
       {/* ── 03 AREAS OF BIOLOGY ── */}
-      <section className="py-5 sm:py-7 bg-[#f4f7fc]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative py-5 sm:py-7 bg-[#f4f7fc] overflow-hidden">
+        <BioPattern />
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHead
             eyebrow="What students learn"
             title="Seven areas of biology, and what makes each one click"
