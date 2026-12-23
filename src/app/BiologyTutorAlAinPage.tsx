@@ -1,8 +1,9 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { motion } from 'motion/react';
 import {
   ChevronDown, MessageCircle, CheckCircle2, Microscope, Dna, HeartPulse, Leaf, Trees, Bird, Sprout,
   PenTool, BookOpen, ListOrdered, LineChart, ClipboardCheck, Laptop, FileText, Video, CalendarCheck, Target, Users,
+  Languages, Network, RefreshCw, XCircle,
 } from 'lucide-react';
 import { Layout, StatsBar } from './shared';
 import SEOHead from './shared/SEOHead';
@@ -48,11 +49,11 @@ const linkCls = 'text-[#0f4a9b] font-semibold underline decoration-[#0f4a9b]/30 
 
 /* ── Content ─────────────────────────────────────────────────────────── */
 
-const CHALLENGES = [
-  { t: 'A new language', d: 'Biology brings hundreds of new terms, and many sound alike. Learning the word roots (photo means light, lysis means splitting) makes them easier to remember and harder to mix up.' },
-  { t: 'Systems that depend on each other', d: 'A topic learned in one chapter is often examined alongside another. Breathing, blood and the nervous system appear in a single question.' },
-  { t: 'Processes with an order', d: 'Protein synthesis, the menstrual cycle and the nitrogen cycle happen in steps. A step in the wrong place costs the mark.' },
-  { t: 'Unfamiliar examples', d: 'Exam questions describe an organism or an experiment your child has never seen and ask them to apply what they know to it.' },
+const CHALLENGES: { t: string; d: string; tag: string; Icon: typeof Microscope }[] = [
+  { tag: 'Terminology', Icon: Languages, t: 'A new language', d: 'Biology brings hundreds of new terms, and many sound alike. Learning the word roots (photo means light, lysis means splitting) makes them easier to remember and harder to mix up.' },
+  { tag: 'Physiology', Icon: Network, t: 'Systems that depend on each other', d: 'A topic learned in one chapter is often examined alongside another. Breathing, blood and the nervous system appear in a single question.' },
+  { tag: 'Sequences', Icon: RefreshCw, t: 'Processes with an order', d: 'Protein synthesis, the menstrual cycle and the nitrogen cycle happen in steps. A step in the wrong place costs the mark.' },
+  { tag: 'Application', Icon: Microscope, t: 'Unfamiliar examples', d: 'Exam questions describe an organism or an experiment your child has never seen and ask them to apply what they know to it.' },
 ];
 
 const CHAIN = [
@@ -190,6 +191,124 @@ const FAQS = [
 ];
 
 /* ── Small components ────────────────────────────────────────────────── */
+
+/* Faint cell / molecule pattern for section backgrounds */
+function BioPattern({ className = '' }: { className?: string }) {
+  return (
+    <svg aria-hidden="true" className={`absolute inset-0 w-full h-full pointer-events-none ${className}`}>
+      <defs>
+        <pattern id="bio-hex" width="56" height="48" patternUnits="userSpaceOnUse">
+          <path d="M14 0 L42 0 L56 24 L42 48 L14 48 L0 24 Z" fill="none" stroke="#0f766e" strokeOpacity="0.07" strokeWidth="1" />
+          <circle cx="28" cy="24" r="2" fill="#0f766e" fillOpacity="0.08" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#bio-hex)" />
+    </svg>
+  );
+}
+
+/* Body map for "Explain why a person breathes faster while running": six numbered points on the
+   organs involved, joined in order by a dotted line (no arrows). Tapping a point shows that step. */
+const BODY_POINTS = [
+  { x: 112, y: 214 }, // 1 thigh muscle (cells)
+  { x: 46, y: 132 },  // 2 blood vessel in the arm
+  { x: 100, y: 30 },  // 3 brain
+  { x: 100, y: 138 }, // 4 diaphragm
+  { x: 122, y: 92 },  // 5 alveoli in the lung
+  { x: 92, y: 108 },  // 6 heart
+];
+
+function BodyMap({ active, onPick }: { active: number; onPick: (i: number) => void }) {
+  const on = (i: number) => active === i;
+  const organ = (i: number, base: string) => (on(i) ? '#f0c96a' : base);
+  return (
+    <svg viewBox="0 0 200 290" className="w-full h-full" role="img" aria-label="Body diagram: the six steps of the answer on the muscles, blood, brain, diaphragm, lungs and heart">
+      <defs>
+        <radialGradient id="bm-glow"><stop offset="0%" stopColor="#f0c96a" stopOpacity="0.55" /><stop offset="100%" stopColor="#f0c96a" stopOpacity="0" /></radialGradient>
+        <linearGradient id="bm-body" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#5eead4" stopOpacity="0.16" /><stop offset="100%" stopColor="#5eead4" stopOpacity="0.05" /></linearGradient>
+      </defs>
+      {/* silhouette */}
+      <g fill="url(#bm-body)" stroke="#5eead4" strokeOpacity="0.45" strokeWidth="1.4">
+        <circle cx="100" cy="30" r="21" />
+        <path d="M91 50 h18 v9 h-18 z" />
+        <path d="M66 62 Q100 54 134 62 L140 150 Q100 162 60 150 Z" />
+        <path d="M66 64 Q50 70 46 96 L38 160 Q36 168 44 168 Q50 166 50 158 L60 104 Z" />
+        <path d="M134 64 Q150 70 154 96 L162 160 Q164 168 156 168 Q150 166 150 158 L140 104 Z" />
+        <path d="M62 150 Q66 200 72 270 Q74 280 86 278 Q92 276 92 268 L98 160 Z" />
+        <path d="M138 150 Q134 200 128 270 Q126 280 114 278 Q108 276 108 268 L102 160 Z" />
+      </g>
+      {/* organs */}
+      <path d="M90 22 q5 -8 10 0 q5 -8 10 0 q4 8 -2 12 q-8 6 -16 0 q-6 -4 -2 -12z" fill={organ(2, '#f9a8d4')} fillOpacity="0.85" />
+      <ellipse cx="80" cy="96" rx="13" ry="25" fill={organ(4, '#93c5fd')} fillOpacity="0.75" />
+      <ellipse cx="120" cy="96" rx="13" ry="25" fill={organ(4, '#93c5fd')} fillOpacity="0.75" />
+      <path d="M92 104 q4 -7 9 -2 q5 -5 9 2 q-1 8 -9 14 q-8 -6 -9 -14z" fill={organ(5, '#f87171')} className={on(5) ? 'animate-pulse' : ''} />
+      <path d="M68 128 Q100 116 132 128" fill="none" stroke={organ(3, '#5eead4')} strokeWidth="3" strokeLinecap="round" />
+      <path d="M58 70 Q50 100 44 160" fill="none" stroke={organ(1, '#f87171')} strokeWidth="2.4" strokeLinecap="round" strokeOpacity="0.9" />
+      <ellipse cx="114" cy="206" rx="9" ry="24" fill={organ(0, '#fb923c')} fillOpacity="0.7" />
+      {/* the chain, in order */}
+      <polyline points={BODY_POINTS.map(p => `${p.x},${p.y}`).join(' ')} fill="none" stroke="#f0c96a" strokeOpacity="0.55" strokeWidth="1.4" strokeDasharray="3 4" />
+      {BODY_POINTS.map((p, i) => (
+        <g key={i} onClick={() => onPick(i)} className="cursor-pointer">
+          {on(i) && <circle cx={p.x} cy={p.y} r="20" fill="url(#bm-glow)" />}
+          <circle cx={p.x} cy={p.y} r="10" fill={on(i) ? '#f0c96a' : '#0a1f3d'} stroke="#f0c96a" strokeWidth="1.6" />
+          <text x={p.x} y={p.y + 3.8} textAnchor="middle" fontSize="11" fontWeight="800" fill={on(i) ? '#0a1f3d' : '#f0c96a'}>{i + 1}</text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function BreathChain() {
+  const [active, setActive] = useState(0);
+  const [auto, setAuto] = useState(true);
+  useEffect(() => {
+    if (!auto) return;
+    const t = window.setInterval(() => setActive(a => (a + 1) % CHAIN.length), 3200);
+    return () => window.clearInterval(t);
+  }, [auto]);
+  const pick = (i: number) => { setAuto(false); setActive(i); };
+  const step = CHAIN[active];
+  return (
+    <div className="relative overflow-hidden h-full rounded-3xl p-3 sm:p-4 text-white shadow-xl" style={{ background: `radial-gradient(120% 90% at 0% 0%, #134e4a 0%, ${INK} 55%, #0f3a7a 100%)` }}>
+      <span aria-hidden="true" className="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-teal-400/10 blur-2xl" />
+      <p className="inline-flex items-center gap-1.5 text-[10px] sm:text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#0a1f3d] bg-[#f0c96a] rounded-full px-2.5 py-0.5 mb-1.5"><HeartPulse className="w-3.5 h-3.5" />One question, six linked ideas</p>
+      <h3 className="text-[14px] sm:text-[17px] font-extrabold leading-snug mb-2">“Explain why a person breathes faster while running.”</h3>
+      <div className="grid grid-cols-[118px_1fr] sm:grid-cols-[160px_1fr] gap-3 items-center">
+        <div className="h-[172px] sm:h-[236px]"><BodyMap active={active} onPick={pick} /></div>
+        <div>
+          {/* mobile: the selected step only */}
+          <div className="sm:hidden rounded-2xl bg-white/[0.07] border border-[#f0c96a]/40 p-2.5 min-h-[112px]">
+            <p className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#5eead4] mb-0.5">{active + 1} / 6</p>
+            <p className="text-[13px] font-extrabold text-[#f0c96a] leading-tight mb-1">{step.tag}</p>
+            <p className="text-[11.5px] leading-snug text-blue-50/90">{step.t}</p>
+          </div>
+          <div className="sm:hidden flex gap-1.5 mt-2" role="tablist" aria-label="Steps">
+            {CHAIN.map((c, i) => (
+              <button key={c.tag} type="button" role="tab" aria-selected={active === i} aria-label={c.tag} onClick={() => pick(i)}
+                className={`h-1.5 rounded-full transition-all ${active === i ? 'w-6 bg-[#f0c96a]' : 'w-3 bg-white/25'}`} />
+            ))}
+          </div>
+          {/* desktop: all six, the selected one lit */}
+          <ol className="hidden sm:grid grid-cols-2 gap-1.5">
+            {CHAIN.map((c, i) => (
+              <li key={c.tag}>
+                <button type="button" onClick={() => pick(i)} onMouseEnter={() => pick(i)}
+                  className={`w-full h-full text-start flex gap-2 rounded-xl px-2 py-1.5 border transition-all ${active === i ? 'bg-[#f0c96a]/15 border-[#f0c96a]/70 shadow-[0_0_0_1px_rgba(240,201,106,0.25)]' : 'bg-white/[0.05] border-white/10 hover:border-white/25'}`}>
+                  <span className={`flex-shrink-0 w-6 h-6 rounded-full text-[11px] font-extrabold flex items-center justify-center ${active === i ? 'bg-[#f0c96a] text-[#0a1f3d]' : 'bg-white/10 text-[#f0c96a]'}`}>{i + 1}</span>
+                  <span className="text-[11.5px] font-normal leading-snug text-blue-50/85"><b className="font-extrabold text-white">{c.tag}.</b> {c.t}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+      <div className="grid grid-cols-2 gap-1.5 sm:gap-2 mt-2 text-[11px] sm:text-[12px] leading-snug">
+        <p className="flex gap-1.5 rounded-xl bg-white/[0.04] border border-dashed border-white/20 px-2.5 py-1.5"><XCircle className="w-4 h-4 flex-shrink-0 text-[#fca5a5] mt-0.5" /><span><b className="text-[#fca5a5]">Memorised answer:</b> “To get more oxygen.” It names no process, so it earns little.</span></p>
+        <p className="flex gap-1.5 rounded-xl bg-[#5eead4]/10 border border-[#5eead4]/40 px-2.5 py-1.5"><CheckCircle2 className="w-4 h-4 flex-shrink-0 text-[#5eead4] mt-0.5" /><span><b className="text-[#5eead4]">Connected answer:</b> links respiration, the blood, the brain and the breathing muscles in order.</span></p>
+      </div>
+    </div>
+  );
+}
 
 function SectionHead({ eyebrow, title, intro, short }: { eyebrow: string; title: ReactNode; intro?: ReactNode; short?: ReactNode }) {
   return (
@@ -454,39 +573,32 @@ export default function BiologyTutorAlAinPage() {
       <StatsBar />
 
       {/* ── 02 BEYOND MEMORISATION ── */}
-      <section className="py-5 sm:py-7 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative py-5 sm:py-7 bg-gradient-to-b from-white to-[#f0fbf8] overflow-hidden">
+        <BioPattern />
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHead
             eyebrow="Beyond memorisation"
             title="Why biology needs more than memorising"
             intro="Biology looks like a memory subject, so many students learn definitions and stop there. Exams then ask them to connect those facts. One short question can draw on cells, blood, nerves and muscles at once."
             short="Exams ask students to connect facts, not only recall them."
           />
-          <div className="grid lg:grid-cols-12 gap-2.5 sm:gap-4 items-start">
+          <div className="grid lg:grid-cols-12 gap-2.5 sm:gap-4 items-stretch">
             <ul className="lg:col-span-5 grid grid-cols-2 lg:grid-cols-1 gap-1.5 sm:gap-2">
-              {CHALLENGES.map((c, i) => (
-                <li key={c.t} className="rounded-2xl border border-[#e3e9f2] bg-[#f7f9fc] px-2.5 py-2 sm:px-4 sm:py-3">
-                  <h3 className="text-[12.5px] sm:text-[14.5px] font-extrabold text-[#0a1f3d] leading-tight mb-0.5"><span className="text-[#8a6a1f] me-1.5">{String(i + 1).padStart(2, '0')}</span>{c.t}</h3>
-                  <p className="hidden sm:block text-[12.5px] sm:text-[13px] text-[#4a5a72] leading-snug">{c.d}</p>
+              {CHALLENGES.map(({ t, d, tag, Icon }, i) => (
+                <li key={t} className="group relative flex gap-2.5 sm:gap-3 rounded-2xl border border-[#d5ebe6] bg-white/90 backdrop-blur px-2.5 py-2 sm:px-3.5 sm:py-2.5 shadow-[0_2px_10px_rgba(15,118,110,0.06)] hover:shadow-[0_6px_20px_rgba(15,118,110,0.12)] hover:border-[#5eead4] transition-all">
+                  <span className="relative flex-shrink-0 w-9 h-9 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-white shadow-md" style={{ background: 'radial-gradient(circle at 30% 30%, #2dd4bf 0%, #0f766e 70%)' }}>
+                    <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
+                    <span className="absolute -bottom-1 -end-1 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#C7A24A] text-[#0a1f3d] text-[9px] sm:text-[10px] font-extrabold flex items-center justify-center ring-2 ring-white">{i + 1}</span>
+                  </span>
+                  <div className="min-w-0">
+                    <span className="sm:hidden inline-block text-[9px] font-extrabold uppercase tracking-[0.12em] text-[#0f766e] bg-[#ccfbf1] rounded-full px-1.5 py-px mb-0.5">{tag}</span>
+                    <h3 className="text-[12px] sm:text-[14px] font-extrabold text-[#0a1f3d] leading-tight mb-0.5 sm:flex sm:flex-wrap sm:items-center sm:gap-x-2">{t}<span className="hidden sm:inline-block text-[9.5px] font-extrabold uppercase tracking-[0.12em] text-[#0f766e] bg-[#ccfbf1] rounded-full px-2 py-px">{tag}</span></h3>
+                    <p className="hidden sm:block text-[12px] text-[#4a5a72] leading-snug">{d}</p>
+                  </div>
                 </li>
               ))}
             </ul>
-            <div className="lg:col-span-7 rounded-2xl p-3 sm:p-5 text-white shadow-lg" style={{ background: `linear-gradient(150deg, ${INK} 0%, #0f3a7a 100%)` }}>
-              <p className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#f0c96a] mb-1">One question, six linked ideas</p>
-              <h3 className="text-[14.5px] sm:text-[18px] font-extrabold leading-snug mb-2 sm:mb-3">“Explain why a person breathes faster while running.”</h3>
-              <ol className="grid sm:grid-cols-2 gap-1.5 sm:gap-2 mb-2 sm:mb-3">
-                {CHAIN.map((c, i) => (
-                  <li key={c.tag} className="flex gap-2 rounded-xl bg-white/[0.06] border border-white/10 px-2.5 py-1.5 sm:py-2">
-                    <span className="flex-shrink-0 w-6 h-6 rounded-full bg-[#f0c96a] text-[#0a1f3d] text-[11px] font-extrabold flex items-center justify-center">{i + 1}</span>
-                    <span className="text-[11.5px] sm:text-[12.5px] leading-snug text-blue-50/90"><b className="text-white">{c.tag}.</b> {c.t}</span>
-                  </li>
-                ))}
-              </ol>
-              <div className="grid sm:grid-cols-2 gap-1.5 sm:gap-2 text-[11.5px] sm:text-[12.5px] leading-snug">
-                <p className="rounded-xl bg-white/[0.04] border border-dashed border-white/20 px-2.5 py-1.5"><b className="text-[#fca5a5]">Memorised answer:</b> “To get more oxygen.” It names no process, so it earns little.</p>
-                <p className="rounded-xl bg-white/[0.08] border border-[#f0c96a]/40 px-2.5 py-1.5"><b className="text-[#f0c96a]">Connected answer:</b> links respiration, the blood, the brain and the breathing muscles in order.</p>
-              </div>
-            </div>
+            <div className="lg:col-span-7"><BreathChain /></div>
           </div>
         </div>
       </section>
