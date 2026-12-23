@@ -198,8 +198,8 @@ function BioPattern({ className = '' }: { className?: string }) {
     <svg aria-hidden="true" className={`absolute inset-0 w-full h-full pointer-events-none ${className}`}>
       <defs>
         <pattern id="bio-hex" width="56" height="48" patternUnits="userSpaceOnUse">
-          <path d="M14 0 L42 0 L56 24 L42 48 L14 48 L0 24 Z" fill="none" stroke="#0f766e" strokeOpacity="0.07" strokeWidth="1" />
-          <circle cx="28" cy="24" r="2" fill="#0f766e" fillOpacity="0.08" />
+          <path d="M14 0 L42 0 L56 24 L42 48 L14 48 L0 24 Z" fill="none" stroke="#0f4a9b" strokeOpacity="0.07" strokeWidth="1" />
+          <circle cx="28" cy="24" r="2" fill="#C7A24A" fillOpacity="0.08" />
         </pattern>
       </defs>
       <rect width="100%" height="100%" fill="url(#bio-hex)" />
@@ -225,10 +225,10 @@ function BodyMap({ active, onPick }: { active: number; onPick: (i: number) => vo
     <svg viewBox="0 0 200 290" className="w-full h-full" role="img" aria-label="Body diagram: the six steps of the answer on the muscles, blood, brain, diaphragm, lungs and heart">
       <defs>
         <radialGradient id="bm-glow"><stop offset="0%" stopColor="#f0c96a" stopOpacity="0.55" /><stop offset="100%" stopColor="#f0c96a" stopOpacity="0" /></radialGradient>
-        <linearGradient id="bm-body" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#5eead4" stopOpacity="0.16" /><stop offset="100%" stopColor="#5eead4" stopOpacity="0.05" /></linearGradient>
+        <linearGradient id="bm-body" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#93c5fd" stopOpacity="0.16" /><stop offset="100%" stopColor="#93c5fd" stopOpacity="0.05" /></linearGradient>
       </defs>
       {/* silhouette */}
-      <g fill="url(#bm-body)" stroke="#5eead4" strokeOpacity="0.45" strokeWidth="1.4">
+      <g fill="url(#bm-body)" stroke="#93c5fd" strokeOpacity="0.5" strokeWidth="1.4">
         <circle cx="100" cy="30" r="21" />
         <path d="M91 50 h18 v9 h-18 z" />
         <path d="M66 62 Q100 54 134 62 L140 150 Q100 162 60 150 Z" />
@@ -242,7 +242,7 @@ function BodyMap({ active, onPick }: { active: number; onPick: (i: number) => vo
       <ellipse cx="80" cy="96" rx="13" ry="25" fill={organ(4, '#93c5fd')} fillOpacity="0.75" />
       <ellipse cx="120" cy="96" rx="13" ry="25" fill={organ(4, '#93c5fd')} fillOpacity="0.75" />
       <path d="M92 104 q4 -7 9 -2 q5 -5 9 2 q-1 8 -9 14 q-8 -6 -9 -14z" fill={organ(5, '#f87171')} className={on(5) ? 'animate-pulse' : ''} />
-      <path d="M68 128 Q100 116 132 128" fill="none" stroke={organ(3, '#5eead4')} strokeWidth="3" strokeLinecap="round" />
+      <path d="M68 128 Q100 116 132 128" fill="none" stroke={organ(3, '#93c5fd')} strokeWidth="3" strokeLinecap="round" />
       <path d="M58 70 Q50 100 44 160" fill="none" stroke={organ(1, '#f87171')} strokeWidth="2.4" strokeLinecap="round" strokeOpacity="0.9" />
       <ellipse cx="114" cy="206" rx="9" ry="24" fill={organ(0, '#fb923c')} fillOpacity="0.7" />
       {/* the chain, in order */}
@@ -269,8 +269,8 @@ function BreathChain() {
   const pick = (i: number) => { setAuto(false); setActive(i); };
   const step = CHAIN[active];
   return (
-    <div className="relative overflow-hidden h-full rounded-3xl p-3 sm:p-4 text-white shadow-xl" style={{ background: `radial-gradient(120% 90% at 0% 0%, #134e4a 0%, ${INK} 55%, #0f3a7a 100%)` }}>
-      <span aria-hidden="true" className="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-teal-400/10 blur-2xl" />
+    <div className="relative overflow-hidden h-full rounded-3xl p-3 sm:p-4 text-white shadow-xl" style={{ background: `radial-gradient(120% 90% at 0% 0%, #0f4a9b 0%, ${INK} 55%, #0f3a7a 100%)` }}>
+      <span aria-hidden="true" className="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-[#C7A24A]/15 blur-2xl" />
       <p className="inline-flex items-center gap-1.5 text-[10px] sm:text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#0a1f3d] bg-[#f0c96a] rounded-full px-2.5 py-0.5 mb-1.5"><HeartPulse className="w-3.5 h-3.5" />One question, six linked ideas</p>
       <h3 className="text-[14px] sm:text-[17px] font-extrabold leading-snug mb-2">“Explain why a person breathes faster while running.”</h3>
       <div className="grid grid-cols-[118px_1fr] sm:grid-cols-[160px_1fr] gap-3 items-center">
@@ -278,7 +278,7 @@ function BreathChain() {
         <div>
           {/* mobile: the selected step only */}
           <div className="sm:hidden rounded-2xl bg-white/[0.07] border border-[#f0c96a]/40 p-2.5 min-h-[112px]">
-            <p className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#5eead4] mb-0.5">{active + 1} / 6</p>
+            <p className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#f0c96a]/80 mb-0.5">{active + 1} / 6</p>
             <p className="text-[13px] font-extrabold text-[#f0c96a] leading-tight mb-1">{step.tag}</p>
             <p className="text-[11.5px] leading-snug text-blue-50/90">{step.t}</p>
           </div>
@@ -304,7 +304,7 @@ function BreathChain() {
       </div>
       <div className="grid grid-cols-2 gap-1.5 sm:gap-2 mt-2 text-[11px] sm:text-[12px] leading-snug">
         <p className="flex gap-1.5 rounded-xl bg-white/[0.04] border border-dashed border-white/20 px-2.5 py-1.5"><XCircle className="w-4 h-4 flex-shrink-0 text-[#fca5a5] mt-0.5" /><span><b className="text-[#fca5a5]">Memorised answer:</b> “To get more oxygen.” It names no process, so it earns little.</span></p>
-        <p className="flex gap-1.5 rounded-xl bg-[#5eead4]/10 border border-[#5eead4]/40 px-2.5 py-1.5"><CheckCircle2 className="w-4 h-4 flex-shrink-0 text-[#5eead4] mt-0.5" /><span><b className="text-[#5eead4]">Connected answer:</b> links respiration, the blood, the brain and the breathing muscles in order.</span></p>
+        <p className="flex gap-1.5 rounded-xl bg-[#C7A24A]/10 border border-[#f0c96a]/50 px-2.5 py-1.5"><CheckCircle2 className="w-4 h-4 flex-shrink-0 text-[#f0c96a] mt-0.5" /><span><b className="text-[#f0c96a]">Connected answer:</b> links respiration, the blood, the brain and the breathing muscles in order.</span></p>
       </div>
     </div>
   );
@@ -573,7 +573,7 @@ export default function BiologyTutorAlAinPage() {
       <StatsBar />
 
       {/* ── 02 BEYOND MEMORISATION ── */}
-      <section className="relative py-5 sm:py-7 bg-gradient-to-b from-white to-[#f0fbf8] overflow-hidden">
+      <section className="relative py-5 sm:py-7 bg-gradient-to-b from-white to-[#f4f7fc] overflow-hidden">
         <BioPattern />
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHead
@@ -585,14 +585,14 @@ export default function BiologyTutorAlAinPage() {
           <div className="grid lg:grid-cols-12 gap-2.5 sm:gap-4 items-stretch">
             <ul className="lg:col-span-5 grid grid-cols-2 lg:grid-cols-1 gap-1.5 sm:gap-2">
               {CHALLENGES.map(({ t, d, tag, Icon }, i) => (
-                <li key={t} className="group relative flex gap-2.5 sm:gap-3 rounded-2xl border border-[#d5ebe6] bg-white/90 backdrop-blur px-2.5 py-2 sm:px-3.5 sm:py-2.5 shadow-[0_2px_10px_rgba(15,118,110,0.06)] hover:shadow-[0_6px_20px_rgba(15,118,110,0.12)] hover:border-[#5eead4] transition-all">
-                  <span className="relative flex-shrink-0 w-9 h-9 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-white shadow-md" style={{ background: 'radial-gradient(circle at 30% 30%, #2dd4bf 0%, #0f766e 70%)' }}>
+                <li key={t} className="group relative flex gap-2.5 sm:gap-3 rounded-2xl border border-[#e3e9f2] bg-white/90 backdrop-blur px-2.5 py-2 sm:px-3.5 sm:py-2.5 shadow-[0_2px_10px_rgba(15,74,155,0.06)] hover:shadow-[0_6px_20px_rgba(15,74,155,0.14)] hover:border-[#C7A24A] transition-all">
+                  <span className="relative flex-shrink-0 w-9 h-9 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-white shadow-md" style={{ background: 'radial-gradient(circle at 30% 30%, #2f6fc4 0%, #0f4a9b 55%, #0a1f3d 100%)' }}>
                     <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                     <span className="absolute -bottom-1 -end-1 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#C7A24A] text-[#0a1f3d] text-[9px] sm:text-[10px] font-extrabold flex items-center justify-center ring-2 ring-white">{i + 1}</span>
                   </span>
                   <div className="min-w-0">
-                    <span className="sm:hidden inline-block text-[9px] font-extrabold uppercase tracking-[0.12em] text-[#0f766e] bg-[#ccfbf1] rounded-full px-1.5 py-px mb-0.5">{tag}</span>
-                    <h3 className="text-[12px] sm:text-[14px] font-extrabold text-[#0a1f3d] leading-tight mb-0.5 sm:flex sm:flex-wrap sm:items-center sm:gap-x-2">{t}<span className="hidden sm:inline-block text-[9.5px] font-extrabold uppercase tracking-[0.12em] text-[#0f766e] bg-[#ccfbf1] rounded-full px-2 py-px">{tag}</span></h3>
+                    <span className="sm:hidden inline-block text-[9px] font-extrabold uppercase tracking-[0.12em] text-[#8a6a1f] bg-[#f6eed8] rounded-full px-1.5 py-px mb-0.5">{tag}</span>
+                    <h3 className="text-[12px] sm:text-[14px] font-extrabold text-[#0a1f3d] leading-tight mb-0.5 sm:flex sm:flex-wrap sm:items-center sm:gap-x-2">{t}<span className="hidden sm:inline-block text-[9.5px] font-extrabold uppercase tracking-[0.12em] text-[#8a6a1f] bg-[#f6eed8] rounded-full px-2 py-px">{tag}</span></h3>
                     <p className="hidden sm:block text-[12px] text-[#4a5a72] leading-snug">{d}</p>
                   </div>
                 </li>
