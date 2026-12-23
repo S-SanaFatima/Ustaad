@@ -338,23 +338,18 @@ function LevelSteps() {
   return (
     <div className="relative overflow-hidden rounded-3xl text-white shadow-[0_18px_40px_rgba(10,31,61,0.22)]"
       style={{ background: `radial-gradient(120% 140% at 0% 0%, ${NAVY} 0%, ${INK} 55%, #021a42 100%)` }}>
-      {/* stepper */}
-      <div className="relative px-3 sm:px-8 pt-4 sm:pt-6">
-        <div className="absolute start-[10%] end-[10%] top-[calc(1rem+15px)] sm:top-[calc(1.5rem+19px)] h-[3px] rounded-full bg-white/15" aria-hidden="true">
-          <div className="h-full rounded-full transition-all duration-500" style={{ width: `${(on / (n - 1)) * 100}%`, background: GOLD }} />
-        </div>
-        <div role="tablist" aria-label="Levels" onKeyDown={onKey} className="relative grid grid-cols-5">
+      {/* staircase: each level a step higher than the last */}
+      <div className="px-3 sm:px-8 pt-4 sm:pt-6">
+        <div role="tablist" aria-label="Levels" onKeyDown={onKey} className="grid grid-cols-5 items-end gap-1.5 sm:gap-3 border-b-2 border-[#C7A24A]/60">
           {LEVELS.map((l, i) => {
-            const act = i === on, done = i < on;
+            const act = i === on;
             return (
               <button key={l.level} ref={(el) => { tabs.current[i] = el; }} type="button" role="tab" id={`bal-lv-tab-${i}`}
                 aria-selected={act} aria-controls={`bal-lv-panel-${i}`} tabIndex={act ? 0 : -1} onClick={() => setOn(i)}
-                className="group flex flex-col items-center gap-1.5 sm:gap-2 focus-visible:outline-none">
-                <span className={`relative flex items-center justify-center rounded-full font-extrabold transition-all duration-300 w-[32px] h-[32px] text-[12px] sm:w-[40px] sm:h-[40px] sm:text-[14px] group-focus-visible:ring-2 group-focus-visible:ring-[#f0c96a] group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-[#0a1f3d] ${act ? 'text-[#0a1f3d] scale-110 shadow-[0_0_0_6px_rgba(240,201,106,0.18)]' : done ? 'text-[#0a1f3d]' : 'bg-[#0d2f63] text-white/70 ring-1 ring-white/20 group-hover:ring-[#f0c96a]/70'}`}
-                  style={act || done ? { background: 'linear-gradient(135deg,#fde68a 0%,#f0c96a 45%,#C7A24A 100%)' } : undefined}>
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <span className={`text-center leading-tight font-extrabold transition-colors text-[11px] sm:text-[13.5px] ${act ? 'text-white' : 'text-white/60 group-hover:text-white/90'}`}>
+                style={{ ['--h' as string]: `${46 + i * 13}px`, ['--hs' as string]: `${58 + i * 20}px`, ...(act ? { background: 'linear-gradient(180deg,#fde68a 0%,#f0c96a 40%,#C7A24A 100%)' } : {}) }}
+                className={`relative h-[var(--h)] sm:h-[var(--hs)] rounded-t-xl sm:rounded-t-2xl px-1 sm:px-3 pt-1.5 sm:pt-2.5 flex flex-col items-center sm:items-start text-center sm:text-start transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f0c96a] ${act ? 'text-[#0a1f3d] shadow-[0_-8px_24px_rgba(240,201,106,0.25)]' : 'bg-white/[0.07] text-white/75 ring-1 ring-inset ring-white/10 hover:bg-white/[0.13] hover:text-white'}`}>
+                <span className={`text-[10px] sm:text-[11px] font-extrabold tracking-[0.12em] ${act ? 'text-[#0a1f3d]/70' : 'text-[#f0c96a]'}`}>{String(i + 1).padStart(2, '0')}</span>
+                <span className="text-[11px] sm:text-[14px] font-extrabold leading-tight">
                   <span className="sm:hidden">{l.short}</span><span className="hidden sm:inline">{l.level}</span>
                 </span>
               </button>
@@ -367,17 +362,7 @@ function LevelSteps() {
         {LEVELS.map((l, i) => (
           <div key={l.level} role="tabpanel" id={`bal-lv-panel-${i}`} aria-labelledby={`bal-lv-tab-${i}`} hidden={i !== on}
             className="grid sm:grid-cols-12 gap-2.5 sm:gap-4 items-stretch">
-            <div className="hidden sm:flex sm:col-span-3 flex-col items-center justify-center rounded-2xl bg-white/[0.04] ring-1 ring-white/10 p-2.5">
-              <img src="/images/biology/areas/biology-genetics.webp" alt="" width={480} height={480} loading="lazy" decoding="async"
-                className="w-[84px] h-[84px] rounded-xl object-cover" />
-              <p className="mt-2 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#f0c96a]">How deep it goes</p>
-              <div className="mt-1.5 flex items-end gap-1" aria-hidden="true">
-                {LEVELS.map((_, k) => (
-                  <span key={k} className="w-3 rounded-sm" style={{ height: `${8 + k * 5}px`, background: k <= i ? 'linear-gradient(180deg,#fde68a,#C7A24A)' : 'rgba(255,255,255,0.14)' }} />
-                ))}
-              </div>
-            </div>
-            <div className="sm:col-span-9 flex flex-col gap-2 sm:gap-3">
+            <div className="sm:col-span-12 flex flex-col gap-2 sm:gap-3">
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
                 <h3 className="text-[17px] sm:text-[22px] font-extrabold leading-tight" style={GOLD_TEXT}>{l.level}</h3>
                 <p className="text-[11.5px] sm:text-[13px] text-white/65 leading-tight">{l.who}</p>
