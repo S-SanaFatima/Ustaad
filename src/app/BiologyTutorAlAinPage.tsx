@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import {
   ChevronDown, MessageCircle, CheckCircle2, Microscope, Dna, HeartPulse, Leaf, Trees, Bird,
   PenTool, BookOpen, ListOrdered, LineChart, ClipboardCheck, Laptop, FileText, Video, CalendarCheck, Target, Users,
-  XCircle, Lightbulb, AlertTriangle,
+  XCircle, Lightbulb, AlertTriangle, X,
 } from 'lucide-react';
 import { Layout, StatsBar } from './shared';
 import SEOHead from './shared/SEOHead';
@@ -237,51 +237,83 @@ function SectionHead({ eyebrow, title, intro, short }: { eyebrow: string; title:
   );
 }
 
-/* Six areas of biology as tabs */
-function AreaTabs() {
-  const [active, setActive] = useState(0);
-  const a = AREAS[active];
-  const rows = [
-    { h: 'The idea that unlocks it', v: a.idea, Icon: Lightbulb, c: NAVY },
-    { h: 'Diagrams to master', v: a.draw, Icon: PenTool, c: '#8a6a1f' },
-    { h: 'Where answers go wrong', v: a.trap, Icon: AlertTriangle, c: '#9b2c2c' },
-  ];
+/* Six areas of biology: a row of picture cards; choosing one opens its details in a dialog.
+   All six detail cards stay in the page (hidden until opened) so their text is crawlable. */
+function AreaCards() {
+  const [open, setOpen] = useState<number | null>(null);
+  useEffect(() => {
+    if (open === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setOpen(null);
+      window.setTimeout(() => document.getElementById(`bal-card-${AREAS[open].key}`)?.focus(), 0);
+    };
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    document.getElementById(`bal-close-${open}`)?.focus();
+    return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', onKey); };
+  }, [open]);
+  const close = () => {
+    const last = open;
+    setOpen(null);
+    if (last !== null) window.setTimeout(() => document.getElementById(`bal-card-${AREAS[last].key}`)?.focus(), 0);
+  };
   return (
     <div>
-      <div role="tablist" aria-label="Areas of biology" className="flex lg:justify-center gap-1.5 sm:gap-2 overflow-x-auto pb-2 sm:pb-3 -mx-4 px-4 sm:mx-0 sm:px-0">
-        {AREAS.map((x, i) => {
-          const on = i === active;
-          return (
-            <button key={x.key} type="button" role="tab" id={`bal-tab-${x.key}`} aria-selected={on} aria-controls={`bal-panel-${x.key}`} aria-label={x.name} onClick={() => setActive(i)}
-              className={`flex-shrink-0 inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 sm:px-4 sm:py-2 text-[12px] sm:text-[13.5px] font-bold transition-all ${on ? 'text-white border-transparent shadow-[0_6px_16px_rgba(15,74,155,0.25)]' : 'bg-white text-[#0a1f3d] border-[#e3e9f2] hover:border-[#C7A24A]'}`}
-              style={on ? { background: `linear-gradient(120deg, ${NAVY} 0%, ${INK} 100%)` } : undefined}>
-              <x.Icon className="w-4 h-4" style={{ color: on ? '#f0c96a' : NAVY }} aria-hidden="true" />{x.short}
+      <ul className="grid grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-4">
+        {AREAS.map((x, i) => (
+          <li key={x.key}>
+            <button type="button" id={`bal-card-${x.key}`} onClick={() => setOpen(i)} aria-haspopup="dialog" aria-label={x.name}
+              className="group w-full h-full flex flex-col items-center rounded-2xl sm:rounded-3xl px-2 pt-3 pb-3 sm:pt-5 sm:pb-4 text-white border border-white/10 shadow-[0_10px_24px_rgba(10,31,61,0.16)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(10,31,61,0.28)] hover:border-[#C7A24A]/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A24A]"
+              style={{ background: `radial-gradient(120% 120% at 100% 0%, ${NAVY} 0%, ${INK} 70%)` }}>
+              <span className="block w-[78px] h-[78px] sm:w-[120px] sm:h-[120px] transition-transform duration-300 group-hover:scale-105"><AreaArt k={x.key} uid={`ac${i}`} /></span>
+              <span className="mt-1.5 sm:mt-3 text-[10px] font-extrabold tracking-[0.14em] text-[#f0c96a]">{String(i + 1).padStart(2, '0')}</span>
+              <span className="text-[12.5px] sm:text-[15px] font-extrabold leading-tight">{x.short}</span>
             </button>
+          </li>
+        ))}
+      </ul>
+
+      {/* dialog: every area is rendered, only the chosen one is shown */}
+      <div className={open === null ? 'hidden' : 'fixed inset-0 z-[99999] flex items-center justify-center p-3 sm:p-6 bg-[#0a1f3d]/70 backdrop-blur-[6px]'}
+        onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
+        {AREAS.map((a, i) => {
+          const rows = [
+            { h: 'The idea that unlocks it', v: a.idea, Icon: Lightbulb, c: NAVY },
+            { h: 'Diagrams to master', v: a.draw, Icon: PenTool, c: '#8a6a1f' },
+            { h: 'Where answers go wrong', v: a.trap, Icon: AlertTriangle, c: '#9b2c2c' },
+          ];
+          return (
+            <motion.div key={a.key} role="dialog" aria-modal="true" aria-labelledby={`bal-dlg-${a.key}`}
+              initial={false} animate={open === i ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.96 }} transition={{ duration: 0.22 }}
+              className={`${open === i ? 'grid' : 'hidden'} relative w-full max-w-3xl max-h-[92vh] overflow-y-auto md:grid-cols-[230px_1fr] rounded-3xl bg-white shadow-[0_30px_80px_rgba(0,0,0,0.35)]`}>
+              <button type="button" id={`bal-close-${i}`} onClick={close} aria-label="Close"
+                className="absolute top-3 end-3 z-10 w-9 h-9 rounded-full flex items-center justify-center bg-white/90 text-[#0a1f3d] shadow-md hover:bg-[#f6eed8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A24A]">
+                <X className="w-5 h-5" aria-hidden="true" />
+              </button>
+              <div className="flex md:flex-col items-center md:justify-center gap-3 px-4 py-4 md:p-6 text-white" style={{ background: `radial-gradient(120% 120% at 100% 0%, ${NAVY} 0%, ${INK} 70%)` }}>
+                <div className="w-20 h-20 md:w-[160px] md:h-[160px] flex-shrink-0"><AreaArt k={a.key} uid={`ad${i}`} /></div>
+                <div className="md:text-center pe-10 md:pe-0">
+                  <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#f0c96a]">{String(i + 1).padStart(2, '0')} / {String(AREAS.length).padStart(2, '0')}</p>
+                  <h3 id={`bal-dlg-${a.key}`} className="text-[18px] sm:text-[21px] font-extrabold leading-tight">{a.name}</h3>
+                </div>
+              </div>
+              <div className="p-5 sm:p-7">
+                <p className="text-[13.5px] sm:text-[15px] text-[#4a5a72] leading-relaxed mb-3 sm:mb-4 md:pe-8">{a.learn}</p>
+                <ul className="divide-y divide-[#eef2f7]">
+                  {rows.map((r) => (
+                    <li key={r.h} className="flex gap-3 py-2.5 sm:py-3">
+                      <r.Icon className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: r.c }} aria-hidden="true" />
+                      <p className="text-[13px] sm:text-[14px] text-[#334155] leading-snug"><b className="font-extrabold" style={{ color: r.c }}>{r.h}:</b> {r.v}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </motion.div>
           );
         })}
       </div>
-      <motion.div key={a.key} role="tabpanel" id={`bal-panel-${a.key}`} aria-labelledby={`bal-tab-${a.key}`}
-        initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}
-        className="grid md:grid-cols-[230px_1fr] rounded-3xl bg-white border border-[#e3e9f2] overflow-hidden shadow-[0_16px_36px_rgba(10,31,61,0.07)]">
-        <div className="relative flex md:flex-col items-center md:justify-center gap-3 px-4 py-3 md:p-6 text-white" style={{ background: `radial-gradient(120% 120% at 100% 0%, ${NAVY} 0%, ${INK} 70%)` }}>
-          <div className="w-14 h-14 md:w-[150px] md:h-[150px] flex-shrink-0"><AreaArt k={a.key} /></div>
-          <div className="md:text-center">
-            <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#f0c96a]">{String(active + 1).padStart(2, '0')} / {String(AREAS.length).padStart(2, '0')}</p>
-            <h3 className="text-[16px] sm:text-[19px] font-extrabold leading-tight">{a.name}</h3>
-          </div>
-        </div>
-        <div className="p-4 sm:p-6">
-          <p className="text-[12.5px] sm:text-[14.5px] text-[#4a5a72] leading-snug sm:leading-relaxed mb-3 sm:mb-4">{a.learn}</p>
-          <ul className="divide-y divide-[#eef2f7]">
-            {rows.map((r) => (
-              <li key={r.h} className="flex gap-3 py-2 sm:py-2.5">
-                <r.Icon className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0 mt-0.5" style={{ color: r.c }} aria-hidden="true" />
-                <p className="text-[12px] sm:text-[13.5px] text-[#334155] leading-snug"><b className="font-extrabold" style={{ color: r.c }}>{r.h}:</b> {r.v}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </motion.div>
     </div>
   );
 }
@@ -455,10 +487,10 @@ export default function BiologyTutorAlAinPage() {
           <SectionHead
             eyebrow="What students learn"
             title="Six areas of biology, and what makes each one click"
-            intro="Almost every school biology course is built from these six areas. Choose one to see what is taught and where answers usually go wrong."
-            short="Choose an area to see what is taught and where answers go wrong."
+            intro="Almost every school biology course is built from these six areas. Tap a card to see what is taught and where answers usually go wrong."
+            short="Tap a card to see what is taught and where answers go wrong."
           />
-          <AreaTabs />
+          <AreaCards />
         </div>
       </section>
 

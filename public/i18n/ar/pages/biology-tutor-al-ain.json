@@ -39,7 +39,6 @@
  "Connected answer:": "إجابة مترابطة:",
  "links respiration, the blood, the brain and the breathing muscles in order.": "تربط التنفس الخلوي والدم والدماغ وعضلات التنفس بالترتيب الصحيح.",
  "What students learn": "ما يتعلمه الطلاب",
- "Choose an area to see what is taught and where answers go wrong.": "اختر مجالًا لترى ما يُدرَّس فيه وأين تخطئ الإجابات عادة.",
  "Cell biology": "بيولوجيا الخلية",
  "Genetics and inheritance": "علم الوراثة والتوارث",
  "Human physiology": "وظائف أعضاء الإنسان",
@@ -244,5 +243,7 @@
  "Ecology": "علم البيئة",
  "Evolution": "التطور",
  "Six areas of biology, and what makes each one click": "ستة مجالات في علم الأحياء، وما يجعل كل مجال منها مفهومًا",
- "Almost every school biology course is built from these six areas. Choose one to see what is taught and where answers usually go wrong.": "يتكوّن كل منهج مدرسي للأحياء تقريبًا من هذه المجالات الستة. اختر مجالًا لترى ما يُدرَّس وأين تخطئ الإجابات عادةً."
+ "Almost every school biology course is built from these six areas. Tap a card to see what is taught and where answers usually go wrong.": "يتكوّن كل منهج مدرسي للأحياء تقريبًا من هذه المجالات الستة. اضغط على بطاقة لترى ما يُدرَّس وأين تخطئ الإجابات عادةً.",
+ "Tap a card to see what is taught and where answers go wrong.": "اضغط على بطاقة لترى ما يُدرَّس وأين تخطئ الإجابات.",
+ "Close": "إغلاق"
 }

@@ -295,45 +295,46 @@ export function BodyMap({ active, onPick }: { active: number; onPick: (i: number
 }
 
 /* ── Pictures for the six areas of biology (navy panel) ── */
-export function AreaArt({ k }: { k: string }) {
+export function AreaArt({ k, uid = 'aa' }: { k: string; uid?: string }) {
+  const u = uid;
   let art: ReactNode = null;
-  if (k === 'cells') art = <g transform="translate(60 60) scale(0.52)"><PlantCell id="aa-cell" /></g>;
-  if (k === 'genetics') art = <g transform="translate(60 8)"><Helix id="aa-dna" h={104} amp={24} turns={1.4} rungs={10} width={4} node={3.2} /></g>;
+  if (k === 'cells') art = <g transform="translate(60 60) scale(0.52)"><PlantCell id={`${u}-cell`} /></g>;
+  if (k === 'genetics') art = <g transform="translate(60 8)"><Helix id={`${u}-dna`} h={104} amp={24} turns={1.4} rungs={10} width={4} node={3.2} /></g>;
   if (k === 'physiology') art = (
     <g>
       <defs>
-        <radialGradient id="aa-heart" cx="0.38" cy="0.32" r="0.8"><stop offset="0" stopColor="#fecaca" /><stop offset="0.5" stopColor="#ef4444" /><stop offset="1" stopColor="#7f1d1d" /></radialGradient>
-        <linearGradient id="aa-ao" x1="0" x2="1"><stop offset="0" stopColor="#fde68a" /><stop offset="1" stopColor={GOLD_D} /></linearGradient>
+        <radialGradient id={`${u}-heart`} cx="0.38" cy="0.32" r="0.8"><stop offset="0" stopColor="#fecaca" /><stop offset="0.5" stopColor="#ef4444" /><stop offset="1" stopColor="#7f1d1d" /></radialGradient>
+        <linearGradient id={`${u}-ao`} x1="0" x2="1"><stop offset="0" stopColor="#fde68a" /><stop offset="1" stopColor={GOLD_D} /></linearGradient>
       </defs>
       <path d="M46 40 V16" stroke={BLUE} strokeWidth="7" strokeLinecap="round" />
       <path d="M64 44 C64 30 56 22 46 26" fill="none" stroke="#60a5fa" strokeWidth="6" strokeLinecap="round" />
-      <path d="M56 44 C56 22 76 12 88 22 C92 26 92 32 90 36" fill="none" stroke="url(#aa-ao)" strokeWidth="7" strokeLinecap="round" />
-      <path d="M60 106 C34 90 22 72 24 56 C26 42 38 34 50 38 C55 40 58 44 60 48 C62 44 66 40 72 38 C84 34 96 42 96 56 C98 72 86 90 60 106 Z" fill="url(#aa-heart)" />
+      <path d="M56 44 C56 22 76 12 88 22 C92 26 92 32 90 36" fill="none" stroke={`url(#${u}-ao)`} strokeWidth="7" strokeLinecap="round" />
+      <path d="M60 106 C34 90 22 72 24 56 C26 42 38 34 50 38 C55 40 58 44 60 48 C62 44 66 40 72 38 C84 34 96 42 96 56 C98 72 86 90 60 106 Z" fill={`url(#${u}-heart)`} />
       <path d="M62 50 C58 64 60 80 66 96 M70 52 C76 62 80 72 80 82" fill="none" stroke={GOLD} strokeOpacity="0.8" strokeWidth="1.6" strokeLinecap="round" />
       <ellipse cx="40" cy="54" rx="7" ry="4.5" fill="#fff" fillOpacity="0.3" transform="rotate(-30 40 54)" />
     </g>);
   if (k === 'plants') art = (
     <g>
       <defs>
-        <radialGradient id="aa-sun" cx="0.4" cy="0.4" r="0.6"><stop offset="0" stopColor="#fff7d6" /><stop offset="0.6" stopColor={GOLD} /><stop offset="1" stopColor={GOLD_D} /></radialGradient>
+        <radialGradient id={`${u}-sun`} cx="0.4" cy="0.4" r="0.6"><stop offset="0" stopColor="#fff7d6" /><stop offset="0.6" stopColor={GOLD} /><stop offset="1" stopColor={GOLD_D} /></radialGradient>
       </defs>
       <g stroke={GOLD} strokeWidth="2" strokeLinecap="round" strokeOpacity="0.8">
         {[0, 45, 90, 135, 180, 225, 270, 315].map(d => <line key={d} x1={94 + 15 * Math.cos(d * Math.PI / 180)} y1={24 + 15 * Math.sin(d * Math.PI / 180)} x2={94 + 21 * Math.cos(d * Math.PI / 180)} y2={24 + 21 * Math.sin(d * Math.PI / 180)} />)}
       </g>
-      <circle cx="94" cy="24" r="11" fill="url(#aa-sun)" />
-      <g transform="translate(50 66) rotate(-38) scale(0.5)"><LeafArt id="aa-leaf" /></g>
+      <circle cx="94" cy="24" r="11" fill={`url(#${u}-sun)`} />
+      <g transform="translate(50 66) rotate(-38) scale(0.5)"><LeafArt id={`${u}-leaf`} /></g>
       {[[86, 66, 4], [96, 78, 3], [84, 88, 2.4]].map(([x, y, r]) => <circle key={x + y} cx={x} cy={y} r={r} fill="none" stroke={BLUE_L} strokeOpacity="0.8" strokeWidth="1.3" />)}
     </g>);
   if (k === 'ecology') art = (
     <g>
       <defs>
-        <linearGradient id="aa-t1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fde68a" /><stop offset="1" stopColor={GOLD_D} /></linearGradient>
-        <linearGradient id="aa-t2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor={BLUE_L} /><stop offset="1" stopColor="#2563eb" /></linearGradient>
-        <linearGradient id="aa-t3" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#86efac" /><stop offset="1" stopColor="#15803d" /></linearGradient>
+        <linearGradient id={`${u}-t1`} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fde68a" /><stop offset="1" stopColor={GOLD_D} /></linearGradient>
+        <linearGradient id={`${u}-t2`} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor={BLUE_L} /><stop offset="1" stopColor="#2563eb" /></linearGradient>
+        <linearGradient id={`${u}-t3`} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#86efac" /><stop offset="1" stopColor="#15803d" /></linearGradient>
       </defs>
-      <path d="M60 12 L78 44 H42 Z" fill="url(#aa-t1)" />
-      <path d="M40 48 H80 L94 76 H26 Z" fill="url(#aa-t2)" fillOpacity="0.9" />
-      <path d="M24 80 H96 L110 108 H10 Z" fill="url(#aa-t3)" fillOpacity="0.9" />
+      <path d="M60 12 L78 44 H42 Z" fill={`url(#${u}-t1)`} />
+      <path d="M40 48 H80 L94 76 H26 Z" fill={`url(#${u}-t2)`} fillOpacity="0.9" />
+      <path d="M24 80 H96 L110 108 H10 Z" fill={`url(#${u}-t3)`} fillOpacity="0.9" />
       <circle cx="60" cy="33" r="3.2" fill="#0a1f3d" fillOpacity="0.55" />
       {[48, 60, 72].map(x => <circle key={x} cx={x} cy="64" r="2.8" fill="#0a1f3d" fillOpacity="0.45" />)}
       {[26, 38, 50, 62, 74, 86, 98, 32, 44, 56, 68, 80, 92].map((x, i) => <circle key={i} cx={x} cy={i < 7 ? 98 : 90} r="2.2" fill="#052e16" fillOpacity="0.45" />)}
@@ -341,24 +342,24 @@ export function AreaArt({ k }: { k: string }) {
   if (k === 'evolution') art = (
     <g>
       <defs>
-        <linearGradient id="aa-br" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="108" y2="20"><stop offset="0" stopColor="#2563eb" /><stop offset="1" stopColor={BLUE_L} /></linearGradient>
-        <radialGradient id="aa-nd" cx="0.35" cy="0.35" r="0.7"><stop offset="0" stopColor="#fff7d6" /><stop offset="0.6" stopColor={GOLD} /><stop offset="1" stopColor={GOLD_D} /></radialGradient>
+        <linearGradient id={`${u}-br`} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="108" y2="20"><stop offset="0" stopColor="#2563eb" /><stop offset="1" stopColor={BLUE_L} /></linearGradient>
+        <radialGradient id={`${u}-nd`} cx="0.35" cy="0.35" r="0.7"><stop offset="0" stopColor="#fff7d6" /><stop offset="0.6" stopColor={GOLD} /><stop offset="1" stopColor={GOLD_D} /></radialGradient>
       </defs>
       <path d="M26 110 Q60 104 94 110" fill="none" stroke={BLUE_L} strokeOpacity="0.4" strokeWidth="1.5" />
-      <g fill="none" stroke="url(#aa-br)" strokeLinecap="round">
+      <g fill="none" stroke={`url(#${u}-br)`} strokeLinecap="round">
         <path d="M60 106 V78" strokeWidth="6" />
         <path d="M60 80 C50 72 38 62 34 52 M60 80 C70 72 82 62 86 52" strokeWidth="4.5" />
         <path d="M34 54 C28 44 22 34 18 24 M34 54 C38 44 42 36 44 26 M86 54 C82 44 78 36 76 26 M86 54 C92 46 98 40 102 32" strokeWidth="3" />
       </g>
-      {[[18, 22, 6], [44, 24, 5], [76, 24, 6.5], [102, 30, 5], [34, 53, 3.5], [86, 53, 3.5]].map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill="url(#aa-nd)" />)}
+      {[[18, 22, 6], [44, 24, 5], [76, 24, 6.5], [102, 30, 5], [34, 53, 3.5], [86, 53, 3.5]].map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill={`url(#${u}-nd)`} />)}
       <circle cx="18" cy="22" r="10" fill="none" stroke={GOLD} strokeOpacity="0.25" />
     </g>);
   return (
     <svg viewBox="0 0 120 120" className="w-full h-full" aria-hidden="true">
       <defs>
-        <radialGradient id="aa-halo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#3b82f6" stopOpacity="0.28" /><stop offset="1" stopColor="#3b82f6" stopOpacity="0" /></radialGradient>
+        <radialGradient id={`${u}-halo`} cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#3b82f6" stopOpacity="0.28" /><stop offset="1" stopColor="#3b82f6" stopOpacity="0" /></radialGradient>
       </defs>
-      <circle cx="60" cy="60" r="58" fill="url(#aa-halo)" />
+      <circle cx="60" cy="60" r="58" fill={`url(#${u}-halo)`} />
       {art}
     </svg>
   );
