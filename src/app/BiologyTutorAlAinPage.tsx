@@ -185,21 +185,6 @@ const FAQS = [
 
 /* ── Small components ────────────────────────────────────────────────── */
 
-/* Faint cell / molecule pattern for section backgrounds */
-function BioPattern({ className = '' }: { className?: string }) {
-  return (
-    <svg aria-hidden="true" className={`absolute inset-0 w-full h-full pointer-events-none ${className}`}>
-      <defs>
-        <pattern id="bio-hex" width="56" height="48" patternUnits="userSpaceOnUse">
-          <path d="M14 0 L42 0 L56 24 L42 48 L14 48 L0 24 Z" fill="none" stroke="#0f4a9b" strokeOpacity="0.07" strokeWidth="1" />
-          <circle cx="28" cy="24" r="2" fill="#C7A24A" fillOpacity="0.08" />
-        </pattern>
-      </defs>
-      <rect width="100%" height="100%" fill="url(#bio-hex)" />
-    </svg>
-  );
-}
-
 /* Body map for "Explain why a person breathes faster while running": six numbered points on the
    organs involved, joined in order by a dotted line (no arrows). Tapping a point shows that step. */
 const BODY_POINTS = [
@@ -598,7 +583,7 @@ export default function BiologyTutorAlAinPage() {
               style={{ background: 'linear-gradient(135deg,#1e5bb3,#0f4a9b,#0a3a79)', boxShadow: '0 4px 16px rgba(15,74,155,0.5)' }}>
               Book Your First Session
             </a>
-            <a href={WA_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 w-full max-w-[290px] sm:w-auto sm:max-w-none sm:min-w-[220px] px-6 h-11 rounded-full font-bold text-xs sm:text-sm text-white bg-[#0a6e62] hover:bg-[#075e54] transition-all hover:-translate-y-0.5 shadow-md">
+            <a href={WA_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 w-full max-w-[290px] sm:w-auto sm:max-w-none sm:min-w-[220px] px-6 h-11 rounded-full font-bold text-xs sm:text-sm text-white bg-[#25D366] hover:bg-[#1ebe5a] transition-all hover:-translate-y-0.5 shadow-md">
               <MessageCircle className="w-4 h-4" /> WhatsApp Us
             </a>
           </div>
@@ -616,7 +601,6 @@ export default function BiologyTutorAlAinPage() {
 
       {/* ── 02 BEYOND MEMORISATION ── */}
       <section className="relative py-6 sm:py-10 bg-gradient-to-b from-white to-[#f4f7fc] overflow-hidden">
-        <BioPattern />
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHead
             eyebrow="Beyond memorisation"
@@ -641,7 +625,6 @@ export default function BiologyTutorAlAinPage() {
 
       {/* ── 03 AREAS OF BIOLOGY ── */}
       <section className="relative py-6 sm:py-10 bg-[#f4f7fc] overflow-hidden">
-        <BioPattern />
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHead
             eyebrow="What students learn"
@@ -835,7 +818,7 @@ export default function BiologyTutorAlAinPage() {
             </p>
             <div className="relative flex flex-col sm:flex-row justify-center items-center gap-2.5">
               <a href={BOOKING} className="inline-flex items-center justify-center w-full sm:w-auto sm:min-w-[190px] h-10 px-6 rounded-full font-bold text-sm text-white shadow-md hover:brightness-110 transition" style={{ background: GOLD }}>Book a Biology Lesson</a>
-              <a href={WA_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 w-full sm:w-auto sm:min-w-[190px] h-10 px-6 rounded-full font-bold text-sm text-white bg-[#0a6e62] hover:bg-[#075e54] shadow-md transition">
+              <a href={WA_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 w-full sm:w-auto sm:min-w-[190px] h-10 px-6 rounded-full font-bold text-sm text-white bg-[#25D366] hover:bg-[#1ebe5a] shadow-md transition">
                 <MessageCircle className="w-4 h-4" /> WhatsApp Us
               </a>
             </div>
