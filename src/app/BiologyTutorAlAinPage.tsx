@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { motion } from 'motion/react';
 import {
-  ChevronDown, MessageCircle, CheckCircle2, Microscope, Dna, HeartPulse, Leaf, Trees, Bird, Sprout,
+  ChevronDown, MessageCircle, CheckCircle2, Microscope, Dna, HeartPulse, Leaf, Trees, Bird,
   PenTool, BookOpen, ListOrdered, LineChart, ClipboardCheck, Laptop, FileText, Video, CalendarCheck, Target, Users,
   Languages, Network, RefreshCw, XCircle, Lightbulb, AlertTriangle,
 } from 'lucide-react';
@@ -25,7 +25,7 @@ import { breadcrumbSchema, faqSchema } from './shared/schemas';
  * - /biology-tutor-dubai: examiner marking, a 6-mark answer marked point by point, term timeline, HL or SL.
  * - /biology-tutor-abu-dhabi: the medicine pathway and learning gaps.
  * - /biology: the UAE-wide subject hub.
- * - This page: one exam question traced across six linked ideas, seven areas of biology as tabs,
+ * - This page: one exam question traced across six linked ideas, six areas of biology as tabs,
  *   one topic (DNA) followed from Year 7 to A-Level, IB and AP, a label-the-cell self-test,
  *   five study skills and a checklist for judging any biology tutor.
  *
@@ -108,13 +108,6 @@ const AREAS: Area[] = [
     idea: 'Individuals do not evolve. Variation is already there, and the environment decides which variants survive and reproduce.',
     draw: 'Classification keys and evolutionary trees.',
     trap: 'Writing that bacteria “become resistant because they need to”, instead of explaining selection of a mutation that was already present.',
-  },
-  {
-    key: 'reproduction', short: 'Reproduction', name: 'Reproduction and development', Icon: Sprout,
-    learn: 'Sexual and asexual reproduction, mitosis and meiosis, the menstrual cycle and its hormones, fertilisation and development, and reproduction in flowering plants.',
-    idea: 'Mitosis makes identical cells for growth and repair. Meiosis makes varied gametes with half the number of chromosomes.',
-    draw: 'Hormone levels across the menstrual cycle, and the parts of a flower.',
-    trap: 'Swapping the jobs of FSH, LH, oestrogen and progesterone, or mixing up mitosis and meiosis.',
   },
 ];
 
@@ -377,7 +370,7 @@ function HeroLife() {
   );
 }
 
-/* Seven areas of biology as tabs */
+/* Six areas of biology as tabs */
 /* Line drawings for each area of biology, on the navy panel (gold and pale blue, no arrows) */
 function AreaArt({ k }: { k: string }) {
   const G = '#f0c96a', B = '#93c5fd';
@@ -431,13 +424,6 @@ function AreaArt({ k }: { k: string }) {
       <path d="M60 108 V74 M60 74 L32 50 M60 74 L88 50 M32 50 L18 24 M32 50 L44 24 M88 50 L76 24 M88 50 L102 30" stroke={B} strokeWidth="2.6" />
       {[[18, 24], [44, 24], [76, 24], [102, 30]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="6" stroke={G} strokeWidth="2.4" fill={i === 2 ? G : 'none'} />)}
     </g>);
-  if (k === 'reproduction') art = (
-    <g {...common}>
-      <circle cx="34" cy="60" r="25" stroke={G} strokeWidth="2.8" />
-      <circle cx="86" cy="60" r="25" stroke={B} strokeWidth="2.8" />
-      <path d="M24 50 L34 64 M34 50 L24 64 M36 56 L44 68 M44 56 L36 68" stroke={G} strokeWidth="2" />
-      <path d="M76 50 L86 64 M86 50 L76 64 M88 56 L96 68 M96 56 L88 68" stroke={B} strokeWidth="2" />
-    </g>);
   return <svg viewBox="0 0 120 120" className="w-full h-full" aria-hidden="true">{art}</svg>;
 }
 
@@ -469,7 +455,7 @@ function AreaTabs() {
         <div className="relative flex md:flex-col items-center md:justify-center gap-3 px-4 py-3 md:p-6 text-white" style={{ background: `radial-gradient(120% 120% at 100% 0%, ${NAVY} 0%, ${INK} 70%)` }}>
           <div className="w-14 h-14 md:w-[150px] md:h-[150px] flex-shrink-0"><AreaArt k={a.key} /></div>
           <div className="md:text-center">
-            <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#f0c96a]">{String(active + 1).padStart(2, '0')} / 07</p>
+            <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#f0c96a]">{String(active + 1).padStart(2, '0')} / {String(AREAS.length).padStart(2, '0')}</p>
             <h3 className="text-[16px] sm:text-[19px] font-extrabold leading-tight">{a.name}</h3>
           </div>
         </div>
@@ -659,8 +645,8 @@ export default function BiologyTutorAlAinPage() {
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHead
             eyebrow="What students learn"
-            title="Seven areas of biology, and what makes each one click"
-            intro="Almost every school biology course is built from these seven areas. Choose one to see what is taught and where answers usually go wrong."
+            title="Six areas of biology, and what makes each one click"
+            intro="Almost every school biology course is built from these six areas. Choose one to see what is taught and where answers usually go wrong."
             short="Choose an area to see what is taught and where answers go wrong."
           />
           <AreaTabs />
