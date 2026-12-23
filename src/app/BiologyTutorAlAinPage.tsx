@@ -49,11 +49,11 @@ const linkCls = 'text-[#0f4a9b] font-semibold underline decoration-[#0f4a9b]/30 
 
 /* ── Content ─────────────────────────────────────────────────────────── */
 
-const CHALLENGES: { t: string; d: string; tag: string; Icon: typeof Microscope }[] = [
-  { tag: 'Terminology', Icon: Languages, t: 'A new language', d: 'Biology brings hundreds of new terms, and many sound alike. Learning the word roots (photo means light, lysis means splitting) makes them easier to remember and harder to mix up.' },
-  { tag: 'Physiology', Icon: Network, t: 'Systems that depend on each other', d: 'A topic learned in one chapter is often examined alongside another. Breathing, blood and the nervous system appear in a single question.' },
-  { tag: 'Sequences', Icon: RefreshCw, t: 'Processes with an order', d: 'Protein synthesis, the menstrual cycle and the nitrogen cycle happen in steps. A step in the wrong place costs the mark.' },
-  { tag: 'Application', Icon: Microscope, t: 'Unfamiliar examples', d: 'Exam questions describe an organism or an experiment your child has never seen and ask them to apply what they know to it.' },
+const CHALLENGES: { t: string; d: string; Icon: typeof Microscope }[] = [
+  { Icon: Languages, t: 'A new language', d: 'Hundreds of new terms, and many sound alike.' },
+  { Icon: Network, t: 'Systems that depend on each other', d: 'One question can cover breathing, blood and nerves.' },
+  { Icon: RefreshCw, t: 'Processes with an order', d: 'A step in the wrong place costs the mark.' },
+  { Icon: Microscope, t: 'Unfamiliar examples', d: 'Exams use organisms your child has never seen.' },
 ];
 
 const CHAIN = [
@@ -65,52 +65,52 @@ const CHAIN = [
   { tag: 'Circulation', t: 'The heart beats faster, so haemoglobin delivers that oxygen to the muscles sooner.' },
 ];
 
-type Area = { key: string; name: string; Icon: typeof Microscope; learn: string; idea: string; draw: string; trap: string };
+type Area = { key: string; short: string; name: string; Icon: typeof Microscope; learn: string; idea: string; draw: string; trap: string };
 const AREAS: Area[] = [
   {
-    key: 'cells', name: 'Cell biology', Icon: Microscope,
+    key: 'cells', short: 'Cells', name: 'Cell biology', Icon: Microscope,
     learn: 'The parts of a cell and what each one does, how animal, plant and bacterial cells differ, microscopes and magnification, and how substances cross membranes by diffusion, osmosis and active transport.',
     idea: 'Structure explains function. A root hair cell is long and thin because its job is to absorb water.',
     draw: 'Plant and animal cells as seen under a light microscope, and electron micrographs at A-Level and IB.',
     trap: 'Mixing up the cell wall and the cell membrane, and forgetting to convert units when using magnification = image size ÷ actual size.',
   },
   {
-    key: 'genetics', name: 'Genetics and inheritance', Icon: Dna,
+    key: 'genetics', short: 'Genetics', name: 'Genetics and inheritance', Icon: Dna,
     learn: 'DNA, genes and alleles, how characteristics pass from parents to children, genetic crosses, mutation, and at higher levels how a gene is used to make a protein.',
     idea: 'The genotype is the set of instructions. The phenotype is what those instructions produce in a particular environment.',
     draw: 'Punnett squares and family pedigree charts.',
     trap: 'Using gene and allele as if they mean the same thing, and drawing a cross without first writing the parents’ gametes.',
   },
   {
-    key: 'physiology', name: 'Human physiology', Icon: HeartPulse,
+    key: 'physiology', short: 'Physiology', name: 'Human physiology', Icon: HeartPulse,
     learn: 'Digestion, breathing, circulation, the nervous and hormone systems, homeostasis and defence against disease, each studied as a system that keeps cells alive.',
     idea: 'Every organ system supplies or protects cells: oxygen and glucose in, waste out, and conditions kept steady.',
     draw: 'The heart and its vessels, the gas exchange system, a reflex arc and the nephron.',
     trap: 'Writing that the heart “pumps oxygen”, or that every artery carries oxygenated blood (the pulmonary artery does not).',
   },
   {
-    key: 'plants', name: 'Plant biology and photosynthesis', Icon: Leaf,
+    key: 'plants', short: 'Plants', name: 'Plant biology and photosynthesis', Icon: Leaf,
     learn: 'Photosynthesis and the factors that limit its rate, the structure of a leaf, transport in xylem and phloem, transpiration, and how plants respond to light and gravity.',
     idea: 'A leaf is built to capture light and exchange gases, and losing water is the price it pays for that.',
     draw: 'A leaf cross-section, and graphs of photosynthesis rate against light intensity.',
     trap: 'Saying that plants do not respire, or describing a limiting-factor graph without naming what limits the rate on the flat part.',
   },
   {
-    key: 'ecology', name: 'Ecology and ecosystems', Icon: Trees,
+    key: 'ecology', short: 'Ecology', name: 'Ecology and ecosystems', Icon: Trees,
     learn: 'Food chains and webs, energy transfer between feeding levels, the carbon and nitrogen cycles, sampling with quadrats, and how human activity affects ecosystems.',
     idea: 'Energy passes through an ecosystem and some is lost at every level, while matter is recycled again and again.',
     draw: 'Pyramids of numbers and biomass, and the stages of a nutrient cycle.',
     trap: 'Saying energy is “made” or “used up”, and confusing a population with a community.',
   },
   {
-    key: 'evolution', name: 'Evolution and adaptation', Icon: Bird,
+    key: 'evolution', short: 'Evolution', name: 'Evolution and adaptation', Icon: Bird,
     learn: 'Variation, natural selection, adaptation, how new species form, classification, and the evidence for evolution, including antibiotic resistance in bacteria.',
     idea: 'Individuals do not evolve. Variation is already there, and the environment decides which variants survive and reproduce.',
     draw: 'Classification keys and evolutionary trees.',
     trap: 'Writing that bacteria “become resistant because they need to”, instead of explaining selection of a mutation that was already present.',
   },
   {
-    key: 'reproduction', name: 'Reproduction and development', Icon: Sprout,
+    key: 'reproduction', short: 'Reproduction', name: 'Reproduction and development', Icon: Sprout,
     learn: 'Sexual and asexual reproduction, mitosis and meiosis, the menstrual cycle and its hormones, fertilisation and development, and reproduction in flowering plants.',
     idea: 'Mitosis makes identical cells for growth and repair. Meiosis makes varied gametes with half the number of chromosomes.',
     draw: 'Hormone levels across the menstrual cycle, and the parts of a flower.',
@@ -263,48 +263,34 @@ function BreathChain() {
   const [auto, setAuto] = useState(true);
   useEffect(() => {
     if (!auto) return;
-    const t = window.setInterval(() => setActive(a => (a + 1) % CHAIN.length), 3200);
+    const t = window.setInterval(() => setActive(a => (a + 1) % CHAIN.length), 3500);
     return () => window.clearInterval(t);
   }, [auto]);
   const pick = (i: number) => { setAuto(false); setActive(i); };
   const step = CHAIN[active];
   return (
-    <div className="relative overflow-hidden h-full rounded-3xl p-3 sm:p-4 text-white shadow-xl" style={{ background: `radial-gradient(120% 90% at 0% 0%, #0f4a9b 0%, ${INK} 55%, #0f3a7a 100%)` }}>
-      <span aria-hidden="true" className="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-[#C7A24A]/15 blur-2xl" />
-      <p className="inline-flex items-center gap-1.5 text-[10px] sm:text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#0a1f3d] bg-[#f0c96a] rounded-full px-2.5 py-0.5 mb-1.5"><HeartPulse className="w-3.5 h-3.5" />One question, six linked ideas</p>
-      <h3 className="text-[14px] sm:text-[17px] font-extrabold leading-snug mb-2">“Explain why a person breathes faster while running.”</h3>
-      <div className="grid grid-cols-[118px_1fr] sm:grid-cols-[160px_1fr] gap-3 items-center">
-        <div className="h-[172px] sm:h-[236px]"><BodyMap active={active} onPick={pick} /></div>
-        <div>
-          {/* mobile: the selected step only */}
-          <div className="sm:hidden rounded-2xl bg-white/[0.07] border border-[#f0c96a]/40 p-2.5 min-h-[112px]">
-            <p className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#f0c96a]/80 mb-0.5">{active + 1} / 6</p>
-            <p className="text-[13px] font-extrabold text-[#f0c96a] leading-tight mb-1">{step.tag}</p>
-            <p className="text-[11.5px] leading-snug text-blue-50/90">{step.t}</p>
-          </div>
-          <div className="sm:hidden flex gap-1.5 mt-2" role="tablist" aria-label="Steps">
+    <div className="relative overflow-hidden rounded-3xl p-4 sm:p-5 lg:px-7 text-white shadow-xl" style={{ background: `radial-gradient(120% 120% at 100% 0%, ${NAVY} 0%, ${INK} 65%)` }}>
+      <div className="grid grid-cols-[104px_1fr] sm:grid-cols-[150px_1fr] lg:grid-cols-[150px_1fr_240px] gap-4 sm:gap-5 items-center">
+        <div className="h-[150px] sm:h-[220px] row-span-2 lg:row-span-1"><BodyMap active={active} onPick={pick} /></div>
+        <div className="min-w-0">
+          <p className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#f0c96a] mb-1">One question, six linked ideas</p>
+          <h3 className="text-[14px] sm:text-[19px] font-extrabold leading-snug mb-2 sm:mb-4">“Explain why a person breathes faster while running.”</h3>
+          <div className="flex flex-wrap gap-1 sm:gap-1.5 mb-2 sm:mb-3" role="tablist" aria-label="Steps">
             {CHAIN.map((c, i) => (
-              <button key={c.tag} type="button" role="tab" aria-selected={active === i} aria-label={c.tag} onClick={() => pick(i)}
-                className={`h-1.5 rounded-full transition-all ${active === i ? 'w-6 bg-[#f0c96a]' : 'w-3 bg-white/25'}`} />
+              <button key={c.tag} type="button" role="tab" aria-selected={active === i} onClick={() => pick(i)}
+                className={`rounded-full text-[10.5px] sm:text-[11.5px] font-bold px-2 py-0.5 sm:py-1 border transition-colors ${active === i ? 'bg-[#f0c96a] border-[#f0c96a] text-[#0a1f3d]' : 'border-white/20 text-blue-100/80 hover:border-[#f0c96a]/60'}`}>
+                <span className="sm:hidden">{i + 1}</span><span className="hidden sm:inline">{i + 1}. {c.tag}</span>
+              </button>
             ))}
           </div>
-          {/* desktop: all six, the selected one lit */}
-          <ol className="hidden sm:grid grid-cols-2 gap-1.5">
-            {CHAIN.map((c, i) => (
-              <li key={c.tag}>
-                <button type="button" onClick={() => pick(i)} onMouseEnter={() => pick(i)}
-                  className={`w-full h-full text-start flex gap-2 rounded-xl px-2 py-1.5 border transition-all ${active === i ? 'bg-[#f0c96a]/15 border-[#f0c96a]/70 shadow-[0_0_0_1px_rgba(240,201,106,0.25)]' : 'bg-white/[0.05] border-white/10 hover:border-white/25'}`}>
-                  <span className={`flex-shrink-0 w-6 h-6 rounded-full text-[11px] font-extrabold flex items-center justify-center ${active === i ? 'bg-[#f0c96a] text-[#0a1f3d]' : 'bg-white/10 text-[#f0c96a]'}`}>{i + 1}</span>
-                  <span className="text-[11.5px] font-normal leading-snug text-blue-50/85"><b className="font-extrabold text-white">{c.tag}.</b> {c.t}</span>
-                </button>
-              </li>
-            ))}
-          </ol>
+          <motion.p key={active} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="text-[12.5px] sm:text-[15px] leading-snug sm:leading-relaxed text-blue-50/90 min-h-[54px] sm:min-h-[48px]">
+            <b className="text-[#f0c96a]">{step.tag}.</b> {step.t}
+          </motion.p>
         </div>
-      </div>
-      <div className="grid grid-cols-2 gap-1.5 sm:gap-2 mt-2 text-[11px] sm:text-[12px] leading-snug">
-        <p className="flex gap-1.5 rounded-xl bg-white/[0.04] border border-dashed border-white/20 px-2.5 py-1.5"><XCircle className="w-4 h-4 flex-shrink-0 text-[#fca5a5] mt-0.5" /><span><b className="text-[#fca5a5]">Memorised answer:</b> “To get more oxygen.” It names no process, so it earns little.</span></p>
-        <p className="flex gap-1.5 rounded-xl bg-[#C7A24A]/10 border border-[#f0c96a]/50 px-2.5 py-1.5"><CheckCircle2 className="w-4 h-4 flex-shrink-0 text-[#f0c96a] mt-0.5" /><span><b className="text-[#f0c96a]">Connected answer:</b> links respiration, the blood, the brain and the breathing muscles in order.</span></p>
+        <div className="col-span-2 sm:col-span-1 sm:col-start-2 lg:col-start-auto grid grid-cols-2 lg:grid-cols-1 gap-2 text-[11px] sm:text-[12.5px] leading-snug">
+          <p className="flex gap-2 rounded-2xl bg-white/[0.05] px-3 py-2"><XCircle className="w-4 h-4 flex-shrink-0 text-[#fca5a5] mt-0.5" /><span><b className="text-[#fca5a5]">Memorised answer:</b> “To get more oxygen.” It names no process, so it earns little.</span></p>
+          <p className="flex gap-2 rounded-2xl bg-[#C7A24A]/15 px-3 py-2"><CheckCircle2 className="w-4 h-4 flex-shrink-0 text-[#f0c96a] mt-0.5" /><span><b className="text-[#f0c96a]">Connected answer:</b> links respiration, the blood, the brain and the breathing muscles in order.</span></p>
+        </div>
       </div>
     </div>
   );
@@ -458,53 +444,47 @@ function AreaArt({ k }: { k: string }) {
 function AreaTabs() {
   const [active, setActive] = useState(0);
   const a = AREAS[active];
+  const rows = [
+    { h: 'The idea that unlocks it', v: a.idea, Icon: Lightbulb, c: NAVY },
+    { h: 'Diagrams to master', v: a.draw, Icon: PenTool, c: '#8a6a1f' },
+    { h: 'Where answers go wrong', v: a.trap, Icon: AlertTriangle, c: '#9b2c2c' },
+  ];
   return (
-    <div className="grid md:grid-cols-12 gap-2 sm:gap-4">
-      <div role="tablist" aria-label="Areas of biology" className="md:col-span-4 flex md:flex-col gap-1.5 overflow-x-auto pb-1 md:pb-0 -mx-1 px-1">
+    <div>
+      <div role="tablist" aria-label="Areas of biology" className="flex lg:justify-center gap-1.5 sm:gap-2 overflow-x-auto pb-2 sm:pb-3 -mx-4 px-4 sm:mx-0 sm:px-0">
         {AREAS.map((x, i) => {
           const on = i === active;
           return (
-            <button key={x.key} type="button" role="tab" id={`bal-tab-${x.key}`} aria-selected={on} aria-controls={`bal-panel-${x.key}`} onClick={() => setActive(i)}
-              className={`relative flex-shrink-0 flex items-center gap-2.5 rounded-xl border ps-1.5 pe-3 py-1 sm:py-1.5 text-start transition-all ${on ? 'shadow-[0_8px_20px_rgba(15,74,155,0.25)]' : 'hover:border-[#C7A24A] hover:shadow-[0_4px_14px_rgba(15,74,155,0.08)]'}`}
-              style={{ borderColor: on ? NAVY : 'rgba(15,74,155,0.14)', background: on ? `linear-gradient(120deg, ${NAVY} 0%, ${INK} 100%)` : '#fff', color: on ? '#fff' : INK }}>
-              <span className="flex-shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center" style={{ background: on ? 'rgba(240,201,106,0.16)' : 'rgba(15,74,155,0.07)' }}>
-                <x.Icon className="w-4 h-4" style={{ color: on ? '#f0c96a' : NAVY }} aria-hidden="true" />
-              </span>
-              <span className="text-[12.5px] sm:text-[13.5px] font-bold leading-tight whitespace-nowrap md:whitespace-normal md:flex-1">{x.name}</span>
-              <span className={`hidden md:inline text-[10.5px] font-extrabold tabular-nums ${on ? 'text-[#f0c96a]' : 'text-[#8a6a1f]/70'}`}>{String(i + 1).padStart(2, '0')}</span>
+            <button key={x.key} type="button" role="tab" id={`bal-tab-${x.key}`} aria-selected={on} aria-controls={`bal-panel-${x.key}`} aria-label={x.name} onClick={() => setActive(i)}
+              className={`flex-shrink-0 inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 sm:px-4 sm:py-2 text-[12px] sm:text-[13.5px] font-bold transition-all ${on ? 'text-white border-transparent shadow-[0_6px_16px_rgba(15,74,155,0.25)]' : 'bg-white text-[#0a1f3d] border-[#e3e9f2] hover:border-[#C7A24A]'}`}
+              style={on ? { background: `linear-gradient(120deg, ${NAVY} 0%, ${INK} 100%)` } : undefined}>
+              <x.Icon className="w-4 h-4" style={{ color: on ? '#f0c96a' : NAVY }} aria-hidden="true" />{x.short}
             </button>
           );
         })}
       </div>
-      <div role="tabpanel" id={`bal-panel-${a.key}`} aria-labelledby={`bal-tab-${a.key}`} className="md:col-span-8 rounded-3xl bg-white border border-[#e3e9f2] p-2 sm:p-2.5 shadow-[0_16px_36px_rgba(10,31,61,0.08)]">
-        <motion.div key={a.key} className="h-full flex flex-col" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>
-          <div className="relative overflow-hidden rounded-2xl px-3 py-2.5 sm:px-5 sm:py-4 text-white flex gap-3 sm:gap-5 items-center" style={{ background: `radial-gradient(120% 120% at 100% 0%, ${NAVY} 0%, ${INK} 70%)` }}>
-            <span aria-hidden="true" className="absolute -left-8 -bottom-10 w-32 h-32 rounded-full bg-[#C7A24A]/10 blur-2xl" />
-            <div className="relative flex-1 min-w-0">
-              <div className="flex items-center gap-2 mb-1">
-                <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center bg-[#f0c96a] text-[#0a1f3d]"><a.Icon className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" /></span>
-                <h3 className="text-[15px] sm:text-[19px] font-extrabold leading-tight">{a.name}</h3>
-              </div>
-              <p className="text-[12px] sm:text-[13.5px] text-blue-50/85 leading-snug sm:leading-relaxed">{a.learn}</p>
-            </div>
-            <div className="relative flex-shrink-0 w-[68px] h-[68px] sm:w-[118px] sm:h-[118px] rounded-2xl bg-white/[0.04] border border-white/10 p-1.5 sm:p-2"><AreaArt k={a.key} /></div>
+      <motion.div key={a.key} role="tabpanel" id={`bal-panel-${a.key}`} aria-labelledby={`bal-tab-${a.key}`}
+        initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}
+        className="grid md:grid-cols-[230px_1fr] rounded-3xl bg-white border border-[#e3e9f2] overflow-hidden shadow-[0_16px_36px_rgba(10,31,61,0.07)]">
+        <div className="relative flex md:flex-col items-center md:justify-center gap-3 px-4 py-3 md:p-6 text-white" style={{ background: `radial-gradient(120% 120% at 100% 0%, ${NAVY} 0%, ${INK} 70%)` }}>
+          <div className="w-14 h-14 md:w-[150px] md:h-[150px] flex-shrink-0"><AreaArt k={a.key} /></div>
+          <div className="md:text-center">
+            <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#f0c96a]">{String(active + 1).padStart(2, '0')} / 07</p>
+            <h3 className="text-[16px] sm:text-[19px] font-extrabold leading-tight">{a.name}</h3>
           </div>
-          <div className="flex-1 grid sm:grid-cols-3 gap-1.5 sm:gap-2 mt-1.5 sm:mt-2">
-            {[
-              { h: 'The idea that unlocks it', v: a.idea, Icon: Lightbulb, c: NAVY, bg: '#eef3fb' },
-              { h: 'Diagrams to master', v: a.draw, Icon: PenTool, c: '#8a6a1f', bg: '#f8f2e2' },
-              { h: 'Where answers go wrong', v: a.trap, Icon: AlertTriangle, c: '#9b2c2c', bg: '#fbeeee' },
-            ].map((b) => (
-              <div key={b.h} className="rounded-xl bg-[#f7f9fc] border border-[#eef2f7] px-2.5 py-2 sm:p-3">
-                <p className="flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.1em] mb-0.5 sm:mb-1" style={{ color: b.c }}>
-                  <span className="w-5 h-5 rounded-md flex items-center justify-center flex-shrink-0" style={{ background: b.bg }}><b.Icon className="w-3 h-3" aria-hidden="true" /></span>{b.h}
-                </p>
-                <p className="text-[12px] sm:text-[12.5px] text-[#334155] leading-snug">{b.v}</p>
-              </div>
+        </div>
+        <div className="p-4 sm:p-6">
+          <p className="text-[12.5px] sm:text-[14.5px] text-[#4a5a72] leading-snug sm:leading-relaxed mb-3 sm:mb-4">{a.learn}</p>
+          <ul className="divide-y divide-[#eef2f7]">
+            {rows.map((r) => (
+              <li key={r.h} className="flex gap-3 py-2 sm:py-2.5">
+                <r.Icon className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0 mt-0.5" style={{ color: r.c }} aria-hidden="true" />
+                <p className="text-[12px] sm:text-[13.5px] text-[#334155] leading-snug"><b className="font-extrabold" style={{ color: r.c }}>{r.h}:</b> {r.v}</p>
+              </li>
             ))}
-          </div>
-        </motion.div>
-      </div>
+          </ul>
+        </div>
+      </motion.div>
     </div>
   );
 }
@@ -649,44 +629,38 @@ export default function BiologyTutorAlAinPage() {
       <StatsBar />
 
       {/* ── 02 BEYOND MEMORISATION ── */}
-      <section className="relative py-5 sm:py-7 bg-gradient-to-b from-white to-[#f4f7fc] overflow-hidden">
+      <section className="relative py-6 sm:py-10 bg-gradient-to-b from-white to-[#f4f7fc] overflow-hidden">
         <BioPattern />
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHead
             eyebrow="Beyond memorisation"
             title="Why biology needs more than memorising"
-            intro="Biology looks like a memory subject, so many students learn definitions and stop there. Exams then ask them to connect those facts. One short question can draw on cells, blood, nerves and muscles at once."
+            intro="Exams ask students to connect facts, not only recall them. One short question can draw on cells, blood, nerves and muscles at once."
             short="Exams ask students to connect facts, not only recall them."
           />
-          <div className="grid lg:grid-cols-12 gap-2.5 sm:gap-4 items-stretch">
-            <ul className="lg:col-span-5 grid grid-cols-2 lg:grid-cols-1 gap-1.5 sm:gap-2">
-              {CHALLENGES.map(({ t, d, tag, Icon }, i) => (
-                <li key={t} className="group relative flex gap-2.5 sm:gap-3 rounded-2xl border border-[#e3e9f2] bg-white/90 backdrop-blur px-2.5 py-2 sm:px-3.5 sm:py-2.5 shadow-[0_2px_10px_rgba(15,74,155,0.06)] hover:shadow-[0_6px_20px_rgba(15,74,155,0.14)] hover:border-[#C7A24A] transition-all">
-                  <span className="relative flex-shrink-0 w-9 h-9 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-white shadow-md" style={{ background: 'radial-gradient(circle at 30% 30%, #2f6fc4 0%, #0f4a9b 55%, #0a1f3d 100%)' }}>
-                    <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
-                    <span className="absolute -bottom-1 -end-1 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#C7A24A] text-[#0a1f3d] text-[9px] sm:text-[10px] font-extrabold flex items-center justify-center ring-2 ring-white">{i + 1}</span>
-                  </span>
-                  <div className="min-w-0">
-                    <span className="sm:hidden inline-block text-[9px] font-extrabold uppercase tracking-[0.12em] text-[#8a6a1f] bg-[#f6eed8] rounded-full px-1.5 py-px mb-0.5">{tag}</span>
-                    <h3 className="text-[12px] sm:text-[14px] font-extrabold text-[#0a1f3d] leading-tight mb-0.5 sm:flex sm:flex-wrap sm:items-center sm:gap-x-2">{t}<span className="hidden sm:inline-block text-[9.5px] font-extrabold uppercase tracking-[0.12em] text-[#8a6a1f] bg-[#f6eed8] rounded-full px-2 py-px">{tag}</span></h3>
-                    <p className="hidden sm:block text-[12px] text-[#4a5a72] leading-snug">{d}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-            <div className="lg:col-span-7"><BreathChain /></div>
-          </div>
+          <ul className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 mb-3 sm:mb-5">
+            {CHALLENGES.map(({ t, d, Icon }) => (
+              <li key={t} className="flex flex-col lg:flex-row items-center lg:items-start text-center lg:text-start gap-1.5 lg:gap-3 rounded-2xl bg-white border border-[#e3e9f2] px-2 py-3 sm:px-4 lg:py-3.5 shadow-[0_2px_10px_rgba(15,74,155,0.05)]">
+                <span className="flex-shrink-0 w-9 h-9 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-[#f0c96a]" style={{ background: `linear-gradient(140deg, ${NAVY} 0%, ${INK} 100%)` }}><Icon className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" /></span>
+                <div>
+                  <h3 className="text-[12.5px] sm:text-[14.5px] font-extrabold text-[#0a1f3d] leading-tight">{t}</h3>
+                  <p className="hidden sm:block text-[12.5px] text-[#4a5a72] leading-snug mt-1">{d}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <BreathChain />
         </div>
       </section>
 
       {/* ── 03 AREAS OF BIOLOGY ── */}
-      <section className="relative py-5 sm:py-7 bg-[#f4f7fc] overflow-hidden">
+      <section className="relative py-6 sm:py-10 bg-[#f4f7fc] overflow-hidden">
         <BioPattern />
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHead
             eyebrow="What students learn"
             title="Seven areas of biology, and what makes each one click"
-            intro="Almost every school biology course is built from these seven areas. Choose one to see what is taught, the idea that makes it make sense, the diagrams to master and where answers usually go wrong. Exact content depends on the board, so the tutor works from your child’s specification."
+            intro="Almost every school biology course is built from these seven areas. Choose one to see what is taught and where answers usually go wrong."
             short="Choose an area to see what is taught and where answers go wrong."
           />
           <AreaTabs />
