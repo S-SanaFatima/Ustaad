@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { motion } from 'motion/react';
 import {
   ChevronDown, MessageCircle, CheckCircle2, Microscope, Dna, HeartPulse, Leaf, Trees, Bird,
@@ -114,27 +114,27 @@ const AREAS: Area[] = [
 
 const LEVELS = [
   {
-    level: 'Lower secondary', who: 'Year 7 to 9 · Grade 6 to 8 · IB MYP',
+    level: 'Lower secondary', short: 'Year 7 to 9',  who: 'Year 7 to 9 · Grade 6 to 8 · IB MYP',
     dna: 'Cells have a nucleus that holds genetic material, and children inherit features from both parents.',
     test: 'School tests with short recall questions, simple explanations and first practical write-ups.',
   },
   {
-    level: 'GCSE and IGCSE', who: 'Year 10 and 11 · Cambridge, Edexcel, AQA, OCR',
+    level: 'GCSE and IGCSE', short: 'GCSE',  who: 'Year 10 and 11 · Cambridge, Edexcel, AQA, OCR',
     dna: 'DNA is a double helix made of genes. Alleles, genetic crosses and mutation, with an outline of how proteins are made.',
     test: 'Structured questions, data and practical questions, and longer 6-mark explanations.',
   },
   {
-    level: 'A-Level', who: 'Year 12 and 13 · Cambridge, Edexcel, OxfordAQA',
+    level: 'A-Level', short: 'A-Level',  who: 'Year 12 and 13 · Cambridge, Edexcel, OxfordAQA',
     dna: 'DNA replication, transcription and translation, how genes are switched on and off, and genetic technology.',
     test: 'Long papers set in unfamiliar contexts, data analysis, statistical tests and practical skills.',
   },
   {
-    level: 'IB Biology SL and HL', who: 'IB Diploma, Year 12 and 13',
+    level: 'IB Biology SL and HL', short: 'IB',  who: 'IB Diploma, Year 12 and 13',
     dna: 'DNA structure, replication and protein synthesis, with HL going further into how gene expression is controlled.',
     test: 'Papers with data-based questions, plus the Internal Assessment, a student’s own investigation.',
   },
   {
-    level: 'AP Biology', who: 'American curriculum, Grade 11 and 12',
+    level: 'AP Biology', short: 'AP',  who: 'American curriculum, Grade 11 and 12',
     dna: 'Heredity and gene expression are units of the course, studied through experiments and data.',
     test: 'Multiple-choice and free-response questions, many of them built on experimental results.',
   },
@@ -323,6 +323,83 @@ function AreaCards() {
 }
 
 /* Label-the-cell self-test: plain leader lines, no arrows */
+function LevelSteps() {
+  const [on, setOn] = useState(0);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const n = LEVELS.length;
+  const pick = (i: number) => { setOn(i); tabs.current[i]?.focus(); };
+  const onKey = (e: KeyboardEvent) => {
+    const rtl = document.documentElement.dir === 'rtl';
+    if (e.key === 'ArrowRight') { e.preventDefault(); pick(rtl ? (on + n - 1) % n : (on + 1) % n); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); pick(rtl ? (on + 1) % n : (on + n - 1) % n); }
+    else if (e.key === 'Home') { e.preventDefault(); pick(0); }
+    else if (e.key === 'End') { e.preventDefault(); pick(n - 1); }
+  };
+  return (
+    <div className="relative overflow-hidden rounded-3xl text-white shadow-[0_18px_40px_rgba(10,31,61,0.22)]"
+      style={{ background: `radial-gradient(120% 140% at 0% 0%, ${NAVY} 0%, ${INK} 55%, #021a42 100%)` }}>
+      {/* stepper */}
+      <div className="relative px-3 sm:px-8 pt-4 sm:pt-6">
+        <div className="absolute start-[10%] end-[10%] top-[calc(1rem+15px)] sm:top-[calc(1.5rem+19px)] h-[3px] rounded-full bg-white/15" aria-hidden="true">
+          <div className="h-full rounded-full transition-all duration-500" style={{ width: `${(on / (n - 1)) * 100}%`, background: GOLD }} />
+        </div>
+        <div role="tablist" aria-label="Levels" onKeyDown={onKey} className="relative grid grid-cols-5">
+          {LEVELS.map((l, i) => {
+            const act = i === on, done = i < on;
+            return (
+              <button key={l.level} ref={(el) => { tabs.current[i] = el; }} type="button" role="tab" id={`bal-lv-tab-${i}`}
+                aria-selected={act} aria-controls={`bal-lv-panel-${i}`} tabIndex={act ? 0 : -1} onClick={() => setOn(i)}
+                className="group flex flex-col items-center gap-1.5 sm:gap-2 focus-visible:outline-none">
+                <span className={`relative flex items-center justify-center rounded-full font-extrabold transition-all duration-300 w-[32px] h-[32px] text-[12px] sm:w-[40px] sm:h-[40px] sm:text-[14px] group-focus-visible:ring-2 group-focus-visible:ring-[#f0c96a] group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-[#0a1f3d] ${act ? 'text-[#0a1f3d] scale-110 shadow-[0_0_0_6px_rgba(240,201,106,0.18)]' : done ? 'text-[#0a1f3d]' : 'bg-[#0d2f63] text-white/70 ring-1 ring-white/20 group-hover:ring-[#f0c96a]/70'}`}
+                  style={act || done ? { background: 'linear-gradient(135deg,#fde68a 0%,#f0c96a 45%,#C7A24A 100%)' } : undefined}>
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <span className={`text-center leading-tight font-extrabold transition-colors text-[11px] sm:text-[13.5px] ${act ? 'text-white' : 'text-white/60 group-hover:text-white/90'}`}>
+                  <span className="sm:hidden">{l.short}</span><span className="hidden sm:inline">{l.level}</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+      {/* panels: all rendered so every level's text is in the page */}
+      <div className="p-3 sm:p-6 pt-3 sm:pt-5">
+        {LEVELS.map((l, i) => (
+          <div key={l.level} role="tabpanel" id={`bal-lv-panel-${i}`} aria-labelledby={`bal-lv-tab-${i}`} hidden={i !== on}
+            className="grid sm:grid-cols-12 gap-2.5 sm:gap-4 items-stretch">
+            <div className="hidden sm:flex sm:col-span-3 flex-col items-center justify-center rounded-2xl bg-white/[0.04] ring-1 ring-white/10 p-2.5">
+              <img src="/images/biology/areas/biology-genetics.webp" alt="" width={480} height={480} loading="lazy" decoding="async"
+                className="w-[84px] h-[84px] rounded-xl object-cover" />
+              <p className="mt-2 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#f0c96a]">How deep it goes</p>
+              <div className="mt-1.5 flex items-end gap-1" aria-hidden="true">
+                {LEVELS.map((_, k) => (
+                  <span key={k} className="w-3 rounded-sm" style={{ height: `${8 + k * 5}px`, background: k <= i ? 'linear-gradient(180deg,#fde68a,#C7A24A)' : 'rgba(255,255,255,0.14)' }} />
+                ))}
+              </div>
+            </div>
+            <div className="sm:col-span-9 flex flex-col gap-2 sm:gap-3">
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+                <h3 className="text-[17px] sm:text-[22px] font-extrabold leading-tight" style={GOLD_TEXT}>{l.level}</h3>
+                <p className="text-[11.5px] sm:text-[13px] text-white/65 leading-tight">{l.who}</p>
+              </div>
+              <div className="grid sm:grid-cols-2 gap-2 sm:gap-3">
+                <div className="rounded-2xl bg-white text-[#0a1f3d] p-3 sm:p-4">
+                  <p className="flex items-center gap-2 text-[12px] sm:text-[13px] font-extrabold text-[#0f4a9b] mb-1"><Dna className="w-4 h-4" aria-hidden="true" />DNA here:</p>
+                  <p className="text-[13px] sm:text-[14.5px] text-[#334155] leading-snug">{l.dna}</p>
+                </div>
+                <div className="rounded-2xl bg-[#fbf6e9] text-[#0a1f3d] p-3 sm:p-4 ring-1 ring-[#C7A24A]/30">
+                  <p className="flex items-center gap-2 text-[12px] sm:text-[13px] font-extrabold text-[#8a6a1f] mb-1"><ClipboardCheck className="w-4 h-4" aria-hidden="true" />Assessed by:</p>
+                  <p className="text-[13px] sm:text-[14.5px] text-[#4a5a72] leading-snug">{l.test}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function LabelCell() {
   const [shown, setShown] = useState<Set<number>>(new Set());
   const all = shown.size === CELL_PARTS.length;
@@ -507,19 +584,7 @@ export default function BiologyTutorAlAinPage() {
             intro={<>The same topic returns at every stage, each time in more depth and examined in a different way. Following DNA through the levels shows what changes. More on each course: <a href="/igcse-tutor-al-ain" className={linkCls}>IGCSE in Al Ain</a>, <a href="/gcse-tutor-al-ain" className={linkCls}>GCSE</a>, <a href="/a-level-tutor-al-ain" className={linkCls}>A-Level</a> and <a href="/ib-tutor-al-ain" className={linkCls}>the IB</a>.</>}
             short="One topic, DNA, followed through every level."
           />
-          <ol className="flex flex-col gap-1.5 sm:gap-2">
-            {LEVELS.map((l, i) => (
-              <li key={l.level} className="relative rounded-2xl border border-[#e3e9f2] bg-[#f7f9fc] px-3 py-2 sm:px-4 sm:py-3 grid sm:grid-cols-12 gap-x-4 gap-y-0.5 overflow-hidden">
-                <span className="absolute inset-y-0 start-0 rounded-s-2xl" style={{ width: `${4 + i * 2}px`, background: GOLD }} aria-hidden="true" />
-                <div className="sm:col-span-3 ps-1.5">
-                  <h3 className="text-[13.5px] sm:text-[15px] font-extrabold text-[#0a1f3d] leading-tight">{l.level}</h3>
-                  <p className="text-[11px] sm:text-[12px] text-[#56657a] leading-tight">{l.who}</p>
-                </div>
-                <p className="sm:col-span-5 text-[12px] sm:text-[13px] text-[#334155] leading-snug ps-1.5 sm:ps-0"><b className="text-[#0f4a9b]">DNA here: </b>{l.dna}</p>
-                <p className="hidden sm:block sm:col-span-4 text-[12px] sm:text-[13px] text-[#4a5a72] leading-snug"><b className="text-[#8a6a1f]">Assessed by: </b>{l.test}</p>
-              </li>
-            ))}
-          </ol>
+          <LevelSteps />
           <p className="mt-2 text-center text-[11.5px] sm:text-[12.5px] text-[#56657a]">IB students planning their investigation can read <a href="/blogs/ib-biology-ia-research-question" className={linkCls}>how to choose an IB Biology IA research question</a>.</p>
         </div>
       </section>
