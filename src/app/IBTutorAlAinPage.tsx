@@ -77,7 +77,7 @@ const SUBJECTS: Subject[] = [
   { Icon: TrendingUp, name: 'Maths: Applications and Interpretation', levels: 'SL · HL', watch: 'Statistics and modelling with the GDC. Marks are lost on interpreting results, not on the button presses.', href: '/statistics' },
   { Icon: Atom, name: 'Physics', levels: 'SL · HL', watch: 'Data-based questions and the extended-response parts, plus the uncertainty work that runs through the IA.', href: '/physics' },
   { Icon: FlaskConical, name: 'Chemistry', levels: 'SL · HL', watch: 'Energetics, equilibrium and organic mechanisms, and writing an IA method that can be repeated by someone else.', href: '/chemistry-tutor-al-ain' },
-  { Icon: Dna, name: 'Biology', levels: 'SL · HL', watch: 'Precise wording in the long answers, data analysis, and keeping the HL content load manageable.', href: '/biology' },
+  { Icon: Dna, name: 'Biology', levels: 'SL · HL', watch: 'Precise wording in the long answers, data analysis, and keeping the HL content load manageable.', href: '/biology-tutor-al-ain' },
   { Icon: BookOpen, name: 'English A and Economics', levels: 'SL · HL', watch: 'Paper 1 analysis and the individual oral in English A; diagrams, evaluation and the commentary portfolio in Economics.', href: '/english' },
 ];
 

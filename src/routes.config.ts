@@ -918,6 +918,19 @@ export const ROUTES: RouteConfig[] = [
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Chemistry', url: '/chemistry' }, { name: 'Chemistry Tutor Al Ain', url: '/chemistry-tutor-al-ain' }]
   },
   {
+    path: '/biology-tutor-al-ain',
+    component: 'BiologyTutorAlAinPage',
+    seo: {
+      title: "Biology Tutor Al Ain | Personalised Biology Tuition",
+      description: "Biology tutor in Al Ain: online 1-to-1 lessons that make cells, genetics and physiology make sense, with diagrams, key terms and exam practice.",
+      keywords: 'biology tutor Al Ain, biology tuition Al Ain, private biology tutor Al Ain, online biology tutor Al Ain, biology home tuition Al Ain, biology classes Al Ain, IGCSE biology tutor Al Ain, GCSE biology tutor Al Ain, A-Level biology tutor Al Ain, IB biology tutor Al Ain',
+      priority: 0.90,
+      changefreq: 'monthly',
+      lastmod: '2026-12-23'
+    },
+    breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Biology', url: '/biology' }, { name: 'Biology Tutor Al Ain', url: '/biology-tutor-al-ain' }]
+  },
+  {
     path: '/gcse-english-tutor-dubai',
     component: 'GCSEEnglishTutorDubaiPage',
     seo: {

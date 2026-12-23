@@ -688,6 +688,7 @@ export default function ChemistryTutorAlAinPage() {
                 { label: 'A-Level Tutor Al Ain', href: '/a-level-tutor-al-ain', note: 'Sixth form, every subject' },
                 { label: 'IB Tutor Al Ain', href: '/ib-tutor-al-ain', note: 'From MYP Sciences to the DP' },
                 { label: 'Physics Tutor Al Ain', href: '/physics-tutor-al-ain', note: 'Science alongside chemistry' },
+                { label: 'Biology Tutor Al Ain', href: '/biology-tutor-al-ain', note: 'Cells, genetics and physiology' },
                 { label: 'Maths Tutor Al Ain', href: '/maths-tutor-al-ain', note: 'For the calculation side' },
               ] },
               { head: 'Chemistry reading', links: [

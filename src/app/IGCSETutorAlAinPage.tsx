@@ -174,7 +174,7 @@ const IGCSE_RELATED_PATHWAYS = [
   {
     title: 'IGCSE Biology Tutor',
     sub: 'Genetics, Ecology & 6-Mark Prep',
-    href: '/biology',
+    href: '/biology-tutor-al-ain',
     icon: Dna,
     bg: 'bg-rose-50 border border-rose-100',
     color: 'text-rose-700',

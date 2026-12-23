@@ -186,7 +186,6 @@
  "Maths Tutor Al Ain": "مدرس رياضيات في العين",
  "Same courses, Year 7 to 13": "المقررات نفسها، من السنة 7 إلى 13",
  "Chemistry Tutor Al Ain": "مدرس كيمياء في العين",
- "The other science, same boards": "العلم الآخر، الجهات المانحة نفسها",
  "Al Ain by curriculum": "العين حسب المنهج",
  "IGCSE Tutor Al Ain": "مدرس IGCSE في العين",
  "Years 9 to 11": "من السنة 9 إلى السنة 11",
@@ -246,5 +245,7 @@
  "Physics tutoring in Al Ain: your questions ::: Physics tutoring in Al Ain:": "دروس الفيزياء في العين:",
  "Physics tutoring in Al Ain: your questions ::: your questions": "أسئلتكم",
  "__title": "مدرس فيزياء في العين | دروس فيزياء فردية عبر الإنترنت",
- "__description": "مدرس فيزياء في العين لمناهج IGCSE و A-Level و IB و AP: دروس خصوصية فردية عبر الإنترنت تعالج الرياضيات والوحدات والصياغة التي تضيع بسببها الدرجات."
+ "__description": "مدرس فيزياء في العين لمناهج IGCSE و A-Level و IB و AP: دروس خصوصية فردية عبر الإنترنت تعالج الرياضيات والوحدات والصياغة التي تضيع بسببها الدرجات.",
+ "A second science, same boards": "علم ثانٍ، بهيئات الامتحانات نفسها",
+ "Living systems and diagrams": "الأنظمة الحية والرسوم التوضيحية"
 }

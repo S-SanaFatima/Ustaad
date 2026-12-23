@@ -838,7 +838,7 @@ const RELATED_PATHWAYS = [
   {
     title: 'A-Level Biology Tutor',
     sub: 'Genetics, Data & Essays',
-    href: '/biology-tutor-abu-dhabi',
+    href: '/biology-tutor-al-ain',
     icon: Dna,
     bg: 'bg-rose-50 border border-rose-100',
     color: 'text-rose-700',
