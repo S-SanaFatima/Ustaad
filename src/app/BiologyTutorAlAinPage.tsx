@@ -7,7 +7,7 @@ import {
 } from 'lucide-react';
 import { Layout, StatsBar } from './shared';
 import SEOHead from './shared/SEOHead';
-import { HeroLife, BodyMap, AreaArt, ChallengeIcon } from './BiologyArt';
+import { HeroLife, BodyMap, ChallengeIcon } from './BiologyArt';
 import { breadcrumbSchema, faqSchema } from './shared/schemas';
 
 /*
@@ -239,6 +239,8 @@ function SectionHead({ eyebrow, title, intro, short }: { eyebrow: string; title:
 
 /* Six areas of biology: a row of picture cards; choosing one opens its details in a dialog.
    All six detail cards stay in the page (hidden until opened) so their text is crawlable. */
+const areaImg = (k: string) => `/images/biology/areas/biology-${k}.webp`;
+
 function AreaCards() {
   const [open, setOpen] = useState<number | null>(null);
   useEffect(() => {
@@ -265,11 +267,13 @@ function AreaCards() {
         {AREAS.map((x, i) => (
           <li key={x.key}>
             <button type="button" id={`bal-card-${x.key}`} onClick={() => setOpen(i)} aria-haspopup="dialog" aria-label={x.name}
-              className="group w-full h-full flex flex-col items-center rounded-2xl sm:rounded-3xl px-2 pt-3 pb-3 sm:pt-5 sm:pb-4 text-white border border-white/10 shadow-[0_10px_24px_rgba(10,31,61,0.16)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(10,31,61,0.28)] hover:border-[#C7A24A]/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A24A]"
-              style={{ background: `radial-gradient(120% 120% at 100% 0%, ${NAVY} 0%, ${INK} 70%)` }}>
-              <span className="block w-[78px] h-[78px] sm:w-[120px] sm:h-[120px] transition-transform duration-300 group-hover:scale-105"><AreaArt k={x.key} uid={`ac${i}`} /></span>
-              <span className="mt-1.5 sm:mt-3 text-[10px] font-extrabold tracking-[0.14em] text-[#f0c96a]">{String(i + 1).padStart(2, '0')}</span>
-              <span className="text-[12.5px] sm:text-[15px] font-extrabold leading-tight">{x.short}</span>
+              className="group relative w-full block overflow-hidden rounded-2xl sm:rounded-3xl text-white bg-[#021a42] ring-1 ring-white/10 shadow-[0_10px_24px_rgba(10,31,61,0.18)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(10,31,61,0.32)] hover:ring-2 hover:ring-[#C7A24A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A24A]">
+              <img src={areaImg(x.key)} alt="" width={480} height={480} loading="lazy" decoding="async"
+                className="block w-full aspect-square object-cover scale-[1.08] -translate-y-[3%] transition-transform duration-500 group-hover:scale-[1.14]" />
+              <span className="relative -mt-3 sm:-mt-4 flex flex-col items-center pb-2.5 sm:pb-4 pt-0.5 bg-gradient-to-b from-transparent to-[#021a42]">
+                <span className="text-[9px] sm:text-[10px] font-extrabold tracking-[0.14em] text-[#f0c96a]">{String(i + 1).padStart(2, '0')}</span>
+                <span className="text-[12.5px] sm:text-[15px] font-extrabold leading-tight">{x.short}</span>
+              </span>
             </button>
           </li>
         ))}
@@ -292,8 +296,8 @@ function AreaCards() {
                 className="absolute top-3 end-3 z-10 w-9 h-9 rounded-full flex items-center justify-center bg-white/90 text-[#0a1f3d] shadow-md hover:bg-[#f6eed8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C7A24A]">
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
-              <div className="flex md:flex-col items-center md:justify-center gap-3 px-4 py-4 md:p-6 text-white" style={{ background: `radial-gradient(120% 120% at 100% 0%, ${NAVY} 0%, ${INK} 70%)` }}>
-                <div className="w-20 h-20 md:w-[160px] md:h-[160px] flex-shrink-0"><AreaArt k={a.key} uid={`ad${i}`} /></div>
+              <div className="flex md:flex-col items-center md:justify-center gap-3 px-4 py-4 md:p-6 text-white" style={{ background: '#021a42' }}>
+                <img src={areaImg(a.key)} alt="" width={480} height={480} loading="lazy" decoding="async" className="w-20 h-20 md:w-[180px] md:h-[180px] flex-shrink-0 rounded-2xl object-cover" />
                 <div className="md:text-center pe-10 md:pe-0">
                   <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#f0c96a]">{String(i + 1).padStart(2, '0')} / {String(AREAS.length).padStart(2, '0')}</p>
                   <h3 id={`bal-dlg-${a.key}`} className="text-[18px] sm:text-[21px] font-extrabold leading-tight">{a.name}</h3>
