@@ -504,7 +504,7 @@ function LabelCell() {
         })}
       </ul>
       <p className={`mt-1.5 sm:mt-2 sm:min-h-[2.6em] text-[11px] sm:text-[12.5px] leading-snug text-[#4a5a72] ${current ? '' : 'hidden sm:block'}`} aria-live="polite">
-        {current ? <><b className="text-[#0a1f3d]">{current.name}:</b> {current.job.charAt(0).toLowerCase() + current.job.slice(1)}</> : 'Name each numbered part, then tap to check. Each answer also shows what that part does.'}
+        {current ? <><b className="text-[#0a1f3d] me-1.5">{current.name}</b><span>{current.job}</span></> : 'Name each numbered part, then tap to check. Each answer also shows what that part does.'}
       </p>
     </div>
   );
@@ -654,8 +654,8 @@ export default function BiologyTutorAlAinPage() {
                     <Icon className="w-3.5 h-3.5 sm:w-[18px] sm:h-[18px] text-white" aria-hidden="true" />
                     <span className="absolute -top-1.5 -end-1.5 w-4 h-4 sm:w-[18px] sm:h-[18px] rounded-full text-[9px] sm:text-[10px] font-extrabold flex items-center justify-center text-[#0a1f3d] ring-2 ring-white" style={{ background: GOLD }}>{i + 1}</span>
                   </span>
-                  <div className="min-w-0">
-                    <h3 className="text-[12px] sm:text-[15px] font-extrabold text-[#0a1f3d] leading-tight"><span className="sm:hidden">{short}</span><span className="hidden sm:inline">{t}</span></h3>
+                  <div className="min-w-0 flex-1 text-start">
+                    <h3 className="text-[12px] sm:text-[15px] font-extrabold text-[#0a1f3d] leading-tight text-start"><span className="sm:hidden">{short}</span><span className="hidden sm:inline">{t}</span></h3>
                     <p className="hidden sm:block mt-0.5 text-[13px] text-[#4a5a72] leading-snug">{d}</p>
                   </div>
                 </li>
