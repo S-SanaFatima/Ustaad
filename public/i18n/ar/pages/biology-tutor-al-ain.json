@@ -268,5 +268,16 @@
  "A specialist for their board": "متخصص في هيئة امتحاناته",
  "COMMON QUESTIONS": "أسئلة شائعة",
  "Biology tutoring in Al Ain: common questions ::: Biology tutoring in Al Ain:": "دروس الأحياء في العين:",
- "Biology tutoring in Al Ain: common questions ::: common questions": "أسئلة شائعة"
+ "Biology tutoring in Al Ain: common questions ::: common questions": "أسئلة شائعة",
+ "First-lesson scorecard": "بطاقة تقييم الدرس الأول",
+ "Tick each check as you see it in the trial lesson.": "ضع علامة على كل نقطة عندما تراها في الدرس التجريبي.",
+ "All five seen. That is a tutor worth keeping.": "ظهرت النقاط الخمس كلها. هذا مدرس يستحق الاستمرار معه.",
+ "checks seen": "نقاط ظهرت",
+ "Seen": "ظهرت",
+ "Check": "النقطة",
+ "Check 1": "النقطة 1",
+ "Check 2": "النقطة 2",
+ "Check 3": "النقطة 3",
+ "Check 4": "النقطة 4",
+ "Check 5": "النقطة 5"
 }

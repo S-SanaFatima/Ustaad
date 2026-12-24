@@ -224,6 +224,54 @@ function BreathChain() {
   );
 }
 
+function CheckScorecard() {
+  const [seen, setSeen] = useState<Set<number>>(new Set());
+  const toggle = (i: number) => setSeen(prev => { const n = new Set(prev); if (n.has(i)) n.delete(i); else n.add(i); return n; });
+  const count = seen.size;
+  const all = count === CHECKS.length;
+  return (
+    <div className="rounded-[22px] overflow-hidden bg-white border border-[#e3e9f2] shadow-[0_18px_44px_rgba(10,31,61,0.08)]">
+      <div className="relative flex items-center gap-3 px-3.5 sm:px-5 py-2.5 sm:py-3.5 text-white" style={{ background: `linear-gradient(120deg, ${NAVY} 0%, ${INK} 100%)` }}>
+        <span className="hidden sm:flex w-10 h-10 rounded-xl bg-white/10 border border-white/15 items-center justify-center flex-shrink-0"><ClipboardCheck className="w-5 h-5 text-[#f0c96a]" aria-hidden="true" /></span>
+        <div className="flex-1 min-w-0 text-start">
+          <h3 className="text-[13.5px] sm:text-[16px] font-extrabold leading-tight">First-lesson scorecard</h3>
+          <p className="text-[11px] sm:text-[12.5px] text-blue-100/80 leading-snug">{all ? 'All five seen. That is a tutor worth keeping.' : 'Tick each check as you see it in the trial lesson.'}</p>
+        </div>
+        <div className="flex-shrink-0 text-end">
+          <div className="text-[18px] sm:text-[24px] font-extrabold leading-none tabular-nums"><span style={GOLD_TEXT}>{count}</span><span className="text-white/50 text-[13px] sm:text-[15px]"> / {CHECKS.length}</span></div>
+          <div className="text-[9.5px] sm:text-[10.5px] uppercase tracking-[0.12em] font-bold text-blue-100/70 mt-0.5">checks seen</div>
+        </div>
+        <span className="absolute bottom-0 inset-x-0 h-[3px] bg-white/10" aria-hidden="true">
+          <span className="block h-full transition-all duration-500 ease-out" style={{ width: `${(count / CHECKS.length) * 100}%`, background: GOLD }} />
+        </span>
+      </div>
+      <ul className="flex sm:grid lg:grid-cols-5 gap-2.5 sm:gap-px sm:bg-[#eef2f7] overflow-x-auto sm:overflow-visible snap-x snap-mandatory sm:snap-none scroll-px-3 touch-pan-x px-3 py-3 sm:p-0" style={{ scrollbarWidth: 'none' }}>
+        {CHECKS.map((c, i) => {
+          const on = seen.has(i);
+          return (
+            <li key={c.look} className="bg-white flex-shrink-0 w-[78%] sm:w-auto snap-start rounded-2xl sm:rounded-none border border-[#e3e9f2] sm:border-0 overflow-hidden">
+              <button type="button" onClick={() => toggle(i)} aria-pressed={on}
+                className={`w-full h-full text-start flex flex-col sm:flex-row lg:flex-col items-start gap-2 sm:gap-2.5 lg:gap-3 px-3.5 py-3 sm:px-4 sm:py-3 lg:px-4 lg:py-4 transition-colors ${on ? 'bg-[#fbf7ec]' : 'hover:bg-[#f7f9fc]'}`}>
+                <span className="flex w-full sm:w-auto lg:w-full items-center justify-between gap-2 flex-shrink-0">
+                  <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center border-2 transition-all duration-300"
+                    style={on ? { background: GOLD, borderColor: 'transparent', color: '#fff', boxShadow: '0 6px 14px rgba(199,162,74,0.35)' } : { borderColor: 'rgba(15,74,155,0.25)', color: NAVY }}>
+                    {on ? <CheckCircle2 className="w-4 h-4" aria-hidden="true" /> : <span className="text-[11px] font-extrabold">{i + 1}</span>}
+                  </span>
+                  <span className="sm:hidden lg:inline text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#8a6a1f]">{on ? 'Seen' : 'Check ' + (i + 1)}</span>
+                </span>
+                <span className="flex-1 min-w-0">
+                  <span className="block text-[13px] sm:text-[14.5px] font-extrabold text-[#0a1f3d] leading-tight mb-0.5 lg:mb-1.5" role="heading" aria-level={4}>{c.look}</span>
+                  <span className="block text-[12px] sm:text-[13px] font-normal text-[#4a5a72] leading-snug">{c.how}</span>
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
 function SectionHead({ eyebrow, title, intro, short }: { eyebrow: string; title: ReactNode; intro?: ReactNode; short?: ReactNode }) {
   return (
     <div className="text-center max-w-3xl mx-auto mb-3 sm:mb-5">
@@ -721,28 +769,14 @@ export default function BiologyTutorAlAinPage() {
 
       {/* ── 07 CHOOSING A TUTOR ── */}
       <section className="py-5 sm:py-7 bg-[#f4f7fc]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHead
             eyebrow="A checklist for parents"
             title="What to look for in a biology tutor"
             intro={<>A first lesson tells you a lot if you know what to watch for. Use these five checks with any biology tutor, ours included. For more general questions, read <a href="/blogs/10-questions-hiring-private-tutor-abu-dhabi" className={linkCls}>our guide to hiring a private tutor</a>.</>}
             short="Five checks to use with any biology tutor."
           />
-          <div className="rounded-2xl bg-white border border-[#e3e9f2] overflow-hidden">
-            <div className="hidden sm:grid grid-cols-12 bg-[#0a1f3d] text-white text-[11px] font-extrabold uppercase tracking-[0.12em] px-4 py-2">
-              <span className="col-span-4">Look for</span><span className="col-span-8">How to check it</span>
-            </div>
-            <ul>
-              {CHECKS.map((c, i) => (
-                <li key={c.look} className={`grid sm:grid-cols-12 gap-x-4 px-3 py-2 sm:px-4 sm:py-2.5 ${i ? 'border-t border-[#eef2f7]' : ''}`}>
-                  <h3 className="sm:col-span-4 flex items-center gap-2 text-[13px] sm:text-[14.5px] font-extrabold text-[#0a1f3d] leading-tight">
-                    <CheckCircle2 className="w-4 h-4 text-[#0a6e62] flex-shrink-0" aria-hidden="true" />{c.look}
-                  </h3>
-                  <p className="sm:col-span-8 text-[12px] sm:text-[13.5px] text-[#4a5a72] leading-snug ps-6 sm:ps-0">{c.how}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <CheckScorecard />
         </div>
       </section>
 
