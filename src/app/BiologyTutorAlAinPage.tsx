@@ -754,16 +754,16 @@ export default function BiologyTutorAlAinPage() {
             title="Why families explore biology tuition through Ustaad"
             intro={<>Here is what comes with every biology lesson. The full process is on <a href="/how-it-works" className={linkCls}>how Ustaad works</a>.</>}
           />
-          <ul className="grid grid-cols-2 md:grid-cols-3 gap-2 sm:gap-4">
+          <ul className="flex sm:grid sm:grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-4 overflow-x-auto sm:overflow-visible snap-x snap-mandatory sm:snap-none scrollbar-none touch-pan-x scroll-px-4 -mx-4 px-4 sm:mx-0 sm:px-0 pt-1 pb-3 sm:p-0" style={{ scrollbarWidth: 'none' }}>
             {USTAAD.map(({ Icon, t, d }, i) => (
-              <li key={t} className="group relative overflow-hidden rounded-2xl border border-[#e3e9f2] bg-white px-2.5 py-2 sm:px-5 sm:py-5 shadow-[0_1px_2px_rgba(10,31,61,0.04),0_8px_24px_rgba(10,31,61,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C7A24A]/50 hover:shadow-[0_14px_34px_rgba(10,31,61,0.12)]">
+              <li key={t} className="group relative overflow-hidden flex-shrink-0 w-[68%] sm:w-auto snap-start rounded-2xl border border-[#e3e9f2] bg-white px-3.5 py-3 sm:px-5 sm:py-5 shadow-[0_1px_2px_rgba(10,31,61,0.04),0_8px_24px_rgba(10,31,61,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C7A24A]/50 hover:shadow-[0_14px_34px_rgba(10,31,61,0.12)]">
                 <span className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300" style={{ background: GOLD }} aria-hidden="true" />
                 <span className="absolute top-2 end-2.5 sm:top-4 sm:end-5 text-[10px] sm:text-[12px] font-extrabold tabular-nums text-[#0f4a9b]/25" aria-hidden="true">0{i + 1}</span>
-                <span className="hidden sm:flex w-11 h-11 rounded-xl items-center justify-center mb-3 shadow-[0_6px_14px_rgba(10,31,61,0.22)]" style={{ background: 'linear-gradient(135deg, #0f4a9b 0%, #0a1f3d 100%)' }}>
+                <span className="flex w-9 h-9 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl items-center justify-center mb-2 sm:mb-3 shadow-[0_6px_14px_rgba(10,31,61,0.22)]" style={{ background: 'linear-gradient(135deg, #0f4a9b 0%, #0a1f3d 100%)' }}>
                   <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-[#f0c96a]" aria-hidden="true" />
                 </span>
-                <h3 className="flex items-center gap-1.5 pe-5 sm:pe-0 text-[12.5px] sm:text-[15.5px] font-extrabold text-[#0a1f3d] leading-tight mb-0.5 sm:mb-1 text-start"><Icon className="sm:hidden w-4 h-4 flex-shrink-0 text-[#C7A24A]" aria-hidden="true" />{t}</h3>
-                <p className="text-[11px] sm:text-[13.5px] text-[#4a5a72] leading-snug sm:leading-relaxed text-start">{d}</p>
+                <h3 className="text-[13.5px] sm:text-[15.5px] font-extrabold text-[#0a1f3d] leading-tight mb-0.5 sm:mb-1 text-start">{t}</h3>
+                <p className="text-[12px] sm:text-[13.5px] text-[#4a5a72] leading-snug sm:leading-relaxed text-start">{d}</p>
               </li>
             ))}
           </ul>
