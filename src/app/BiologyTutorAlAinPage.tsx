@@ -771,30 +771,50 @@ export default function BiologyTutorAlAinPage() {
       </section>
 
       {/* ── 09 FAQ ── */}
-      <section className="py-5 sm:py-7 bg-[#f4f7fc]">
+      <section id="faqs" className="py-6 sm:py-9 bg-white border-y border-gray-100">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-4 lg:gap-8 items-start">
-            <div className="lg:col-span-4 lg:sticky lg:top-20">
-              <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] mb-2 text-[#8a6a1f]">
-                <span className="w-5 h-[2px] rounded-full" style={{ background: GOLD }} />FAQ
-              </span>
-              <h2 className="text-xl sm:text-2xl lg:text-[27px] font-extrabold text-[#0a1f3d] leading-tight mb-2">Biology tutoring in Al Ain: common questions</h2>
-              <p className="hidden sm:block text-[#4a5a72] text-[13.5px] leading-relaxed">Hard topics, online lessons, courses and boards, exam preparation, diagrams and choosing a tutor.</p>
+            <div className="lg:col-span-4 flex flex-col items-start text-start lg:sticky lg:top-20">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0f4a9b]/5 border border-[#0f4a9b]/12 text-[#0f4a9b] text-xs font-bold mb-2.5">
+                <span className="flex items-center justify-center w-4 h-4 rounded-full bg-[#0f4a9b]/10 text-[10px]">?</span>
+                COMMON QUESTIONS
+              </div>
+              <h2 className="text-xl sm:text-2xl lg:text-[27px] font-extrabold text-[#0a1f3d] leading-tight mb-2">
+                Biology tutoring in Al Ain: <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0f4a9b] to-[#1e5ba8]">common questions</span>
+              </h2>
+              <p className="hidden sm:block text-gray-600 text-[13.5px] leading-relaxed">Hard topics, online lessons, courses and boards, exam preparation, diagrams and choosing a tutor.</p>
             </div>
-            <div className="lg:col-span-8 flex flex-col gap-1.5 sm:gap-2">
+
+            <div className="lg:col-span-8 flex flex-col gap-2">
               {FAQS.map((faq, i) => {
                 const isOpen = openFaq === i;
+                const tone = { background: isOpen ? '#0f4a9b' : 'rgba(15,74,155,0.08)', color: isOpen ? '#fff' : '#0f4a9b' };
                 return (
-                  <div key={faq.q} className="rounded-2xl border bg-white transition-colors" style={{ borderColor: isOpen ? NAVY : 'rgba(15,74,155,0.14)' }}>
-                    <button type="button" onClick={() => setOpenFaq(isOpen ? null : i)} aria-expanded={isOpen} aria-controls={`bio-al-ain-faq-${i}`}
-                      className="w-full flex items-center gap-3 text-start px-3 py-2 sm:px-4 sm:py-2.5">
-                      <span className="flex-shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-[11px] font-extrabold" style={{ background: isOpen ? NAVY : 'rgba(15,74,155,0.08)', color: isOpen ? '#fff' : NAVY }}>{String(i + 1).padStart(2, '0')}</span>
-                      <h3 className="flex-1 font-semibold text-[#0a1f3d] text-[13px] sm:text-[14px] leading-snug">{faq.q}</h3>
-                      <ChevronDown className="w-4 h-4 text-[#0f4a9b] transition-transform" style={{ transform: isOpen ? 'rotate(180deg)' : 'none' }} />
-                    </button>
+                  <div key={faq.q} className="flex flex-col gap-2">
+                    <div className="flex items-center gap-2 sm:gap-3">
+                      <button type="button" onClick={() => setOpenFaq(isOpen ? null : i)} aria-label={`Toggle FAQ: ${faq.q}`} tabIndex={-1}
+                        className="flex-shrink-0 hidden sm:flex items-center justify-center font-extrabold text-base rounded-full"
+                        style={{ width: 40, height: 40, minWidth: 40, minHeight: 40, ...tone, transition: 'background 300ms ease, color 300ms ease', cursor: 'pointer', border: 'none', boxShadow: 'inset 0 0 0 2px #fff' }}>
+                        ?
+                      </button>
+                      <button type="button" onClick={() => setOpenFaq(isOpen ? null : i)} aria-expanded={isOpen} aria-controls={`bio-al-ain-faq-${i}`}
+                        className="flex-1 flex items-center gap-3 text-start rounded-full border bg-white shadow-xs transition-colors hover:border-[#0f4a9b]/50"
+                        style={{ minHeight: '44px', padding: '7px 8px 7px 16px', paddingInlineStart: 16, paddingInlineEnd: 8, cursor: 'pointer', borderColor: isOpen ? '#0f4a9b' : 'rgba(15,74,155,0.12)' }}>
+                        <h3 className="flex-1 font-semibold text-[#0a1f3d] text-[13px] sm:text-[14px] leading-snug">{faq.q}</h3>
+                        <span className="flex-shrink-0 flex items-center justify-center"
+                          style={{ width: 32, height: 32, minWidth: 32, minHeight: 32, borderRadius: '50%', ...tone, transition: 'background 300ms ease, color 300ms ease, transform 300ms cubic-bezier(0.22,1,0.36,1)', transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}>
+                          <ChevronDown className="h-4 w-4" />
+                        </span>
+                      </button>
+                    </div>
                     {/* Always in the HTML (indexable); shown when open */}
-                    <div id={`bio-al-ain-faq-${i}`} hidden={!isOpen} className="px-4 pb-4 ps-14">
-                      <p className="text-gray-600 text-[13.5px] leading-relaxed">{faq.a}</p>
+                    <div id={`bio-al-ain-faq-${i}`} hidden={!isOpen} className="sm:ms-[52px]">
+                      <div className="flex items-start gap-3 rounded-2xl border p-3.5 sm:p-4 lg:px-4 lg:py-3 bg-[#f8fafc]" style={{ borderColor: 'rgba(15,74,155,0.15)', boxShadow: '0 4px 16px rgba(15,74,155,0.06)' }}>
+                        <p className="flex-1 text-gray-600 text-[13px] sm:text-[13.5px] leading-relaxed">{faq.a}</p>
+                        <span className="flex-shrink-0 hidden sm:flex items-center justify-center rounded-full" style={{ width: 32, height: 32, minWidth: 32, minHeight: 32, background: '#0f4a9b', color: '#fff' }}>
+                          <MessageCircle className="h-4 w-4" />
+                        </span>
+                      </div>
                     </div>
                   </div>
                 );
