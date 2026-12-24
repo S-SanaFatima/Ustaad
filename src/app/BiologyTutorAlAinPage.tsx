@@ -667,7 +667,7 @@ export default function BiologyTutorAlAinPage() {
 
       {/* ── 06 ONLINE AT HOME ── */}
       <section className="py-5 sm:py-7 bg-white">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-12 gap-3 md:gap-6 items-center">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-12 gap-3 md:gap-8 items-center">
           <div className="md:col-span-7">
             <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] mb-2 text-[#8a6a1f]">
               <span className="w-5 h-[2px] rounded-full" style={{ background: GOLD }} />How lessons work
@@ -679,22 +679,42 @@ export default function BiologyTutorAlAinPage() {
             <p className="text-[12.5px] sm:text-[14.5px] text-[#4a5a72] leading-snug sm:leading-relaxed">
               Biology works well on screen. Diagrams are drawn and labelled together on a shared whiteboard, and exam questions sit beside their mark schemes.<span className="hidden sm:inline"> Required practicals are examined on paper, so the tutor works through real methods, variables and results tables with your child.</span>
             </p>
+            <ul className="mt-2.5 sm:mt-3.5 flex flex-wrap gap-1.5 sm:gap-2">
+              {[
+                { Icon: Laptop, t: 'At home, at their own desk' },
+                { Icon: Video, t: 'Live video link' },
+                { Icon: BookOpen, t: 'A specialist for their board' },
+              ].map(({ Icon, t }) => (
+                <li key={t} className="inline-flex items-center gap-1.5 rounded-full border border-[#0f4a9b]/15 bg-[#0f4a9b]/[0.05] px-2.5 sm:px-3 py-1 text-[11px] sm:text-[12.5px] font-bold text-[#0a1f3d]">
+                  <Icon className="w-3.5 h-3.5 text-[#0f4a9b]" aria-hidden="true" />{t}
+                </li>
+              ))}
+            </ul>
           </div>
-          <div className="md:col-span-5 rounded-[20px] bg-[#f7f9fc] border border-[#e3e9f2] p-3 sm:p-4">
-            <h3 className="text-[13.5px] sm:text-[15px] font-extrabold text-[#0a1f3d] mb-2">What happens on screen</h3>
-            <ul className="grid grid-cols-2 md:grid-cols-1 gap-2">
+          <div className="md:col-span-5 rounded-[20px] overflow-hidden bg-white border border-[#e3e9f2] shadow-[0_18px_40px_rgba(10,31,61,0.09)]">
+            <div className="flex items-center gap-2 px-3 sm:px-4 py-2 sm:py-2.5 text-white" style={{ background: `linear-gradient(120deg, ${NAVY} 0%, ${INK} 100%)` }}>
+              <span className="flex gap-1" aria-hidden="true">{['#f87171', '#fbbf24', '#4ade80'].map((c) => <span key={c} className="w-2 h-2 rounded-full" style={{ background: c }} />)}</span>
+              <h3 className="flex-1 text-[13px] sm:text-[14.5px] font-extrabold ms-1">What happens on screen</h3>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/20 px-2 py-0.5 text-[10px] sm:text-[11px] font-bold">
+                <span className="relative flex w-1.5 h-1.5"><span className="absolute inline-flex w-full h-full rounded-full bg-red-400 opacity-75 animate-ping" /><span className="relative inline-flex w-1.5 h-1.5 rounded-full bg-red-500" /></span>Live lesson
+              </span>
+            </div>
+            <ul className="grid grid-cols-2 md:grid-cols-1 gap-px bg-[#eef2f7]">
               {[
                 { Icon: PenTool, t: 'Cells, organs and cycles drawn and labelled together' },
                 { Icon: FileText, t: 'Past-paper questions with the mark scheme beside them' },
                 { Icon: Video, t: 'A recording of every lesson for revision' },
                 { Icon: Laptop, t: 'Only a laptop or tablet with a camera is needed' },
               ].map(({ Icon, t }) => (
-                <li key={t} className="flex items-start gap-2 text-[11.5px] sm:text-[13.5px] leading-snug text-[#4a5a72]">
-                  <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-white border border-[#e3e9f2] flex items-center justify-center flex-shrink-0"><Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#0f4a9b]" aria-hidden="true" /></span>
-                  <span className="sm:pt-1">{t}</span>
+                <li key={t} className="bg-white flex items-center gap-2.5 sm:gap-3 px-2.5 py-2 sm:px-4 sm:py-3 text-[11.5px] sm:text-[13.5px] leading-snug text-[#33445c] font-medium">
+                  <span className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: 'linear-gradient(135deg, #0f4a9b 0%, #0a1f3d 100%)' }}><Icon className="w-3.5 h-3.5 sm:w-[17px] sm:h-[17px] text-white" aria-hidden="true" /></span>
+                  <span className="text-start">{t}</span>
                 </li>
               ))}
             </ul>
+            <div className="hidden sm:flex items-center gap-2 px-4 py-2.5 bg-[#f7f9fc] border-t border-[#eef2f7] text-[12px] text-[#56657a]">
+              <span className="w-5 h-[2px] rounded-full flex-shrink-0" style={{ background: GOLD }} />One tutor, one student, at home in Al Ain
+            </div>
           </div>
         </div>
       </section>
