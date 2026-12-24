@@ -926,7 +926,7 @@ export const ROUTES: RouteConfig[] = [
       keywords: 'biology tutor Al Ain, biology tuition Al Ain, private biology tutor Al Ain, online biology tutor Al Ain, biology home tuition Al Ain, biology classes Al Ain, IGCSE biology tutor Al Ain, GCSE biology tutor Al Ain, A-Level biology tutor Al Ain, IB biology tutor Al Ain',
       priority: 0.90,
       changefreq: 'monthly',
-      lastmod: '2026-12-23'
+      lastmod: '2026-12-24'
     },
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Biology', url: '/biology' }, { name: 'Biology Tutor Al Ain', url: '/biology-tutor-al-ain' }]
   },

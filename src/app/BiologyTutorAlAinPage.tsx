@@ -150,11 +150,11 @@ const CELL_PARTS = [
 ];
 
 const SKILLS = [
-  { Icon: PenTool, t: 'Drawing and labelling diagrams', d: 'Clear single-line drawings, ruled label lines that touch the structure, and magnification worked out with units.' },
-  { Icon: BookOpen, t: 'Using terms precisely', d: 'Word roots first, then the pairs that get confused: mitosis and meiosis, gene and allele, xylem and phloem.' },
-  { Icon: ListOrdered, t: 'Explaining processes in order', d: 'Retelling a process such as protein synthesis out loud, step by step, before writing it down.' },
-  { Icon: LineChart, t: 'Reading graphs and results', d: 'Describing a trend with figures, spotting anomalies, and naming the variables and controls in an experiment.' },
-  { Icon: ClipboardCheck, t: 'Structured and application questions', d: 'Matching command words such as describe, explain and suggest to what the mark scheme rewards.' },
+  { Icon: PenTool, s: 'Labelled diagrams', t: 'Drawing and labelling diagrams', d: 'Clear single-line drawings, ruled label lines that touch the structure, and magnification worked out with units.' },
+  { Icon: BookOpen, s: 'Precise key terms', t: 'Using terms precisely', d: 'Word roots first, then the pairs that get confused: mitosis and meiosis, gene and allele, xylem and phloem.' },
+  { Icon: ListOrdered, s: 'Processes in order', t: 'Explaining processes in order', d: 'Retelling a process such as protein synthesis out loud, step by step, before writing it down.' },
+  { Icon: LineChart, s: 'Graphs and results', t: 'Reading graphs and results', d: 'Describing a trend with figures, spotting anomalies, and naming the variables and controls in an experiment.' },
+  { Icon: ClipboardCheck, s: 'Exam command words', t: 'Structured and application questions', d: 'Matching command words such as describe, explain and suggest to what the mark scheme rewards.' },
 ];
 
 const CHECKS = [
@@ -401,65 +401,111 @@ function LevelSteps() {
   );
 }
 
+/* Textbook-style plant cell (Fig. 1). Ruled label lines end on the structure, the way the mark scheme wants them.
+   Tapping a number or its chip reveals the name; the line under the figure gives that part's job. */
+const RIBOSOMES = [[84,40],[96,58],[130,34],[160,48],[204,34],[250,52],[276,70],[262,118],[278,184],[250,214],[204,222],[150,214],[118,222],[86,206],[80,168],[90,92],[124,60],[246,186],[112,182],[214,48]];
+function PlantCellFigure({ shown, active, onPick }: { shown: Set<number>; active: number | null; onPick: (n: number) => void }) {
+  const pins = [
+    { n: 1, tx: 75, ty: 70, py: 70, side: 'l' },
+    { n: 2, tx: 98, ty: 132, py: 132, side: 'l' },
+    { n: 3, tx: 69, ty: 196, py: 196, side: 'l' },
+    { n: 4, tx: 237, ty: 41, py: 41, side: 'r' },
+    { n: 5, tx: 222, ty: 120, py: 120, side: 'r' },
+    { n: 6, tx: 236, ty: 210, py: 210, side: 'r' },
+  ] as const;
+  const chloro = [[112, 41, 0], [176, 38, 0], [237, 41, 0], [270, 100, 90], [270, 152, 90], [176, 212, 0], [116, 208, 0]] as const;
+  return (
+    <svg viewBox="0 0 360 248" className="w-full h-auto" role="img" aria-label="Figure 1: a plant cell with six numbered parts to label">
+      <defs>
+        <linearGradient id="pc-wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#d7ead6" /><stop offset="1" stopColor="#bfdcbf" /></linearGradient>
+        <radialGradient id="pc-cyto" cx="0.5" cy="0.45" r="0.7"><stop offset="0" stopColor="#fbfdf7" /><stop offset="1" stopColor="#eef6e6" /></radialGradient>
+        <radialGradient id="pc-vac" cx="0.42" cy="0.38" r="0.75"><stop offset="0" stopColor="#f3f8fe" /><stop offset="1" stopColor="#dbe8f7" /></radialGradient>
+        <radialGradient id="pc-nuc" cx="0.4" cy="0.35" r="0.8"><stop offset="0" stopColor="#f6ecd2" /><stop offset="1" stopColor="#e4d2a6" /></radialGradient>
+        <linearGradient id="pc-chl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#9fd39a" /><stop offset="1" stopColor="#5fae63" /></linearGradient>
+      </defs>
+      {/* cell wall, membrane and cytoplasm */}
+      <rect x="62" y="16" width="236" height="216" rx="26" fill="url(#pc-wall)" stroke="#2f6b3f" strokeWidth="1.4" />
+      <rect x="70" y="24" width="220" height="200" rx="20" fill="url(#pc-cyto)" stroke="#3f8455" strokeWidth="1.1" />
+      {RIBOSOMES.map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="1.1" fill="#5b7a63" opacity="0.55" />)}
+      {/* permanent vacuole with tonoplast */}
+      <rect x="138" y="58" width="114" height="136" rx="34" fill="url(#pc-vac)" stroke="#6f97c9" strokeWidth="1.3" />
+      {/* nucleus: envelope with pores, nucleolus, chromatin */}
+      <circle cx="102" cy="132" r="22" fill="url(#pc-nuc)" stroke="#8a6a1f" strokeWidth="1.3" strokeDasharray="9 1.6" />
+      <circle cx="102" cy="132" r="19" fill="none" stroke="#a8892a" strokeWidth="0.6" opacity="0.7" />
+      <circle cx="106" cy="128" r="6.2" fill="#a8873f" opacity="0.85" />
+      <path d="M90 138 q4 -5 8 0 t8 0 M93 122 q3 3 6 0" fill="none" stroke="#9a7b33" strokeWidth="0.7" opacity="0.7" />
+      {/* chloroplasts with grana */}
+      {chloro.map(([x, y, r]) => (
+        <g key={`${x}-${y}`} transform={`translate(${x} ${y}) rotate(${r})`}>
+          <ellipse rx="14" ry="7.2" fill="url(#pc-chl)" stroke="#2f6b3f" strokeWidth="0.9" />
+          {[-7, -2.3, 2.3, 7].map((gx) => <rect key={gx} x={gx - 1.5} y="-3.6" width="3" height="7.2" rx="0.8" fill="#2f7d3f" opacity="0.75" />)}
+          <line x1="-11" y1="0" x2="11" y2="0" stroke="#2f7d3f" strokeWidth="0.5" opacity="0.6" />
+        </g>
+      ))}
+      {/* mitochondria with cristae */}
+      {[[236, 210, 0], [96, 82, -25]].map(([x, y, r]) => (
+        <g key={`${x}-${y}`} transform={`translate(${x} ${y}) rotate(${r})`}>
+          <ellipse rx="12" ry="6" fill="#f7cdb8" stroke="#b4532a" strokeWidth="0.9" />
+          <path d="M-8 3 v-4 M-4 -3 v4 M0 3 v-4 M4 -3 v4 M8 3 v-4" stroke="#b4532a" strokeWidth="0.8" />
+        </g>
+      ))}
+      {/* ruled label lines and numbered markers */}
+      {pins.map((p) => {
+        const mx = p.side === 'l' ? 24 : 336;
+        const on = shown.has(p.n); const act = active === p.n;
+        return (
+          <g key={p.n} onClick={() => onPick(p.n)} style={{ cursor: 'pointer' }}>
+            <line x1={p.side === 'l' ? mx + 11 : mx - 11} y1={p.py} x2={p.tx} y2={p.ty} stroke={act ? NAVY : '#0a1f3d'} strokeWidth={act ? 1.3 : 0.85} />
+            <circle cx={p.tx} cy={p.ty} r="1.8" fill={act ? NAVY : '#0a1f3d'} />
+            <circle cx={mx} cy={p.py} r="11" fill={on ? NAVY : '#fff'} stroke={NAVY} strokeWidth="1.5" />
+            <text x={mx} y={p.py + 4} textAnchor="middle" fontSize="11.5" fontWeight="800" fill={on ? '#fff' : NAVY} fontFamily="Inter, system-ui">{p.n}</text>
+          </g>
+        );
+      })}
+      <text x="180" y="245" textAnchor="middle" fontSize="8.5" fill="#56657a" fontFamily="Inter, system-ui" letterSpacing="0.3">Fig. 1  A generalised plant cell (not to scale)</text>
+    </svg>
+  );
+}
+
 function LabelCell() {
   const [shown, setShown] = useState<Set<number>>(new Set());
+  const [active, setActive] = useState<number | null>(null);
   const all = shown.size === CELL_PARTS.length;
-  const toggle = (n: number) => setShown((s) => { const c = new Set(s); if (c.has(n)) c.delete(n); else c.add(n); return c; });
-  const pins = [
-    { n: 1, x1: 66, y1: 62, px: 22, py: 44 },
-    { n: 2, x1: 82, y1: 122, px: 22, py: 122 },
-    { n: 3, x1: 60, y1: 172, px: 22, py: 196 },
-    { n: 4, x1: 236, y1: 60, px: 298, py: 44 },
-    { n: 5, x1: 206, y1: 112, px: 298, py: 112 },
-    { n: 6, x1: 242, y1: 184, px: 298, py: 196 },
-  ];
+  const pick = (n: number) => {
+    setShown((s) => { const c = new Set(s); if (c.has(n) && active === n) c.delete(n); else c.add(n); return c; });
+    setActive((a) => (a === n && shown.has(n) ? null : n));
+  };
+  const current = CELL_PARTS.find((p) => p.n === active && shown.has(p.n));
   return (
-    <div className="rounded-2xl bg-white border border-[#e3e9f2] p-3 sm:p-4 shadow-[0_16px_36px_rgba(10,31,61,0.06)]">
-      <div className="flex items-center justify-between gap-2 mb-1.5">
-        <h3 className="text-[13.5px] sm:text-[15px] font-extrabold text-[#0a1f3d]">Try it: label a plant cell</h3>
-        <button type="button" onClick={() => setShown(all ? new Set() : new Set(CELL_PARTS.map((p) => p.n)))}
-          className="text-[11.5px] sm:text-[12.5px] font-bold text-[#0f4a9b] rounded-full border border-[#0f4a9b]/25 px-3 py-1 hover:bg-[#0f4a9b]/[0.06]">
-          {all ? 'Hide answers' : 'Show all answers'}
+    <div className="h-full flex flex-col rounded-2xl bg-white border border-[#e3e9f2] p-3 sm:p-4 shadow-[0_16px_36px_rgba(10,31,61,0.06)]">
+      <div className="flex items-center justify-between gap-2">
+        <div>
+          <span className="hidden sm:block text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[#8a6a1f]">Skill 1 in practice</span>
+          <h3 className="text-[13.5px] sm:text-[15px] font-extrabold text-[#0a1f3d] leading-tight">Label the plant cell</h3>
+        </div>
+        <button type="button" onClick={() => { setShown(all ? new Set() : new Set(CELL_PARTS.map((p) => p.n))); setActive(null); }}
+          className="flex-shrink-0 text-[11.5px] sm:text-[12px] font-bold text-[#0f4a9b] rounded-full border border-[#0f4a9b]/25 px-3 py-1 hover:bg-[#0f4a9b]/[0.06]">
+          {all ? 'Hide answers' : 'Show all'}
         </button>
       </div>
-      <div className="grid grid-cols-5 gap-2 items-center">
-        <svg viewBox="0 0 320 240" className="col-span-2 sm:col-span-5 w-full h-auto" role="img" aria-label="Diagram of a plant cell with six numbered parts to label">
-          <rect x="60" y="30" width="200" height="180" rx="26" fill="#ecfdf5" stroke="#15803d" strokeWidth="5" />
-          <rect x="67" y="37" width="186" height="166" rx="20" fill="#f7fdf9" stroke="#4ade80" strokeWidth="1.6" />
-          <rect x="112" y="70" width="98" height="98" rx="38" fill="#dbeafe" stroke="#93c5fd" strokeWidth="1.6" />
-          <circle cx="92" cy="122" r="17" fill="#e9d5a5" stroke="#a8892a" strokeWidth="1.6" />
-          <circle cx="95" cy="118" r="5" fill="#a8892a" opacity="0.6" />
-          {[[236, 60], [150, 52], [228, 146], [150, 188], [96, 170]].map(([x, y]) => (
-            <g key={`${x}${y}`}><ellipse cx={x} cy={y} rx="12" ry="6.5" fill="#22c55e" opacity="0.85" />
-              <line x1={x - 7} y1={y} x2={x + 7} y2={y} stroke="#166534" strokeWidth="1" /></g>
-          ))}
-          <ellipse cx="236" cy="184" rx="11" ry="6" fill="#fca5a5" stroke="#b91c1c" strokeWidth="1" />
-          <path d="M228 184 q3 -4 5 0 t5 0 t5 0" fill="none" stroke="#b91c1c" strokeWidth="1" />
-          {pins.map((p) => (
-            <g key={p.n}>
-              <line x1={p.x1} y1={p.y1} x2={p.px} y2={p.py} stroke="#0a1f3d" strokeWidth="1.2" />
-              <circle cx={p.px} cy={p.py} r="11" fill={shown.has(p.n) ? NAVY : '#fff'} stroke={NAVY} strokeWidth="1.6" />
-              <text x={p.px} y={p.py + 4} textAnchor="middle" fontSize="12" fontWeight="800" fill={shown.has(p.n) ? '#fff' : NAVY} fontFamily="Inter, system-ui">{p.n}</text>
-            </g>
-          ))}
-        </svg>
-        <ul className="col-span-3 sm:col-span-5 grid sm:grid-cols-2 gap-1 sm:gap-1.5">
-          {CELL_PARTS.map((p) => {
-            const on = shown.has(p.n);
-            return (
-              <li key={p.n}>
-                <button type="button" onClick={() => toggle(p.n)} aria-expanded={on}
-                  className="w-full flex items-start gap-2 rounded-lg border border-[#eef2f7] bg-[#f7f9fc] px-2 py-1 sm:py-1.5 text-start hover:border-[#0f4a9b]/30">
-                  <span className="flex-shrink-0 w-5 h-5 rounded-full text-[10.5px] font-extrabold flex items-center justify-center" style={{ background: on ? NAVY : 'rgba(15,74,155,0.1)', color: on ? '#fff' : NAVY }}>{p.n}</span>
-                  <span className="text-[11.5px] sm:text-[12.5px] leading-snug">
-                    {on ? <><b className="text-[#0a1f3d]">{p.name}.</b> <span className="hidden sm:inline text-[#4a5a72]">{p.job}</span></> : <span className="text-[#56657a]">Tap to check</span>}
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+      <div className="mx-auto w-full max-w-[250px] sm:max-w-[360px] lg:max-w-[330px] sm:my-1"><PlantCellFigure shown={shown} active={active} onPick={pick} /></div>
+      <ul className="grid grid-cols-3 gap-1 sm:gap-1.5">
+        {CELL_PARTS.map((p) => {
+          const on = shown.has(p.n);
+          return (
+            <li key={p.n}>
+              <button type="button" onClick={() => pick(p.n)} aria-pressed={on}
+                className={`w-full h-full flex items-center gap-1.5 rounded-lg border px-1.5 sm:px-2 py-1 sm:py-1.5 text-start transition-colors ${active === p.n && on ? 'border-[#0f4a9b]/50 bg-[#0f4a9b]/[0.06]' : 'border-[#eef2f7] bg-[#f7f9fc] hover:border-[#0f4a9b]/30'}`}>
+                <span className="flex-shrink-0 w-[18px] h-[18px] rounded-full text-[10px] font-extrabold flex items-center justify-center" style={{ background: on ? NAVY : 'rgba(15,74,155,0.1)', color: on ? '#fff' : NAVY }}>{p.n}</span>
+                <span className={`text-[10.5px] sm:text-[12px] leading-tight ${on ? 'font-bold text-[#0a1f3d]' : 'text-[#7a879a]'}`}>{on ? p.name : 'Reveal'}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      <p className={`mt-1.5 sm:mt-2 sm:min-h-[2.6em] text-[11px] sm:text-[12.5px] leading-snug text-[#4a5a72] ${current ? '' : 'hidden sm:block'}`} aria-live="polite">
+        {current ? <><b className="text-[#0a1f3d]">{current.name}:</b> {current.job.charAt(0).toLowerCase() + current.job.slice(1)}</> : 'Name each numbered part, then tap to check. Each answer also shows what that part does.'}
+      </p>
     </div>
   );
 }
@@ -599,19 +645,22 @@ export default function BiologyTutorAlAinPage() {
             intro={<>Knowing the content is half the job. These five skills decide how much of it reaches the paper, and each one is practised in lessons. For the longest answers, see <a href="/blogs/why-igcse-biology-students-lose-marks-on-6-mark-questions" className={linkCls}>why students lose marks on 6-mark biology questions</a>.</>}
             short="Five skills decide how much of what your child knows reaches the paper."
           />
-          <div className="grid lg:grid-cols-12 gap-2.5 sm:gap-4 items-start">
-            <div className="lg:col-span-5"><LabelCell /></div>
-            <ul className="lg:col-span-7 grid grid-cols-2 gap-1.5 sm:gap-2.5">
-              {SKILLS.map(({ Icon, t, d }, i) => (
-                <li key={t} className={`rounded-2xl bg-white border border-[#e3e9f2] px-2.5 py-2 sm:p-3.5 ${i === SKILLS.length - 1 ? 'col-span-2' : ''}`}>
-                  <div className="flex items-center gap-2 sm:mb-1">
-                    <span className="w-7 h-7 rounded-lg bg-[#0f4a9b]/[0.08] flex items-center justify-center flex-shrink-0"><Icon className="w-4 h-4 text-[#0f4a9b]" aria-hidden="true" /></span>
-                    <h3 className="text-[12.5px] sm:text-[14.5px] font-extrabold text-[#0a1f3d] leading-tight">{t}</h3>
+          <div className="grid lg:grid-cols-12 gap-2 sm:gap-4 items-stretch">
+            <div className="order-2 lg:order-1 lg:col-span-5"><LabelCell /></div>
+            <ol className="order-1 lg:order-2 lg:col-span-7 rounded-2xl overflow-hidden border border-[#e3e9f2] shadow-[0_16px_36px_rgba(10,31,61,0.06)] grid grid-cols-2 lg:grid-cols-1 gap-px bg-[#eef2f7]">
+              {SKILLS.map(({ Icon, s: short, t, d }, i) => (
+                <li key={t} className={`bg-white flex items-center lg:items-start gap-2 sm:gap-3.5 px-2 py-1.5 sm:px-4 sm:py-3 lg:py-[11px] ${i === SKILLS.length - 1 ? 'col-span-2 lg:col-span-1' : ''}`}>
+                  <span className="relative flex-shrink-0 w-7 h-7 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl flex items-center justify-center" style={{ background: 'linear-gradient(135deg, #0f4a9b 0%, #0a1f3d 100%)' }}>
+                    <Icon className="w-3.5 h-3.5 sm:w-[18px] sm:h-[18px] text-white" aria-hidden="true" />
+                    <span className="absolute -top-1.5 -end-1.5 w-4 h-4 sm:w-[18px] sm:h-[18px] rounded-full text-[9px] sm:text-[10px] font-extrabold flex items-center justify-center text-[#0a1f3d] ring-2 ring-white" style={{ background: GOLD }}>{i + 1}</span>
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="text-[12px] sm:text-[15px] font-extrabold text-[#0a1f3d] leading-tight"><span className="sm:hidden">{short}</span><span className="hidden sm:inline">{t}</span></h3>
+                    <p className="hidden sm:block mt-0.5 text-[13px] text-[#4a5a72] leading-snug">{d}</p>
                   </div>
-                  <p className="hidden sm:block text-[13px] text-[#4a5a72] leading-snug">{d}</p>
                 </li>
               ))}
-            </ul>
+            </ol>
           </div>
         </div>
       </section>
