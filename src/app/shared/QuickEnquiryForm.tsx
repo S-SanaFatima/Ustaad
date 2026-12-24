@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { CheckCircle2, MessageCircle, Phone, Mail, Loader2 } from 'lucide-react';
 import { trackEvent } from './analytics';
+import { sendToCrm } from '../../lib/crmEnquiry';
 
 /*
  * Compact on-page enquiry form for landing pages.
@@ -94,6 +95,8 @@ Message: ${requirements}`,
 
     try {
       const env = (import.meta as any).env || {};
+      const crm = sendToCrm({ name: form.parentName, phone: form.phone, email: form.email, message: requirements === 'None provided' ? '' : requirements,
+        subject, level: `${yearLabel}, board: ${boardLabel}`, curriculum, city: area });
       const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -103,9 +106,10 @@ Message: ${requirements}`,
           user_id: env.VITE_EMAILJS_PUBLIC_KEY || 'Gph3JJxeL-kxmREzB',
           template_params: templateParams,
         }),
-      });
-      setStatus(res.ok ? 'sent' : 'failed');
-      trackEvent(res.ok ? 'form_submit_success' : 'form_submit_error', { lead_source: leadSource, form_id: idPrefix, year_group: form.year, exam_board: form.board || 'not_sure', status_code: res.status });
+      }).catch(() => null);
+      const ok = !!res?.ok || (await crm) === true;
+      setStatus(ok ? 'sent' : 'failed');
+      trackEvent(ok ? 'form_submit_success' : 'form_submit_error', { lead_source: leadSource, form_id: idPrefix, year_group: form.year, exam_board: form.board || 'not_sure', status_code: res?.status ?? 0 });
     } catch {
       setStatus('failed');
       trackEvent('form_submit_error', { lead_source: leadSource, form_id: idPrefix, status_code: 0 });

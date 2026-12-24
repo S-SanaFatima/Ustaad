@@ -10,6 +10,7 @@ import { Layout, GradientHeadingText, GoldButton, FinalCTA, StatsBar, HeroCTABlo
 import SEOHead from './shared/SEOHead';
 import { localBusinessSchema, breadcrumbSchema } from './shared/schemas';
 import { scrollToHash, scrollToHashWhenReady, getFixedHeaderOffset } from '../lib/scrollToHash';
+import { sendToCrm } from '../lib/crmEnquiry';
 
 const BACK_TO_SCHOOL_OFFER = 'back-to-school-10';
 const DISCOUNT_OFFER_KEY = 'ustaad_discount_offer';
@@ -332,6 +333,14 @@ Requirements: ${formData.requirements || 'None provided'}
 Discount: ${hasBackToSchoolDiscount ? '10% Back to School (claimed via popup)' : 'None'}`,
       };
 
+      // Also sent to the CRM when VITE_CRM_ENQUIRY_URL is set (see src/lib/crmEnquiry.ts).
+      void sendToCrm({
+        name: formData.parentName || formData.studentName, phone: `${selectedCountry.code} ${formData.phone}`, email: formData.email,
+        message: [userType === 'student' ? 'Role: Student' : 'Role: Parent', formData.studentName && `Student: ${formData.studentName}`,
+          formData.studentAge && `Student age: ${formData.studentAge}`, formData.requirements && `Requirements: ${formData.requirements}`,
+          hasBackToSchoolDiscount && 'Discount: 10% Back to School (claimed via popup)'].filter(Boolean).join('\n'),
+        subject: formData.subject, level: formData.level, curriculum: formData.curriculum, city: formData.area,
+      });
       try {
         const env = (import.meta as any).env || {};
         const payload = {
