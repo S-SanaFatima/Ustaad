@@ -194,6 +194,28 @@ export function HeroLife() {
           </g>
         </g>
       </svg>
+
+      {/* phones: the same art, smaller, kept to the edges so the text stays clear */}
+      <svg className="sm:hidden absolute inset-0 w-full h-full" viewBox="0 0 390 820" preserveAspectRatio="xMidYMid slice">
+        {/* DNA, left edge */}
+        <ellipse cx="18" cy="250" rx="70" ry="220" fill="url(#hero-halo)" />
+        <g transform="translate(14 60)" opacity="0.32">
+          <Helix id="hero-dna-m" h={430} amp={26} turns={2} rungs={18} width={3.5} node={2.8} />
+        </g>
+        {/* plant cell, top right */}
+        <ellipse cx="385" cy="205" rx="90" ry="80" fill="url(#hero-halo)" />
+        <g transform="translate(392 205) rotate(-8) scale(0.4)" opacity="0.45">
+          <PlantCell id="hero-cell-m" />
+        </g>
+        {/* red blood cells */}
+        <RedCell x={344} y={318} r={9} rot={-20} o={0.35} />
+        <RedCell x={372} y={342} r={7} rot={30} o={0.3} />
+        <RedCell x={30} y={560} r={8} rot={-40} o={0.28} />
+        {/* leaf, bottom right */}
+        <g transform="translate(380 600) rotate(-30) scale(0.45)" opacity="0.4">
+          <LeafArt id="hero-leaf-m" />
+        </g>
+      </svg>
     </div>
   );
 }
