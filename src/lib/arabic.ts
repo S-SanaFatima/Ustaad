@@ -18,7 +18,7 @@ export type Lang = 'en' | 'ar';
 
 const STORE_KEY = 'ustaad-lang';
 const SKIP_SELECTOR = 'script,style,noscript,textarea,code,pre,[translate="no"],.notranslate';
-const ATTRS = ['placeholder', 'aria-label', 'title'] as const;
+const ATTRS = ['placeholder', 'aria-label', 'title', 'data-label'] as const;
 const LATIN = /[A-Za-z]/;
 const RLM = '\u200F';
 

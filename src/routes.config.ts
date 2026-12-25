@@ -1237,6 +1237,19 @@ export const ROUTES: RouteConfig[] = [
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs' }, { name: 'Academic & Exam Skills', url: '/blogs/academic-exam-skills' }, { name: 'IB Exams and Grade Boundaries', url: '/blogs/ib-exams-grade-boundaries-uae' }]
   },
   {
+    path: '/blogs/how-to-calculate-moles-chemistry',
+    component: 'MolesCalculationBlog',
+    seo: {
+      title: 'How to Calculate Moles: Formula and Worked Examples | Ustaad',
+      description: 'How to calculate moles from mass, solution volume and gas volume, use mole ratios and avoid the common traps, with worked IGCSE and A-Level examples.',
+      keywords: 'how to calculate moles, moles formula, number of moles, n = m/M, moles from concentration and volume, molar gas volume, mole ratio, IGCSE chemistry moles, A-Level stoichiometry',
+      priority: 0.9,
+      changefreq: 'monthly',
+      lastmod: '2026-12-25'
+    },
+    breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs' }, { name: 'Academic & Exam Skills', url: '/blogs/academic-exam-skills' }, { name: 'How to Calculate Moles', url: '/blogs/how-to-calculate-moles-chemistry' }]
+  },
+  {
     path: '/blogs/how-to-calculate-percentage-uncertainty-physics',
     component: 'PercentageUncertaintyBlog',
     seo: {
