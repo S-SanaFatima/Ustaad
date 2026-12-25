@@ -50,8 +50,8 @@ export const ROUTES = [
 
   // Other
   { path: '/exam-preparation', component: 'ExamPreparationPage', priority: 0.85, changefreq: 'monthly', lastmod: '2026-12-17' },
-  { path: '/blogs', component: 'BlogsPage', priority: 0.9, changefreq: 'weekly', lastmod: '2026-12-14' },
-  { path: '/blogs/academic-exam-skills', component: 'AcademicBlogsPage', priority: 0.9, changefreq: 'weekly', lastmod: '2026-12-14' },
+  { path: '/blogs', component: 'BlogsPage', priority: 0.9, changefreq: 'weekly', lastmod: '2026-12-25' },
+  { path: '/blogs/academic-exam-skills', component: 'AcademicBlogsPage', priority: 0.9, changefreq: 'weekly', lastmod: '2026-12-25' },
   { path: '/blogs/psychology-of-learning', component: 'PsychologyBlogsPage', priority: 0.9, changefreq: 'weekly', lastmod: '2026-12-04' },
   { path: '/blogs/parent-guidance', component: 'ParentGuidanceBlogsPage', priority: 0.9, changefreq: 'weekly', lastmod: '2026-12-11' },
   { path: '/blogs/exam-panic-before-exams-uae', component: 'ExamPanicBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-22' },
@@ -91,6 +91,7 @@ export const ROUTES = [
   { path: '/blogs/does-music-help-you-study', component: 'DoesMusicHelpYouStudyBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-22' },
   { path: '/blogs/how-to-study-during-ramadan-uae', component: 'HowToStudyDuringRamadanBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-07' },
   { path: '/blogs/phone-distraction-while-studying-uae', component: 'PhoneDistractionStudyingBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-18' },
+  { path: '/blogs/how-to-calculate-moles-chemistry', component: 'MolesCalculationBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-25' },
   { path: '/blogs/how-to-calculate-percentage-uncertainty-physics', component: 'PercentageUncertaintyBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-10' },
   { path: '/blogs/how-to-draw-line-of-best-fit', component: 'LineOfBestFitBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-15' },
   { path: '/blogs/ib-biology-ia-research-question', component: 'IBBiologyIAResearchQuestionBlog', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-15' },

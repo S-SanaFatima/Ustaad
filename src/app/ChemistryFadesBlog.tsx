@@ -338,6 +338,7 @@ export default function ChemistryFadesBlog() {
               alt="Mole formula triangle chart for IGCSE Chemistry showing n equals m divided by M, m equals n times M, and M equals m divided by n."
               caption="Mole formula triangle chart for IGCSE Chemistry showing n equals m divided by M, m equals n times M, and M equals m divided by n."
             />
+            <p>For the full method, with worked examples for mass, solutions, gases and mole ratios, see our guide to <a href="/blogs/how-to-calculate-moles-chemistry" className="text-[#0f4a9b] font-semibold hover:underline">how to calculate moles in chemistry</a>.</p>
 
             {/* 04 */}
             <SectionHeading num="04" id="draw-it-dont-read-it">4. Draw It, Don’t Read It: The Power of Visual Chemistry</SectionHeading>

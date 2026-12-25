@@ -50,6 +50,18 @@ export const CATEGORY_META = {
 
 export const BLOGS: BlogPost[] = [
   {
+    slug: 'how-to-calculate-moles-chemistry',
+    image: '/images/blogs/how-to-calculate-moles-chemistry-hero.webp',
+    alt: 'Secondary school student in the UAE writing the moles formula n = m ÷ M in a notebook, with a calculator, a periodic table and a digital balance on the desk',
+    category: 'Academic',
+    title: 'How to Calculate Moles in Chemistry: The Formula, Worked Examples and the Traps That Cost Marks',
+    description: 'Moles from mass, solutions and gases, mole ratios from a balanced equation, and the six slips that cost marks, worked through for IGCSE, A-Level and IB.',
+    date: '25 Dec 2026',
+    readTime: '10 min read',
+    author: 'Nimra Shahzada',
+    featured: true,
+  },
+  {
     slug: 'a-level-vs-ib-uae',
     image: '/images/blogs/a-level-vs-ib-uae-hero.webp',
     alt: 'Mother and teenage son comparing two sixth-form course booklets at a dining table in a Dubai apartment',
