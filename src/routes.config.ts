@@ -1237,6 +1237,19 @@ export const ROUTES: RouteConfig[] = [
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs' }, { name: 'Academic & Exam Skills', url: '/blogs/academic-exam-skills' }, { name: 'IB Exams and Grade Boundaries', url: '/blogs/ib-exams-grade-boundaries-uae' }]
   },
   {
+    path: '/blogs/igcse-results-january-2027',
+    component: 'IgcseResultsJanuary2027Blog',
+    seo: {
+      title: 'IGCSE Results January 2027: Re-mark, Resit or Move On? | Ustaad',
+      description: 'November 2026 IGCSE results arrive in January 2027. Release dates, how to read the grade, when a re-mark is worth it, resit deadlines in the UAE and how to decide.',
+      keywords: 'igcse results january 2027, igcse results day 2027, cambridge igcse november 2026 results, igcse remark, cambridge enquiries about results, igcse resit uae, edexcel international gcse results january 2027',
+      priority: 0.9,
+      changefreq: 'monthly',
+      lastmod: '2026-12-28'
+    },
+    breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs' }, { name: 'Parent Guidance', url: '/blogs/parent-guidance' }, { name: 'January 2027 IGCSE Results', url: '/blogs/igcse-results-january-2027' }]
+  },
+  {
     path: '/blogs/how-to-calculate-moles-chemistry',
     component: 'MolesCalculationBlog',
     seo: {
