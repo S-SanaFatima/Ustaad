@@ -164,7 +164,7 @@ export const ROUTES: RouteConfig[] = [
       description: 'A-Level is where predicted grades start shaping UCAS offers. One-to-one AS and A-Level support in every emirate, on Cambridge, Edexcel, AQA or OCR.',
       priority: 0.95,
       changefreq: 'monthly',
-      lastmod: '2026-10-12'
+      lastmod: '2026-12-28'
     },
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Curriculum', url: '/curriculum' }, { name: 'A-Level', url: '/a-level' }]
   },
@@ -921,12 +921,12 @@ export const ROUTES: RouteConfig[] = [
     path: '/biology-tutor-al-ain',
     component: 'BiologyTutorAlAinPage',
     seo: {
-      title: "Biology Tutor Al Ain | Personalised Biology Tuition",
+      title: "Biology Tutor Al Ain | 1-to-1 Online Lessons, Every Board",
       description: "Biology tutor in Al Ain: online 1-to-1 lessons that make cells, genetics and physiology make sense, with diagrams, key terms and exam practice.",
       keywords: 'biology tutor Al Ain, biology tuition Al Ain, private biology tutor Al Ain, online biology tutor Al Ain, biology home tuition Al Ain, biology classes Al Ain, IGCSE biology tutor Al Ain, GCSE biology tutor Al Ain, A-Level biology tutor Al Ain, IB biology tutor Al Ain',
       priority: 0.90,
       changefreq: 'monthly',
-      lastmod: '2026-12-24'
+      lastmod: '2026-12-28'
     },
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Biology', url: '/biology' }, { name: 'Biology Tutor Al Ain', url: '/biology-tutor-al-ain' }]
   },
@@ -1232,7 +1232,7 @@ export const ROUTES: RouteConfig[] = [
       keywords: 'IB grade boundaries, IB exams, IB predicted grades, IB Diploma points, IB 45 points, IB passing score, IB results day 2027, IB exams UAE, IB remark',
       priority: 0.9,
       changefreq: 'monthly',
-      lastmod: '2026-11-23'
+      lastmod: '2026-12-28'
     },
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs' }, { name: 'Academic & Exam Skills', url: '/blogs/academic-exam-skills' }, { name: 'IB Exams and Grade Boundaries', url: '/blogs/ib-exams-grade-boundaries-uae' }]
   },
@@ -1336,7 +1336,7 @@ export const ROUTES: RouteConfig[] = [
       keywords: 'how to choose A-Level subjects, A-Level subject choices, how many A-Levels should I take, A-Level subjects for medicine, A-Levels for engineering, A-Level options UAE, A-Levels for UAE universities',
       priority: 0.9,
       changefreq: 'monthly',
-      lastmod: '2026-11-23'
+      lastmod: '2026-12-28'
     },
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs' }, { name: 'Parent Guidance', url: '/blogs/parent-guidance' }, { name: 'How to Choose A-Level Subjects', url: '/blogs/how-to-choose-a-level-subjects-uae' }]
   },
@@ -1349,7 +1349,7 @@ export const ROUTES: RouteConfig[] = [
       keywords: 'a level vs ib, ib vs a level, a level or ib which is better, ib vs a level uae, is ib harder than a level, ib or a levels for university, ib vs a level for medicine',
       priority: 0.9,
       changefreq: 'monthly',
-      lastmod: '2026-12-21'
+      lastmod: '2026-12-28'
     },
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs' }, { name: 'Parent Guidance', url: '/blogs/parent-guidance' }, { name: 'A-Level vs IB', url: '/blogs/a-level-vs-ib-uae' }]
   },

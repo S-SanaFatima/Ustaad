@@ -182,6 +182,11 @@ export default function ALevelPage() {
             <p className="text-gray-700 text-sm sm:text-base mb-2.5 leading-relaxed max-w-xl">
               One-to-one online tutoring for Cambridge, Edexcel, AQA and OCR. Your child works with a tutor who teaches their subject and follows their school's specification.
             </p>
+            <p className="text-gray-600 text-xs sm:text-sm mb-2.5 leading-relaxed max-w-xl">
+              Still choosing between the two routes? Our guide to{' '}
+              <a href="/blogs/a-level-vs-ib-uae" className="text-[#0f4a9b] font-bold underline hover:text-[#0a1f3d]">A-Level or IB after IGCSE</a>{' '}
+              compares them for UAE families.
+            </p>
             <p className="text-[#0f4a9b] text-xs sm:text-sm font-semibold mb-4 sm:mb-5">
               Looking for{' '}
               <a href="/a-level-tutor-dubai" className="underline font-bold hover:text-[#0a1f3d]">

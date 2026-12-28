@@ -39,7 +39,7 @@ const BOOKING = '/contact#form';
 const WA_URL = 'https://wa.me/971561249005?text=Hi%20Ustaad%2C%20I%27m%20in%20Al%20Ain%20and%20looking%20for%20a%20biology%20tutor.%20My%20child%27s%20year%20or%20grade%20and%20biology%20course%20are%3A%20';
 const OG_IMG = '/UpdatedImages/biology-tutor-al-ain-online-lessons.webp';
 
-const TITLE = 'Biology Tutor Al Ain | Personalised Biology Tuition';
+const TITLE = 'Biology Tutor Al Ain | 1-to-1 Online Lessons, Every Board';
 const DESCRIPTION = 'Biology tutor in Al Ain: online 1-to-1 lessons that make cells, genetics and physiology make sense, with diagrams, key terms and exam practice.';
 
 const NAVY = '#0f4a9b';
@@ -120,7 +120,7 @@ const LEVELS = [
   },
   {
     level: 'GCSE and IGCSE', short: 'GCSE',  who: 'Year 10 and 11 · Cambridge, Edexcel, AQA, OCR',
-    dna: 'DNA is a double helix made of genes. Alleles, genetic crosses and mutation, with an outline of how proteins are made.',
+    dna: 'DNA is a double helix, and a gene is a section of it that codes for a protein. Alleles, genetic crosses and mutation, with an outline of how proteins are made.',
     test: 'Structured questions, data and practical questions, and longer 6-mark explanations.',
   },
   {
@@ -176,12 +176,12 @@ const USTAAD = [
 
 const FAQS = [
   { q: 'How can a biology tutor in Al Ain help with topics my child finds complex?', a: 'By finding the exact point where understanding breaks down. In a topic such as the kidney, a student may know every term but not why glucose is reabsorbed while urea is not. The tutor takes the process apart, draws it step by step with your child, and then checks it with exam questions set in a different context, so the understanding holds when the wording changes.' },
-  { q: 'Is biology tuition in Al Ain available online?', a: 'Yes. Ustaad’s biology lessons are live, one-to-one and online, so your child learns from home in Al Ain with a tutor matched to their board. We do not offer in-person home visits. Teaching online lets us choose a biology specialist for your child’s course rather than whoever lives nearby. At home your child needs a device with a camera, paper and a pencil for diagrams, and a quiet room.' },
+  { q: 'Is biology tuition in Al Ain available online?', a: 'Yes. Every lesson is live and one-to-one over video, and your child joins from home. Ustaad does not send tutors to houses in Al Ain or anywhere else. Before the first lesson, have plain paper and a pencil ready for diagrams, and choose a quiet room where your child can explain answers out loud.' },
   { q: 'Which biology topics can students get help with?', a: 'Any topic on your child’s syllabus: cells and microscopy, transport in plants and animals, enzymes, genetics and inheritance, human physiology and homeostasis, ecology, evolution, reproduction, and the practical skills tested on paper. At A-Level, IB and AP this extends to biochemistry, gene expression and statistical tests.' },
-  { q: 'Is biology tutoring available for IGCSE and A-Level students?', a: 'Yes. We teach Cambridge and Edexcel IGCSE Biology, GCSE Biology on AQA, Edexcel and OCR (separate Biology or the biology in Combined Science), and A-Level Biology on Cambridge, Edexcel and OxfordAQA. IB Biology SL and HL and AP Biology are taught too. Tell us the board when you enquire, because the papers and practical requirements differ.' },
+  { q: 'Which boards and papers does the Al Ain biology tutor cover?', a: 'Cambridge IGCSE Biology (0610) and Edexcel International GCSE Biology (4BI1); GCSE Biology on AQA (8461), Edexcel (1BI0) and OCR Gateway (J247), including the biology in Combined Science; Cambridge International A-Level Biology (9700), Edexcel International A-Level Biology and OxfordAQA International A-Level Biology (9610); IB Biology SL and HL; and AP Biology. Send us the code on your child’s timetable or report, and the tutor plans around those papers.' },
   { q: 'How can my child prepare better for biology exams?', a: 'Three habits make the biggest difference. Test recall instead of rereading notes, for example by drawing a diagram from memory and then checking it. Practise past-paper questions and mark them with the official mark scheme, noting the exact words that earn credit. And read the examiner report for each paper, which lists the mistakes most students made. A tutor builds these habits into every week rather than leaving them for the month before exams.' },
-  { q: 'Can a tutor help with biology diagrams and scientific terms?', a: 'Yes, and these are often the quickest marks to win back. For diagrams, students practise clear single-line drawings, ruled label lines that touch the structure, and magnification calculations. For terms, the tutor teaches word roots and the pairs that are often confused, such as mitosis and meiosis or gene and allele, then checks that the terms are used correctly in full answers.' },
-  { q: 'What should parents look for when choosing a biology tutor?', a: 'Check that the tutor knows your child’s exact board and papers, can explain a hard idea simply, gets your child talking rather than only listening, and has a clear way of tracking progress. A first lesson shows most of this. At Ustaad, a coordinator matches the tutor to the board and stays in touch with you each month.' },
+  { q: 'My child’s school sits Paper 6, not the lab exam. Does that change the lessons?', a: 'A little. Cambridge IGCSE Paper 6, the Alternative to Practical, tests practical skills in writing: planning a method, naming variables, drawing results tables and reading graphs. The tutor works through past Paper 6 questions so your child learns to describe an experiment they may never have run. Students sitting the Paper 5 lab test practise the same skills, plus what to record during the practical itself.' },
+  { q: 'What happens at the monthly parent check-in?', a: 'An academic coordinator goes through the month with you: the topics covered, your child’s past-paper scores, and where marks are still being lost. You hear what the next few weeks of lessons will focus on, and you can raise anything about the lessons or the tutor at the same time.' },
 ];
 
 /* ── Small components ────────────────────────────────────────────────── */
@@ -288,6 +288,14 @@ function SectionHead({ eyebrow, title, intro, short }: { eyebrow: string; title:
 /* Six areas of biology: an inline explorer. A rail of six areas sits beside the chosen area's
    details. Every panel is rendered (hidden until chosen) so all the text is crawlable. */
 const areaImg = (k: string) => `/images/biology/areas/biology-${k}.webp`;
+const AREA_ALT: Record<string, string> = {
+  cells: 'Illustrated plant cell',
+  genetics: 'Illustrated DNA double helix',
+  physiology: 'Illustrated human heart',
+  plants: 'Illustrated green leaf',
+  ecology: 'Illustrated ecosystem with trees and water',
+  evolution: 'Illustration for evolution and adaptation',
+};
 
 function AreaCards() {
   const [on, setOn] = useState(0);
@@ -335,7 +343,7 @@ function AreaCards() {
             <div key={a.key} role="tabpanel" id={`bal-area-panel-${i}`} aria-labelledby={`bal-area-tab-${i}`} hidden={i !== on}
               className="h-full rounded-3xl bg-white border border-[#e3e9f2] shadow-[0_18px_44px_rgba(10,31,61,0.08)] overflow-hidden">
               <div className="flex items-center gap-3 sm:gap-5 px-3.5 py-2.5 sm:p-5 text-white" style={{ background: `radial-gradient(120% 140% at 0% 0%, ${NAVY} 0%, ${INK} 60%, #021a42 100%)` }}>
-                <img src={areaImg(a.key)} alt="" width={480} height={480} loading="lazy" decoding="async"
+                <img src={areaImg(a.key)} alt={AREA_ALT[a.key] ?? ''} width={480} height={480} loading="lazy" decoding="async"
                   className="hidden sm:block w-24 h-24 rounded-2xl object-cover flex-shrink-0 ring-1 ring-white/15 shadow-[0_10px_24px_rgba(0,0,0,0.3)]" />
                 <div className="min-w-0 text-start">
                   <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#f0c96a]">{String(i + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}</p>
@@ -716,7 +724,7 @@ export default function BiologyTutorAlAinPage() {
               If you are looking for biology home tuition in Al Ain, here is how Ustaad works. Your child learns at home, at their own desk, and the tutor joins over a live video link. Tutors do not travel to students’ houses. Teaching online means we can choose a biology specialist for your child’s exact board instead of whoever happens to live nearby.
             </p>
             <p className="text-[12.5px] sm:text-[14.5px] text-[#4a5a72] leading-snug sm:leading-relaxed">
-              Biology works well on screen. Diagrams are drawn and labelled together on a shared whiteboard, and exam questions sit beside their mark schemes.<span className="hidden sm:inline"> Required practicals are examined on paper, so the tutor works through real methods, variables and results tables with your child.</span>
+              Biology works well on screen. Diagrams are drawn and labelled together on a shared whiteboard, and exam questions sit beside their mark schemes.<span className="hidden sm:inline"> For GCSE and for Cambridge IGCSE Paper 6, practical skills are examined on paper; schools that enter the Paper 5 lab test run it in school. Either way, the tutor works through real methods, variables and results tables with your child.</span>
             </p>
             <ul className="mt-2.5 sm:mt-3.5 flex flex-wrap gap-1.5 sm:gap-2">
               {[
