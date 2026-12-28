@@ -50,6 +50,18 @@ export const CATEGORY_META = {
 
 export const BLOGS: BlogPost[] = [
   {
+    slug: 'igcse-results-january-2027',
+    image: '/images/blogs/igcse-results-january-2027-hero.webp',
+    alt: 'Mother with her hand on her teenage son’s shoulder as they look at exam results on a laptop together on a sofa in a bright Dubai apartment',
+    category: 'Parent Guidance',
+    title: 'January 2027 IGCSE Results: Re-mark, Resit or Move On?',
+    description: 'Results dates for Cambridge and Pearson Edexcel, how to read the grade, when a re-mark is worth it, May/June 2027 resit deadlines in the UAE and how to decide.',
+    date: '28 Dec 2026',
+    readTime: '11 min read',
+    author: 'Nimra Shahzada',
+    featured: true,
+  },
+  {
     slug: 'how-to-calculate-moles-chemistry',
     image: '/images/blogs/how-to-calculate-moles-chemistry-hero.webp',
     alt: 'Secondary school student in the UAE writing the moles formula n = m ÷ M in a notebook, with a calculator, a periodic table and a digital balance on the desk',
