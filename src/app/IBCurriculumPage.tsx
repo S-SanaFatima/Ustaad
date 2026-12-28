@@ -55,8 +55,12 @@ export default function IBCurriculumPage() {
               <span className="bg-gradient-to-r from-[#1e5ba8] to-[#0a3a79] bg-clip-text text-transparent">Thinking Beyond the Subject.</span>
             </h1>
             <div className="w-16 h-1 bg-gradient-to-r from-[#C7A24A] to-[#A8892A] rounded-full mb-6" />
-            <p className="text-gray-700 text-lg mb-10 leading-relaxed max-w-xl">
+            <p className="text-gray-700 text-lg mb-3 leading-relaxed max-w-xl">
               MYP and Diploma Programme tutoring focused on criteria, academic writing, and independent learning.
+            </p>
+            <p className="text-gray-600 text-sm mb-7 leading-relaxed max-w-xl">
+              Weighing the Diploma against A-Levels? Read{' '}
+              <a href="/blogs/a-level-vs-ib-uae" className="text-[#0f4a9b] font-bold underline hover:text-[#0a1f3d]">A-Level or IB after IGCSE</a>, written for parents deciding in Year 11.
             </p>
             <HeroCTABlock className="mb-4">
               Book Your First IB Lesson

@@ -443,6 +443,9 @@ export default function IBExamsGradeBoundariesBlog() {
             <p>
               The question is sharper in the UAE than elsewhere. In May 2026, final IB exams across the UAE were cancelled and grades were awarded without exams. The class sitting in May 2027 will be the first in two years to have every grade decided in the exam hall, and many have never sat a full IB paper under real conditions.
             </p>
+            <p>
+              For how the IB compares with A-Levels as a whole qualification, see <a href="/blogs/a-level-vs-ib-uae" className={linkCls}>A-Level vs IB</a>.
+            </p>
           </div>
 
           {/* Quick answer */}

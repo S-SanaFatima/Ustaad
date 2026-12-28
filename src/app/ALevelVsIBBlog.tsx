@@ -50,7 +50,7 @@ const BLOG = {
     'Mother and teenage son at a marble dining table in a Dubai apartment comparing two sixth-form course booklets, with the city skyline behind them',
   heroCaption: 'The A-Level or IB decision is easier when it starts from how your child learns, not from which name sounds stronger.',
   datePublished: '2026-12-21',
-  dateModified: '2026-12-21',
+  dateModified: '2026-12-28',
   publishedText: '21 December 2026',
   author: 'Nimra Shahzada',
   authorRole: 'Writer on learning and family guidance for UAE students',
@@ -69,7 +69,7 @@ const FAQS = [
   },
   {
     q: 'Which is better for UK universities, A-Level or IB?',
-    a: 'UK universities accept both and publish offers for each, for example A*AA at A-Level or a points total with grades in named Higher Level subjects for the IB. In the UCAS Tariff, an IB Higher Level 7 carries the same 56 points as an A* at A-Level. Neither route gives a built-in advantage; what matters is the grades your child can realistically achieve and whether their subjects match the course requirements.',
+    a: 'UK universities accept both and publish offers for each, for example A*AA at A-Level or a points total with grades in named Higher Level subjects for the IB. Neither route gives a built-in advantage; what matters is the grades your child can realistically achieve and whether their subjects match the course requirements.',
   },
   {
     q: 'Do UAE universities accept the IB and A-Levels?',
@@ -458,7 +458,7 @@ export default function ALevelVsIBBlog() {
               In UAE schools, the two main boards are <strong>Cambridge International</strong> and <strong>Pearson Edexcel International A Level</strong>. Cambridge A-Levels are mainly assessed in exams at the end of the course, with the option of sitting AS Level papers at the end of Year 12. Edexcel International A Levels are modular: students sit unit exams across the two years, in January, May/June and October sessions, which spreads the pressure but means exams come round more often.
             </p>
             <p>
-              Coursework is limited in most A-Level subjects. Sciences include practical skills, which Cambridge assesses in written practical papers, and subjects such as English Literature or History may include a coursework component, but for most students the grade comes down to exam performance. Our guide on <a href="/blogs/how-to-choose-a-level-subjects-uae" className={linkCls}>how to choose A-Level subjects</a> covers picking the right combination once A-Levels are chosen.
+              Coursework is limited in most A-Level subjects. Sciences include practical skills: Cambridge sets a lab-based practical exam at AS Level and a written planning and analysis paper at A Level. Subjects such as English Literature or History may include a coursework component, but for most students the grade comes down to exam performance. Our guide on <a href="/blogs/how-to-choose-a-level-subjects-uae" className={linkCls}>how to choose A-Level subjects</a> covers picking the right combination once A-Levels are chosen.
             </p>
           </div>
 
@@ -546,7 +546,7 @@ export default function ALevelVsIBBlog() {
             name="ucas-tariff-chart"
             h={908}
             alt="Bar chart of UCAS Tariff points: A* and IB Higher Level 7 both 56, A and HL 6 both 48, B 40, C and HL 5 both 32, D and HL 4 both 24, E 16, HL 3 12"
-            caption="In the UCAS Tariff, top A-Level and IB Higher Level grades carry the same points."
+            caption="Universities compare the two through grades in named subjects."
           />
 
           {/* 06 */}

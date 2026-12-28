@@ -422,6 +422,9 @@ export default function ChooseALevelSubjectsBlog() {
             <p>
               The good news is that choosing A-Level subjects follows a clear order. Start with the degree, or the kind of degree, your child is leaning towards. Check what it asks for. Then fill the remaining places with subjects your child is strong in and enjoys.
             </p>
+            <p>
+              If your family has not yet settled on A-Levels at all, start with <a href="/blogs/a-level-vs-ib-uae" className={linkCls}>A-Level vs IB</a>.
+            </p>
           </div>
 
           {/* Quick answer */}
