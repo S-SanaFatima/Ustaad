@@ -73,6 +73,9 @@ const EMIRATES: Emirate[] = [
   {
     id: 'ot', name: 'Other emirates',
     groups: [
+      { label: 'Sharjah', span: 1, tiles: [
+        { href: '/maths-tutor-sharjah', icon: 'maths', title: 'Maths tutor', city: 'Sharjah', ga: true },
+      ] },
       { label: 'Northern Emirates', span: 5, tiles: [
         { href: '/tutors?city=sharjah', icon: 'pin', title: 'Sharjah', city: 'Online tutors' },
         { href: '/tutors?city=ajman', icon: 'pin', title: 'Ajman', city: 'Online tutors' },
@@ -80,7 +83,7 @@ const EMIRATES: Emirate[] = [
         { href: '/tutors?city=fujairah', icon: 'pin', title: 'Fujairah', city: 'Online tutors' },
         { href: '/tutors?city=umm-al-quwain', icon: 'pin', title: 'Umm Al Quwain', city: 'Online tutors' },
       ] },
-      { label: 'How it works there', span: 3, note: 'other' },
+      { label: 'How it works there', span: 2, note: 'other' },
     ],
   },
 ];
