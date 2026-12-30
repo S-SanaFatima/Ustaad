@@ -895,9 +895,9 @@ export const ROUTES: RouteConfig[] = [
     path: '/maths-tutor-sharjah',
     component: 'MathsTutorSharjahPage',
     seo: {
-      title: "Maths Tutor Sharjah | Online Math Tutor for IGCSE, A-Level & IB",
-      description: "Online maths tutor and math tuition for Sharjah: IGCSE, GCSE, A-Level, IB and American maths, 1-to-1 on your child’s exam board. Free 15-min orientation.",
-      keywords: 'maths tutor Sharjah, math tutor Sharjah, maths tuition Sharjah, math tuition Sharjah, online math tutor, mathematics tutor Sharjah, math tutor near me, IGCSE maths tutor Sharjah, A-Level maths tutor, Further Maths tutor, IB math tutor, AP Calculus tutor, SAT Math tutor, tutors in Sharjah',
+      title: "Maths Tutor Sharjah | Online IGCSE, A-Level & IB Maths",
+      description: "Private maths tutor for Sharjah students, taught online 1-to-1. IGCSE, GCSE, A-Level and IB maths on your child’s exam board. Free 15-min orientation.",
+      keywords: 'maths tutor Sharjah, private maths tutor in Sharjah, online maths tuition Sharjah, IGCSE maths tutor Sharjah, GCSE maths tutor Sharjah, A-Level maths tutor Sharjah, IB maths tutor Sharjah',
       priority: 0.90,
       changefreq: 'monthly',
       lastmod: '2026-12-30'
