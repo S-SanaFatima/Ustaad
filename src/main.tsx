@@ -86,6 +86,7 @@ const loadPhysicsTutorAlAinPage = () => import('./app/PhysicsTutorAlAinPage');
 const loadChemistryTutorAlAinPage = () => import('./app/ChemistryTutorAlAinPage');
 const loadBiologyTutorAlAinPage = () => import('./app/BiologyTutorAlAinPage');
 const loadGCSEEnglishTutorDubaiPage = () => import('./app/GCSEEnglishTutorDubaiPage');
+const loadMathsTutorSharjahPage = () => import('./app/MathsTutorSharjahPage');
 const loadALevelTutorDubaiPage = () => import('./app/ALevelTutorDubaiPage');
 const loadIBTutorLanding = () => import('./app/IBTutorAbuDhabiPage');
 const loadIBTutorDubaiLanding = () => import('./app/IBTutorDubaiPage');
@@ -243,6 +244,7 @@ const PAGE_LOADERS: Record<string, PageLoader> = {
   '/chemistry-tutor-al-ain': loadChemistryTutorAlAinPage,
   '/biology-tutor-al-ain': loadBiologyTutorAlAinPage,
   '/gcse-english-tutor-dubai': loadGCSEEnglishTutorDubaiPage,
+  '/maths-tutor-sharjah': loadMathsTutorSharjahPage,
   '/ib-tutor-abu-dhabi': loadIBTutorLanding,
   '/curriculum/ib-tutor-dubai': loadIBTutorDubaiLanding,
   '/ib-tutor-dubai': loadIBTutorDubaiLanding,
@@ -367,6 +369,7 @@ const PhysicsTutorAlAinPage = lazy(loadPhysicsTutorAlAinPage);
 const ChemistryTutorAlAinPage = lazy(loadChemistryTutorAlAinPage);
 const BiologyTutorAlAinPage = lazy(loadBiologyTutorAlAinPage);
 const GCSEEnglishTutorDubaiPage = lazy(loadGCSEEnglishTutorDubaiPage);
+const MathsTutorSharjahPage = lazy(loadMathsTutorSharjahPage);
 const IBTutorLanding = lazy(loadIBTutorLanding);
 const IBTutorDubaiLanding = lazy(loadIBTutorDubaiLanding);
 const AcademicBlogsPage = lazy(loadAcademicBlogsPage);
@@ -543,6 +546,7 @@ function AppRoutes() {
           <Route path="/chemistry-tutor-al-ain"                element={<ChemistryTutorAlAinPage />} />
           <Route path="/biology-tutor-al-ain"                  element={<BiologyTutorAlAinPage />} />
           <Route path="/gcse-english-tutor-dubai"              element={<GCSEEnglishTutorDubaiPage />} />
+          <Route path="/maths-tutor-sharjah"                   element={<MathsTutorSharjahPage />} />
           <Route path="/ib-tutor-abu-dhabi"                  element={<IBTutorLanding />} />
           <Route path="/curriculum/ib-tutor-dubai"           element={<Navigate to="/ib-tutor-dubai" replace />} />
           <Route path="/ib-tutor-dubai"                      element={<IBTutorDubaiLanding />} />

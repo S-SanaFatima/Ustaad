@@ -892,6 +892,19 @@ export const ROUTES: RouteConfig[] = [
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Maths', url: '/maths' }, { name: 'Maths Tutor Al Ain', url: '/maths-tutor-al-ain' }]
   },
   {
+    path: '/maths-tutor-sharjah',
+    component: 'MathsTutorSharjahPage',
+    seo: {
+      title: "Maths Tutor Sharjah | Online Math Tutor for IGCSE, A-Level & IB",
+      description: "Online maths tutor and math tuition for Sharjah: IGCSE, GCSE, A-Level, IB and American maths, 1-to-1 on your child’s exam board. Free 15-min orientation.",
+      keywords: 'maths tutor Sharjah, math tutor Sharjah, maths tuition Sharjah, math tuition Sharjah, online math tutor, mathematics tutor Sharjah, math tutor near me, IGCSE maths tutor Sharjah, A-Level maths tutor, Further Maths tutor, IB math tutor, AP Calculus tutor, SAT Math tutor, tutors in Sharjah',
+      priority: 0.90,
+      changefreq: 'monthly',
+      lastmod: '2026-12-30'
+    },
+    breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Maths', url: '/maths' }, { name: 'Maths Tutor Sharjah', url: '/maths-tutor-sharjah' }]
+  },
+  {
     path: '/physics-tutor-al-ain',
     component: 'PhysicsTutorAlAinPage',
     seo: {

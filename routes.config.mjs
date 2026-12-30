@@ -126,6 +126,7 @@ export const ROUTES = [
   { path: '/chemistry-tutor-al-ain', component: 'ChemistryTutorAlAinPage', priority: 0.90, changefreq: 'monthly', lastmod: '2026-12-23' },
   { path: '/biology-tutor-al-ain', component: 'BiologyTutorAlAinPage', priority: 0.90, changefreq: 'monthly', lastmod: '2026-12-28' },
   { path: '/gcse-english-tutor-dubai', component: 'GCSEEnglishTutorDubaiPage', priority: 0.90, changefreq: 'monthly', lastmod: '2026-12-10' },
+  { path: '/maths-tutor-sharjah', component: 'MathsTutorSharjahPage', priority: 0.90, changefreq: 'monthly', lastmod: '2026-12-30' },
   { path: '/ib-tutor-al-ain', component: 'IBTutorAlAinPage', priority: 0.90, changefreq: 'monthly', lastmod: '2026-12-23' },
   { path: '/ib-tutor-dubai', component: 'IBTutorDubaiPage', priority: 0.95, changefreq: 'weekly', lastmod: '2026-12-22' },
 

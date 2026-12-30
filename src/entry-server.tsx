@@ -114,6 +114,7 @@ import PhysicsTutorAlAinPage from "./app/PhysicsTutorAlAinPage.tsx";
 import ChemistryTutorAlAinPage from "./app/ChemistryTutorAlAinPage.tsx";
 import BiologyTutorAlAinPage from "./app/BiologyTutorAlAinPage.tsx";
 import GCSEEnglishTutorDubaiPage from "./app/GCSEEnglishTutorDubaiPage.tsx";
+import MathsTutorSharjahPage from "./app/MathsTutorSharjahPage.tsx";
 import ALevelTutorDubaiPage from "./app/ALevelTutorDubaiPage.tsx";
 import IBTutorAbuDhabiPage from "./app/IBTutorAbuDhabiPage.tsx";
 import IBTutorDubaiPage from "./app/IBTutorDubaiPage.tsx";
@@ -189,6 +190,7 @@ const COMPONENT_REGISTRY: Record<string, React.ComponentType> = {
   ChemistryTutorAlAinPage,
   BiologyTutorAlAinPage,
   GCSEEnglishTutorDubaiPage,
+  MathsTutorSharjahPage,
   MockExamsUAEBlog,
   WhatDoesGradientMeanBlog,
   WhatDoesYInterceptMeanBlog,
