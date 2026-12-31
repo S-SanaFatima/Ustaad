@@ -305,9 +305,9 @@ export default function AskExpertSection() {
                 aria-label="Ask on WhatsApp (opens WhatsApp with your message pre-filled)"
                 onClick={() => { if ((window as any).gtag) (window as any).gtag('event', 'ask_expert_whatsapp_click'); }}
                 className="inline-flex w-full sm:w-auto justify-center items-center gap-2 font-semibold rounded-xl px-6 py-3.5 text-base text-white transition-all hover:scale-[1.02] active:scale-[0.98]"
-                style={{ background: '#0a6e62' }}
-                onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = '#075e54'; }}
-                onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = '#0a6e62'; }}
+                style={{ background: '#25D366' }}
+                onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = '#20ba59'; }}
+                onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = '#25D366'; }}
               >
                 <WhatsappIcon />
                 Ask on WhatsApp
