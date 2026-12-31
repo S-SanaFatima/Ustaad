@@ -6,12 +6,12 @@ import './footer.css';
 /*
  * Footer — "Find a tutor in your emirate".
  * SEO: every emirate panel is server-rendered. Inactive panels are hidden only with the
- * `hidden` attribute, so all 18 landing-page URLs are in the HTML of every page.
+ * `hidden` attribute, so all landing-page URLs are in the HTML of every page.
  */
 
 type IconName = 'maths' | 'physics' | 'chemistry' | 'biology' | 'english' | 'igcse' | 'gcse' | 'alevel' | 'ib' | 'pin';
 type Tile = { href: string; icon: IconName; title: string; city: string; ga?: boolean };
-type Group = { label: string; span: number; tiles?: Tile[]; note?: 'alain' | 'other' };
+type Group = { label: string; span: number; tiles?: Tile[]; note?: 'alain' | 'sharjah' | 'other' };
 type Emirate = { id: string; name: string; count?: number; cols?: number; groups: Group[] };
 
 const WA_URL = 'https://wa.me/971561249005';
@@ -71,19 +71,25 @@ const EMIRATES: Emirate[] = [
     ],
   },
   {
+    id: 'sh', name: 'Sharjah', count: 1, cols: 6,
+    groups: [
+      { label: 'By subject', span: 2, tiles: [
+        { href: '/maths-tutor-sharjah', icon: 'maths', title: 'Maths tutor', city: 'Sharjah', ga: true },
+        { href: '/tutors?city=sharjah', icon: 'pin', title: 'Sharjah', city: 'Online tutors' },
+      ] },
+      { label: 'Other subjects', span: 4, note: 'sharjah' },
+    ],
+  },
+  {
     id: 'ot', name: 'Other emirates',
     groups: [
-      { label: 'Sharjah', span: 1, tiles: [
-        { href: '/maths-tutor-sharjah', icon: 'maths', title: 'Maths tutor', city: 'Sharjah', ga: true },
-      ] },
-      { label: 'Northern Emirates', span: 5, tiles: [
-        { href: '/tutors?city=sharjah', icon: 'pin', title: 'Sharjah', city: 'Online tutors' },
+      { label: 'Northern Emirates', span: 4, tiles: [
         { href: '/tutors?city=ajman', icon: 'pin', title: 'Ajman', city: 'Online tutors' },
         { href: '/tutors?city=ras-al-khaimah', icon: 'pin', title: 'Ras Al Khaimah', city: 'Online tutors' },
         { href: '/tutors?city=fujairah', icon: 'pin', title: 'Fujairah', city: 'Online tutors' },
         { href: '/tutors?city=umm-al-quwain', icon: 'pin', title: 'Umm Al Quwain', city: 'Online tutors' },
       ] },
-      { label: 'How it works there', span: 2, note: 'other' },
+      { label: 'How it works there', span: 4, note: 'other' },
     ],
   },
 ];
@@ -131,7 +137,17 @@ const IconSprite = () => (
   </svg>
 );
 
-function NoteCard({ kind, index }: { kind: 'alain' | 'other'; index: number }) {
+function NoteCard({ kind, index }: { kind: 'alain' | 'sharjah' | 'other'; index: number }) {
+  if (kind === 'sharjah') {
+    return (
+      <div className="uf-note uf-note--stack" style={{ ['--i' as string]: index }}>
+        <p className="uf-note__text"><strong style={{ color: '#fff' }}>Need English or another subject in Sharjah?</strong> Our online specialists work with Sharjah families too. Tell us the subject and year group.</p>
+        <a className="uf-btn-wa" href={WA_URL} target="_blank" rel="noopener noreferrer" data-ga-event="footer_whatsapp_click">
+          <WaIcon size={16} /> WhatsApp Us
+        </a>
+      </div>
+    );
+  }
   if (kind === 'alain') {
     return (
       <div className="uf-note uf-note--stack" style={{ ['--i' as string]: index }}>
@@ -155,14 +171,15 @@ function NoteCard({ kind, index }: { kind: 'alain' | 'other'; index: number }) {
 /** The emirate tab a page opens on: the city in its URL, else Abu Dhabi (the first tab). */
 function emirateIndexFor(path: string): number {
   const p = path.toLowerCase();
-  const id = p.includes('al-ain') ? 'aa' : p.includes('abu-dhabi') ? 'ad' : p.includes('dubai') ? 'du' : 'ad';
+  const id = p.includes('al-ain') ? 'aa' : p.includes('abu-dhabi') ? 'ad' : p.includes('dubai') ? 'du' : p.includes('sharjah') ? 'sh' : 'ad';
   return Math.max(0, EMIRATES.findIndex((e) => e.id === id));
 }
 
 export default function Footer({ logoAlt = 'Ustaad logo' }: { logoAlt?: string } = {}) {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const [active, setActive] = useState(() => emirateIndexFor(pathname));
-  useEffect(() => { setActive(emirateIndexFor(pathname)); }, [pathname]);
+  // The city can also come from the address, for example /tutors?city=sharjah. Read after load, so the server HTML matches.
+  useEffect(() => { setActive(emirateIndexFor(`${pathname}?${new URLSearchParams(search).get('city') ?? ''}`)); }, [pathname, search]);
   const [jsReady, setJsReady] = useState(false);
   const [motion, setMotion] = useState(false);
   const [visible, setVisible] = useState(false);
@@ -207,6 +224,16 @@ export default function Footer({ logoAlt = 'Ustaad logo' }: { logoAlt?: string }
     return () => { cancelAnimationFrame(raf); ro?.disconnect(); };
   }, [active, jsReady]);
 
+  // On phones the tabs scroll sideways: keep the chosen one in view.
+  useEffect(() => {
+    const tab = tabRefs.current[active];
+    const list = tablistRef.current;
+    if (!tab || !list || list.scrollWidth <= list.clientWidth) return;
+    const t = tab.getBoundingClientRect();
+    const l = list.getBoundingClientRect();
+    list.scrollLeft += t.left + t.width / 2 - (l.left + l.width / 2);
+  }, [active, jsReady]);
+
   // Curve draws once the footer scrolls into view.
   useEffect(() => {
     const el = rootRef.current;
@@ -237,10 +264,6 @@ export default function Footer({ logoAlt = 'Ustaad logo' }: { logoAlt?: string }
     setActive(i);
     const tab = tabRefs.current[i];
     if (focus) tab?.focus();
-    const list = tablistRef.current;
-    if (tab && list && list.scrollWidth > list.clientWidth) {
-      list.scrollTo({ left: tab.offsetLeft - 20, behavior: motion ? 'smooth' : 'auto' });
-    }
   };
 
   const onTabKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
