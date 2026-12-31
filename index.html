@@ -77,6 +77,9 @@
         })();
       </script>
 
+      <!-- Fetch the next page while the visitor is about to click its link -->
+      <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/downloads/*"}}]},"eagerness":"moderate"}]}</script>
+
       <style>html, body { min-height: 100%; margin: 0; } #root { min-height: 100%; }</style>
       <script type="module" src="/src/main.tsx"></script>
     </head>

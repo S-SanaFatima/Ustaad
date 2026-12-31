@@ -324,6 +324,11 @@ export function preloadArabic(pathname: string): Promise<void> {
   return Promise.all([loadFile('shared'), loadFile(`pages/${pageKey(stripLang(pathname))}`)]).then(() => undefined);
 }
 
+/** Translates the page React has just built, before it is painted. Needs preloadArabic to have finished. */
+export function translateBeforePaint(root: HTMLElement): void {
+  translateTree(root);
+}
+
 /**
  * Translate the current page into Arabic. Call after hydration (from a useEffect).
  * Returns a cleanup function.

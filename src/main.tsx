@@ -1,7 +1,8 @@
-import { lazy, Suspense, Component, type ReactNode } from "react";
-import { createRoot, hydrateRoot } from "react-dom/client";
+import { lazy, Suspense, Component, useLayoutEffect, type ReactNode } from "react";
+import { createRoot } from "react-dom/client";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { AR_PREFIX, isArabicPath, prefersArabic, preloadArabic, stripLang, toArabicPath } from "./lib/arabic";
+import { AR_PREFIX, isArabicPath, prefersArabic, preloadArabic, stripLang, toArabicPath, translateBeforePaint } from "./lib/arabic";
+import { holdPrerender, isPrerenderShown, showLivePage } from "./lib/firstPaint";
 import { HelmetProvider } from "react-helmet-async";
 import "./styles/index.css";
 import "./styles/fonts.css";
@@ -9,7 +10,7 @@ import "./styles/fonts.css";
 type PageLoader = () => Promise<{ default: React.ComponentType }>;
 
 // Shared loaders — lazy() uses the same import so the prerendered route chunk
-// is fetched before hydration (prevents React #418 HTML mismatch).
+// is fetched before React starts, while the pre-rendered page is still on screen.
 const loadApp = () => import('./app/App');
 const loadAboutPage = () => import('./app/AboutPage');
 const loadCurriculumPage = () => import('./app/CurriculumPage');
@@ -405,6 +406,8 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | 
   static getDerivedStateFromError(error: Error) { return { error }; }
   render() {
     if (this.state.error) {
+      // The readable pre-rendered page is still on screen: keep it instead of an error message.
+      if (isPrerenderShown()) return null;
       return (
         <div style={{ padding: '50px', textAlign: 'center' }}>
           <h1>Something went wrong</h1>
@@ -417,9 +420,20 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | 
   }
 }
 
+/** First child of the page boundary: its layout effect runs when the page is ready, before the browser paints. */
+function ShowWhenReady() {
+  useLayoutEffect(() => {
+    if (!isPrerenderShown()) return;
+    if (IS_ARABIC) translateBeforePaint(document.getElementById('root')!);
+    showLivePage();
+  }, []);
+  return null;
+}
+
 function AppRoutes() {
   return (
     <Suspense fallback={null}>
+      <ShowWhenReady />
       <Routes>
           <Route path="/"                                    element={<App />} />
           <Route path="/about"                               element={<AboutPage />} />
@@ -591,31 +605,14 @@ async function bootstrap() {
     h.dir = 'ltr';
   }
 
-  const hasPrerender = container.innerHTML.trim() !== "";
-  if (hasPrerender) {
-    await Promise.all([preloadCurrentRoute(), IS_ARABIC ? preloadArabic(window.location.pathname) : null]);
+  if (container.innerHTML.trim() === "") {
+    createRoot(container).render(AppTree);
+    return;
   }
-  // The pre-rendered Arabic page shows at once; it is hidden only while React re-mounts and translates it.
-  if (IS_ARABIC) document.documentElement.classList.add('ar-pending');
 
-  const mount = () => createRoot(container).render(AppTree);
-
-  // Home: hydrate prerender for fast first paint. Subpages: client mount only.
-  // Arabic pages are pre-rendered in Arabic, so they are mounted fresh and translated again.
-  if (hasPrerender && path === '/' && !IS_ARABIC) {
-    let remounted = false;
-    const root = hydrateRoot(container, AppTree, {
-      onRecoverableError() {
-        if (remounted) return;
-        remounted = true;
-        root.unmount();
-        container.innerHTML = '';
-        mount();
-      },
-    });
-  } else {
-    mount();
-  }
+  // The pre-rendered page stays on screen until the live one is ready (see lib/firstPaint).
+  await Promise.all([preloadCurrentRoute(), IS_ARABIC ? preloadArabic(window.location.pathname) : null]);
+  createRoot(holdPrerender(container)).render(AppTree);
 }
 
 bootstrap();

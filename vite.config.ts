@@ -58,6 +58,10 @@ export default defineConfig(({ isSsrBuild }) => ({
             output: {
               entryFileNames: 'assets/site.js',
               chunkFileNames: 'assets/[name]-[hash].js',
+              // One file for all icons. Split per icon, a page made about 20 tiny
+              // requests that queued behind each other.
+              manualChunks: (id: string) =>
+                id.includes('/node_modules/lucide-react/') ? 'icons' : undefined,
               assetFileNames: (info: { names?: string[]; name?: string }) => {
                 const names = info.names ?? (info.name ? [info.name] : [])
                 return names.includes('site.css')
