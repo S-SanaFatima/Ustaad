@@ -48,8 +48,8 @@ export default defineConfig(({ isSsrBuild }) => ({
     // names (assets/site.js, assets/site.css). Every prerendered page links to
     // them, so with hashed names each build changed all ~100 HTML files and the
     // FTP deploy re-uploaded every page. Fixed names keep unchanged pages
-    // byte-identical. .htaccess serves these two files with no-cache so
-    // browsers revalidate them; all other chunks stay hashed and immutable.
+    // byte-identical. .htaccess serves site.js with no-cache and site.css
+    // with a 5-minute cache; all other chunks stay hashed and immutable.
     ...(isSsrBuild
       ? {}
       : {
