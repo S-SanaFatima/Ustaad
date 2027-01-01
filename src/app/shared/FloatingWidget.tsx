@@ -16,6 +16,15 @@ const WhatsappIcon = () => (
   </svg>
 );
 
+const EMAIL_URL = 'mailto:support@ustaad.ae?subject=Tutoring%20enquiry';
+
+const EmailIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6" aria-hidden="true">
+    <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" />
+    <path d="m3.5 7 7.3 5.4a2 2 0 0 0 2.4 0L20.5 7" />
+  </svg>
+);
+
 type WidgetState = 'hidden' | 'collapsed' | 'expanded' | 'dismissed';
 
 export default function FloatingWidget() {
@@ -133,7 +142,7 @@ export default function FloatingWidget() {
           right: '16px',
           zIndex: 9990,
           display: 'flex',
-          alignItems: 'center',
+          alignItems: 'flex-end',
           gap: '8px',
           transition: 'opacity 150ms ease',
         }}
@@ -209,13 +218,22 @@ export default function FloatingWidget() {
             <button
               onClick={handleExpand}
               className="hidden md:block"
-              style={{ padding: '8px 14px', borderRadius: 24, background: '#ffffff', color: '#0b1f3a', fontSize: 13, fontWeight: 500, boxShadow: '0 4px 12px rgba(11,31,58,0.12)', border: 'none', cursor: 'pointer', whiteSpace: 'nowrap' }}
+              style={{ marginBottom: 10, padding: '8px 14px', borderRadius: 24, background: '#ffffff', color: '#0b1f3a', fontSize: 13, fontWeight: 500, boxShadow: '0 4px 12px rgba(11,31,58,0.12)', border: 'none', cursor: 'pointer', whiteSpace: 'nowrap' }}
             >
               Book first session
             </button>
 
-            {/* Circle trigger with dismiss X */}
-            <div style={{ position: 'relative' }}>
+            {/* Email circle above the WhatsApp circle */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              <a
+                href={EMAIL_URL}
+                aria-label="Email us"
+                title="Email us"
+                onClick={() => fireGA('ask_widget_email_click', path)}
+                className="ask-widget-email"
+              >
+                <EmailIcon />
+              </a>
               <button
                 ref={triggerRef}
                 onClick={handleExpand}
@@ -258,6 +276,15 @@ export default function FloatingWidget() {
           0%,100% { box-shadow: 0 4px 12px rgba(37,211,102,0.35); }
           50%      { box-shadow: 0 4px 12px rgba(37,211,102,0.35), 0 0 0 12px rgba(37,211,102,0.15); }
         }
+        .ask-widget-email {
+          width: 56px; height: 56px; border-radius: 50%;
+          display: flex; align-items: center; justify-content: center;
+          background: #0f4a9b; color: #ffffff;
+          box-shadow: 0 4px 12px rgba(15,74,155,0.35);
+          transition: transform 150ms ease, box-shadow 150ms ease;
+        }
+        .ask-widget-email:hover { transform: scale(1.05); box-shadow: 0 6px 16px rgba(15,74,155,0.45); }
+        .ask-widget-email:focus-visible { outline: 2px solid #c17b2f; outline-offset: 3px; }
         .ask-widget-pulse { animation: ask-pulse 2s ease-in-out 2; }
         @media (prefers-reduced-motion: reduce) {
           .ask-widget-pulse { animation: none !important; }
