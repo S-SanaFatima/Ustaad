@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState, type ReactNode, type UIEvent } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { ChevronDown, MessageCircle, CheckCircle2, Info, School, Clock3, Target, Calculator, Check } from 'lucide-react';
+import { motion } from 'motion/react';
+import { ChevronDown, MessageCircle, CheckCircle2, Info, School, Clock3, Target, Calculator } from 'lucide-react';
 import { Layout, StatsBar, RelatedContent } from './shared';
 import SharjahMistakes from './SharjahMistakes';
 import SharjahStartSteps from './SharjahStartSteps';
+import SharjahYearPlan, { type Stage } from './SharjahYearPlan';
 import SEOHead from './shared/SEOHead';
 import { breadcrumbSchema, faqSchema } from './shared/schemas';
 
@@ -35,7 +36,6 @@ const CONTEXT = [
   { Icon: Target, title: 'A specialist for the exact course', text: 'Extended IGCSE, Further Maths, IB Analysis and Approaches HL and AP Calculus BC each need someone who teaches that course often. Because lessons are online, the match is made from our tutors across the UAE.' },
 ];
 
-type Stage = { key: string; mark: string; label: string; title: string; boards: string; points: string[]; links: { href: string; text: string }[] };
 const STAGES: Stage[] = [
   {
     key: 'y7', mark: 'Y7–9', label: 'Years 7 to 9', title: 'Secure foundations before the exam courses begin',
@@ -220,45 +220,6 @@ function HeroScripts() {
 }
 
 /* 03: year-group tabs */
-function StageTabs() {
-  const [i, setI] = useState(1);
-  const s = STAGES[i];
-  return (
-    <div>
-      <div role="tablist" aria-label="Choose a year group" className="flex gap-2 overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {STAGES.map((st, k) => (
-          <button key={st.key} type="button" role="tab" aria-selected={k === i} aria-controls="shj-stage" onClick={() => setI(k)}
-            className={`shrink-0 rounded-xl border px-3.5 py-2 text-start transition-all ${k === i ? 'bg-[#0a1f3d] border-[#0a1f3d] text-white shadow-lg' : 'bg-white border-slate-200 text-[#0a1f3d] hover:border-[#0f4a9b]/50'}`}>
-            <span className={`block text-[15px] font-black leading-tight ${k === i ? 'text-[#f0c96a]' : 'text-[#0f4a9b]'}`}>{st.mark}</span>
-            <span className={`block text-[10.5px] font-semibold whitespace-nowrap ${k === i ? 'text-blue-100/80' : 'text-[#6b7a90]'}`}>{st.label}</span>
-          </button>
-        ))}
-      </div>
-      <AnimatePresence mode="wait">
-        <motion.div key={s.key} id="shj-stage" role="tabpanel" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.22 }}
-          className="mt-3 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 shadow-[0_18px_40px_-32px_rgba(10,31,61,0.6)]">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3 sm:mb-4">
-            <h3 className="text-[16px] sm:text-[20px] font-extrabold text-[#0a1f3d] leading-snug">{s.title}</h3>
-            <div className="flex flex-wrap gap-1.5 shrink-0">
-              {s.links.map((l) => (
-                <a key={l.href} href={l.href} className="inline-flex items-center rounded-lg px-3 py-1.5 text-[12px] font-bold text-[#0a1f3d] hover:brightness-105" style={{ background: GOLD }}>{l.text}</a>
-              ))}
-            </div>
-          </div>
-          <p className="mb-3 sm:mb-4 rounded-lg bg-[#f4f7fc] px-3 py-2 text-[11.5px] sm:text-[12.5px] font-semibold text-[#0f4a9b]">{s.boards}</p>
-          <ol className="grid md:grid-cols-3 gap-2 sm:gap-3">
-            {s.points.map((p, k) => (
-              <li key={p} className="flex gap-2.5 text-[12.5px] sm:text-[13.5px] text-[#2c3e5c] leading-snug sm:leading-relaxed">
-                <Check className="shrink-0 w-4 h-4 mt-[3px] text-[#0f4a9b]" strokeWidth={3} aria-hidden="true" />{p}
-              </li>
-            ))}
-          </ol>
-        </motion.div>
-      </AnimatePresence>
-    </div>
-  );
-}
-
 /* 05: calculator rules as tiles */
 function CalcTiles() {
   return (
@@ -482,12 +443,15 @@ export default function MathsTutorSharjahPage() {
       </section>
 
       {/* ── YEAR GROUPS ── */}
-      <section className="py-8 sm:py-12 bg-white">
+      <section className="py-7 sm:py-9 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Head eyebrow="Year groups"
-            title={<>Online maths tuition in Sharjah <span style={{ color: NAVY }}>by year group</span></>}
-            intro="Choose a stage to see the courses we cover and what lessons focus on." />
-          <StageTabs />
+          <SharjahYearPlan stages={STAGES} head={(
+            <div>
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] mb-1.5 text-[#0f4a9b]">Year groups</p>
+              <h2 className="text-[21px] sm:text-[28px] lg:text-[32px] font-extrabold leading-tight text-[#0a1f3d]">Online maths tuition in Sharjah <span style={{ color: NAVY }}>by year group</span></h2>
+              <p className="mt-1.5 sm:mt-2.5 text-[12.5px] sm:text-[14px] leading-relaxed text-balance text-[#4a5a72]">Choose a stage to see the courses we cover and what lessons focus on.</p>
+            </div>
+          )} />
         </div>
       </section>
 
