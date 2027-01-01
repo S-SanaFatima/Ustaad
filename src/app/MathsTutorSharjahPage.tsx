@@ -178,13 +178,18 @@ function SwipeRow({ children, count, label, className }: { children: ReactNode; 
   );
 }
 
-/* Hero backdrop: a marked exam script on each side of the centred text, faint on phones */
+/* Hero backdrop: a marked exam script on each side of the centred text. Below xl the two papers sit
+   in the bottom corners beside the short points, with maths symbols beside the heading. */
 function HeroScripts() {
   return (
     <div className="absolute inset-0 pointer-events-none" aria-hidden="true" translate="no" dir="ltr">
       <div className="absolute inset-0 shj-grid" />
       <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[760px] h-[420px] rounded-full bg-[#0f4a9b]/20 blur-3xl" />
-      <svg viewBox="0 0 220 280" className="hidden xl:block absolute left-[2%] top-1/2 -translate-y-1/2 w-[200px] 2xl:w-[230px] -rotate-6" fill="none">
+      <div className="xl:hidden font-serif italic text-[#7aa3e0]/45 select-none">
+        <span className="absolute left-[7%] top-[92px] text-[30px] sm:text-[40px] -rotate-12">π</span>
+        <span className="absolute right-[7%] top-[88px] text-[34px] sm:text-[44px] rotate-6 text-[#C7A24A]/50">∫</span>
+      </div>
+      <svg viewBox="0 0 220 280" className="absolute left-[-3vw] bottom-11 w-[22vw] sm:left-[-10px] sm:w-[84px] lg:left-[2%] lg:w-[150px] xl:bottom-auto xl:top-1/2 xl:-translate-y-1/2 xl:w-[200px] 2xl:w-[230px] -rotate-6" fill="none">
         <rect x="14" y="14" width="196" height="256" rx="12" stroke="#7aa3e0" strokeOpacity=".18" />
         <rect x="4" y="4" width="196" height="256" rx="12" fill="#0a1a36" stroke="#7aa3e0" strokeOpacity=".4" />
         {[52, 84, 116, 148, 180, 212].map((y) => <line key={y} x1="4" x2="200" y1={y} y2={y} stroke="#7aa3e0" strokeOpacity=".12" />)}
@@ -200,7 +205,7 @@ function HeroScripts() {
           <circle cx="96" cy="196" r="13" fill="#C7A24A" /><text x="96" y="200">A1</text>
         </g>
       </svg>
-      <svg viewBox="0 0 220 280" className="hidden xl:block absolute right-[2%] top-1/2 -translate-y-1/2 w-[200px] 2xl:w-[230px] rotate-6" fill="none">
+      <svg viewBox="0 0 220 280" className="absolute right-[-3vw] bottom-11 w-[22vw] sm:right-[-10px] sm:w-[84px] lg:right-[2%] lg:w-[150px] xl:bottom-auto xl:top-1/2 xl:-translate-y-1/2 xl:w-[200px] 2xl:w-[230px] rotate-6" fill="none">
         <rect x="4" y="14" width="196" height="256" rx="12" stroke="#7aa3e0" strokeOpacity=".18" />
         <rect x="14" y="4" width="196" height="256" rx="12" fill="#0a1a36" stroke="#7aa3e0" strokeOpacity=".4" />
         <text x="32" y="38" fontFamily="ui-monospace, Menlo, monospace" fontSize="15" fill="#a9c6f2">y = x² − 4</text>
@@ -439,7 +444,7 @@ export default function MathsTutorSharjahPage() {
               <MessageCircle className="w-4 h-4" /> WhatsApp Us
             </a>
           </div>
-          <ul className="flex flex-wrap items-center justify-center gap-2 pt-1 text-xs text-blue-200/75">
+          <ul className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-2 pt-1 text-xs text-blue-200/75">
             {['Lessons online from home', 'First 15 minutes free', 'Matched to your exam board'].map((t) => (
               <li key={t} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10">
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#f0c96a]" /> {t}
