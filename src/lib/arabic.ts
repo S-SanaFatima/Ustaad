@@ -123,7 +123,8 @@ async function loadFile(name: string): Promise<void> {
   if (loadedFiles.has(name)) return;
   loadedFiles.add(name);
   try {
-    const res = await fetch(`/i18n/ar/${name}.json`, { cache: 'force-cache' });
+    // ?v=2 skips copies that browsers and the host's proxy stored before .htaccess marked these files no-cache.
+    const res = await fetch(`/i18n/ar/${name}.json?v=2`);
     if (!res.ok) return;
     ingest(name, (await res.json()) as Record<string, string>);
   } catch {
