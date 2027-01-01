@@ -1250,6 +1250,19 @@ export const ROUTES: RouteConfig[] = [
     breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs' }, { name: 'Academic & Exam Skills', url: '/blogs/academic-exam-skills' }, { name: 'IB Exams and Grade Boundaries', url: '/blogs/ib-exams-grade-boundaries-uae' }]
   },
   {
+    path: '/blogs/igcse-maths-formula-sheet',
+    component: 'IgcseMathsFormulaSheetBlog',
+    seo: {
+      title: 'IGCSE Maths Formula Sheet 2027: What You Must Memorise | Ustaad',
+      description: 'The IGCSE maths formulas printed in the 2027 exam and the ones you must learn by heart, for Cambridge 0580 Core and Extended and Edexcel 4MA1, with a free PDF.',
+      keywords: 'igcse maths formula sheet, igcse maths formula sheet 2027, 0580 formula sheet, cambridge igcse maths formulas, edexcel 4ma1 formula sheet, igcse maths formulas to memorise',
+      priority: 0.9,
+      changefreq: 'monthly',
+      lastmod: '2027-01-01'
+    },
+    breadcrumbs: [{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blogs' }, { name: 'Academic & Exam Skills', url: '/blogs/academic-exam-skills' }, { name: 'IGCSE Maths Formula Sheet', url: '/blogs/igcse-maths-formula-sheet' }]
+  },
+  {
     path: '/blogs/igcse-results-january-2027',
     component: 'IgcseResultsJanuary2027Blog',
     seo: {

@@ -74,6 +74,7 @@ import LineOfBestFitBlog from "./app/LineOfBestFitBlog.tsx";
 import PercentageUncertaintyBlog from "./app/PercentageUncertaintyBlog.tsx";
 import MolesCalculationBlog from "./app/MolesCalculationBlog.tsx";
 import IgcseResultsJanuary2027Blog from "./app/IgcseResultsJanuary2027Blog.tsx";
+import IgcseMathsFormulaSheetBlog from "./app/IgcseMathsFormulaSheetBlog.tsx";
 
 import MathematicsLanding from "./app/MathematicsLanding.tsx";
 import MathsPage from "./app/MathsPage.tsx";
@@ -218,6 +219,7 @@ const COMPONENT_REGISTRY: Record<string, React.ComponentType> = {
   PercentageUncertaintyBlog,
   MolesCalculationBlog,
   IgcseResultsJanuary2027Blog,
+  IgcseMathsFormulaSheetBlog,
   IllusionOfCompetenceBlog,
   CommandWordsBlog,
   SleepAndMemoryBlog,

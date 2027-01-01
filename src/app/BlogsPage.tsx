@@ -50,6 +50,18 @@ export const CATEGORY_META = {
 
 export const BLOGS: BlogPost[] = [
   {
+    slug: 'igcse-maths-formula-sheet',
+    image: '/images/blogs/igcse-maths-formula-sheet-hero.webp',
+    alt: 'Teenage girl in a navy polo shirt sorting revision cards into two piles beside an open maths notebook and a calculator, at a desk overlooking the Dubai skyline',
+    category: 'Academic',
+    title: 'IGCSE Maths Formula Sheet 2027: What You Must Memorise',
+    description: 'Which formulas the exam prints for you and which you must know by heart, for Cambridge 0580 Core and Extended and Edexcel 4MA1, with a free PDF.',
+    date: '1 Jan 2027',
+    readTime: '8 min read',
+    author: 'Nimra Shahzada',
+    featured: true,
+  },
+  {
     slug: 'igcse-results-january-2027',
     image: '/images/blogs/igcse-results-january-2027-hero.webp',
     alt: 'Mother with her hand on her teenage son’s shoulder as they look at exam results on a laptop together on a sofa in a bright Dubai apartment',
