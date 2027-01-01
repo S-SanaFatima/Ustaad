@@ -7,6 +7,32 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <script>try{var lp=location.pathname,h=document.documentElement;if(lp==='/ar'||lp.indexOf('/ar/')===0){h.className+=' lang-ar';h.lang='ar';h.dir='rtl'}else if(localStorage.getItem('ustaad-lang')==='ar'||document.cookie.indexOf('googtrans=/en/ar')>-1){h.className+=' ar-pending lang-ar';h.lang='ar';h.dir='rtl';setTimeout(function(){h.classList.remove('ar-pending')},2500)}}catch(e){}</script>
       <style>.ar-pending body{opacity:0}</style>
+      <!-- If site.css fails to load, use the browser's saved copy or ask again, instead of leaving the page unstyled.
+           The page stays hidden for at most 2.5 seconds while this runs. -->
+      <style>.css-wait body{visibility:hidden}</style>
+      <script>
+        document.addEventListener('error', function (e) {
+          var link = e.target, root = document.documentElement, waits = [0, 300, 1200, 3000, 8000], n = 0;
+          if (!link || link.tagName !== 'LINK' || !/\/assets\/site\.css/.test(link.href) || !window.fetch) return;
+          function show() { root.classList.remove('css-wait'); }
+          function attempt() {
+            fetch(link.href, { cache: n ? 'reload' : 'force-cache' }).then(function (r) {
+              if (!r.ok || !/text\/css/.test(r.headers.get('content-type') || '')) throw 0;
+              return r.text();
+            }).then(function (css) {
+              var style = document.createElement('style');
+              style.textContent = css;
+              link.parentNode.insertBefore(style, link.nextSibling);
+              show();
+            }).catch(function () {
+              if (++n < waits.length) setTimeout(attempt, waits[n]); else show();
+            });
+          }
+          root.classList.add('css-wait');
+          setTimeout(show, 2500);
+          attempt();
+        }, true);
+      </script>
       <title>Ustaad | Expert Private Tutors in UAE for British, American & IB Curriculum</title>
       <meta name="description" content="Ustaad provides one-to-one online tutoring for British, American, and IB curriculums. Expert tutors for IGCSE, GCSE, A-Level, AP, SAT, MYP, SL, HL across the UAE." />
       <meta name="robots" content="index, follow" />
