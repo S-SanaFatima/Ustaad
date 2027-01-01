@@ -471,7 +471,7 @@ export default function MathsTutorSharjahPage() {
       <section className="py-8 sm:py-12 bg-[#f4f7fc]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <Head eyebrow="Maths tutors"
-            title={<>Maths tutors <span style={{ color: NAVY }}>for Sharjah students</span></>}
+            title={<>Maths tutors for <span style={{ color: NAVY }}>Sharjah students</span></>}
             intro="Both teach online, so your child gets the tutor who fits the course, wherever you live in Sharjah." />
           <SwipeRow count={TUTORS.length} label="Swipe for both tutors" className="sm:grid sm:grid-cols-1 lg:grid-cols-2 sm:gap-5">
             {TUTORS.map((t) => (

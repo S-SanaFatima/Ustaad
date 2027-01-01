@@ -126,5 +126,5 @@ lastmod set to 2026-12-22 for the 38 pages whose English text or schema changed.
 | 9 | "Related Subjects" is the wrong heading; American Curriculum not linked | True | "Keep reading" and a fifth link |
 | 10 | /igcse and the American to British blog do not link here | True | Both links added |
 | 11 | Only one year-group tab is in the HTML | Was true; fixed earlier on 1 January 2027 with the year-group redesign | No change needed |
-| 12 | Arabic female-tutor question can be misread; picture alt is English | True for the question. The picture itself is no longer on the page | Question and answer now say معلمة; image alts are now translated on Arabic pages. The Arabic text file was not attached, so the new Arabic is our own and still needs an Arabic reader |
+| 12 | Arabic female-tutor question can be misread; picture alt is English | True for the question. The picture itself is no longer on the page | Question and answer now say معلمة; image alts are now translated on Arabic pages. The Arabic text file arrived on 1 January 2027 and its wording replaced our draft. One difference: the file also says 11 curricula, so the page keeps "many different curricula". The file asks for an Arabic speaker to read it before it goes live |
 | 13 | "The right angle" is ambiguous on /maths-tutor-al-ain | True | "The correct angle" |
