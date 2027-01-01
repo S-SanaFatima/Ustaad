@@ -2,6 +2,7 @@ import { useState, type ReactNode, type UIEvent } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ChevronDown, MessageCircle, CheckCircle2, Info, School, Clock3, Target, Calculator, X, Check } from 'lucide-react';
 import { Layout, StatsBar, RelatedContent } from './shared';
+import SharjahStartSteps from './SharjahStartSteps';
 import SEOHead from './shared/SEOHead';
 import { breadcrumbSchema, faqSchema } from './shared/schemas';
 
@@ -22,8 +23,6 @@ const GOLD_TEXT = { background: 'linear-gradient(92deg,#f0c96a 0%,#fde68a 50%,#C
 const TITLE = 'Maths Tutor Sharjah | Online IGCSE, A-Level & IB Maths';
 const DESCRIPTION = 'Private maths tutor for Sharjah students, taught online 1-to-1. IGCSE, GCSE, A-Level and IB maths on your child’s exam board. Free 15-min orientation.';
 const SHARE_IMAGE = '/UpdatedImages/online-maths-lesson-sharjah-share.webp';
-const STEPS_IMAGE = '/UpdatedImages/online-maths-lesson-sharjah-student-at-home.webp';
-const STEPS_IMAGE_ALT = 'Student writing in a maths exercise book at home during a one-to-one online lesson, with the tutor on a laptop and a calculator on the table';
 
 const NAVY = '#0f4a9b';
 
@@ -133,7 +132,7 @@ const FAQS = [
 /* ── Styles ──────────────────────────────────────────────────────────── */
 
 /* The hero follows the same dark centred style as the other landing pages. Below it the layout
-   stays specific to this page (left-aligned numbered heads, tabs, marked script, lesson clock). */
+   stays specific to this page (left-aligned heads, tabs, marked script, lesson clock). */
 const SHJ_CSS = `
 @keyframes shj-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .shj-grid { background-image: linear-gradient(rgba(122,163,224,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(122,163,224,.055) 1px, transparent 1px); background-size: 36px 36px; }
@@ -144,13 +143,12 @@ const SHJ_CSS = `
 
 /* ── Building blocks ─────────────────────────────────────────────────── */
 
-/* Left-aligned head with a section number, intro sits beside the title on desktop */
-function Head({ n, eyebrow, title, intro, dark = false }: { n: string; eyebrow: string; title: ReactNode; intro?: string; dark?: boolean }) {
+/* Left-aligned head, intro sits beside the title on desktop */
+function Head({ eyebrow, title, intro, dark = false }: { eyebrow: string; title: ReactNode; intro?: string; dark?: boolean }) {
   return (
     <div className="grid md:grid-cols-[1.15fr_1fr] gap-1.5 md:gap-10 items-end mb-4 sm:mb-7">
       <div>
-        <p className={`flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] mb-1.5 ${dark ? 'text-[#f0c96a]' : 'text-[#0f4a9b]'}`}>
-          <span className="inline-flex items-center justify-center min-w-[30px] h-[22px] rounded-md text-[11px] font-black text-[#0a1f3d]" style={{ background: GOLD }}>{n}</span>
+        <p className={`text-[11px] font-extrabold uppercase tracking-[0.16em] mb-1.5 ${dark ? 'text-[#f0c96a]' : 'text-[#0f4a9b]'}`}>
           {eyebrow}
         </p>
         <h2 className={`text-[21px] sm:text-[28px] lg:text-[32px] font-extrabold leading-tight ${dark ? 'text-white' : 'text-[#0a1f3d]'}`}>{title}</h2>
@@ -249,8 +247,8 @@ function StageTabs() {
           <p className="mb-3 sm:mb-4 rounded-lg bg-[#f4f7fc] px-3 py-2 text-[11.5px] sm:text-[12.5px] font-semibold text-[#0f4a9b]">{s.boards}</p>
           <ol className="grid md:grid-cols-3 gap-2 sm:gap-3">
             {s.points.map((p, k) => (
-              <li key={p} className="flex md:flex-col gap-2.5 md:gap-1.5 text-[12.5px] sm:text-[13.5px] text-[#2c3e5c] leading-snug sm:leading-relaxed">
-                <span className="shrink-0 text-[18px] md:text-[26px] font-black leading-none text-[#0f4a9b]/25 tabular-nums">0{k + 1}</span>{p}
+              <li key={p} className="flex gap-2.5 text-[12.5px] sm:text-[13.5px] text-[#2c3e5c] leading-snug sm:leading-relaxed">
+                <Check className="shrink-0 w-4 h-4 mt-[3px] text-[#0f4a9b]" strokeWidth={3} aria-hidden="true" />{p}
               </li>
             ))}
           </ol>
@@ -467,7 +465,7 @@ export default function MathsTutorSharjahPage() {
       {/* ── SHARJAH CONTEXT ── */}
       <section className="py-8 sm:py-12" style={{ background: 'linear-gradient(160deg,#0a1f3d 0%,#0d2f63 100%)' }}>
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Head dark n="01" eyebrow="Sharjah context"
+          <Head dark eyebrow="Sharjah context"
             title={<>Why Sharjah families choose <span style={GOLD_TEXT}>a private maths tutor</span></>}
             intro="Sharjah’s private schools are regulated by the Sharjah Private Education Authority (SPEA) and teach British, American, IB and other curricula side by side. Because the maths paper depends on the school, useful tutoring starts from your child’s own syllabus." />
           <SwipeRow count={CONTEXT.length} label="Swipe for more" className="sm:grid sm:grid-cols-3 sm:gap-0">
@@ -485,7 +483,7 @@ export default function MathsTutorSharjahPage() {
       {/* ── YEAR GROUPS ── */}
       <section className="py-8 sm:py-12 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Head n="02" eyebrow="Year groups"
+          <Head eyebrow="Year groups"
             title={<>Online maths tuition in Sharjah <span style={{ color: NAVY }}>by year group</span></>}
             intro="Choose a stage to see the courses we cover and what lessons focus on." />
           <StageTabs />
@@ -495,7 +493,7 @@ export default function MathsTutorSharjahPage() {
       {/* ── COMMON MISTAKES ── */}
       <section className="py-8 sm:py-12 bg-[#f4f7fc]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Head n="03" eyebrow="Common mistakes"
+          <Head eyebrow="Common mistakes"
             title={<>Common maths difficulties <span style={{ color: NAVY }}>and how lessons fix them</span></>}
             intro="The same slips appear on papers from every board. Each row shows the mistake in red and the habit we build to stop it in green." />
           <MarkedScript />
@@ -508,7 +506,7 @@ export default function MathsTutorSharjahPage() {
       {/* ── CALCULATOR RULES ── */}
       <section className="py-8 sm:py-12 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Head n="04" eyebrow="Calculator rules"
+          <Head eyebrow="Calculator rules"
             title={<>Calculator rules <span style={{ color: NAVY }}>on each maths paper</span></>}
             intro="Some papers allow a calculator throughout and others ban it on one paper, so practice needs to match your child’s board." />
           <CalcTiles />
@@ -518,7 +516,7 @@ export default function MathsTutorSharjahPage() {
       {/* ── LESSON PLAN ── */}
       <section className="py-8 sm:py-12 bg-[#fbf8f1]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Head n="05" eyebrow="Lesson plan"
+          <Head eyebrow="Lesson plan"
             title={<>What a one-hour <span style={{ color: NAVY }}>online maths lesson looks like</span></>}
             intro="Lessons fit into the early evening after school, and each hour follows a set pattern." />
           <LessonClock />
@@ -528,31 +526,16 @@ export default function MathsTutorSharjahPage() {
       {/* ── HOW TO START ── */}
       <section className="py-8 sm:py-10 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] mb-1.5 text-[#0f4a9b]">
-            <span className="inline-flex items-center justify-center min-w-[30px] h-[22px] rounded-md text-[11px] font-black text-[#0a1f3d]" style={{ background: GOLD }}>06</span>
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] mb-1.5 text-[#0f4a9b]">
             How to start
           </p>
           <h2 className="text-[21px] sm:text-[28px] lg:text-[32px] font-extrabold leading-tight text-[#0a1f3d] mb-4 sm:mb-5 [text-wrap:balance]">Book a maths tutor in Sharjah <span style={{ color: NAVY }}>in three steps</span></h2>
           <div className="rounded-2xl overflow-hidden border border-slate-200 bg-white">
-            <div className="grid md:grid-cols-[1fr_1.15fr]">
-              <img src={STEPS_IMAGE} alt={STEPS_IMAGE_ALT} width={1200} height={905} loading="lazy" decoding="async" className="block w-full h-[172px] sm:h-[280px] md:h-full object-cover object-[50%_12%] md:object-center" />
-              <div className="min-w-0 px-4 sm:px-8 pt-4 sm:pt-1.5 sm:pb-1 flex flex-col justify-center">
-                <SwipeRow count={STEPS.length} label="Swipe for more" className="sm:flex-col sm:gap-0 sm:divide-y sm:divide-slate-200">
-                  {STEPS.map((st, i) => (
-                    <div key={st.title} className="snap-center shrink-0 w-[84%] sm:w-auto flex gap-3.5 sm:gap-5 p-4 sm:px-0 sm:py-3.5 rounded-xl sm:rounded-none bg-[#f4f7fc] sm:bg-transparent">
-                      <span className="shrink-0 w-5 sm:w-6 text-[26px] sm:text-[30px] font-extrabold leading-none text-[#0f4a9b]">{i + 1}</span>
-                      <div>
-                        <h3 className="text-[14.5px] sm:text-[16px] font-bold text-[#0a1f3d] leading-snug mb-0.5">{st.title}</h3>
-                        <p className="text-[12.5px] sm:text-[13.5px] text-[#4a5a72] leading-relaxed">{st.text}</p>
-                      </div>
-                    </div>
-                  ))}
-                </SwipeRow>
-                <p className="sm:border-t border-slate-200 py-3 text-[12.5px] sm:text-[13px] text-[#4a5a72]">
+            <SharjahStartSteps steps={STEPS}>
+              <p className="py-3 text-[12.5px] text-[#4a5a72]">
                   Prefer to look first? <a href="/tutors" className="font-bold text-[#0f4a9b] underline underline-offset-2">Meet our tutors</a> or send a question through our <a href="/contact" className="font-bold text-[#0f4a9b] underline underline-offset-2">contact page</a>.
                 </p>
-              </div>
-            </div>
+            </SharjahStartSteps>
             <div className="bg-[#0a1f3d] px-4 sm:px-8 py-4 sm:py-5 flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-10">
               <div className="flex-1">
                 <h2 className="text-[18px] sm:text-[22px] font-extrabold leading-tight mb-1.5 text-white">Start online maths lessons in Sharjah</h2>
