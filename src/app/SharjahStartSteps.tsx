@@ -205,7 +205,7 @@ export default function SharjahStartSteps({ steps, children }: { steps: Step[]; 
               <div key={st.title} className={`relative snap-start shrink-0 w-[86%] sm:w-auto flex gap-3.5 sm:gap-5 p-3.5 sm:px-0 sm:py-4 rounded-xl sm:rounded-none border sm:border-0 sm:border-b sm:border-slate-200 transition-colors sm:bg-transparent ${on ? 'bg-[#f4f7fc] border-[#0f4a9b]/30' : 'bg-white border-slate-200'}`}>
                 <span className={`shrink-0 w-5 sm:w-6 text-[26px] sm:text-[30px] font-extrabold leading-none transition-colors ${on ? 'text-[#0f4a9b]' : 'text-[#9fb3d1]'}`}>{i + 1}</span>
                 <div>
-                  <h3 className="text-[14.5px] sm:text-[16px] font-bold text-[#0a1f3d] leading-snug mb-0.5">
+                  <h3 className="flex text-[14.5px] sm:text-[16px] font-bold text-[#0a1f3d] leading-snug mb-0.5">
                     <button type="button" aria-current={on ? 'step' : undefined} onClick={() => { setAuto(false); show(i); }} className="text-start cursor-pointer after:absolute after:inset-0">{st.title}</button>
                   </h3>
                   <p className="text-[12.5px] sm:text-[13.5px] text-[#4a5a72] leading-relaxed">{st.text}</p>
