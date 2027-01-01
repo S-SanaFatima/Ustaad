@@ -21,8 +21,9 @@ const GOLD_TEXT = { background: 'linear-gradient(92deg,#f0c96a 0%,#fde68a 50%,#C
 
 const TITLE = 'Maths Tutor Sharjah | Online IGCSE, A-Level & IB Maths';
 const DESCRIPTION = 'Private maths tutor for Sharjah students, taught online 1-to-1. IGCSE, GCSE, A-Level and IB maths on your child’s exam board. Free 15-min orientation.';
-const IMAGE = '/UpdatedImages/online-maths-lesson-sharjah-home-laptop.webp';
-const IMAGE_ALT = 'Illustration of an online maths lesson on a laptop at home, with a quadratic graph and its derivative worked out on the screen and an evening city skyline in the window';
+const SHARE_IMAGE = '/UpdatedImages/online-maths-lesson-sharjah-share.webp';
+const STEPS_IMAGE = '/UpdatedImages/online-maths-lesson-sharjah-student-at-home.webp';
+const STEPS_IMAGE_ALT = 'Student writing in a maths exercise book at home during a one-to-one online lesson, with the tutor on a laptop and a calculator on the table';
 
 const NAVY = '#0f4a9b';
 
@@ -419,7 +420,7 @@ export default function MathsTutorSharjahPage() {
         title={TITLE}
         description={DESCRIPTION}
         canonical={URL_PATH}
-        ogImage={IMAGE}
+        ogImage={SHARE_IMAGE}
         placename="Sharjah, UAE"
         schema={[
           service,
@@ -525,32 +526,41 @@ export default function MathsTutorSharjahPage() {
       </section>
 
       {/* ── HOW TO START ── */}
-      <section className="py-8 sm:py-12 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-[1.1fr_1fr] gap-6 lg:gap-10 items-center">
-          <div>
-            <Head n="06" eyebrow="How to start"
-              title={<>Book a maths tutor in Sharjah <span style={{ color: NAVY }}>in three steps</span></>} />
-            <ol className="relative ms-4 border-s-2 border-dashed border-[#C7A24A]/60 space-y-4">
-              {STEPS.map((st, i) => (
-                <li key={st.title} className="relative ps-7">
-                  <span className="absolute -start-[15px] top-0 inline-flex w-7 h-7 items-center justify-center rounded-full bg-[#0a1f3d] text-[12px] font-black text-[#f0c96a] ring-4 ring-white">{i + 1}</span>
-                  <h3 className="text-[14.5px] sm:text-[16px] font-extrabold text-[#0a1f3d] leading-snug mb-0.5">{st.title}</h3>
-                  <p className="text-[12.5px] sm:text-[13.5px] text-[#4a5a72] leading-relaxed">{st.text}</p>
-                </li>
-              ))}
-            </ol>
-            <p className="mt-4 text-[12.5px] sm:text-[13px] text-[#4a5a72]">
-              Prefer to look first? <a href="/tutors" className="font-bold text-[#0f4a9b] underline underline-offset-2">Meet our tutors</a> or send a question through our <a href="/contact" className="font-bold text-[#0f4a9b] underline underline-offset-2">contact page</a>.
-            </p>
-          </div>
-          <div className="rounded-2xl overflow-hidden shadow-[0_24px_50px_-30px_rgba(122,94,16,0.8)]">
-            <img src={IMAGE} alt={IMAGE_ALT} width={1200} height={630} loading="lazy" decoding="async" className="block w-full h-auto" />
-            <div className="p-5 sm:p-6 text-[#0a1f3d]" style={{ background: 'linear-gradient(145deg,#f6e3a8 0%,#C7A24A 60%,#A8892A 100%)' }}>
-              <h2 className="text-[19px] sm:text-[24px] font-extrabold leading-tight mb-2">Start online maths lessons in Sharjah</h2>
-              <p className="text-[13px] sm:text-[14px] leading-relaxed mb-4 text-[#2a2410]">Tell us the year group and exam board, and we will suggest a tutor who teaches that course. The first lesson opens with a free 15-minute orientation.</p>
-              <div className="flex flex-col sm:flex-row gap-2.5">
-                <a href={BOOKING} className="inline-flex items-center justify-center h-11 px-6 rounded-xl font-bold text-sm text-white bg-[#0a1f3d] hover:bg-[#0f3a7a] transition-colors">Book First Session</a>
-                <a href={WA_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl font-bold text-sm text-white bg-[#25D366] hover:bg-[#20bd5a] transition-colors">
+      <section className="py-8 sm:py-10 bg-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] mb-1.5 text-[#0f4a9b]">
+            <span className="inline-flex items-center justify-center min-w-[30px] h-[22px] rounded-md text-[11px] font-black text-[#0a1f3d]" style={{ background: GOLD }}>06</span>
+            How to start
+          </p>
+          <h2 className="text-[21px] sm:text-[28px] lg:text-[32px] font-extrabold leading-tight text-[#0a1f3d] mb-4 sm:mb-5 [text-wrap:balance]">Book a maths tutor in Sharjah <span style={{ color: NAVY }}>in three steps</span></h2>
+          <div className="rounded-2xl overflow-hidden border border-slate-200 bg-white">
+            <div className="grid md:grid-cols-[1fr_1.15fr]">
+              <img src={STEPS_IMAGE} alt={STEPS_IMAGE_ALT} width={1200} height={905} loading="lazy" decoding="async" className="block w-full h-[172px] sm:h-[280px] md:h-full object-cover object-[50%_12%] md:object-center" />
+              <div className="min-w-0 px-4 sm:px-8 pt-4 sm:pt-1.5 sm:pb-1 flex flex-col justify-center">
+                <SwipeRow count={STEPS.length} label="Swipe for more" className="sm:flex-col sm:gap-0 sm:divide-y sm:divide-slate-200">
+                  {STEPS.map((st, i) => (
+                    <div key={st.title} className="snap-center shrink-0 w-[84%] sm:w-auto flex gap-3.5 sm:gap-5 p-4 sm:px-0 sm:py-3.5 rounded-xl sm:rounded-none bg-[#f4f7fc] sm:bg-transparent">
+                      <span className="shrink-0 w-5 sm:w-6 text-[26px] sm:text-[30px] font-extrabold leading-none text-[#0f4a9b]">{i + 1}</span>
+                      <div>
+                        <h3 className="text-[14.5px] sm:text-[16px] font-bold text-[#0a1f3d] leading-snug mb-0.5">{st.title}</h3>
+                        <p className="text-[12.5px] sm:text-[13.5px] text-[#4a5a72] leading-relaxed">{st.text}</p>
+                      </div>
+                    </div>
+                  ))}
+                </SwipeRow>
+                <p className="sm:border-t border-slate-200 py-3 text-[12.5px] sm:text-[13px] text-[#4a5a72]">
+                  Prefer to look first? <a href="/tutors" className="font-bold text-[#0f4a9b] underline underline-offset-2">Meet our tutors</a> or send a question through our <a href="/contact" className="font-bold text-[#0f4a9b] underline underline-offset-2">contact page</a>.
+                </p>
+              </div>
+            </div>
+            <div className="bg-[#0a1f3d] px-4 sm:px-8 py-4 sm:py-5 flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-10">
+              <div className="flex-1">
+                <h2 className="text-[18px] sm:text-[22px] font-extrabold leading-tight mb-1.5 text-white">Start online maths lessons in Sharjah</h2>
+                <p className="text-[12.5px] sm:text-[13.5px] leading-relaxed text-blue-100/80">Tell us the year group and exam board, and we will suggest a tutor who teaches that course. The first lesson opens with a free 15-minute orientation.</p>
+              </div>
+              <div className="grid grid-cols-2 sm:flex gap-2.5 shrink-0">
+                <a href={BOOKING} className="inline-flex items-center justify-center h-11 px-2 sm:px-7 rounded-full font-bold text-[13px] sm:text-sm text-[#0a1f3d] bg-white hover:bg-blue-50 transition-colors">Book First Session</a>
+                <a href={WA_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 h-11 px-2 sm:px-7 rounded-full font-bold text-[13px] sm:text-sm text-white bg-[#25D366] hover:bg-[#20bd5a] transition-colors">
                   <MessageCircle className="w-4 h-4" /> WhatsApp Us
                 </a>
               </div>
