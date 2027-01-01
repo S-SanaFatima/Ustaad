@@ -4,7 +4,7 @@ import { ChevronDown, MessageCircle, CheckCircle2, Info, School, Clock3, Target,
 import { Layout, StatsBar, RelatedContent } from './shared';
 import SharjahMistakes from './SharjahMistakes';
 import SharjahStartSteps from './SharjahStartSteps';
-import SharjahYearPlan, { type Stage } from './SharjahYearPlan';
+import SharjahYearGroups, { type Stage } from './SharjahYearGroups';
 import SEOHead from './shared/SEOHead';
 import { breadcrumbSchema, faqSchema } from './shared/schemas';
 
@@ -227,22 +227,24 @@ function CalcTiles() {
       {PAPERS.map((p) => {
         const all = p.calc === 'yes';
         return (
-          <div key={p.board} className="shrink-0 w-[70%] sm:w-auto snap-center rounded-xl sm:rounded-2xl bg-white border border-slate-200 p-3 sm:p-4">
-            <div className="flex items-center gap-2 mb-1.5 sm:mb-2">
-              <span className={`relative inline-flex w-7 h-7 sm:w-8 sm:h-8 items-center justify-center rounded-lg ${all ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}`}>
-                <Calculator className="w-4 h-4" />
-                {!all && <span className="absolute w-[22px] h-[2px] rotate-45 bg-amber-700 rounded" aria-hidden="true" />}
-              </span>
-              <span className={`text-[9.5px] sm:text-[10.5px] font-extrabold uppercase tracking-wide leading-tight ${all ? 'text-emerald-700' : 'text-amber-800'}`}>{all ? 'Calculator on every paper' : 'Some papers without a calculator'}</span>
+          <div key={p.board} className={`shrink-0 w-[70%] sm:w-auto snap-center flex flex-col overflow-hidden rounded-xl sm:rounded-2xl bg-white border shadow-[0_10px_24px_-18px_rgba(10,31,61,0.45)] ${all ? 'border-[#cfe5d8]' : 'border-[#ecd9b4]'}`}>
+            <div className="flex-1 px-3.5 sm:px-4 pt-3 sm:pt-3.5 pb-2.5 sm:pb-3">
+              <h3 className="flex text-[14px] sm:text-[16px] font-extrabold text-[#0a1f3d] leading-snug mb-1">{p.board}</h3>
+              <p className="text-[12.5px] sm:text-[13px] text-[#4a5a72] leading-snug">{p.rule}</p>
             </div>
-            <h3 className="text-[12.5px] sm:text-[14px] font-extrabold text-[#0a1f3d] mb-0.5">{p.board}</h3>
-            <p className="text-[11.5px] sm:text-[12.5px] text-[#4a5a72] leading-snug">{p.rule}</p>
+            <p className={`flex items-center gap-2 px-3.5 sm:px-4 py-2 text-[11.5px] sm:text-[12px] font-bold leading-tight ${all ? 'bg-[#eef8f2] text-[#17663a]' : 'bg-[#fdf5e3] text-[#8a4b08]'}`}>
+              <span className="relative inline-flex shrink-0 items-center justify-center" aria-hidden="true">
+                <Calculator className="w-[18px] h-[18px]" />
+                {!all && <span className="absolute w-[24px] h-[2px] rotate-45 bg-[#8a4b08] ring-2 ring-[#fdf5e3] rounded" />}
+              </span>
+              <span>{all ? 'Calculator on every paper' : 'Some papers without a calculator'}</span>
+            </p>
           </div>
         );
       })}
-      <div className="shrink-0 w-[80%] sm:w-auto snap-center sm:col-span-2 lg:col-span-1 rounded-xl sm:rounded-2xl p-3 sm:p-4 text-white flex gap-2" style={{ background: 'linear-gradient(150deg,#0a1f3d,#0f3a7a)' }}>
-        <Info className="w-4 h-4 mt-[2px] shrink-0 text-[#f0c96a]" />
-        <p className="text-[11.5px] sm:text-[12px] leading-snug text-blue-100/90">Cambridge changed the IGCSE 0580 paper structure for exams from 2025, so make sure revision uses the current format. Every week includes some written work without a calculator.</p>
+      <div className="shrink-0 w-[80%] sm:w-auto snap-center sm:col-span-2 lg:col-span-1 rounded-xl sm:rounded-2xl p-3.5 sm:p-4 bg-[#0a1f3d] flex items-center gap-3">
+        <Info className="w-5 h-5 shrink-0 self-start mt-px text-[#f0c96a]" aria-hidden="true" />
+        <p className="text-[12.5px] leading-snug text-blue-50">Cambridge changed the IGCSE 0580 paper structure for exams from 2025, so make sure revision uses the current format. Every week includes some written work without a calculator.</p>
       </div>
     </SwipeRow>
   );
@@ -445,13 +447,10 @@ export default function MathsTutorSharjahPage() {
       {/* ── YEAR GROUPS ── */}
       <section className="py-7 sm:py-9 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SharjahYearPlan stages={STAGES} head={(
-            <div>
-              <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] mb-1.5 text-[#0f4a9b]">Year groups</p>
-              <h2 className="text-[21px] sm:text-[28px] lg:text-[32px] font-extrabold leading-tight text-[#0a1f3d]">Online maths tuition in Sharjah <span style={{ color: NAVY }}>by year group</span></h2>
-              <p className="mt-1.5 sm:mt-2.5 text-[12.5px] sm:text-[14px] leading-relaxed text-balance text-[#4a5a72]">Choose a stage to see the courses we cover and what lessons focus on.</p>
-            </div>
-          )} />
+          <Head eyebrow="Year groups"
+            title={<>Online maths tuition in Sharjah <span style={{ color: NAVY }}>by year group</span></>}
+            intro="Choose a stage to see the courses we cover and what lessons focus on." />
+          <SharjahYearGroups stages={STAGES} />
         </div>
       </section>
 
