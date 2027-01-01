@@ -16,9 +16,20 @@ function figmaAssetResolver() {
   }
 }
 
+/* The host's proxy still holds a stored copy of /assets/site.css from before .htaccess marked it
+   private, and would serve it after a deploy. The ?v gives the file an address it never stored. */
+function stylesheetAddress() {
+  return {
+    name: 'stylesheet-address',
+    enforce: 'post' as const,
+    transformIndexHtml: (html: string) => html.replace('/assets/site.css"', '/assets/site.css?v=2"'),
+  }
+}
+
 export default defineConfig(({ isSsrBuild }) => ({
   plugins: [
     figmaAssetResolver(),
+    stylesheetAddress(),
     // The React and Tailwind plugins are both required for Make, even if
     // Tailwind is not being actively used – do not remove them
     react(),
