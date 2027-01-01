@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode, type UIEvent } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ChevronDown, MessageCircle, CheckCircle2, Info, School, Clock3, Target, Calculator, X, Check } from 'lucide-react';
+import { ChevronDown, MessageCircle, CheckCircle2, Info, School, Clock3, Target, Calculator, Check } from 'lucide-react';
 import { Layout, StatsBar, RelatedContent } from './shared';
+import SharjahMistakes from './SharjahMistakes';
 import SharjahStartSteps from './SharjahStartSteps';
 import SEOHead from './shared/SEOHead';
 import { breadcrumbSchema, faqSchema } from './shared/schemas';
@@ -258,42 +259,6 @@ function StageTabs() {
   );
 }
 
-/* 04: topics set out as a marked exam script */
-function MarkedScript() {
-  return (
-    <>
-      <div className="hidden sm:block rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-[0_20px_44px_-34px_rgba(10,31,61,0.6)]">
-        <div className="grid grid-cols-[200px_1fr_1fr] bg-[#0a1f3d] text-white text-[11px] font-extrabold uppercase tracking-[0.12em]">
-          <span className="px-5 py-2.5">Topic</span>
-          <span className="px-5 py-2.5 text-[#ffb4a6]">Where marks go</span>
-          <span className="px-5 py-2.5 text-[#9be3b5]">What we do</span>
-        </div>
-        {TOPICS.map((t, i) => (
-          <motion.div key={t.key} initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true, amount: 0.6 }} transition={{ duration: 0.3, delay: i * 0.06 }}
-            className="grid grid-cols-[200px_1fr_1fr] border-t border-slate-200 even:bg-[#fafbfe]">
-            <h3 className="px-5 py-3 text-[14px] font-extrabold text-[#0a1f3d] flex items-center gap-2.5">
-              <span className="font-mono text-[11px] font-bold text-[#6b7a90]">Q{i + 1}</span>{t.name}
-            </h3>
-            <p className="px-5 py-3 text-[13px] text-[#8a2f20] leading-snug flex gap-2 border-s border-slate-200"><X className="w-4 h-4 mt-[1px] shrink-0 text-[#c2412c]" strokeWidth={3} />{t.slip}</p>
-            <p className="px-5 py-3 text-[13px] text-[#1d5c39] leading-snug flex gap-2 border-s border-slate-200"><Check className="w-4 h-4 mt-[1px] shrink-0 text-[#1f8a4c]" strokeWidth={3} />{t.fix}</p>
-          </motion.div>
-        ))}
-      </div>
-      <div className="sm:hidden">
-        <SwipeRow count={TOPICS.length} label="Swipe to see each topic" className="">
-          {TOPICS.map((t, i) => (
-            <article key={t.key} className="shrink-0 w-[82%] snap-center rounded-2xl bg-white border border-slate-200 overflow-hidden">
-              <h3 className="px-4 py-2.5 bg-[#0a1f3d] text-white text-[14px] font-extrabold flex items-center gap-2"><span className="font-mono text-[11px] text-[#f0c96a]">Q{i + 1}</span>{t.name}</h3>
-              <p className="px-4 pt-3 text-[12.5px] text-[#8a2f20] leading-snug flex gap-2"><X className="w-4 h-4 shrink-0 text-[#c2412c]" strokeWidth={3} />{t.slip}</p>
-              <p className="px-4 pt-2 pb-3 text-[12.5px] text-[#1d5c39] leading-snug flex gap-2"><Check className="w-4 h-4 shrink-0 text-[#1f8a4c]" strokeWidth={3} />{t.fix}</p>
-            </article>
-          ))}
-        </SwipeRow>
-      </div>
-    </>
-  );
-}
-
 /* 05: calculator rules as tiles */
 function CalcTiles() {
   return (
@@ -527,12 +492,12 @@ export default function MathsTutorSharjahPage() {
       </section>
 
       {/* ── COMMON MISTAKES ── */}
-      <section className="py-8 sm:py-12 bg-[#f4f7fc]">
+      <section className="py-7 sm:py-9 bg-[#f4f7fc]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <Head eyebrow="Common mistakes"
             title={<>Common maths difficulties <span style={{ color: NAVY }}>and how lessons fix them</span></>}
-            intro="The same slips appear on papers from every board. Each row shows the mistake in red and the habit we build to stop it in green." />
-          <MarkedScript />
+            intro="The same slips appear on papers from every board. Pick a topic to see the mistake in red and the habit we build to stop it in green." />
+          <SharjahMistakes topics={TOPICS} />
           <p className="mt-3 text-[12px] sm:text-[12.5px] text-[#4a5a72]">
             More on this: <a href="/blogs/silly-mistakes-maths-exams" className="font-bold text-[#0f4a9b] underline underline-offset-2">why careless mistakes happen in maths exams</a> and <a href="/blogs/igcse-maths-revision-low-marks" className="font-bold text-[#0f4a9b] underline underline-offset-2">what to do when IGCSE maths revision is not working</a>.
           </p>

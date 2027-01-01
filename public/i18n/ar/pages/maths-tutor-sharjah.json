@@ -64,7 +64,6 @@
   "Common mistakes": "أخطاء شائعة",
   "Common maths difficulties": "صعوبات شائعة في الرياضيات",
   "and how lessons fix them": "وكيف تعالجها الدروس",
-  "The same slips appear on papers from every board. Each row shows the mistake in red and the habit we build to stop it in green.": "الأخطاء نفسها تتكرر في أوراق كل الهيئات. في كل سطر ترى الخطأ باللون الأحمر، والعادة التي نبنيها لتجنبه باللون الأخضر.",
   "Topic": "الموضوع",
   "Where marks go": "أين تضيع الدرجة",
   "What we do": "ما نفعله",
@@ -203,5 +202,19 @@
   "5 pm": "5 م",
   "6 pm": "6 م",
   "Pause animation": "إيقاف الحركة",
-  "Play animation": "تشغيل الحركة"
+  "Play animation": "تشغيل الحركة",
+  "The same slips appear on papers from every board. Pick a topic to see the mistake in red and the habit we build to stop it in green.": "الأخطاء نفسها تتكرر في أوراق كل الهيئات. اختر موضوعاً لترى الخطأ باللون الأحمر، والعادة التي نبنيها لتجنبه باللون الأخضر.",
+  "Expand and simplify": "فك الأقواس وبسّط",
+  "AB is a diameter. Find angle ACB and give a reason.": "AB قطر في الدائرة. أوجد الزاوية ACB مع ذكر السبب.",
+  "Find x to 3 significant figures.": "أوجد قيمة x مقربة إلى 3 أرقام معنوية.",
+  "Find the maximum value of": "أوجد القيمة العظمى للدالة",
+  "The bar from 10 to 30 has frequency density 1.5. Find the frequency.": "العمود من 10 إلى 30 كثافته التكرارية 1.5. أوجد التكرار.",
+  "2 red and 3 blue balls. Two are taken without replacement. Find the chance that both are red.": "كرتان حمراوان و3 كرات زرقاء. تُسحب كرتان دون إرجاع. أوجد احتمال أن تكون الكرتان حمراوين.",
+  "Reason left blank": "السبب غير مكتوب",
+  "Angle in a semicircle is 90°": "الزاوية المرسومة في نصف دائرة تساوي 90°",
+  "Calculator in radians": "الآلة الحاسبة على الراديان",
+  "Calculator in degrees": "الآلة الحاسبة على الدرجات",
+  "Maximum value:": "القيمة العظمى:",
+  "Bar height:": "ارتفاع العمود:",
+  "Frequency:": "التكرار:"
 }
