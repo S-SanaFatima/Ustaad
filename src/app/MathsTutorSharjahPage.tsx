@@ -1,6 +1,6 @@
 import { useState, type ReactNode, type UIEvent } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Plus, MessageCircle, CheckCircle2, Info, School, Clock3, Target, Calculator, X, Check } from 'lucide-react';
+import { ChevronDown, MessageCircle, CheckCircle2, Info, School, Clock3, Target, Calculator, X, Check } from 'lucide-react';
 import { Layout, StatsBar, RelatedContent } from './shared';
 import SEOHead from './shared/SEOHead';
 import { breadcrumbSchema, faqSchema } from './shared/schemas';
@@ -373,16 +373,24 @@ function LessonClock() {
 
 /* 08: FAQ in two columns of cards */
 function FaqCard({ i, q, a, open, onToggle }: { i: number; q: string; a: string; open: boolean; onToggle: () => void }) {
+  const tone = open ? 'bg-[#0f4a9b] text-white' : 'bg-[#0f4a9b]/[0.08] text-[#0f4a9b]';
   return (
-    <div className={`rounded-xl border bg-white transition-colors ${open ? 'border-[#C7A24A] shadow-[0_10px_30px_-22px_rgba(10,31,61,0.6)]' : 'border-slate-200'}`}>
-      <button type="button" onClick={onToggle} aria-expanded={open} aria-controls={`maths-sharjah-faq-${i}`} className="w-full flex items-start gap-3 px-4 py-3 text-start">
-        <span className="shrink-0 font-mono text-[11px] font-bold text-[#A8892A] mt-[3px]">{String(i + 1).padStart(2, '0')}</span>
-        <h3 className="flex-1 text-[13.5px] sm:text-[14px] font-bold text-[#0a1f3d] leading-snug">{q}</h3>
-        <Plus className={`w-4 h-4 mt-[2px] shrink-0 text-[#0f4a9b] transition-transform duration-300 ${open ? 'rotate-45' : ''}`} />
-      </button>
+    <div className="flex flex-col gap-2">
+      <div className="flex items-center gap-2.5 sm:gap-3">
+        {/* Mouse and touch shortcut only; the question itself is the real control */}
+        <button type="button" onClick={onToggle} tabIndex={-1} aria-hidden="true" className={`shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-full border-2 border-white font-extrabold text-base cursor-pointer transition-colors duration-300 ${tone}`}>?</button>
+        <button type="button" onClick={onToggle} aria-expanded={open} aria-controls={`maths-sharjah-faq-${i}`}
+          className={`flex-1 min-w-0 min-h-[48px] flex items-center gap-3 ps-4 pe-3 sm:pe-4 py-[7px] rounded-[26px] border bg-white text-start shadow-xs cursor-pointer transition-colors hover:border-[#0f4a9b]/50 ${open ? 'border-[#0f4a9b]' : 'border-[#0f4a9b]/[0.12]'}`}>
+          <h3 className="flex-1 font-semibold text-[#0a1f3d] text-[13.5px] sm:text-[14px] leading-snug">{q}</h3>
+          <span className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 ${tone} ${open ? 'rotate-180' : ''}`}><ChevronDown className="w-4 h-4" /></span>
+        </button>
+      </div>
       {/* Always in the HTML (indexable); shown when open */}
-      <div id={`maths-sharjah-faq-${i}`} hidden={!open} className="px-4 pb-3.5 ps-[46px]">
-        <p className="text-[12.5px] sm:text-[13.5px] text-[#4a5a72] leading-relaxed">{a}</p>
+      <div id={`maths-sharjah-faq-${i}`} hidden={!open} className="ms-[46px] sm:ms-[52px]">
+        <div className="flex items-start gap-3 rounded-2xl border border-[#0f4a9b]/15 bg-[#f8fafc] p-4 lg:py-3 shadow-[0_4px_16px_rgba(15,74,155,0.06)]">
+          <p className="flex-1 text-gray-600 text-[13px] sm:text-[13.5px] leading-relaxed">{a}</p>
+          <span className="shrink-0 hidden sm:flex w-8 h-8 rounded-full items-center justify-center bg-[#0f4a9b] text-white" aria-hidden="true"><MessageCircle className="w-4 h-4" /></span>
+        </div>
       </div>
     </div>
   );
@@ -392,7 +400,6 @@ function FaqCard({ i, q, a, open, onToggle }: { i: number; q: string; a: string;
 
 export default function MathsTutorSharjahPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const half = Math.ceil(FAQS.length / 2);
 
   const service = {
     '@context': 'https://schema.org',
@@ -553,20 +560,18 @@ export default function MathsTutorSharjahPage() {
       </section>
 
       {/* ── FAQ ── */}
-      <section id="faqs" className="py-8 sm:py-12 bg-[#f4f7fc] border-b border-gray-100">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Head n="07" eyebrow="FAQs"
-            title={<>Questions from <span style={{ color: NAVY }}>Sharjah parents</span></>}
-            intro="Answers about online lessons, courses, tiers and fees." />
-          <div className="grid md:grid-cols-2 gap-2.5 md:gap-3 items-start">
-            {[FAQS.slice(0, half), FAQS.slice(half)].map((col, c) => (
-              <div key={c} className="flex flex-col gap-2.5 md:gap-3">
-                {col.map((f, k) => {
-                  const i = c * half + k;
-                  return <FaqCard key={f.q} i={i} q={f.q} a={f.a} open={openFaq === i} onToggle={() => setOpenFaq(openFaq === i ? null : i)} />;
-                })}
-              </div>
-            ))}
+      <section id="faqs" className="py-8 sm:py-12 bg-white border-y border-gray-100">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-5 lg:gap-8 items-start">
+          <div className="lg:col-span-4 lg:sticky lg:top-24">
+            <p className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0f4a9b]/5 border border-[#0f4a9b]/[0.12] text-[#0f4a9b] text-xs font-bold mb-2.5">
+              <span className="flex items-center justify-center w-4 h-4 rounded-full bg-[#0f4a9b]/10 text-[10px]" aria-hidden="true">?</span>
+              <span>COMMON QUESTIONS</span>
+            </p>
+            <h2 className="text-xl sm:text-2xl lg:text-[27px] font-extrabold text-[#0a1f3d] leading-tight mb-2">Questions from <span style={{ color: NAVY }}>Sharjah parents</span></h2>
+            <p className="text-gray-600 text-xs sm:text-[13.5px] leading-relaxed">Answers about online lessons, courses, tiers and fees.</p>
+          </div>
+          <div className="lg:col-span-8 flex flex-col gap-2">
+            {FAQS.map((f, i) => <FaqCard key={f.q} i={i} q={f.q} a={f.a} open={openFaq === i} onToggle={() => setOpenFaq(openFaq === i ? null : i)} />)}
           </div>
         </div>
       </section>
