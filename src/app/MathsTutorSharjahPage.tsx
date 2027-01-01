@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties, type ReactNode, type UIEvent } from 'react';
+import { useState, type ReactNode, type UIEvent } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Plus, MessageCircle, CheckCircle2, Info, School, Clock3, Target, Calculator, X, Check } from 'lucide-react';
 import { Layout, StatsBar, RelatedContent } from './shared';
@@ -131,15 +131,14 @@ const FAQS = [
 
 /* ── Styles ──────────────────────────────────────────────────────────── */
 
-/* Layout is deliberately different from the other city maths pages (light split hero,
-   left-aligned numbered section heads, tabs, marked script, lesson clock). */
+/* The hero follows the same dark centred style as the other landing pages. Below it the layout
+   stays specific to this page (left-aligned numbered heads, tabs, marked script, lesson clock). */
 const SHJ_CSS = `
-@keyframes shj-write { from { width: 0; } to { width: var(--w, 10ch); } }
-@keyframes shj-pop { 0%,60% { transform: scale(0); opacity: 0; } 80% { transform: scale(1.25); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
-.shj-write { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; width: 0; animation: shj-write 1.1s steps(12) forwards; }
-.shj-pop { display: inline-block; animation: shj-pop 2.6s ease-out both; }
-.shj-dots { background-image: radial-gradient(rgba(15,74,155,.13) 1px, transparent 1.2px); background-size: 18px 18px; }
-@media (prefers-reduced-motion: reduce) { .shj-write { animation: none; width: auto; } .shj-pop { animation: none; } }
+@keyframes shj-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.shj-grid { background-image: linear-gradient(rgba(122,163,224,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(122,163,224,.055) 1px, transparent 1px); background-size: 36px 36px; }
+.shj-curve, .shj-tick { stroke-dasharray: 1; animation: shj-draw 1.8s .4s ease-out both; }
+.shj-tick { animation-duration: .5s; animation-delay: 1.4s; }
+@media (prefers-reduced-motion: reduce) { .shj-curve, .shj-tick { animation: none; } }
 `;
 
 /* ── Building blocks ─────────────────────────────────────────────────── */
@@ -179,41 +178,38 @@ function SwipeRow({ children, count, label, className }: { children: ReactNode; 
   );
 }
 
-/* Hero visual: an exam question being answered, the board name cycles */
-const HERO_BOARDS = ['Cambridge IGCSE 0580', 'Edexcel IGCSE 4MA1', 'IB Maths AA', 'A-Level Maths', 'AP Calculus BC'];
-
-function HeroPaper() {
-  const [b, setB] = useState(0);
-  useEffect(() => { const t = window.setInterval(() => setB((x) => (x + 1) % HERO_BOARDS.length), 3200); return () => window.clearInterval(t); }, []);
+/* Hero backdrop: a marked exam script on each side of the centred text, faint on phones */
+function HeroScripts() {
   return (
-    <div className="relative w-full max-w-[400px] mx-auto" aria-hidden="true">
-      <div className="absolute inset-0 translate-x-4 translate-y-4 rotate-[4deg] rounded-2xl bg-[#0f4a9b]/10" />
-      <div className="absolute inset-0 translate-x-2 translate-y-2 rotate-[2deg] rounded-2xl bg-white border border-slate-200" />
-      <div className="relative rounded-2xl bg-white border border-slate-200 shadow-[0_30px_60px_-30px_rgba(10,31,61,0.55)] overflow-hidden">
-        <div className="flex items-center justify-between px-5 py-3 border-b border-slate-200 bg-[#f7f9fd]">
-          <AnimatePresence mode="wait">
-            <motion.span key={b} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.3 }}
-              className="text-[12px] font-extrabold text-[#0a1f3d]">{HERO_BOARDS[b]}</motion.span>
-          </AnimatePresence>
-          <span className="text-[11px] font-bold text-[#6b7a90]">[2]</span>
-        </div>
-        <div className="relative px-5 py-4 font-mono">
-          <div className="absolute start-[38px] top-0 bottom-0 w-px bg-[#e8a0a0]" />
-          <p className="ps-6 text-[13px] font-bold text-[#0a1f3d] font-sans">Question 4</p>
-          <p className="ps-6 text-[13px] text-[#2c3e5c] mb-3 font-sans">Solve 2x + 3 = 11. Show your working.</p>
-          <div className="ps-6 space-y-1.5 text-[15px] text-[#0f4a9b]">
-            <p><span className="shj-write" style={{ '--w': '11ch', animationDelay: '0.2s' } as CSSProperties}>2x + 3 = 11</span></p>
-            <p><span className="shj-write" style={{ '--w': '7ch', animationDelay: '1.1s' } as CSSProperties}>2x = 8</span></p>
-            <p className="flex items-center gap-3"><span className="shj-write font-bold" style={{ '--w': '6ch', animationDelay: '2s' } as CSSProperties}>x = 4</span>
-              <span className="shj-pop text-[#1f8a4c]"><Check className="w-5 h-5" strokeWidth={3} /></span></p>
-          </div>
-        </div>
-        <div className="flex items-center gap-2 px-5 py-2.5 border-t border-dashed border-slate-200 text-[11.5px] font-sans font-semibold text-[#4a5a72]">
-          <span className="inline-flex w-5 h-5 items-center justify-center rounded-full text-[10px] font-black text-[#0a1f3d]" style={{ background: GOLD }}>M1</span>
-          <span className="inline-flex w-5 h-5 items-center justify-center rounded-full text-[10px] font-black text-[#0a1f3d]" style={{ background: GOLD }}>A1</span>
-          Method marks
-        </div>
-      </div>
+    <div className="absolute inset-0 pointer-events-none" aria-hidden="true" translate="no" dir="ltr">
+      <div className="absolute inset-0 shj-grid" />
+      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[760px] h-[420px] rounded-full bg-[#0f4a9b]/20 blur-3xl" />
+      <svg viewBox="0 0 220 280" className="hidden xl:block absolute left-[2%] top-1/2 -translate-y-1/2 w-[200px] 2xl:w-[230px] -rotate-6" fill="none">
+        <rect x="14" y="14" width="196" height="256" rx="12" stroke="#7aa3e0" strokeOpacity=".18" />
+        <rect x="4" y="4" width="196" height="256" rx="12" fill="#0a1a36" stroke="#7aa3e0" strokeOpacity=".4" />
+        {[52, 84, 116, 148, 180, 212].map((y) => <line key={y} x1="4" x2="200" y1={y} y2={y} stroke="#7aa3e0" strokeOpacity=".12" />)}
+        <line x1="36" x2="36" y1="4" y2="260" stroke="#e8a0a0" strokeOpacity=".4" />
+        <g fontFamily="ui-monospace, Menlo, monospace" fontSize="17" fill="#a9c6f2">
+          <text x="50" y="78">2x + 3 = 11</text>
+          <text x="50" y="110">2x = 8</text>
+          <text x="50" y="142" fill="#f0c96a" fontWeight="700">x = 4</text>
+        </g>
+        <path className="shj-tick" pathLength="1" d="M122 134 l8 9 l17 -21" stroke="#4ade80" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+        <g fontSize="11" fontWeight="800" fill="#0a1f3d" textAnchor="middle">
+          <circle cx="62" cy="196" r="13" fill="#C7A24A" /><text x="62" y="200">M1</text>
+          <circle cx="96" cy="196" r="13" fill="#C7A24A" /><text x="96" y="200">A1</text>
+        </g>
+      </svg>
+      <svg viewBox="0 0 220 280" className="hidden xl:block absolute right-[2%] top-1/2 -translate-y-1/2 w-[200px] 2xl:w-[230px] rotate-6" fill="none">
+        <rect x="4" y="14" width="196" height="256" rx="12" stroke="#7aa3e0" strokeOpacity=".18" />
+        <rect x="14" y="4" width="196" height="256" rx="12" fill="#0a1a36" stroke="#7aa3e0" strokeOpacity=".4" />
+        <text x="32" y="38" fontFamily="ui-monospace, Menlo, monospace" fontSize="15" fill="#a9c6f2">y = x² − 4</text>
+        {[72, 104, 136, 168, 200, 232].map((y) => <line key={y} x1="32" x2="192" y1={y} y2={y} stroke="#7aa3e0" strokeOpacity=".12" />)}
+        {[48, 80, 112, 144, 176].map((x) => <line key={x} x1={x} x2={x} y1="56" y2="244" stroke="#7aa3e0" strokeOpacity=".12" />)}
+        <path d="M32 136 H192 M112 56 V244" stroke="#7aa3e0" strokeOpacity=".55" strokeWidth="1.5" />
+        <path className="shj-curve" pathLength="1" d="M56 64 Q112 336 168 64" stroke="#f0c96a" strokeWidth="2.5" strokeLinecap="round" />
+        <g fill="#060f22" stroke="#f0c96a" strokeWidth="2"><circle cx="73.6" cy="136" r="4.5" /><circle cx="150.4" cy="136" r="4.5" /><circle cx="112" cy="200" r="4.5" /></g>
+      </svg>
     </div>
   );
 }
@@ -421,34 +417,36 @@ export default function MathsTutorSharjahPage() {
       />
       <style>{SHJ_CSS}</style>
 
-      {/* ── HERO (light, split) ── */}
-      <section className="relative -mt-10 overflow-hidden bg-[#fbf8f1] pt-16 pb-8 sm:pt-20 sm:pb-12">
-        <div className="absolute inset-0 shj-dots opacity-70" aria-hidden="true" />
-        <div className="absolute -top-24 end-[-120px] w-[420px] h-[420px] rounded-full bg-[#C7A24A]/10 blur-3xl" aria-hidden="true" />
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-[1.15fr_1fr] gap-8 lg:gap-12 items-center">
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="text-center lg:text-start">
-            <p className="inline-flex items-center px-3 py-1 rounded-md text-[11px] font-extrabold tracking-wide text-[#0f4a9b] bg-white border border-[#0f4a9b]/15 mb-3">ONLINE 1-TO-1 · SHARJAH FAMILIES · YEARS 7 TO 13</p>
-            <h1 className="font-extrabold tracking-tight text-[#0a1f3d] leading-[1.12] mb-3 text-[clamp(1.75rem,4vw,3.1rem)]">
-              Maths Tutor in Sharjah{' '}
-              <span className="text-transparent bg-clip-text" style={{ backgroundImage: 'linear-gradient(92deg,#A8892A,#C7A24A 55%,#7A5E10)' }}>for IGCSE, GCSE, <span className="whitespace-nowrap">A-Level</span> and IB</span>
-            </h1>
-            <p className="text-[#3c4d68] text-[13px] sm:text-[15px] leading-relaxed max-w-xl mx-auto lg:mx-0 mb-5">
-              A private maths tutor in Sharjah who follows your child’s own exam board, with every lesson held online from home. We cover lower secondary maths, IGCSE and GCSE, A-Level and Further Maths, IB Maths and the American curriculum.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center lg:justify-start justify-center gap-2.5 sm:gap-3 mb-4">
-              <a href={BOOKING} className="inline-flex items-center justify-center w-full max-w-[290px] sm:w-auto sm:min-w-[210px] px-7 h-11 rounded-xl font-bold text-sm text-white bg-[#0a1f3d] hover:bg-[#0f3a7a] transition-colors shadow-lg shadow-[#0a1f3d]/20">Book Your First Session</a>
-              <a href={WA_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 w-full max-w-[290px] sm:w-auto sm:min-w-[190px] px-6 h-11 rounded-xl font-bold text-sm text-white bg-[#25D366] hover:bg-[#20bd5a] transition-colors">
-                <MessageCircle className="w-4 h-4" /> WhatsApp Us
-              </a>
-            </div>
-            <ul className="flex flex-wrap items-center lg:justify-start justify-center gap-x-4 gap-y-1 text-[12px] font-semibold text-[#3c4d68]">
-              {['Lessons online from home', 'First 15 minutes free', 'Matched to your exam board'].map((t) => (
-                <li key={t} className="inline-flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-[#A8892A]" /> {t}</li>
-              ))}
-            </ul>
-          </motion.div>
-          <div className="hidden sm:block"><HeroPaper /></div>
-        </div>
+      {/* ── HERO ── */}
+      <section className="relative -mt-10 overflow-hidden bg-[#060f22] flex flex-col items-center justify-center pt-14 pb-12 sm:pt-16 sm:pb-14">
+        <HeroScripts />
+        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: 'easeOut' }}
+          className="relative z-10 flex flex-col items-center text-center px-4 max-w-4xl w-full">
+          <p className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold text-blue-100/90 bg-white/[0.08] border border-white/15 mb-3 shadow-sm">ONLINE 1-TO-1 · SHARJAH FAMILIES · YEARS 7 TO 13</p>
+          <h1 className="font-extrabold tracking-tight text-white leading-[1.14] mb-3 text-[clamp(1.75rem,4.2vw,3rem)] max-w-3xl [text-wrap:balance]">
+            Maths Tutor in Sharjah{' '}
+            <span style={GOLD_TEXT}>for IGCSE, GCSE, <span className="whitespace-nowrap">A-Level</span> and IB</span>
+          </h1>
+          <p className="text-blue-100/85 text-xs sm:text-sm lg:text-base leading-relaxed max-w-2xl mb-5 px-4 font-medium">
+            A private maths tutor in Sharjah who follows your child’s own exam board, with every lesson held online from home. We cover lower secondary maths, IGCSE and GCSE, A-Level and Further Maths, IB Maths and the American curriculum.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full px-4 mb-4">
+            <a href={BOOKING} className="inline-flex items-center justify-center gap-2 w-full max-w-[290px] sm:w-auto sm:max-w-none sm:min-w-[220px] px-7 h-11 rounded-full font-bold text-xs sm:text-sm text-white transition-all hover:-translate-y-0.5 shadow-lg"
+              style={{ background: 'linear-gradient(135deg,#1e5bb3,#0f4a9b,#0a3a79)', boxShadow: '0 4px 16px rgba(15,74,155,0.5)' }}>
+              Book Your First Session
+            </a>
+            <a href={WA_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 w-full max-w-[290px] sm:w-auto sm:max-w-none sm:min-w-[220px] px-6 h-11 rounded-full font-bold text-xs sm:text-sm text-white bg-[#25D366] hover:bg-[#20bd5a] transition-all hover:-translate-y-0.5 shadow-md shadow-[#25D366]/20">
+              <MessageCircle className="w-4 h-4" /> WhatsApp Us
+            </a>
+          </div>
+          <ul className="flex flex-wrap items-center justify-center gap-2 pt-1 text-xs text-blue-200/75">
+            {['Lessons online from home', 'First 15 minutes free', 'Matched to your exam board'].map((t) => (
+              <li key={t} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#f0c96a]" /> {t}
+              </li>
+            ))}
+          </ul>
+        </motion.div>
       </section>
 
       <StatsBar />
