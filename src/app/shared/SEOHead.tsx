@@ -27,7 +27,11 @@ export default function SEOHead({ title, description, canonical, ogImage, schema
   const isAr = getLang() === "ar";
   const fullCanonical = isAr ? arUrl : enUrl;
   const image = ogImage ? `${BASE_URL}${ogImage}` : DEFAULT_OG_IMAGE;
-  const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+  const allSchemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+  /* City pages describe their tutoring once: the city Service (it has an @id) replaces the general UAE one. */
+  const isService = (x: object) => (x as { '@type'?: string })['@type'] === 'Service';
+  const hasCityService = allSchemas.some((x) => isService(x) && '@id' in x);
+  const schemas = hasCityService ? allSchemas.filter((x) => !isService(x) || '@id' in x) : allSchemas;
 
   useEffect(() => {
     if (typeof document === 'undefined') return;

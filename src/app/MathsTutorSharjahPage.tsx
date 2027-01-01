@@ -196,7 +196,7 @@ function SwipeRow({ children, count, label, className }: { children: ReactNode; 
       <div onScroll={onScroll} className={`flex overflow-x-auto snap-x snap-mandatory gap-3 -mx-4 px-4 pb-1 sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${className}`}>{children}</div>
       <div className="sm:hidden mt-2.5 flex items-center justify-center gap-1.5" aria-hidden="true">
         {Array.from({ length: count }, (_, i) => <span key={i} className={`h-1.5 rounded-full transition-all ${i === active ? 'w-5 bg-[#C7A24A]' : 'w-1.5 bg-[#0f4a9b]/25'}`} />)}
-        <span className="ms-2 text-[11px] font-semibold text-[#6b7a90]">{label}</span>
+        <span className="ms-2 text-[11px] font-semibold text-[#536178]">{label}</span>
       </div>
     </div>
   );
