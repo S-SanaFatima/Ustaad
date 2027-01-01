@@ -1,4 +1,4 @@
-import { useState, type ReactNode, type UIEvent } from 'react';
+import { useEffect, useRef, useState, type ReactNode, type UIEvent } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ChevronDown, MessageCircle, CheckCircle2, Info, School, Clock3, Target, Calculator, X, Check } from 'lucide-react';
 import { Layout, StatsBar, RelatedContent } from './shared';
@@ -322,11 +322,18 @@ function CalcTiles() {
   );
 }
 
-/* 06: the 60 minutes of a lesson as a clock face */
+/*
+ * The 60 minutes of a lesson as a clock. It fills when the visitor scrolls to it, each part of the
+ * plan lights up as the clock reaches it, and it plays again after the section has left the screen.
+ * Without JavaScript, or with reduced motion on, the finished clock is shown.
+ */
 const SEG_COLORS = ['#7aa3e0', '#0f4a9b', '#0a1f3d', '#C7A24A'];
+const CLOCK_MS = 4200;
 
 function LessonClock() {
-  const R = 80, C = 2 * Math.PI * R;
+  const R = 78, C = 2 * Math.PI * R;
+  const box = useRef<HTMLDivElement>(null);
+  const [min, setMin] = useState(60);
   let acc = 0;
   const segs = LESSON.map((l, i) => {
     const mins = parseInt(l.time, 10);
@@ -334,37 +341,66 @@ function LessonClock() {
     acc += mins;
     return seg;
   });
+
+  useEffect(() => {
+    const el = box.current;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let frame = 0, armed = false;
+    const play = () => {
+      armed = false;
+      let t0 = 0;
+      const tick = (t: number) => {
+        t0 = t0 || t;
+        const k = Math.min(1, (t - t0) / CLOCK_MS);
+        setMin(k * 60);
+        if (k < 1) frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+    };
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) { cancelAnimationFrame(frame); armed = true; setMin(0); }
+      else if (armed && e.intersectionRatio >= 0.4) play();
+    }, { threshold: [0, 0.4] });
+    io.observe(el);
+    return () => { io.disconnect(); cancelAnimationFrame(frame); };
+  }, []);
+
+  const running = min < 60;
   return (
-    <div className="grid md:grid-cols-[260px_1fr] gap-4 md:gap-10 items-center">
-      <div className="relative mx-auto w-[170px] sm:w-[240px]" aria-hidden="true">
+    <div ref={box} className="grid md:grid-cols-[270px_1fr] lg:grid-cols-[300px_1fr] gap-3 md:gap-10 lg:gap-16 items-center">
+      <div className="relative mx-auto w-[148px] sm:w-[220px] md:w-full" aria-hidden="true">
         <svg viewBox="0 0 200 200" className="w-full -rotate-90">
-          <circle cx="100" cy="100" r={R} fill="none" stroke="#eef2f9" strokeWidth="26" />
-          {segs.map((g, i) => (
-            <motion.circle key={g.tag} cx="100" cy="100" r={R} fill="none" stroke={g.color} strokeWidth="26"
-              strokeDasharray={`${(g.mins / 60) * C - 2} ${C}`} strokeDashoffset={-(g.start / 60) * C}
-              initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.25 }} />
-          ))}
+          <circle cx="100" cy="100" r={R} fill="none" stroke="#ece5d3" strokeWidth="28" />
+          {segs.map((g) => {
+            const len = (Math.max(0, Math.min(min - g.start, g.mins)) / 60) * C - 2;
+            return len > 0 && <circle key={g.tag} cx="100" cy="100" r={R} fill="none" stroke={g.color} strokeWidth="28" strokeDasharray={`${len} ${C}`} strokeDashoffset={-(g.start / 60) * C} />;
+          })}
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="text-[30px] sm:text-[40px] font-black text-[#0a1f3d] leading-none">60</span>
-          <span className="text-[11px] sm:text-[12px] font-bold text-[#6b7a90]">minutes</span>
+          <span className="text-[34px] sm:text-[48px] lg:text-[56px] font-black text-[#0a1f3d] leading-none tabular-nums" translate="no">{Math.round(min)}</span>
+          <span className="mt-0.5 text-[12px] sm:text-[14px] font-bold text-[#4a5a72]">minutes</span>
         </div>
       </div>
       <div>
-        <p className="text-[12.5px] sm:text-[13.5px] text-[#2c3e5c] mb-2.5"><span className="font-extrabold text-[#0f4a9b]">Bring: </span>a recent test, a homework sheet or a past paper from school.</p>
-        <ol className="space-y-2">
-          {segs.map((g) => (
-            <li key={g.tag} className="flex gap-3 rounded-xl border border-slate-200 bg-white px-3 py-2 sm:py-2.5">
-              <span className="mt-1 w-3 h-3 rounded-full shrink-0" style={{ background: g.color }} aria-hidden="true" />
-              <p className="text-[12.5px] sm:text-[13.5px] text-[#2c3e5c] leading-snug">
-                <span className="font-extrabold text-[#0a1f3d]">{g.tag}</span>
-                <span className="mx-1.5 font-bold text-[#0f4a9b]">{g.time}</span>{g.text}
-              </p>
-            </li>
-          ))}
+        <ol>
+          {segs.map((g) => {
+            const reached = min > g.start;
+            const now = running && reached && min <= g.start + g.mins;
+            return (
+              <li key={g.tag} className={`relative ps-4 sm:ps-5 py-2 sm:py-3 border-b border-[#e6dcc3] transition-opacity duration-500 ${reached ? 'opacity-100' : 'opacity-30'}`}>
+                <span className={`absolute start-0 top-2.5 sm:top-3.5 bottom-2.5 sm:bottom-3.5 rounded-full transition-all duration-300 ${now ? 'w-[7px]' : 'w-1'}`} style={{ background: g.color }} aria-hidden="true" />
+                <div className="flex items-baseline justify-between gap-4">
+                  <h3 className="text-[15px] sm:text-[17px] font-extrabold text-[#0a1f3d] leading-snug">{g.tag}</h3>
+                  <span className="shrink-0 text-[14px] sm:text-[17px] font-extrabold text-[#0f4a9b]">{g.time}</span>
+                </div>
+                <p className="mt-0.5 text-[13px] sm:text-[14.5px] text-[#2c3e5c] leading-snug sm:leading-relaxed">{g.text}</p>
+              </li>
+            );
+          })}
         </ol>
-        <p className="mt-2.5 text-[12.5px] sm:text-[13px] font-bold text-[#0a1f3d]">Every lesson ends with one clear goal for the week ahead.</p>
-        <p className="text-[12px] text-[#4a5a72]">The first 15 minutes of the first lesson are a free orientation.</p>
+        <p className="mt-3 text-[13px] sm:text-[14.5px] text-[#2c3e5c] leading-snug"><span className="font-extrabold text-[#0f4a9b]">Bring: </span>a recent test, a homework sheet or a past paper from school.</p>
+        <p className="mt-1.5 text-[13px] sm:text-[14.5px] font-bold text-[#0a1f3d] leading-snug">Every lesson ends with one clear goal for the week ahead.</p>
+        <p className="mt-1 text-[12.5px] sm:text-[13.5px] text-[#4a5a72]">The first 15 minutes of the first lesson are a free orientation.</p>
       </div>
     </div>
   );
@@ -514,8 +550,8 @@ export default function MathsTutorSharjahPage() {
       </section>
 
       {/* ── LESSON PLAN ── */}
-      <section className="py-8 sm:py-12 bg-[#fbf8f1]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-7 sm:py-10 bg-[#fbf8f1]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <Head eyebrow="Lesson plan"
             title={<>What a one-hour <span style={{ color: NAVY }}>online maths lesson looks like</span></>}
             intro="Lessons fit into the early evening after school, and each hour follows a set pattern." />
