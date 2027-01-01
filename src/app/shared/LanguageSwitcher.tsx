@@ -59,7 +59,7 @@ function LangSegment({
       className={`relative z-10 min-w-[2.75rem] px-3.5 py-1.5 rounded-full text-xs font-extrabold tracking-wider transition-colors duration-300 ${
         active ? 'text-white' : 'text-slate-500 hover:text-[#0f4a9b]'
       }`}
-      aria-pressed={active}
+      aria-current={active ? 'true' : undefined}
       aria-label={`${label} (${code === 'en' ? 'English' : 'Arabic'})`}
     >
       {active && (
