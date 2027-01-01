@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode, type UIEvent } from 'react';
 import { motion } from 'motion/react';
-import { ChevronDown, MessageCircle, CheckCircle2, Info, School, Clock3, Target, Calculator } from 'lucide-react';
+import { ChevronDown, MessageCircle, CheckCircle2, Info, School, CalendarDays, Target, Calculator } from 'lucide-react';
 import { Layout, StatsBar, RelatedContent } from './shared';
-import SharjahMistakes from './SharjahMistakes';
 import SharjahStartSteps from './SharjahStartSteps';
 import SharjahYearGroups, { type Stage } from './SharjahYearGroups';
 import SEOHead from './shared/SEOHead';
@@ -23,7 +22,7 @@ const GOLD = 'linear-gradient(90deg, #C7A24A 0%, #A8892A 50%, #7A5E10 100%)';
 const GOLD_TEXT = { background: 'linear-gradient(92deg,#f0c96a 0%,#fde68a 50%,#C7A24A 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' } as const;
 
 const TITLE = 'Maths Tutor Sharjah | Online IGCSE, A-Level & IB Maths';
-const DESCRIPTION = 'Private maths tutor for Sharjah students, taught online 1-to-1. IGCSE, GCSE, A-Level and IB maths on your child’s exam board. Free 15-min orientation.';
+const DESCRIPTION = 'Online maths tutor for Sharjah students. IGCSE, GCSE, A-Level, IB and American maths on your child’s exam board. 15 minutes free with a paid lesson.';
 const SHARE_IMAGE = '/UpdatedImages/online-maths-lesson-sharjah-share.webp';
 
 const NAVY = '#0f4a9b';
@@ -32,7 +31,7 @@ const NAVY = '#0f4a9b';
 
 const CONTEXT = [
   { Icon: School, title: 'A different syllabus in almost every school', text: 'Brothers and sisters in the same family can be on Cambridge IGCSE and the American system at once. The tutor works from the specification, past papers and textbook your child’s school uses, so lessons never clash with class.' },
-  { Icon: Clock3, title: 'Lessons that start once your child is home', text: 'After the school run and the evening traffic, nobody wants a second trip to a tuition centre. Lessons happen on a laptop at home, usually in the early evening or at the weekend.' },
+  { Icon: CalendarDays, title: 'Lessons that fit a four-day school week', text: 'Private schools in Sharjah teach Monday to Thursday. Your child can use Friday for a full timed paper at home, then go through the marked answers with the tutor in a Saturday or Sunday lesson. Weekday lessons are in the evening, after school.' },
   { Icon: Target, title: 'A specialist for the exact course', text: 'Extended IGCSE, Further Maths, IB Analysis and Approaches HL and AP Calculus BC each need someone who teaches that course often. Because lessons are online, the match is made from our tutors across the UAE.' },
 ];
 
@@ -52,8 +51,8 @@ const STAGES: Stage[] = [
     boards: 'Cambridge IGCSE 0580 · Edexcel IGCSE 4MA1 · GCSE with AQA, Edexcel or OCR',
     points: [
       'Advice on Core or Extended, and Foundation or Higher, based on mock papers rather than guesswork.',
-      'The topics that separate grades 7 to 9: algebraic fractions, functions, vectors and trigonometry in non-right-angled triangles.',
-      'Timed past papers from your child’s own board in the run-up to the May and June exams.',
+      'The topics that decide the top grades, A and A* on Cambridge 0580 or 7 to 9 on Edexcel and GCSE: algebraic fractions, functions, vectors and trigonometry in non-right-angled triangles.',
+      'Timed past papers from your child’s own board before the summer exams, which start on 26 April 2027 for Cambridge.',
     ],
     links: [{ href: '/igcse', text: 'IGCSE tutoring' }, { href: '/gcse', text: 'GCSE tutoring' }],
   },
@@ -89,13 +88,39 @@ const STAGES: Stage[] = [
   },
 ];
 
-const TOPICS = [
-  { key: 'algebra', name: 'Algebra', slip: 'Signs change wrongly when brackets are expanded or terms move across the equals sign.', fix: 'Writing each step on its own line, so a sign error is easy to spot and correct.' },
-  { key: 'geometry', name: 'Angles and circle theorems', slip: 'The right angle is found, but no reason is written, so the reasoning mark is lost.', fix: 'Practising the exact wording examiners accept for each angle fact.' },
-  { key: 'trig', name: 'Trigonometry', slip: 'The calculator is left in radians, or the sine rule is used where the cosine rule is needed.', fix: 'Checking the calculator mode and labelling the triangle before choosing a rule.' },
-  { key: 'calculus', name: 'Calculus', slip: 'The x-value of a stationary point is found, but the question asked for the maximum value itself.', fix: 'Re-reading the last line of the question before writing the final answer.' },
-  { key: 'stats', name: 'Statistics', slip: 'Histograms are read by bar height instead of area, so the frequencies come out wrong.', fix: 'Finding frequency density first and saying in words what the graph shows.' },
-  { key: 'prob', name: 'Probability', slip: 'Probabilities along a branch are added when they should be multiplied.', fix: 'Completing every branch and checking that each pair of branches totals 1.' },
+const WA_TUTOR = 'https://wa.me/971561249005?text=Hi%20Ustaad%2C%20we%20are%20in%20Sharjah%20and%20would%20like%20';
+const WA_TUTOR_END = '%20for%20maths.%20Year%20group%20and%20exam%20board%3A%20';
+
+/* Lesson days must match the availability on each profile page (src/content/tutors.ts) */
+const TUTORS = [
+  {
+    name: 'Fahad Khan', role: 'Maths Tutor at Ustaad', request: 'Request Fahad',
+    photo: '/images/tutors/fahad-khan-cover.jpg', alt: 'Fahad Khan, online maths tutor for IGCSE and A-Level students in Sharjah',
+    profile: '/tutors/fahad-khan', wa: `${WA_TUTOR}Fahad%20Khan${WA_TUTOR_END}`,
+    rows: [
+      ['Experience', 'BS Mathematics and B.Ed, 10+ years of teaching'],
+      ['Teaches', 'IGCSE, GCSE and A-Level Maths, Cambridge and Edexcel'],
+      ['In lessons', 'Works backwards from the exam with past papers and mark schemes, and is patient with students who feel nervous about maths'],
+      ['Lesson days', 'Monday to Thursday evenings, Saturday and Sunday evenings'],
+    ],
+  },
+  {
+    name: 'Tabraiz Khan', role: 'Maths and Statistics Tutor at Ustaad', request: 'Request Tabraiz',
+    photo: '/images/tutors/tabraiz-khan-cover.jpg', alt: 'Tabraiz Khan, online maths tutor for IB, A-Level and IGCSE students in Sharjah',
+    profile: '/tutors/tabraiz-khan', wa: `${WA_TUTOR}Tabraiz%20Khan${WA_TUTOR_END}`,
+    rows: [
+      ['Experience', 'Master’s in Statistics, Cambridge Certified Teacher, 9 years of teaching'],
+      ['Teaches', 'IGCSE, GCSE, A-Level, IB (SL and HL) and American maths'],
+      ['In lessons', 'The idea first, then the technique, then the exam question'],
+      ['Lesson days', 'Monday, Tuesday and Thursday evenings, Saturday and Sunday'],
+    ],
+  },
+];
+
+const SWITCHES = [
+  { title: 'From an American school', text: 'Algebra and Geometry are usually taught as separate year-long courses. IGCSE examines them together, so the tutor first checks which topics your child has not met yet.' },
+  { title: 'From an Indian or Ministry school', text: 'Much of the content overlaps, so the work is on the paper itself: how questions are worded, how marks are given for working, and which papers need a scientific calculator.' },
+  { title: 'From Edexcel to Cambridge', text: 'Edexcel 4MA1 allows a calculator on both papers. Cambridge 0580 has one paper without, so regular practice by hand starts straight away.' },
 ];
 
 const PAPERS = [
@@ -104,7 +129,7 @@ const PAPERS = [
   { board: 'GCSE (AQA, Edexcel, OCR)', rule: 'Three papers: a calculator is banned on one and allowed on two.', calc: 'mixed' },
   { board: 'IB Maths AA', rule: 'Paper 1 is without technology; Paper 2 and HL Paper 3 use a GDC.', calc: 'mixed' },
   { board: 'IB Maths AI', rule: 'A GDC is used on every paper.', calc: 'yes' },
-  { board: 'A-Level Maths', rule: 'Every paper, pure or applied, is sat with a calculator.', calc: 'yes' },
+  { board: 'A-Level Maths', rule: 'A calculator is allowed on every paper. Cambridge International 9709 does not accept graphic calculators.', calc: 'yes' },
   { board: 'Digital SAT Math', rule: 'A calculator is allowed on all maths questions, and Desmos is built in.', calc: 'yes' },
 ];
 
@@ -118,15 +143,14 @@ const LESSON = [
 const STEPS = [
   { title: 'Tell us the course', text: 'Message us on WhatsApp or use the contact form. A photo of a recent report or test helps us choose the tutor.' },
   { title: 'Meet the tutor in the first lesson', text: 'The opening 15 minutes are free. The tutor looks over recent work with your child and sets a first target.' },
-  { title: 'Agree a weekly slot', text: 'Pick a time after school or at the weekend, and move it around mocks and holidays when needed.' },
+  { title: 'Agree a weekly slot', text: 'Pick a weekday evening or a time on Saturday or Sunday, and move it around mocks and holidays when needed.' },
 ];
 
 const FAQS = [
   { q: 'Can a maths tutor come to our home in Sharjah?', a: 'No. Ustaad teaches online only, with no home visits and no Sharjah centre. Your child joins a live one-to-one video lesson with a shared whiteboard, so the tutor can be chosen for your child’s exact course rather than for where they live.' },
-  { q: 'Which maths courses can you help with?', a: 'Cambridge IGCSE 0580, Edexcel IGCSE 4MA1, GCSE with AQA, Edexcel or OCR, A-Level Maths and Further Maths, IB Maths AA and AI at SL and HL, MYP maths, and American courses from Algebra I to AP Calculus, AP Statistics and SAT Math.' },
-  { q: 'My child is on the Core or Foundation tier. Can they move up?', a: 'Schools usually confirm entries after the Year 10 or Year 11 mocks. Core and Foundation papers limit the highest grade available, so if your child is close to the boundary, the tutor focuses on the higher-tier topics most likely to make the difference and keeps you updated before the school decides.' },
-  { q: 'How much does maths tuition cost?', a: 'The fee depends on the level and how many lessons you book each week. Send us those details on WhatsApp and we reply with a quote. Nothing is booked until you have agreed the fee.' },
-  { q: 'Is it too late to start a few weeks before exams?', a: 'Not if the goals are realistic. A short period works well for timed papers and one or two high-value topics on your child’s board. Gaps from earlier years take longer to close, and we will tell you honestly what can be done.' },
+  { q: 'Which days can my child have maths lessons?', a: 'Any day except Friday. Weekday lessons are in the evening, and Saturday and Sunday have the most open hours. Tell us which days suit your family and we will suggest a time.' },
+  { q: 'The school put my child in Core. Can they still change to Extended?', a: 'The school decides, and the date matters. Core stops at grade C, so raise it early. Cambridge’s entry deadline for the June 2027 exams is 21 February, and the school may set an earlier one. Send us the latest mock paper and we will show you which Extended topics are missing.' },
+  { q: 'What will maths lessons cost us?', a: 'It depends on the level and how many lessons you want each week. Send both on WhatsApp and we will reply with the fee. Nothing is booked until you agree to it.' },
   { q: 'Can we ask for a female maths tutor?', a: 'Yes. Mention it when you first contact us. Where a female tutor is available for your child’s course and preferred times, we suggest one and confirm with you before the first lesson.' },
 ];
 
@@ -328,7 +352,6 @@ function LessonClock() {
         </ol>
         <p className="mt-3 text-[13px] sm:text-[14.5px] text-[#2c3e5c] leading-snug"><span className="font-extrabold text-[#0f4a9b]">Bring: </span>a recent test, a homework sheet or a past paper from school.</p>
         <p className="mt-1.5 text-[13px] sm:text-[14.5px] font-bold text-[#0a1f3d] leading-snug">Every lesson ends with one clear goal for the week ahead.</p>
-        <p className="mt-1 text-[12.5px] sm:text-[13.5px] text-[#4a5a72]">The first 15 minutes of the first lesson are a free orientation.</p>
       </div>
     </div>
   );
@@ -415,7 +438,7 @@ export default function MathsTutorSharjahPage() {
             </a>
           </div>
           <ul className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-2 pt-1 text-xs text-blue-200/75">
-            {['Lessons online from home', 'First 15 minutes free', 'Matched to your exam board'].map((t) => (
+            {['Lessons online from home', '15 minutes free with a paid lesson', 'Matched to your exam board'].map((t) => (
               <li key={t} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10">
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#f0c96a]" /> {t}
               </li>
@@ -444,6 +467,40 @@ export default function MathsTutorSharjahPage() {
         </div>
       </section>
 
+      {/* ── MATHS TUTORS ── */}
+      <section className="py-8 sm:py-12 bg-[#f4f7fc]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Head eyebrow="Maths tutors"
+            title={<>Maths tutors <span style={{ color: NAVY }}>for Sharjah students</span></>}
+            intro="Both teach online, so your child gets the tutor who fits the course, wherever you live in Sharjah." />
+          <SwipeRow count={TUTORS.length} label="Swipe for both tutors" className="sm:grid sm:grid-cols-1 lg:grid-cols-2 sm:gap-5">
+            {TUTORS.map((t) => (
+              <article key={t.name} className="shrink-0 w-[86%] sm:w-auto snap-center flex flex-col sm:flex-row overflow-hidden rounded-2xl bg-white border border-[#dbe5f4] shadow-[0_14px_34px_-24px_rgba(10,31,61,0.5)]">
+                <div className="relative h-36 sm:h-auto sm:w-[170px] shrink-0 bg-white sm:border-e border-[#e6edf7]">
+                  <img src={t.photo} alt={t.alt} width={1200} height={800} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover object-top" />
+                </div>
+                <div className="flex-1 flex flex-col p-4 sm:p-5">
+                  <h3 className="flex text-[17px] sm:text-[19px] font-extrabold text-[#0a1f3d] leading-tight">{t.name}</h3>
+                  <p className="mt-0.5 text-[12.5px] sm:text-[13px] font-bold text-[#0f4a9b]">{t.role}</p>
+                  <dl className="mt-2.5 pt-2.5 border-t border-[#e6edf7] space-y-1.5 sm:space-y-2 flex-1">
+                    {t.rows.map(([k, v]) => (
+                      <div key={k}>
+                        <dt className="text-[11px] sm:text-[11.5px] font-bold text-[#8a6d1c]">{k}</dt>
+                        <dd className="text-[12.5px] sm:text-[13px] text-[#2c3e5c] leading-snug">{v}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <div className="mt-3.5 grid grid-cols-2 gap-2">
+                    <a href={t.profile} className="inline-flex items-center justify-center text-center leading-tight h-11 sm:h-10 px-2 rounded-full border border-[#0f4a9b]/30 text-[12.5px] font-bold text-[#0f4a9b] hover:bg-[#0f4a9b]/5 transition-colors">View profile</a>
+                    <a href={t.wa} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-1.5 text-center leading-tight h-11 sm:h-10 px-2 rounded-full text-[12.5px] font-bold text-white bg-[#25D366] hover:bg-[#20bd5a] transition-colors"><MessageCircle className="w-4 h-4 shrink-0" /><span>{t.request}</span></a>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </SwipeRow>
+        </div>
+      </section>
+
       {/* ── YEAR GROUPS ── */}
       <section className="py-7 sm:py-9 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -454,15 +511,22 @@ export default function MathsTutorSharjahPage() {
         </div>
       </section>
 
-      {/* ── COMMON MISTAKES ── */}
-      <section className="py-7 sm:py-9 bg-[#f4f7fc]">
+      {/* ── NEW TO IGCSE ── */}
+      <section className="py-8 sm:py-12 bg-[#f4f7fc]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Head eyebrow="Common mistakes"
-            title={<>Common maths difficulties <span style={{ color: NAVY }}>and how lessons fix them</span></>}
-            intro="The same slips appear on papers from every board. Pick a topic to see the mistake in red and the habit we build to stop it in green." />
-          <SharjahMistakes topics={TOPICS} />
-          <p className="mt-3 text-[12px] sm:text-[12.5px] text-[#4a5a72]">
-            More on this: <a href="/blogs/silly-mistakes-maths-exams" className="font-bold text-[#0f4a9b] underline underline-offset-2">why careless mistakes happen in maths exams</a> and <a href="/blogs/igcse-maths-revision-low-marks" className="font-bold text-[#0f4a9b] underline underline-offset-2">what to do when IGCSE maths revision is not working</a>.
+          <Head eyebrow="New to IGCSE"
+            title={<>Changing to IGCSE maths <span style={{ color: NAVY }}>from another curriculum</span></>}
+            intro="Sharjah’s private schools teach many different curricula, so a change of school can mean a new maths syllabus partway through Year 9 or 10." />
+          <SwipeRow count={SWITCHES.length} label="Swipe for more" className="sm:grid sm:grid-cols-3 sm:gap-4">
+            {SWITCHES.map(({ title, text }) => (
+              <div key={title} className="shrink-0 w-[80%] sm:w-auto snap-center rounded-2xl bg-white border border-[#dbe5f4] border-t-[3px] border-t-[#C7A24A] p-4 sm:p-6">
+                <h3 className="text-[15.5px] sm:text-[17.5px] font-extrabold text-[#0a1f3d] leading-snug mb-2">{title}</h3>
+                <p className="text-[13px] sm:text-[14px] text-[#4a5a72] leading-relaxed">{text}</p>
+              </div>
+            ))}
+          </SwipeRow>
+          <p className="mt-4 sm:mt-5 text-[12.5px] sm:text-[13px] text-[#4a5a72]">
+            More on this: <a href="/blogs/american-to-british-curriculum-uae" className="font-bold text-[#0f4a9b] underline underline-offset-2">moving from the American to the British curriculum</a> and <a href="/blogs/igcse-maths-revision-low-marks" className="font-bold text-[#0f4a9b] underline underline-offset-2">what to do when IGCSE maths revision is not working</a>.
           </p>
         </div>
       </section>
@@ -470,9 +534,9 @@ export default function MathsTutorSharjahPage() {
       {/* ── CALCULATOR RULES ── */}
       <section className="py-8 sm:py-12 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Head eyebrow="Calculator rules"
-            title={<>Calculator rules <span style={{ color: NAVY }}>on each maths paper</span></>}
-            intro="Some papers allow a calculator throughout and others ban it on one paper, so practice needs to match your child’s board." />
+          <Head eyebrow="Which calculator"
+            title={<>Which calculator your child needs, <span style={{ color: NAVY }}>by exam board</span></>}
+            intro="Check the board before you buy one. IB Maths needs a graphic calculator, and some boards refuse them." />
           <CalcTiles />
         </div>
       </section>
@@ -503,7 +567,7 @@ export default function MathsTutorSharjahPage() {
             <div className="bg-[#0a1f3d] px-4 sm:px-8 py-4 sm:py-5 flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-10">
               <div className="flex-1">
                 <h2 className="text-[18px] sm:text-[22px] font-extrabold leading-tight mb-1.5 text-white">Start online maths lessons in Sharjah</h2>
-                <p className="text-[12.5px] sm:text-[13.5px] leading-relaxed text-blue-100/80">Tell us the year group and exam board, and we will suggest a tutor who teaches that course. The first lesson opens with a free 15-minute orientation.</p>
+                <p className="text-[12.5px] sm:text-[13.5px] leading-relaxed text-blue-100/80">Tell us the year group and exam board, and we will suggest a tutor who teaches that course.</p>
               </div>
               <div className="grid grid-cols-2 sm:flex gap-2.5 shrink-0">
                 <a href={BOOKING} className="inline-flex items-center justify-center h-11 px-2 sm:px-7 rounded-full font-bold text-[13px] sm:text-sm text-[#0a1f3d] bg-white hover:bg-blue-50 transition-colors">Book First Session</a>
@@ -525,7 +589,7 @@ export default function MathsTutorSharjahPage() {
               <span>COMMON QUESTIONS</span>
             </p>
             <h2 className="text-xl sm:text-2xl lg:text-[27px] font-extrabold text-[#0a1f3d] leading-tight mb-2">Questions from <span style={{ color: NAVY }}>Sharjah parents</span></h2>
-            <p className="text-gray-600 text-xs sm:text-[13.5px] leading-relaxed">Answers about online lessons, courses, tiers and fees.</p>
+            <p className="text-gray-600 text-xs sm:text-[13.5px] leading-relaxed">Online lessons, lesson days, tiers and fees.</p>
           </div>
           <div className="lg:col-span-8 flex flex-col gap-2">
             {FAQS.map((f, i) => <FaqCard key={f.q} i={i} q={f.q} a={f.a} open={openFaq === i} onToggle={() => setOpenFaq(openFaq === i ? null : i)} />)}
@@ -536,6 +600,8 @@ export default function MathsTutorSharjahPage() {
       <RelatedContent
         title="More maths pages and guides"
         subtitle="Next steps for Sharjah families, from course pages to revision advice."
+        subjectsTitle="Keep reading"
+        subjectsNote="Maths guides, tutors and how to reach us"
         subjects={[
           { label: 'Maths Tutoring', href: '/maths', note: 'Our maths service for every curriculum in the UAE.' },
           { label: 'Meet Our Tutors', href: '/tutors', note: 'Profiles of our curriculum specialists.' },
@@ -549,6 +615,7 @@ export default function MathsTutorSharjahPage() {
           { label: 'GCSE', href: '/gcse', note: 'Support across AQA, Edexcel and OCR.' },
           { label: 'A-Level', href: '/a-level', note: 'Sixth-form subjects, Years 12 and 13.' },
           { label: 'IB Curriculum', href: '/ib-curriculum', note: 'MYP and Diploma Programme support.' },
+          { label: 'American Curriculum', href: '/american-curriculum', note: 'Algebra I to AP Calculus and SAT Math.' },
         ]}
       />
     </Layout>

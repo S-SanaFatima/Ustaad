@@ -551,7 +551,8 @@ export default function IGCSEPage() {
                 city: "Sharjah",
                 note: "Growing IGCSE community",
                 image: "/images/emirates/sharjah.jpg",
-                href: "/contact#form",
+                href: "/maths-tutor-sharjah",
+                label: "Maths tutor in Sharjah",
               },
               {
                 city: "Ajman",
@@ -626,7 +627,7 @@ export default function IGCSEPage() {
                 {/* Card Content - Bottom */}
                 <div className="relative z-10 mt-6 pt-3 border-t border-white/15">
                   <p className="text-[10px] uppercase font-bold tracking-wider text-blue-200/80 mb-1.5">
-                    {item.href.startsWith('/igcse-tutor-') ? `IGCSE tutor in ${item.city}` : 'Curriculum Alignment'}
+                    {'label' in item ? item.label : item.href.startsWith('/igcse-tutor-') ? `IGCSE tutor in ${item.city}` : 'Curriculum Alignment'}
                   </p>
                   <div className="flex items-center gap-2.5 text-[11px] font-semibold text-white/95">
                     <span className="inline-flex items-center gap-1">

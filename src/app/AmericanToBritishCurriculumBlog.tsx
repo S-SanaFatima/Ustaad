@@ -531,6 +531,9 @@ export default function AmericanToBritishCurriculumBlog() {
             <p>
               A specialist tutor can speed this up, because they know both systems and can spot a gap from one worked answer. Ustaad runs online, 1-to-1 <a href="/igcse" className={linkCls}>IGCSE tutoring</a> and <a href="/maths" className={linkCls}>maths tutoring</a> for students across the UAE, and our tutors also teach the <a href="/american-curriculum" className={linkCls}>American curriculum</a>, so they can see exactly what your child already knows.
             </p>
+            <p>
+              Moving to a school in Sharjah? <a href="/maths-tutor-sharjah" className={linkCls}>See what changes in maths when your child joins an IGCSE school.</a>
+            </p>
           </div>
           <BlogFigure
             src="/images/blogs/online-tutor-curriculum-switch-uae.webp"

@@ -91,7 +91,7 @@ const STAGES: Stage[] = [
 
 const TOPICS = [
   { key: 'algebra', name: 'Algebra', slip: 'Sign errors when expanding brackets or moving terms across the equals sign.', fix: 'Balance-method working, one line per step, until it is routine.' },
-  { key: 'geometry', name: 'Geometry and circle theorems', slip: 'The right angle, but no reason written, so the reasoning marks are lost.', fix: 'The exact wording of each theorem, written next to every angle found.' },
+  { key: 'geometry', name: 'Geometry and circle theorems', slip: 'The correct angle, but no reason written, so the reasoning marks are lost.', fix: 'The exact wording of each theorem, written next to every angle found.' },
   { key: 'trig', name: 'Trigonometry', slip: 'The calculator in the wrong mode, or the sine rule used where the cosine rule is needed.', fix: 'A quick check of which sides and angles are given before choosing a rule.' },
   { key: 'calculus', name: 'Calculus', slip: 'Differentiating correctly, then stopping before the question is answered, such as giving the maximum value.', fix: 'Reading the command word and ending on the value the question asks for.' },
   { key: 'stats', name: 'Statistics', slip: 'Misreading grouped data, histograms and cumulative frequency graphs.', fix: 'Saying in words what the graph shows before any calculation.' },
