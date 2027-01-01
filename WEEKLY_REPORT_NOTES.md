@@ -109,3 +109,22 @@ lastmod set to 2026-12-22 for the 38 pages whose English text or schema changed.
 | 6 | British Year written as الصف, Latin "Year" left in Arabic | True | British Year is السنة N (about 440 strings), ranges "من السنة 7 إلى السنة 13", Latin Year removed. American Grade stays الصف N |
 | 7 | "When", "What", "What to do" and the A-Level vs IB card title untranslated or wrong | True | متى، الحدث، ما الذي ينبغي فعله؛ Arabic title on /authors/nimra-shahzada and /blogs/parent-guidance |
 | 8 | Inconsistent terms | True | عدم اليقين, القوى بين الجزيئات, الورقة N, تقرير الممتحنين, الكلمات الإجرائية, الأعمال الفصلية, one FAQ label (90 labels), "وفصل دراسي هادئ واحد". Reaction arrow request NOT applied: conflicts with the no-arrows rule, held for the site owner |
+
+## PDF of 31 December 2026: "Ustaad revisions: Maths Tutor Sharjah" (9 pages, 13 items)
+
+| Item | Statement | Verdict | Action |
+|---|---|---|---|
+| 1 | The page shows no maths tutor | True. Both cards match the profile pages (experience, courses, lesson days) | New "Maths tutors" section. Request buttons are green because they open WhatsApp |
+| 2 | Sharjah private schools teach Monday to Thursday; no Friday lessons at Ustaad | True (SPEA study of 2023; both tutor profiles have Friday off) | Card and step 3 reworded. The week animation now greys out Friday and uses 5 to 7 pm, because Saturday 4 pm is not an open hour for either tutor |
+| 3 | Common mistakes repeats the six topics of /maths-tutor-al-ain | True | Section replaced by "New to IGCSE" |
+| 3 | Sharjah private schools teach "11 different curricula" | Not confirmed. Two SPEA reports found by search say 10; the cited booklet could not be opened | Page says "many different curricula" |
+| 4 | FAQs from six to five; Core stops at grade C; final entries 21 February 2027 | True (0580 syllabus, June 2027 key dates) | Done, visible text and FAQPage match |
+| 5 | Hero exam card changes its label and says "Method marks" | Out of date: the card went when the hero was redesigned | No change needed |
+| 6 | 0580 is graded A* to G; summer exams start 26 April 2027 | True | Both points reworded |
+| 7 | 9709 does not accept graphic calculators; IB Maths needs one | True for 9709 (Cambridge help centre, read through search). IB matches the existing cards; the IB briefs could not be opened | Label, heading, intro and A-Level card changed |
+| 8 | The 15-minute offer is repeated five times | True | Kept in the hero, step 2 and the bottom bar; meta, og, twitter and Service descriptions changed |
+| 9 | "Related Subjects" is the wrong heading; American Curriculum not linked | True | "Keep reading" and a fifth link |
+| 10 | /igcse and the American to British blog do not link here | True | Both links added |
+| 11 | Only one year-group tab is in the HTML | Was true; fixed earlier on 1 January 2027 with the year-group redesign | No change needed |
+| 12 | Arabic female-tutor question can be misread; picture alt is English | True for the question. The picture itself is no longer on the page | Question and answer now say معلمة; image alts are now translated on Arabic pages. The Arabic text file was not attached, so the new Arabic is our own and still needs an Arabic reader |
+| 13 | "The right angle" is ambiguous on /maths-tutor-al-ain | True | "The correct angle" |

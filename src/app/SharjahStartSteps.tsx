@@ -94,10 +94,10 @@ function LessonScene({ still }: { still: boolean }) {
 }
 
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-const TIMES = ['4 pm', '5 pm', '6 pm'];
+const TIMES = ['5 pm', '6 pm', '7 pm'];
 
 function WeekScene({ still }: { still: boolean }) {
-  /* 0 empty, 1 Tuesday 5 pm booked, 2 moved to Saturday 4 pm */
+  /* 0 empty, 1 Tuesday 5 pm booked, 2 moved to Saturday 6 pm. No lessons on Friday */
   const [phase, setPhase] = useState(still ? 1 : 0);
   useEffect(() => {
     if (still) return;
@@ -105,7 +105,7 @@ function WeekScene({ still }: { still: boolean }) {
     const b = window.setTimeout(() => setPhase(2), 4000);
     return () => { window.clearTimeout(a); window.clearTimeout(b); };
   }, [still]);
-  const on = phase === 2 ? { day: 5, time: 0 } : { day: 1, time: 1 };
+  const on = phase === 2 ? { day: 5, time: 1 } : { day: 1, time: 0 };
   return (
     <div className="w-full max-w-[400px] rounded-2xl bg-white shadow-[0_18px_40px_-22px_rgba(10,31,61,0.6)] overflow-hidden">
       <div className="flex items-center justify-between border-b border-slate-200 px-3.5 py-2 sm:py-2.5">
@@ -114,20 +114,20 @@ function WeekScene({ still }: { still: boolean }) {
       </div>
       <div className="p-2.5 sm:p-3.5 grid grid-cols-[34px_repeat(7,minmax(0,1fr))] gap-1 sm:gap-1.5">
         <span />
-        {DAYS.map((d, i) => <span key={d} className={`text-center text-[10px] sm:text-[11px] font-bold ${i > 4 ? 'text-[#8a6d1c]' : 'text-[#4a5a72]'}`}>{d}</span>)}
+        {DAYS.map((d, i) => <span key={d} className={`text-center text-[10px] sm:text-[11px] font-bold ${i === 4 ? 'text-slate-300' : i > 4 ? 'text-[#8a6d1c]' : 'text-[#4a5a72]'}`}>{d}</span>)}
         {TIMES.map((t, r) => [
           <span key={t} className="self-center text-[10px] sm:text-[11px] font-semibold text-[#4a5a72]">{t}</span>,
           ...DAYS.map((d, c) => {
             const active = phase > 0 && on.day === c && on.time === r;
-            const was = phase === 2 && c === 1 && r === 1;
+            const was = phase === 2 && c === 1 && r === 0;
             return (
-              <div key={t + d} className={`relative h-9 sm:h-12 rounded-md ${was ? 'border-2 border-dashed border-[#0f4a9b]/35' : c > 4 ? 'bg-[#fbf3dd]' : 'bg-[#eef3fb]'}`}>
+              <div key={t + d} className={`relative h-9 sm:h-12 rounded-md ${was ? 'border-2 border-dashed border-[#0f4a9b]/35' : c === 4 ? 'border border-slate-100' : c > 4 ? 'bg-[#fbf3dd]' : 'bg-[#eef3fb]'}`}>
                 {active && (
                   <motion.div className="absolute inset-0 rounded-md bg-[#0f4a9b] flex items-center justify-center text-white" initial={still ? false : { scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 300, damping: 18 }}>
                     <GraduationCap className="w-4 h-4 sm:w-5 sm:h-5" />
                   </motion.div>
                 )}
-                {!still && ((phase === 0 && c === 1 && r === 1) || (phase === 1 && c === 5 && r === 0)) && (
+                {!still && ((phase === 0 && c === 1 && r === 0) || (phase === 1 && c === 5 && r === 1)) && (
                   <motion.span className="absolute left-1/2 top-1/2 z-10" initial={{ opacity: 0, x: 26, y: 34 }} animate={{ opacity: 1, x: 0, y: 0 }} transition={{ delay: phase === 0 ? 0.3 : 1.7, duration: 0.8, ease: 'easeInOut' }}>
                     <MousePointer2 className="w-5 h-5 fill-[#0a1f3d] text-white" />
                   </motion.span>

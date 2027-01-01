@@ -10,6 +10,8 @@ type Props = {
   breadcrumbs?: { name: string; href: string }[];
   title?: string;
   subtitle?: string;
+  subjectsTitle?: string;
+  subjectsNote?: string;
 };
 
 function getSubjectIcon(label: string, note?: string) {
@@ -94,6 +96,8 @@ export default function RelatedContent({
   curricula = [],
   title = 'Connected Learning Pathways',
   subtitle = 'Explore complementary subjects and accredited curricula tailored for students across the UAE.',
+  subjectsTitle = 'Related Subjects',
+  subjectsNote = 'Neighbouring disciplines students frequently pair',
 }: Props) {
   if (!subjects.length && !curricula.length) return null;
 
@@ -128,10 +132,10 @@ export default function RelatedContent({
                   </div>
                   <div>
                     <h3 className="text-sm sm:text-base font-bold text-[#0a1f3d] leading-tight">
-                      Related Subjects
+                      {subjectsTitle}
                     </h3>
                     <p className="text-[11px] sm:text-xs text-slate-500 font-medium">
-                      Neighbouring disciplines students frequently pair
+                      {subjectsNote}
                     </p>
                   </div>
                 </div>
